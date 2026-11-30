@@ -36458,46 +36458,136 @@ function PadAssinatura({ onPronto, onCancelar, salvando }) {
     </div>
   );
 }
-async function salvarMinhaAssinatura(a) {
-  const uid = uidAtual();
-  await salvarPerfilEquipe(uid, { assinatura: a ? a.img : null, assinatura_w: a ? a.w : null, assinatura_h: a ? a.h : null, assinatura_em: a ? new Date().toISOString() : null });
+async function salvarMinhaAssinatura(a, uidAlvo, por) {
+  const uid = uidAlvo || uidAtual();
+  await salvarPerfilEquipe(uid, { assinatura: a ? a.img : null, assinatura_w: a ? a.w : null, assinatura_h: a ? a.h : null, assinatura_em: a ? new Date().toISOString() : null, assinatura_por: a && por ? por : null });
   ASSINATURA_CACHE = { uid: null, dados: undefined };
-  return minhaAssinatura(true);
+  return uid === uidAtual() ? minhaAssinatura(true) : null;
+}
+/** Foto de uma assinatura no papel: tira o fundo, mantém a cor da tinta e recorta. Devolve um PNG transparente. */
+async function assinaturaDeFoto(arquivo) {
+  const url = URL.createObjectURL(arquivo);
+  try {
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("Não consegui abrir a foto.")); i.src = url; });
+    const esc0 = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const W = Math.max(1, Math.round(img.naturalWidth * esc0)), H = Math.max(1, Math.round(img.naturalHeight * esc0));
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
+    const dados = g.getImageData(0, 0, W, H); const px = dados.data; const n = W * H;
+    const lum = new Float32Array(n);
+    for (let i = 0; i < n; i++) lum[i] = 0.3 * px[i * 4] + 0.59 * px[i * 4 + 1] + 0.11 * px[i * 4 + 2];
+    // papel em volta de cada ponto (blocos de 40 px, 75% mais claro), para luz e sombra desiguais na foto
+    const B = 40, gx = Math.ceil(W / B), gy = Math.ceil(H / B), grade = new Float32Array(gx * gy);
+    for (let by = 0; by < gy; by++) for (let bx = 0; bx < gx; bx++) {
+      const h = new Uint32Array(256); let t = 0;
+      for (let y = by * B; y < Math.min(H, by * B + B); y++) for (let x = bx * B; x < Math.min(W, bx * B + B); x++) { h[Math.min(255, lum[y * W + x] | 0)]++; t++; }
+      let acc = 0, v = 255; for (let k = 0; k < 256; k++) { acc += h[k]; if (acc >= t * 0.75) { v = k; break; } } grade[by * gx + bx] = v;
+    }
+    const papel = new Float32Array(n);
+    for (let y = 0; y < H; y++) { const fy = Math.max(0, Math.min(gy - 1, (y + 0.5) / B - 0.5)), y0g = Math.floor(fy), y1g = Math.min(gy - 1, y0g + 1), ty = fy - y0g;
+      for (let x = 0; x < W; x++) { const fx = Math.max(0, Math.min(gx - 1, (x + 0.5) / B - 0.5)), x0g = Math.floor(fx), x1g = Math.min(gx - 1, x0g + 1), tx = fx - x0g;
+        papel[y * W + x] = (grade[y0g * gx + x0g] * (1 - tx) + grade[y0g * gx + x1g] * tx) * (1 - ty) + (grade[y1g * gx + x0g] * (1 - tx) + grade[y1g * gx + x1g] * tx) * ty; } }
+    // cor da tinta: média dos pontos bem mais escuros que o papel, menos o cinza
+    let vr = 0, vg = 0, vb = 0, vn = 0;
+    for (let i = 0; i < n; i++) if (papel[i] - lum[i] - 18 > 40) { const m = (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3; vr += px[i * 4] - m; vg += px[i * 4 + 1] - m; vb += px[i * 4 + 2] - m; vn++; }
+    if (vn) { vr /= vn; vg /= vn; vb /= vn; }
+    const nv = Math.hypot(vr, vg, vb), colorida = nv > 12;
+    // tinta colorida (azul, por exemplo): separa pela cor, e a linha cinza do papel some; tinta preta: só pelo escuro
+    let cb = 0;
+    if (colorida) { const amostra = []; for (let i = 0; i < n; i += 7) { const m = (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3; amostra.push(((px[i * 4] - m) * vr + (px[i * 4 + 1] - m) * vg + (px[i * 4 + 2] - m) * vb) / nv); } amostra.sort((a, b) => a - b); cb = amostra[amostra.length >> 1]; }
+    let sr = 0, sg = 0, sb = 0, sn = 0; let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    const alfa = new Uint8ClampedArray(n);
+    for (let i = 0; i < n; i++) {
+      let a;
+      if (colorida) { const m = (px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2]) / 3; const c = ((px[i * 4] - m) * vr + (px[i * 4 + 1] - m) * vg + (px[i * 4 + 2] - m) * vb) / nv;
+        a = Math.min(Math.max(0, Math.min(1, (c - cb - nv * 0.4) / (nv * 0.45))), Math.max(0, Math.min(1, (papel[i] - lum[i] - 6) / 30))) * 1.5; }
+      else a = Math.max(0, Math.min(1, (papel[i] - lum[i] - 22) / 45)) * 1.4;
+      a = Math.min(1, a); if (a < 0.25) a = 0; alfa[i] = Math.round(a * 255);
+      if (alfa[i] > 215) { sr += px[i * 4]; sg += px[i * 4 + 1]; sb += px[i * 4 + 2]; sn++; }
+      if (alfa[i] > 90) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 < 0 || sn < 30) throw new Error("Não achei a assinatura na foto. Fotografe a assinatura de perto, em papel claro e com boa luz.");
+    const k = 0.75, tr = Math.round(sr / sn * k), tg = Math.round(sg / sn * k), tb = Math.round(sb / sn * k);
+    for (let i = 0; i < n; i++) { px[i * 4] = tr; px[i * 4 + 1] = tg; px[i * 4 + 2] = tb; px[i * 4 + 3] = alfa[i]; }
+    g.putImageData(dados, 0, 0);
+    const m = 10; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(W - 1, x1 + m); y1 = Math.min(H - 1, y1 + m);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, esc = Math.min(1, 700 / w);
+    const out = document.createElement("canvas"); out.width = Math.round(w * esc); out.height = Math.round(h * esc);
+    out.getContext("2d").drawImage(c, x0, y0, w, h, 0, 0, out.width, out.height);
+    return { img: out.toDataURL("image/png"), w: out.width, h: out.height };
+  } finally { URL.revokeObjectURL(url); }
 }
 /** Aba Assinatura do perfil: só a própria pessoa desenha a dela. */
 function PainelAssinatura({ uid }) {
   const { useState, useEffect } = React;
   const ehEu = uid === uidAtual();
+  const ehAdm = !!usuarioLogadoGlobal && usuarioLogadoGlobal.role === "admin";
   const [atual, setAtual] = useState(undefined);
   const [desenhar, setDesenhar] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [msg, setMsg] = useState(null);
-  useEffect(() => { db.collection(COL_PERFIS).doc(uid).get().then((s) => { const p = s.exists ? s.data() : {}; setAtual(p.assinatura ? { img: p.assinatura, em: p.assinatura_em } : null); }).catch(() => setAtual(null)); }, [uid]);
+  const [daFoto, setDaFoto] = useState(null);
+  const [lendo, setLendo] = useState(false);
+  const [autorizou, setAutorizou] = useState(false);
+  useEffect(() => { db.collection(COL_PERFIS).doc(uid).get().then((s) => { const p = s.exists ? s.data() : {}; setAtual(p.assinatura ? { img: p.assinatura, em: p.assinatura_em, por: p.assinatura_por || "" } : null); }).catch(() => setAtual(null)); }, [uid]);
   async function salvar(a) {
     setSalvando(true); setMsg(null);
-    try { await salvarMinhaAssinatura(a); setAtual(a ? { img: a.img, em: new Date().toISOString() } : null); setDesenhar(false); setMsg({ ok: true, t: a ? "Assinatura salva. Ela aparece quando você escolher assinar um documento." : "Assinatura apagada." }); }
+    const por = !ehEu && a ? nomeUsuario(usuarioLogadoGlobal) : "";
+    try { await salvarMinhaAssinatura(a, uid, por); setAtual(a ? { img: a.img, em: new Date().toISOString(), por } : null); setDesenhar(false); setDaFoto(null); setAutorizou(false); setMsg({ ok: true, t: a ? (ehEu ? "Assinatura salva. Ela aparece quando você escolher assinar um documento." : "Assinatura salva. Ela aparece quando esta pessoa escolher assinar um documento.") : "Assinatura apagada." }); }
     catch (e) { setMsg({ ok: false, t: "Não consegui salvar: " + e.message }); }
     setSalvando(false);
   }
+  async function lerFoto(e) {
+    const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+    setLendo(true); setMsg(null);
+    try { setDaFoto(await assinaturaDeFoto(f)); setDesenhar(false); } catch (err) { setMsg({ ok: false, t: err.message }); }
+    setLendo(false);
+  }
+  const botaoFoto = (
+    <label className={"pill-btn" + (lendo ? " desab" : "")} style={{ cursor: "pointer" }}>
+      <input type="file" accept="image/*" style={{ display: "none" }} onChange={lerFoto} disabled={lendo || salvando} />
+      <Icone nome="camera" />{lendo ? "Lendo a foto..." : "Usar foto da assinatura"}
+    </label>
+  );
   if (atual === undefined) return <div className="panel"><Carregando /></div>;
+  const podeMexer = ehEu || ehAdm;
   return (
     <div className="panel">
       <div className="panel-head"><h3>Assinatura</h3></div>
       <div className="form-panel" style={{ borderTop: "none" }}>
-        {!ehEu ? <p className="muted">{atual ? "Esta pessoa já cadastrou a assinatura." : "Esta pessoa ainda não cadastrou a assinatura."} Só a própria pessoa desenha e troca a assinatura dela.</p> : (
+        {!podeMexer ? <p className="muted">{atual ? "Esta pessoa já cadastrou a assinatura." : "Esta pessoa ainda não cadastrou a assinatura."} Só a própria pessoa desenha e troca a assinatura dela.</p> : (
           <React.Fragment>
-            <p className="muted" style={{ marginTop: 0 }}>Desenhe com o dedo, a caneta ou o mouse. Ao baixar um documento, o app pergunta se você quer assinar ou não. Ninguém usa a sua assinatura além de você.</p>
-            {atual && !desenhar && (
+            <p className="muted" style={{ marginTop: 0 }}>{ehEu ? "Desenhe com o dedo, a caneta ou o mouse, ou use uma foto da assinatura feita no papel. Ao baixar um documento, o app pergunta se você quer assinar ou não. Ninguém usa a sua assinatura além de você." : "Como admin, você pode cadastrar a assinatura desta pessoa a partir de uma foto que ela te enviou. Só ela usa a assinatura nos documentos dela, e ela vê que foi você quem cadastrou."}</p>
+            {daFoto ? (
               <div className="assinatura-atual">
-                <img src={atual.img} alt="Sua assinatura" />
-                <small>{atual.em ? "Cadastrada em " + formatarData(String(atual.em).slice(0, 10)) : ""}</small>
+                <img src={daFoto.img} alt="Assinatura tirada da foto" />
+                <small>Confira se a assinatura ficou limpa, sem o fundo do papel.</small>
+                {!ehEu && <label className="aval-check"><input type="checkbox" checked={autorizou} onChange={(e) => setAutorizou(e.target.checked)} /> A pessoa me enviou esta assinatura e autorizou o uso nos documentos dela</label>}
                 <div className="pad-acoes">
-                  <button type="button" className="pill-btn" onClick={() => setDesenhar(true)}>Desenhar de novo</button>
-                  <button type="button" className="link-btn perigo" disabled={salvando} onClick={async () => { if (await confirmarApp("Apagar sua assinatura?")) salvar(null); }}>Apagar assinatura</button>
+                  <button type="button" className="pill-btn" disabled={salvando} onClick={() => setDaFoto(null)}>Cancelar</button>
+                  {botaoFoto}
+                  <button type="button" className="pill-btn primary" disabled={salvando || (!ehEu && !autorizou)} onClick={() => salvar(daFoto)}>{salvando ? "Salvando..." : "Salvar assinatura"}</button>
                 </div>
               </div>
+            ) : (
+              <React.Fragment>
+                {atual && !desenhar && (
+                  <div className="assinatura-atual">
+                    <img src={atual.img} alt={ehEu ? "Sua assinatura" : "Assinatura cadastrada"} />
+                    <small>{atual.em ? "Cadastrada em " + formatarData(String(atual.em).slice(0, 10)) + (atual.por ? " por " + atual.por : "") : ""}</small>
+                    <div className="pad-acoes">
+                      {ehEu && <button type="button" className="pill-btn" onClick={() => setDesenhar(true)}>Desenhar de novo</button>}
+                      {botaoFoto}
+                      <button type="button" className="link-btn perigo" disabled={salvando} onClick={async () => { if (await confirmarApp(ehEu ? "Apagar sua assinatura?" : "Apagar a assinatura desta pessoa?")) salvar(null); }}>Apagar assinatura</button>
+                    </div>
+                  </div>
+                )}
+                {!atual && !ehEu && <div className="pad-acoes">{botaoFoto}</div>}
+                {ehEu && (!atual || desenhar) && <React.Fragment>
+                  <PadAssinatura salvando={salvando} onPronto={salvar} onCancelar={atual ? () => setDesenhar(false) : null} />
+                  <div className="pad-acoes" style={{ marginTop: 8 }}><span className="muted">ou</span>{botaoFoto}</div>
+                </React.Fragment>}
+              </React.Fragment>
             )}
-            {(!atual || desenhar) && <PadAssinatura salvando={salvando} onPronto={salvar} onCancelar={atual ? () => setDesenhar(false) : null} />}
           </React.Fragment>
         )}
         {msg && <div className={msg.ok ? "comp-enviado" : "form-erro"} style={{ marginTop: 12 }}>{msg.t}</div>}
