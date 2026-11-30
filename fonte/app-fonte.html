@@ -5872,7 +5872,7 @@ const ROTULO_PAGINA = {
   admin: "Painel geral", personalizar: "Personalizar o app", configuracoes: "Configurações", elenco: "Elenco", atualizacoes: "Atualizações", relatorios: "Relatórios", usuarios: "Usuários",
   psicologia: "Psicologia", fisioterapia: "Fisioterapia", fisiologia: "Fisiologia", medicina: "Medicina", nutricao: "Nutrição",
   social: "Serviço Social", desempenho: "Desempenho", treinador: "Campograma", preparacao: "Preparação Física", treinos: "Treinos", goleiros: "Goleiros", qts: "QTS",
-  agenda: "Agenda geral", minha_agenda: "Minha agenda", atas: "Atas de reunião", documentos: "Documentos", aniversariantes: "Aniversariantes", encaminhamentos: "Encaminhamentos", quadro_dm: "Quadro do DM", avaliacao: "Atletas em avaliação", captacao: "Captação", diretoria: "Diretoria", cadastro_atletas: "Cadastro de atletas", social_documentos: "Documentos dos atletas", social_viagens: "Viagens", social_quartos: "Quartos e alojamentos", social_fds: "Fim de semana", palestras_campo: "Palestras", palestras_saude: "Palestras", agenda_campo: "Agenda da Comissão técnica", agenda_dm: "Agenda de Saúde e performance", agenda_social: "Agenda de Saúde e performance", agenda_saude: "Agenda de Saúde e performance", meu_qts: "Meu QTS", jogos: "Jogos", monitoramento: "Monitoramento", avisos: "Avisos", conversas: "Conversas",
+  agenda: "Agenda geral", minha_agenda: "Minha agenda", atas: "Atas de reunião", documentos: "Documentos", aniversariantes: "Aniversariantes", encaminhamentos: "Encaminhamentos", quadro_dm: "Quadro do DM", avaliacao: "Atletas em avaliação", liberacao: "Liberação de atletas", captacao: "Captação", diretoria: "Diretoria", cadastro_atletas: "Cadastro de atletas", social_documentos: "Documentos dos atletas", social_viagens: "Viagens", social_quartos: "Quartos e alojamentos", social_fds: "Fim de semana", palestras_campo: "Palestras", palestras_saude: "Palestras", agenda_campo: "Agenda da Comissão técnica", agenda_dm: "Agenda de Saúde e performance", agenda_social: "Agenda de Saúde e performance", agenda_saude: "Agenda de Saúde e performance", meu_qts: "Meu QTS", jogos: "Jogos", monitoramento: "Monitoramento", avisos: "Avisos", conversas: "Conversas",
 };
 
 /** Quantas atualizações o usuário ainda não viu (zera ao abrir a aba Atualizações). */
@@ -5916,6 +5916,7 @@ function HubBar({ current, categoria, onNavigate, usuario, onSair, naoLidas, avi
   const itensSetorAntes = equipe ? [
     { id: "treinador", label: "Campograma", icone: "elenco" },
     { id: "avaliacao", label: "Atletas em avaliação", icone: "elenco" },
+    ...(podeIndicarLiberacao(usuario) || podeConfirmarLiberacao(usuario) ? [{ id: "liberacao", label: "Liberação", icone: "elenco" }] : []),
     ...(podeEditarCaptacao(usuario) ? [{ id: "captacao", label: "Captação", icone: "elenco" }] : []),
     { id: "agenda_campo", label: "Agenda", icone: "agenda" },
     { id: "qts", label: "QTS semanal", icone: "agenda" },
@@ -5952,7 +5953,7 @@ function HubBar({ current, categoria, onNavigate, usuario, onSair, naoLidas, avi
   const porIdCampo = Object.fromEntries([...itensSetorAntes, ...itensSetorDepois].map((x) => [x.id, x]));
   const sub = (id, label, icone, ids) => ({ id: "__sub_" + id, subgrupo: id, label, icone, itens: ids.map((x) => porIdCampo[x]).filter(Boolean).filter((x) => !paginaOculta(usuario, x.id)) });
   const itensCampo = equipe ? [
-    sub("atletas", "Atletas", "elenco", ["treinador", "avaliacao", "captacao"]),
+    sub("atletas", "Atletas", "elenco", ["treinador", "avaliacao", "liberacao", "captacao"]),
     sub("planejamento", "Planejamento", "agenda", ["agenda_campo", "qts", "palestras_campo", "treinos", "goleiros"]),
     sub("performance", "Performance", "desempenho", ["preparacao", "monitoramento", "desempenho", "jogos"]),
   ].filter((x) => x.itens.length) : [];
@@ -6835,7 +6836,7 @@ function itensMenuAtleta(a, op) {
    ===================================================================== */
 const GRUPOS_PAGINAS_CFG = [
   { titulo: "Principal", ids: ["admin", "agenda", "minha_agenda", "aniversariantes"] },
-  { titulo: "Comissão técnica", ids: ["treinador", "avaliacao", "captacao", "agenda_campo", "qts", "palestras_campo", "treinos", "goleiros", "preparacao", "monitoramento", "desempenho", "jogos"] },
+  { titulo: "Comissão técnica", ids: ["treinador", "avaliacao", "liberacao", "captacao", "agenda_campo", "qts", "palestras_campo", "treinos", "goleiros", "preparacao", "monitoramento", "desempenho", "jogos"] },
   { titulo: "Saúde e performance", ids: ["agenda_saude", "palestras_saude", "fisioterapia", "medicina", "quadro_dm", "nutricao", "psicologia", "social", "cadastro_atletas", "social_documentos", "social_viagens", "social_quartos", "social_fds"] },
   { titulo: "Gestão e comunicação", ids: ["relatorios", "usuarios", "conversas", "atualizacoes", "avisos", "encaminhamentos", "atas", "documentos"] },
 ];
@@ -20380,6 +20381,19 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
   );
 }
 
+function PaginaLiberacao({ usuario }) {
+  const { useState, useEffect } = React;
+  const [atletas, setAtletas] = useState(null);
+  const [erro, setErro] = useState(null);
+  const carregar = () => db.collection(COL_ATLETAS).get().then((s) => setAtletas(s.docs.map((d) => ({ id: d.id, ...d.data() })))).catch((e) => setErro(e.message));
+  useEffect(() => { carregar(); }, []);
+  return (
+    <div className="page">
+      <div className="page-head"><div><h1>Liberação de atletas</h1><div className="crumb">MeuCT · EC Meia Noite SAF · a comissão técnica indica e o administrador confirma</div></div></div>
+      {erro ? <ErroCarregamento mensagem={erro} /> : !atletas ? <Carregando /> : <ViewLiberacao usuario={usuario} atletas={atletas.filter((a) => !a.inativo)} onMudou={carregar} />}
+    </div>
+  );
+}
 async function pdfLiberacoes(lista, atletas, usuario, de, ate, categoria) {
   const porId = new Map((atletas || []).map((a) => [a.id, a]));
   const daCat = (l) => !categoria || atletaNaCategoria(porId.get(l.atleta_id) || { categoria: l.categoria }, categoria);
@@ -21618,7 +21632,7 @@ function normalizarBusca(s) {
 function paginasDaBusca(usuario) {
   const lista = [
     { id: "admin", label: "Painel geral" }, { id: "agenda", label: "Agenda geral" }, { id: "minha_agenda", label: "Minha agenda" }, { id: "aniversariantes", label: "Aniversariantes" }, { id: "encaminhamentos", label: "Encaminhamentos" }, { id: "atas", label: "Atas de reunião" }, { id: "documentos", label: "Documentos" },
-    { id: "treinador", label: "Campograma" }, { id: "avaliacao", label: "Atletas em avaliação" }, { id: "captacao", label: "Captação" }, { id: "agenda_campo", label: "Agenda da Comissão técnica" }, { id: "qts", label: "QTS semanal das categorias" },
+    { id: "treinador", label: "Campograma" }, { id: "avaliacao", label: "Atletas em avaliação" }, { id: "liberacao", label: "Liberação de atletas" }, { id: "captacao", label: "Captação" }, { id: "agenda_campo", label: "Agenda da Comissão técnica" }, { id: "qts", label: "QTS semanal das categorias" },
     { id: "treinos", label: "Treinos" }, { id: "goleiros", label: "Goleiros" }, { id: "preparacao", label: "Preparação Física" },
     { id: "monitoramento", label: "Monitoramento" }, { id: "desempenho", label: "Desempenho" }, { id: "jogos", label: "Jogos" },
     { id: "agenda_saude", label: "Agenda de Saúde e performance" }, { id: "palestras_saude", label: "Palestras e lista de presença" }, { id: "cadastro_atletas", label: "Cadastro de atletas" },
@@ -37804,6 +37818,7 @@ function AppLogado({ usuario }) {
     meu_qts: <ViewMinhaAgenda usuario={usuario} onNavigate={navegar} />,
     cadastro_atletas: <ViewElenco key="cadastro" usuario={usuario} cadastro />,
     avaliacao: <ViewAvaliacao usuario={usuario} />,
+    liberacao: podeIndicarLiberacao(usuario) || podeConfirmarLiberacao(usuario) ? <PaginaLiberacao usuario={usuario} /> : null,
     captacao: podeEditarCaptacao(usuario) ? <ViewCaptacao usuario={usuario} onNavigate={navegar} /> : null,
     agenda_campo: <ViewAgenda key="campo" setor="campo" usuario={usuario} onNavigate={navegar} />,
     agenda_saude: <ViewAgenda key="saude" setor="saude" usuario={usuario} onNavigate={navegar} />,
