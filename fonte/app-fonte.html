@@ -4094,6 +4094,135 @@ tr.linha-qr td{background:var(--surface-2);}
 .fpf-mud{display:flex; flex-direction:column; gap:2px; font-size:12px;}
 .imq-ok{margin-top:10px; padding:10px 12px; border-radius:10px; background:#DCFCE7; color:#166534; font-weight:700;}
 @media (max-width:720px){ .imq-linha{grid-template-columns:1fr; gap:6px;} }
+.cam-video-analise{position:fixed; left:0; bottom:0; width:2px; height:2px; opacity:0.01; pointer-events:none; z-index:-1;}
+.cam-video-analise.ativo{position:static; display:block; width:100%; max-height:240px; height:auto; opacity:1; z-index:auto; border-radius:14px; background:#0E1A31; margin:10px 0; object-fit:contain;}
+.cam-boneco{display:grid; grid-template-columns:minmax(180px,260px) 1fr; gap:16px; align-items:center; background:#fff; border:1px solid #E2E8F0; border-radius:16px; padding:12px; margin:8px 0 10px;}
+.cam-boneco-palco{position:relative; background:#F6F8FB; border-radius:12px; padding:6px 6px 30px;}
+.cam-boneco-palco > svg{width:100%; height:auto; display:block;}
+.cam-boneco-play{position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:50%; border:1px solid #D5DCE4; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;}
+.cam-boneco-play svg{width:14px; height:14px; fill:#0F172A;}
+.cam-boneco-passo{position:absolute; left:8px; right:8px; bottom:7px; text-align:center; font-size:12.5px; font-weight:700; color:#0E1A31;}
+.cam-boneco-txt b{display:block; font-size:14px; color:#0F172A; margin-bottom:4px;}
+.cam-boneco-txt ul{margin:0 0 8px; padding-left:18px; font-size:13px; color:#334155; line-height:1.5;}
+.cam-boneco-cam{display:flex; gap:6px; align-items:flex-start; font-size:12.5px; color:#475569; margin:0;}
+.cam-boneco-cam .ico{width:15px; height:15px; flex-shrink:0; margin-top:1px;}
+@media (max-width: 640px){ .cam-boneco{grid-template-columns:1fr; gap:10px;} .cam-boneco-palco{max-width:240px; margin:0 auto; width:100%;} }
+.cam-perfil-acoes{display:flex; gap:8px; flex-wrap:wrap;}
+.cam-perfil .panel-body{padding:12px 18px 14px;}
+.cam-perfil-resumo{display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:13px; color:#475569; margin-bottom:8px;}
+.cam-perfil-resumo b{color:#0F172A;}
+.cam-perfil-lista{list-style:none; margin:0; padding:0;}
+.cam-perfil-lista li{display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1px solid #EEF2F6;}
+.cam-perfil-ponto{width:9px; height:9px; border-radius:50%; background:#1E7446; flex-shrink:0;} .cam-perfil-ponto.at{background:#F2B53A;}
+.cam-perfil-desc{flex:1; min-width:0; display:flex; flex-direction:column;} .cam-perfil-desc b{font-size:13.5px; color:#0F172A;} .cam-perfil-desc small{font-size:12.5px; color:#64748B;}
+.cam-perfil-at{font-size:11.5px; font-weight:700; color:#8A6100; background:#FFF6DB; border-radius:999px; padding:3px 9px; white-space:nowrap;}
+.cam-perfil-modal{position:fixed; inset:0; z-index:2700; background:rgba(14,26,49,.55); overflow-y:auto; padding:24px 16px;}
+.cam-perfil-modal-corpo{max-width:1100px; margin:0 auto; background:var(--bg, #EEF2F6); border-radius:18px; padding:16px;}
+@media (max-width: 640px){ .cam-perfil-modal{padding:0;} .cam-perfil-modal-corpo{border-radius:0; min-height:100%;} .cam-perfil-at{display:none;} }
+/* ---------- Rouparia ---------- */
+.roupa-kpis{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px;}
+.roupa-kpis > div{background:#fff; border:1px solid #E2E8F0; border-radius:14px; padding:12px 14px; display:flex; flex-direction:column;}
+.roupa-kpis b{font-size:26px; color:#0E1A31; line-height:1.1; font-variant-numeric:tabular-nums;}
+.roupa-kpis small{color:#64748B; font-size:12.5px;}
+.roupa-kpis .ruim b{color:#B91C1C;}
+.roupa-acoes{display:flex; gap:8px; flex-wrap:wrap;}
+.roupa-quadro-wrap{overflow-x:auto;}
+.roupa-quadro{border-collapse:collapse; width:100%; min-width:0 !important; font-size:13px;}
+.roupa-quadro th, .roupa-quadro td{padding:7px 8px; border-bottom:1px solid #EEF2F6; text-align:center; white-space:nowrap;}
+.roupa-quadro thead th{color:#64748B; font-weight:700; font-size:12px;}
+.roupa-quadro tbody th{text-align:left; color:#0E1A31; font-weight:600;}
+.roupa-quadro thead th:first-child{text-align:left;} .roupa-quadro th:first-child{width:1%; padding-right:24px;}
+.roupa-quadro td small{color:#94A3B8;}
+.roupa-quadro td.zerado b{color:#B91C1C;}
+.roupa-filtros{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:8px; margin-bottom:10px;}
+.roupa-filtros input, .roupa-filtros select{min-width:0;}
+.roupa-filtros input{border:1px solid #D5DCE4; border-radius:12px; padding:0 14px; height:40px; font:inherit; font-size:14px; background:#fff; color:#0F172A;}
+.roupa-filtros input:focus{outline:2px solid #1E7446; outline-offset:1px; border-color:transparent;}
+.roupa-pecas, .roupa-atletas, .roupa-mov, .roupa-jogos, .roupa-lidas, .roupa-hist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;}
+.roupa-pecas li button{width:100%; display:flex; align-items:center; gap:12px; padding:10px 6px; border:0; border-bottom:1px solid #EEF2F6; background:none; text-align:left; cursor:pointer; font:inherit;}
+.roupa-pecas li button:hover{background:#F8FAFC;}
+.roupa-cod{font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; font-size:12.5px; color:#0E1A31; min-width:92px;}
+.roupa-desc{flex:1; min-width:0; display:flex; flex-direction:column;}
+.roupa-desc b{color:#0F172A; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.roupa-desc small{color:#64748B; font-size:12.5px; overflow:hidden; text-overflow:ellipsis;}
+.roupa-local{font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:#F1F5F9; color:#334155; white-space:nowrap; max-width:42%; overflow:hidden; text-overflow:ellipsis;}
+.roupa-local.l-rouparia{background:#E8F3EC; color:#15603A;}
+.roupa-local.l-atleta{background:#E8EEF8; color:#1E3A8A;}
+.roupa-local.l-kit{background:#FFF6DB; color:#8A6100;}
+.roupa-local.l-extraviada{background:#FDECEC; color:#B91C1C;}
+.roupa-local.l-descartada{background:#F1F5F9; color:#64748B;}
+.roupa-atletas li, .roupa-mov li, .roupa-jogos li{display:flex; align-items:center; gap:12px; padding:10px 4px; border-bottom:1px solid #EEF2F6;}
+.lanc-foto.pequena{width:36px; height:36px; font-size:12px;}
+.roupa-n{font-weight:800; color:#0E1A31; font-size:18px; min-width:24px; text-align:right;}
+.roupa-acoes-grandes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;}
+.roupa-acoes-grandes button{display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:16px; border-radius:16px; border:1px solid #E2E8F0; background:#fff; cursor:pointer; text-align:left; font:inherit;}
+.roupa-acoes-grandes button:hover{border-color:#1E7446;}
+.roupa-acoes-grandes .ico{width:26px; height:26px; color:#0E1A31;}
+.roupa-acoes-grandes b{font-size:15.5px; color:#0F172A;}
+.roupa-acoes-grandes small{color:#64748B;}
+.roupa-data{display:flex; flex-direction:column; align-items:center; min-width:48px; background:#0E1A31; color:#fff; border-radius:10px; padding:5px 6px;}
+.roupa-data b{font-size:14px;} .roupa-data small{font-size:11px; color:#CBD5E1;}
+.roupa-kit-st{font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:#F1F5F9; color:#64748B; white-space:nowrap;}
+.roupa-kit-st.montando{background:#FFF6DB; color:#8A6100;} .roupa-kit-st.saiu{background:#E8EEF8; color:#1E3A8A;}
+.roupa-kit-st.bom{background:#E8F3EC; color:#15603A;} .roupa-kit-st.ruim{background:#FDECEC; color:#B91C1C;}
+.roupa-tag{font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:#F1F5F9; color:#334155; white-space:nowrap; min-width:92px; text-align:center;}
+.roupa-tag.t-entrega{background:#E8EEF8; color:#1E3A8A;} .roupa-tag.t-devolucao, .roupa-tag.t-kit_volta, .roupa-tag.t-retorno{background:#E8F3EC; color:#15603A;}
+.roupa-tag.t-baixa, .roupa-tag.t-kit_falta{background:#FDECEC; color:#B91C1C;} .roupa-tag.t-kit_saida{background:#FFF6DB; color:#8A6100;}
+.roupa-lidas li{display:flex; align-items:center; gap:10px; padding:8px 4px; border-bottom:1px solid #EEF2F6;}
+.roupa-lidas li > span:first-child{flex:1; display:flex; flex-direction:column; min-width:0;}
+.roupa-lidas li b{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; color:#0E1A31;}
+.roupa-lidas li small{color:#64748B; font-size:12.5px;}
+.roupa-lidas li.ok{background:#F2F9F4;} .roupa-lidas li.falta{background:#FDF3F3;}
+.roupa-conf{font-size:11.5px; font-weight:700; color:#64748B;} .roupa-lidas li.ok .roupa-conf{color:#15603A;} .roupa-lidas li.falta .roupa-conf{color:#B91C1C;}
+.roupa-gasta{font-size:12px; color:#475569; display:flex; align-items:center; gap:4px;}
+.roupa-hist li{padding:8px 0; border-bottom:1px solid #EEF2F6; display:flex; flex-direction:column;}
+.roupa-hist li b{font-size:13.5px; color:#0F172A;} .roupa-hist li small{color:#64748B; font-size:12px;}
+.roupa-ficha-topo{display:flex; gap:14px; align-items:center;}
+.roupa-ficha-topo p{margin:6px 0 0;}
+.roupa-etapas{display:flex; gap:6px;}
+.roupa-etapa{flex:1; display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:12px; background:#fff; border:1px solid #E2E8F0; font-size:13px; font-weight:600; color:#64748B;}
+.roupa-etapa i{font-style:normal; width:20px; height:20px; border-radius:50%; background:#E2E8F0; color:#475569; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px;}
+.roupa-etapa.atual{border-color:#1E7446; color:#0E1A31;} .roupa-etapa.atual i{background:#1E7446; color:#fff;}
+.roupa-etapa.feita i{background:#0E1A31; color:#fff;}
+.roupa-kit-resumo{display:flex; gap:10px; flex-wrap:wrap;}
+.roupa-kit-resumo > div{flex:1; min-width:90px; background:#F8FAFC; border-radius:12px; padding:10px; display:flex; flex-direction:column;}
+.roupa-kit-resumo b{font-size:22px; color:#0E1A31;} .roupa-kit-resumo small{color:#64748B; font-size:12px;}
+.roupa-kit-resumo .ruim b{color:#B91C1C;} .roupa-kit-resumo .bom b{color:#15603A;}
+.roupa-alerta{display:flex; align-items:center; gap:6px; color:#8A6100; font-size:13px; margin:10px 0 0;}
+.roupa-alerta .ico{width:16px; height:16px;}
+.roupa-leitor{position:fixed; inset:0; z-index:3100; background:#05080F; color:#fff; display:flex; flex-direction:column;}
+.roupa-leitor-topo{display:flex; align-items:center; gap:12px; padding:14px 16px; padding-top:max(14px, env(safe-area-inset-top));}
+.roupa-leitor-topo > div{flex:1; display:flex; flex-direction:column;}
+.roupa-leitor-topo small{color:#CBD5E1; font-size:12.5px;}
+.roupa-leitor-fechar{background:#fff; color:#0E1A31; border:0; border-radius:999px; padding:9px 16px; font-weight:700; font:inherit; font-weight:700; cursor:pointer;}
+.roupa-leitor-video{flex:1; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;}
+.roupa-leitor-video video{width:100%; height:100%; object-fit:cover;}
+.roupa-leitor-mira{position:absolute; width:min(72vw,52vh,360px); aspect-ratio:1; left:50%; top:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 2000px rgba(0,0,0,.38); border-radius:18px;}
+.roupa-leitor-mira i{position:absolute; width:34px; height:34px; border:4px solid #fff;}
+.roupa-leitor-mira i:nth-child(1){left:-2px; top:-2px; border-right:0; border-bottom:0; border-radius:16px 0 0 0;}
+.roupa-leitor-mira i:nth-child(2){right:-2px; top:-2px; border-left:0; border-bottom:0; border-radius:0 16px 0 0;}
+.roupa-leitor-mira i:nth-child(3){left:-2px; bottom:-2px; border-right:0; border-top:0; border-radius:0 0 0 16px;}
+.roupa-leitor-mira i:nth-child(4){right:-2px; bottom:-2px; border-left:0; border-top:0; border-radius:0 0 16px 0;}
+.roupa-leitor-erro{max-width:320px; text-align:center; color:#E2E8F0; display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px;}
+.roupa-leitor-erro .ico{width:34px; height:34px;}
+.roupa-leitor-retorno{margin:0 16px 10px; padding:10px 14px; border-radius:12px; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600;}
+.roupa-leitor-retorno .ico{width:18px; height:18px; flex-shrink:0;}
+.roupa-leitor-retorno.ok{background:#1E7446;} .roupa-leitor-retorno.erro{background:#B91C1C;}
+.roupa-leitor-digitar{display:flex; gap:8px; padding:0 16px 16px; padding-bottom:max(16px, env(safe-area-inset-bottom));}
+.roupa-leitor-digitar input{flex:1; border-radius:999px; border:0; padding:11px 16px; font:inherit; text-transform:uppercase;}
+.roupa-leitor-digitar .pill-btn{background:#fff;}
+@media (max-width: 720px){
+  .roupa-kpis{grid-template-columns:repeat(3,1fr);} .roupa-kpis > div:nth-child(n+4){grid-column:span 1;}
+  .roupa-kpis b{font-size:21px;}
+  .roupa-filtros{grid-template-columns:1fr 1fr;} .roupa-filtros input{grid-column:1 / -1;}
+  .roupa-acoes-grandes{grid-template-columns:1fr;}
+  .roupa-cod{min-width:0; font-size:11px;}
+  .roupa-pecas li button{flex-wrap:wrap; row-gap:2px;} .roupa-pecas .roupa-cod{flex-basis:100%;} .roupa-local{max-width:46%;}
+  .roupa-jogos li{flex-wrap:wrap;} .roupa-jogos li .roupa-desc{flex:1 1 calc(100% - 70px);} .roupa-jogos li .roupa-kit-st{margin-left:60px;} .roupa-jogos li .pill-btn{margin-left:auto;}
+  .roupa-mov li{flex-wrap:wrap;} .roupa-tag{min-width:0;}
+  .form-grid.roupa-grid{grid-template-columns:1fr 1fr;}
+}
+
 </style>
 </head>
 <body>
@@ -4143,6 +4272,7 @@ const BIBLIOTECAS = {
   pdflib: ["https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"],
   xlsx: ["https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"],
   pdfjs: ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"],
+  jsqr: ["https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"],
 };
 const PDFJS_WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const PDFJS_WORKER_SRI = "sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2";
@@ -4156,7 +4286,8 @@ const INTEGRIDADE_SCRIPTS = {
   "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js": "sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI",
   "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js": "sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1",
   "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js": "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw",
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js": "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js": "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e",
+  "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js": "sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx"
 };
 function carregarScriptExterno(url) {
   return new Promise((resolve, reject) => {
@@ -4280,6 +4411,7 @@ const MODULOS = [
   { id: "desempenho", label: "Desempenho" },
   { id: "treinador", label: "Treinadores" },
   { id: "preparacao", label: "Preparação Física" },
+  { id: "rouparia", label: "Rouparia" },
 ];
 
 /**
@@ -5861,6 +5993,8 @@ const ICONES = {
   avisos: [["path", { d: "M4 10v4a1.5 1.5 0 0 0 1.5 1.5H8l6 4.5V4L8 8.5H5.5A1.5 1.5 0 0 0 4 10z" }], ["path", { d: "M17.5 9a4 4 0 0 1 0 6M8 15.5 9.2 20" }]],
   quartos: [["path", { d: "M3 19V6" }], ["path", { d: "M3 14h18v5" }], ["path", { d: "M21 14v-2.5A3.5 3.5 0 0 0 17.5 8H11v6" }], ["circle", { cx: 7, cy: 11, r: 2 }]],
   conversas: [["path", { d: "M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6.5L6 19.5V16H7a2.5 2.5 0 0 1-2.5-2.5z" }], ["path", { d: "M8.5 9h7M8.5 12h4.5" }]],
+  rouparia: [["path", { d: "M12 7.2V6a1.8 1.8 0 1 1 1.8 1.8" }], ["path", { d: "M12 7.2 3.4 13.4c-.9.7-.4 2.1.7 2.1h15.8c1.1 0 1.6-1.4.7-2.1z" }]],
+  qr: [["rect", { x: 4, y: 4, width: 6, height: 6, rx: 1 }], ["rect", { x: 14, y: 4, width: 6, height: 6, rx: 1 }], ["rect", { x: 4, y: 14, width: 6, height: 6, rx: 1 }], ["path", { d: "M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19.5V20M20 14v.5" }]],
   camera: [["path", { d: "M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7L9.8 4h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" }], ["circle", { cx: 12, cy: 12.3, r: 3.3 }]],
 };
 
@@ -6014,7 +6148,7 @@ const ROTULO_PAGINA = {
   admin: "Painel geral", personalizar: "Personalizar o app", configuracoes: "Configurações", elenco: "Elenco", atualizacoes: "Atualizações", relatorios: "Relatórios", usuarios: "Usuários",
   psicologia: "Psicologia", fisioterapia: "Fisioterapia", fisiologia: "Fisiologia", medicina: "Medicina", nutricao: "Nutrição",
   social: "Serviço Social", desempenho: "Desempenho", treinador: "Campograma", preparacao: "Preparação Física", treinos: "Treinos", goleiros: "Goleiros", qts: "QTS",
-  agenda: "Agenda geral", minha_agenda: "Minha agenda", atas: "Atas de reunião", documentos: "Documentos", aniversariantes: "Aniversariantes", encaminhamentos: "Encaminhamentos", quadro_dm: "Quadro do DM", avaliacao: "Atletas em avaliação", liberacao: "Liberação de atletas", captacao: "Captação", diretoria: "Diretoria", cadastro_atletas: "Cadastro de atletas", social_documentos: "Documentos dos atletas", social_viagens: "Viagens", social_quartos: "Quartos e alojamentos", social_fds: "Fim de semana", palestras_campo: "Palestras", palestras_saude: "Palestras", agenda_campo: "Agenda da Comissão técnica", agenda_dm: "Agenda de Saúde e performance", agenda_social: "Agenda de Saúde e performance", agenda_saude: "Agenda de Saúde e performance", meu_qts: "Meu QTS", jogos: "Jogos", monitoramento: "Monitoramento", avisos: "Avisos", conversas: "Conversas",
+  agenda: "Agenda geral", minha_agenda: "Minha agenda", atas: "Atas de reunião", documentos: "Documentos", aniversariantes: "Aniversariantes", encaminhamentos: "Encaminhamentos", quadro_dm: "Quadro do DM", avaliacao: "Atletas em avaliação", liberacao: "Liberação de atletas", rouparia: "Rouparia", captacao: "Captação", diretoria: "Diretoria", cadastro_atletas: "Cadastro de atletas", social_documentos: "Documentos dos atletas", social_viagens: "Viagens", social_quartos: "Quartos e alojamentos", social_fds: "Fim de semana", palestras_campo: "Palestras", palestras_saude: "Palestras", agenda_campo: "Agenda da Comissão técnica", agenda_dm: "Agenda de Saúde e performance", agenda_social: "Agenda de Saúde e performance", agenda_saude: "Agenda de Saúde e performance", meu_qts: "Meu QTS", jogos: "Jogos", monitoramento: "Monitoramento", avisos: "Avisos", conversas: "Conversas",
 };
 
 /** Quantas atualizações o usuário ainda não viu (zera ao abrir a aba Atualizações). */
@@ -6098,7 +6232,8 @@ function HubBar({ current, categoria, onNavigate, usuario, onSair, naoLidas, avi
     sub("atletas", "Atletas", "elenco", ["treinador", "avaliacao", "liberacao", "captacao"]),
     sub("planejamento", "Planejamento", "agenda", ["agenda_campo", "qts", "palestras_campo", "treinos", "goleiros"]),
     sub("performance", "Performance", "desempenho", ["preparacao", "monitoramento", "desempenho", "jogos"]),
-  ].filter((x) => x.itens.length) : [];
+    ...(paginaOculta(usuario, "rouparia") ? [] : [{ id: "rouparia", label: "Rouparia", icone: "rouparia" }]),
+  ].filter((x) => !x.subgrupo || x.itens.length) : [];
   /* Saúde e performance: o Serviço Social vira subgrupo com acompanhamento, cadastro, documentos e viagens. */
   const porIdSaude = Object.fromEntries(itensSaude.map((x) => [x.id, x]));
   const idsSocial = ["social", "cadastro_atletas", "social_documentos", "social_viagens", "social_quartos", "social_fds"];
@@ -6978,7 +7113,7 @@ function itensMenuAtleta(a, op) {
    ===================================================================== */
 const GRUPOS_PAGINAS_CFG = [
   { titulo: "Principal", ids: ["admin", "agenda", "minha_agenda", "aniversariantes"] },
-  { titulo: "Comissão técnica", ids: ["treinador", "avaliacao", "liberacao", "captacao", "agenda_campo", "qts", "palestras_campo", "treinos", "goleiros", "preparacao", "monitoramento", "desempenho", "jogos"] },
+  { titulo: "Comissão técnica", ids: ["treinador", "avaliacao", "liberacao", "captacao", "agenda_campo", "qts", "palestras_campo", "treinos", "goleiros", "preparacao", "monitoramento", "desempenho", "jogos", "rouparia"] },
   { titulo: "Saúde e performance", ids: ["agenda_saude", "palestras_saude", "fisioterapia", "medicina", "quadro_dm", "nutricao", "psicologia", "social", "cadastro_atletas", "social_documentos", "social_viagens", "social_quartos", "social_fds"] },
   { titulo: "Gestão e comunicação", ids: ["relatorios", "usuarios", "conversas", "atualizacoes", "avisos", "encaminhamentos", "atas", "documentos"] },
 ];
@@ -7283,7 +7418,7 @@ function SeletorDataHoraRaiz() {
   if (tipo === "date") {
     const [ano, m] = mes.split("-").map(Number);
     const primeiro = new Date(ano, m - 1, 1);
-    const ini = (primeiro.getDay() + 6) % 7; // semana começa na segunda
+    const ini = primeiro.getDay(); // semana começa no domingo
     const nDias = new Date(ano, m, 0).getDate();
     const cel = [];
     for (let i = 0; i < ini; i++) cel.push(null);
@@ -7297,7 +7432,7 @@ function SeletorDataHoraRaiz() {
           <b>{MESES_CAL[m - 1]} {ano}</b>
           <button type="button" className="prox" onClick={() => navegar(1)} aria-label="Próximo mês"><Icone nome="voltar" /></button>
         </div>
-        <div className="dth-semana">{["S", "T", "Q", "Q", "S", "S", "D"].map((x, i) => <span key={i}>{x}</span>)}</div>
+        <div className="dth-semana">{["D", "S", "T", "Q", "Q", "S", "S"].map((x, i) => <span key={i}>{x}</span>)}</div>
         <div className="dth-dias">
           {cel.map((iso, i) => iso ? <button key={i} type="button" disabled={fora(iso)} className={(iso === el.value ? "sel " : "") + (iso === hojeISO() ? "hoje" : "")} onClick={() => escolher(iso)}>{Number(iso.slice(8))}</button> : <span key={i} />)}
         </div>
@@ -11896,7 +12031,8 @@ function PerfilAtleta({ atletaId, onBack, dados, onRecarregar, usuario }) {
         <React.Fragment>
           <PainelDisponibilidadeAtleta disp={dispAtleta} registrosFisio={dados.fisioData[atletaId]} />
           <PainelMapaLesoes registros={dados.fisioData[atletaId]} />
-          <PainelAreaSimples titulo="Fisioterapia" registros={dados.fisioData[atletaId]} />
+          <PainelCameraAtleta atleta={atleta} registros={dados.fisioData[atletaId]} usuario={usuario || usuarioLogadoGlobal} onRecarregar={onRecarregar} />
+          <PainelAreaSimples titulo="Fisioterapia" registros={(dados.fisioData[atletaId] || []).filter((r) => r.subtipo !== "camera" && r.subtipo !== "camera_metas")} />
           {temMedicina ? (
             <div className="panel">
               <div className="panel-head"><h3>Medicina</h3></div>
@@ -16152,6 +16288,7 @@ function EditorSlotFisio({ usuario, c, data, edit, atletas, fisios, qts, eventos
 function ViewFisioterapia({ usuario }) {
   const [abaFisio, setAbaFisioEstado] = useState(() => { try { return (localStorage.getItem("meuct:abaFisio") || "Painel").replace("Cronograma do dia", "Cronograma"); } catch (e) { return "Painel"; } });
   const setAbaFisio = (v) => { setAbaFisioEstado(v); try { localStorage.setItem("meuct:abaFisio", v); } catch (e) {} };
+  React.useEffect(() => { const f = () => setAbaFisioEstado("Câmera"); window.addEventListener("meuct:abaFisio", f); return () => window.removeEventListener("meuct:abaFisio", f); }, []);
   const [atletas, setAtletas] = useState(null);
   const [registros, setRegistros] = useState({});
   const [erro, setErro] = useState(null);
@@ -19976,7 +20113,7 @@ function r2QuadrosQuartos(ctx, quadros, porLinha) {
     ctx.y += h + gap;
   }
 }
-async function baixarPdfGestao({ departamento, titulo, subtitulo, faixaInfo, kpis, secoes, notas, arquivo, usuario }) {
+async function baixarPdfGestao({ departamento, titulo, subtitulo, faixaInfo, kpis, secoes, notas, arquivo, usuario, extra }) {
   await carregarBiblioteca("pdf");
   const doc = novoDocPdf();
   const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
@@ -20019,6 +20156,7 @@ async function baixarPdfGestao({ departamento, titulo, subtitulo, faixaInfo, kpi
     ctx.y = doc.lastAutoTable.finalY + 4;
   });
   if (notas && notas.length) { r2Secao(ctx, "Observações", { reservar: 10 }); notas.forEach((n) => r2Paragrafo(ctx, n)); }
+  if (extra) extra(ctx);
   r2Assinatura(ctx, rel);
   const total = doc.getNumberOfPages();
   for (let pg = 1; pg <= total; pg++) { doc.setPage(pg); if (pg > 1) r2CabecalhoContinuacao(ctx, rel); r2Rodape(ctx, rel, pg, total); }
@@ -20574,6 +20712,835 @@ async function pdfLiberacoes(lista, atletas, usuario, de, ate, categoria) {
     notas: ["A comissão técnica indica o atleta com o motivo e o administrador confirma. O atleta liberado sai do elenco e das listas, mas nada do histórico dele é apagado."] });
 }
 
+/* =====================================================================
+   Rouparia: cada peça tem um código único (QR na etiqueta de tecido).
+   Estoque por peça e tamanho, entrega ao atleta com termo assinado e kit de jogo
+   montado e conferido pela leitura do código na câmera do celular.
+   ===================================================================== */
+const COL_ROUPA_PECAS = "ct_rouparia_pecas";
+const COL_ROUPA_MOV = "ct_rouparia_mov";
+const COL_ROUPA_KITS = "ct_rouparia_kits";
+const COL_ROUPA_CFG = "ct_rouparia_cfg";
+const TIPOS_PECA = [
+  { id: "CJ", label: "Camisa de jogo", numerada: true },
+  { id: "CL", label: "Calção de jogo" },
+  { id: "MJ", label: "Meião de jogo" },
+  { id: "GO", label: "Camisa de goleiro", numerada: true },
+  { id: "CT", label: "Camisa de treino" },
+  { id: "BT", label: "Bermuda de treino" },
+  { id: "MT", label: "Meião de treino" },
+  { id: "CO", label: "Colete" },
+  { id: "AG", label: "Agasalho" },
+  { id: "VI", label: "Uniforme de viagem" },
+  { id: "OU", label: "Outra peça" },
+];
+const TAMANHOS_PECA = ["10", "12", "14", "16", "PP", "P", "M", "G", "GG", "XG", "Único"];
+const ESTADOS_PECA = [["nova", "Nova"], ["boa", "Boa"], ["gasta", "Gasta"]];
+const LOCAIS_PECA = { rouparia: "Na rouparia", atleta: "Com atleta", kit: "Em kit de jogo", extraviada: "Extraviada", descartada: "Descartada" };
+const tipoPeca = (id) => TIPOS_PECA.find((t) => t.id === id) || { id, label: id || "Peça" };
+const rotuloPeca = (p) => [tipoPeca(p.tipo).label, p.numero ? "nº " + p.numero : "", p.tamanho ? "tam. " + p.tamanho : ""].filter(Boolean).join(" · ");
+const pecaAtiva = (p) => p.local !== "descartada" && p.local !== "extraviada";
+function podeEditarRouparia(u) { return !!u && !u.simulando && (u.role === "admin" || ["rouparia", "diretoria"].some((m) => (u.modulos || []).includes(m))); }
+/** Lê o que veio da câmera ou do teclado e devolve o código no formato MN-XX-0000 (ou null). */
+function normalizarCodigoPeca(txt) {
+  const s = String(txt || "").trim().toUpperCase().replace(/\s+/g, "");
+  const m = s.match(/(?:MN)?-?([A-Z]{2})-?(\d{1,6})$/);
+  if (!m || !TIPOS_PECA.some((t) => t.id === m[1])) return null;
+  return "MN-" + m[1] + "-" + String(Number(m[2])).padStart(4, "0");
+}
+function numerosDaFaixa(txt) {
+  const out = [];
+  String(txt || "").split(/[,;\s]+/).filter(Boolean).forEach((parte) => {
+    const r = parte.match(/^(\d+)-(\d+)$/);
+    if (r) { const a = Number(r[1]), b = Number(r[2]); for (let n = Math.min(a, b); n <= Math.max(a, b) && out.length < 300; n++) out.push(String(n)); }
+    else if (/^\d+$/.test(parte)) out.push(String(Number(parte)));
+  });
+  return out.filter((n, i, l) => l.indexOf(n) === i);
+}
+async function carregarPecasRouparia() { const s = await db.collection(COL_ROUPA_PECAS).get(); return s.docs.map((d) => ({ id: d.id, ...d.data() })); }
+async function carregarKitsRouparia() { const s = await db.collection(COL_ROUPA_KITS).get(); return s.docs.map((d) => ({ id: d.id, ...d.data() })); }
+async function carregarMovRouparia(limite) { const s = await db.collection(COL_ROUPA_MOV).orderBy("em", "desc").limit(limite || 300).get(); return s.docs.map((d) => ({ id: d.id, ...d.data() })); }
+function quemRegistra(usuario) { return { por_uid: uidAtual(), por_nome: nomeUsuario(usuario) }; }
+async function registrarMovRouparia(lote, usuario, dados) {
+  lote.set(db.collection(COL_ROUPA_MOV).doc(), { ...dados, ...quemRegistra(usuario), em: firebase.firestore.FieldValue.serverTimestamp(), dia: hojeISO() });
+}
+/** Cria as peças com códigos em sequência por tipo (o contador fica em ct_rouparia_cfg/contador). */
+async function cadastrarPecasRouparia(base, numeros, quantidade, usuario) {
+  const total = numeros.length || quantidade;
+  const ref = db.collection(COL_ROUPA_CFG).doc("contador");
+  const inicio = await db.runTransaction(async (t) => {
+    const s = await t.get(ref); const atual = Number((s.exists && s.data()[base.tipo]) || 0);
+    t.set(ref, { [base.tipo]: atual + total }, { merge: true });
+    return atual + 1;
+  });
+  const codigos = [];
+  for (let i = 0; i < total; i += 200) {
+    const lote = db.batch();
+    for (let k = i; k < Math.min(total, i + 200); k++) {
+      const codigo = "MN-" + base.tipo + "-" + String(inicio + k).padStart(4, "0");
+      codigos.push(codigo);
+      lote.set(db.collection(COL_ROUPA_PECAS).doc(codigo), {
+        codigo, tipo: base.tipo, tamanho: base.tamanho || "", numero: numeros[k] || "", descricao: base.descricao || "", categoria: base.categoria || "",
+        estado: "nova", local: "rouparia", atleta_id: "", atleta_nome: "", kit_id: "",
+        criado_em: firebase.firestore.FieldValue.serverTimestamp(), atualizado_em: firebase.firestore.FieldValue.serverTimestamp(), ...quemRegistra(usuario),
+      });
+    }
+    if (i === 0) await registrarMovRouparia(lote, usuario, { tipo: "cadastro", pecas: codigos.slice(0, 400), qtd: total, obs: [tipoPeca(base.tipo).label, base.descricao, base.tamanho && "tam. " + base.tamanho].filter(Boolean).join(" · ") });
+    await lote.commit();
+  }
+  return codigos;
+}
+
+/* ---------- Leitor de QR: BarcodeDetector quando o aparelho tem; senão jsQR no quadro do vídeo ---------- */
+function LeitorCodigoPeca({ titulo, dica, onLer, onFechar, continuo }) {
+  const { useState, useEffect, useRef } = React;
+  const video = useRef(null);
+  const [erro, setErro] = useState(null);
+  const [retorno, setRetorno] = useState(null);
+  const [digitado, setDigitado] = useState("");
+  const [contagem, setContagem] = useState(0);
+  const onLerRef = useRef(onLer); onLerRef.current = onLer;
+  const ultimo = useRef({ c: "", t: 0 });
+  const ocupado = useRef(false);
+  async function tratar(texto, digitadoAgora) {
+    const codigo = normalizarCodigoPeca(texto);
+    const agora = Date.now();
+    // o mesmo código parado na frente da câmera não conta de novo; só depois de sair do quadro por uns segundos
+    if (!digitadoAgora) {
+      if (ultimo.current.c === (codigo || texto) && agora - ultimo.current.t < 3000) { ultimo.current.t = agora; return; }
+      ultimo.current = { c: codigo || texto, t: agora };
+    }
+    if (!codigo) { setRetorno({ ok: false, t: "Este código não é de uma peça da rouparia." }); return; }
+    ocupado.current = true;
+    let r;
+    try { r = (await onLerRef.current(codigo)) || { ok: true }; } catch (e) { r = { ok: false, msg: e.message }; }
+    ocupado.current = false;
+    setRetorno({ ok: r.ok !== false, t: codigo + (r.msg ? " · " + r.msg : "") });
+    if (r.ok !== false) { setContagem((n) => n + 1); try { navigator.vibrate && navigator.vibrate(60); } catch (e) { /* nada */ } }
+    if (r.ok !== false && !continuo) onFechar();
+  }
+  useEffect(() => {
+    let parar = false, fluxo = null, timer = null;
+    (async () => {
+      try {
+        fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+        if (parar) { fluxo.getTracks().forEach((t) => t.stop()); return; }
+        const v = video.current; v.srcObject = fluxo; v.setAttribute("playsinline", ""); await v.play();
+        let detector = null;
+        try { if ("BarcodeDetector" in window) { const f = await window.BarcodeDetector.getSupportedFormats(); if (f.includes("qr_code")) detector = new window.BarcodeDetector({ formats: ["qr_code"] }); } } catch (e) { detector = null; }
+        if (!detector) await carregarBiblioteca("jsqr");
+        const tela = document.createElement("canvas"); const g = tela.getContext("2d", { willReadFrequently: true });
+        const passo = async () => {
+          if (parar) return;
+          if (!ocupado.current && v.readyState >= 2 && v.videoWidth) {
+            try {
+              let txt = null;
+              if (detector) { const r = await detector.detect(v); if (r && r[0]) txt = r[0].rawValue; }
+              else if (window.jsQR) {
+                const esc = Math.min(1, 720 / v.videoWidth); tela.width = Math.round(v.videoWidth * esc); tela.height = Math.round(v.videoHeight * esc);
+                g.drawImage(v, 0, 0, tela.width, tela.height);
+                const im = g.getImageData(0, 0, tela.width, tela.height); const r = window.jsQR(im.data, tela.width, tela.height, { inversionAttempts: "attemptBoth" });
+                if (r) txt = r.data;
+              }
+              if (txt && !parar) await tratar(txt);
+            } catch (e) { /* quadro ruim, segue */ }
+          }
+          timer = setTimeout(passo, 140);
+        };
+        passo();
+      } catch (e) { setErro(e && e.name === "NotAllowedError" ? "O navegador não deixou abrir a câmera. Libere a câmera para este site ou digite o código abaixo." : "Não consegui abrir a câmera. Digite o código abaixo."); }
+    })();
+    return () => { parar = true; clearTimeout(timer); if (fluxo) fluxo.getTracks().forEach((t) => t.stop()); };
+  }, []);
+  return (
+    <div className="roupa-leitor" role="dialog" aria-modal="true" aria-label={titulo || "Ler código da peça"} onClick={(e) => e.stopPropagation()}>
+      <div className="roupa-leitor-topo">
+        <div><b>{titulo || "Ler código da peça"}</b><small>{dica || "Aponte para o QR da etiqueta."}{continuo && contagem ? " · " + contagem + " lida" + (contagem === 1 ? "" : "s") : ""}</small></div>
+        <button type="button" className="roupa-leitor-fechar" onClick={onFechar}>{continuo ? "Concluir" : "Fechar"}</button>
+      </div>
+      <div className="roupa-leitor-video">
+        {!erro && <video ref={video} muted playsInline />}
+        {!erro && <div className="roupa-leitor-mira" aria-hidden="true"><i></i><i></i><i></i><i></i></div>}
+        {erro && <div className="roupa-leitor-erro"><Icone nome="camera" />{erro}</div>}
+      </div>
+      {retorno && <div className={"roupa-leitor-retorno " + (retorno.ok ? "ok" : "erro")} role="status"><Icone nome={retorno.ok ? "m_check" : "m_alerta"} />{retorno.t}</div>}
+      <form className="roupa-leitor-digitar" onSubmit={(e) => { e.preventDefault(); if (digitado.trim()) { tratar(digitado, true); setDigitado(""); } }}>
+        <input value={digitado} onChange={(e) => setDigitado(e.target.value)} placeholder="Ou digite: MN-CJ-0010" aria-label="Digitar código da peça" autoCapitalize="characters" />
+        <button type="submit" className="pill-btn">Usar</button>
+      </form>
+    </div>
+  );
+}
+
+/* ---------- Etiquetas: folha A4 com QR em vetor (3 x 8), para mandar imprimir em etiqueta de tecido ---------- */
+async function pdfEtiquetasRouparia(pecas) {
+  await Promise.all([carregarBiblioteca("pdf"), carregarBiblioteca("qr")]);
+  const doc = novoDocPdf();
+  const W = 210, H = 297, col = 3, lin = 8, mx = 8, my = 12, lw = (W - mx * 2) / col, lh = (H - my * 2) / lin;
+  pecas.forEach((p, i) => {
+    const pos = i % (col * lin);
+    if (i && pos === 0) doc.addPage();
+    const x = mx + (pos % col) * lw, y = my + Math.floor(pos / col) * lh;
+    doc.setDrawColor(210, 214, 220); doc.setLineWidth(0.15); doc.setLineDashPattern([1, 1], 0); doc.rect(x, y, lw, lh); doc.setLineDashPattern([], 0);
+    const qr = window.qrcode(0, "M"); qr.addData(p.codigo); qr.make();
+    const n = qr.getModuleCount(), lado = lh - 8, m = lado / n, qx = x + 4, qy = y + 4;
+    doc.setFillColor(0, 0, 0);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) doc.rect(qx + c * m, qy + r * m, m + 0.02, m + 0.02, "F");
+    const tx = qx + lado + 3, larg = x + lw - tx - 2;
+    doc.setTextColor(14, 26, 49); doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.text(p.codigo, tx, y + 10);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6);
+    const linhas = [tipoPeca(p.tipo).label, [p.tamanho && "Tam. " + p.tamanho, p.numero && "Nº " + p.numero].filter(Boolean).join(" · "), p.descricao || ""].filter(Boolean);
+    let yy = y + 15; linhas.forEach((l) => { doc.splitTextToSize(textoPdf(l), larg).slice(0, 2).forEach((s) => { doc.text(s, tx, yy); yy += 3.4; }); });
+    doc.setFontSize(6.4); doc.setTextColor(110, 118, 130); doc.text("EC Meia Noite SAF", tx, y + lh - 4);
+  });
+  await doc.save("Etiquetas_rouparia_" + dataArquivo(hojeISO()) + ".pdf", { returnPromise: true });
+}
+
+/* ---------- Termo de entrega (com a assinatura do atleta) ---------- */
+async function pdfTermoEntrega(mov, pecasPorCodigo, atleta, usuario) {
+  const itens = (mov.pecas || []).map((c) => pecasPorCodigo.get(c) || { codigo: c });
+  const dataTxt = formatarData(mov.dia || hojeISO());
+  await baixarPdfGestao({ departamento: "Rouparia", titulo: "TERMO DE ENTREGA DE MATERIAL", subtitulo: (mov.atleta_nome || "") + " · " + dataTxt, usuario, arquivo: "Termo_entrega_" + String(mov.atleta_nome || "atleta").replace(/\s+/g, "_"),
+    faixaInfo: [["Atleta", mov.atleta_nome || "-"], ["Categoria", atleta && atleta.categoria ? rotuloCategoriasAtleta(atleta) : "-"], ["Entregue por", mov.por_nome || "-"], ["Data", dataTxt]],
+    kpis: [{ label: "Peças entregues", valor: String(itens.length), cor: "navy", sub: "nesta entrega" }],
+    secoes: [{ titulo: "Peças entregues", head: ["Código", "Peça", "Tamanho", "Número", "Modelo", "Estado"], body: itens.map((p) => [p.codigo, tipoPeca(p.tipo).label, p.tamanho, p.numero, p.descricao, (ESTADOS_PECA.find((e) => e[0] === p.estado) || [])[1] || ""]) }],
+    notas: ["O atleta declara que recebeu o material acima em boas condições e se compromete a cuidar dele e devolvê-lo à rouparia quando for pedido ou ao deixar o clube. Peça perdida ou danificada por mau uso deve ser comunicada à rouparia." + (mov.obs ? " Observação: " + mov.obs : "")],
+    extra: (ctx) => {
+      if (!mov.assinatura) return;
+      pdfGarantirEspaco(ctx, 40);
+      r2Secao(ctx, "Assinatura do atleta", { reservar: 34 });
+      const { doc } = ctx; const w = 62, h = Math.min(24, w * ((mov.assinatura_h || 1) / (mov.assinatura_w || 3)));
+      try { doc.addImage(mov.assinatura, "PNG", ctx.x0, ctx.y, w, h); } catch (e) { /* imagem ruim */ }
+      ctx.y += h + 1.5; doc.setDrawColor(150, 156, 166); doc.setLineWidth(0.25); doc.line(ctx.x0, ctx.y, ctx.x0 + 80, ctx.y);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(70, 78, 90); doc.text(textoPdf((mov.atleta_nome || "") + " · " + dataTxt), ctx.x0, ctx.y + 4); ctx.y += 9;
+    } });
+}
+
+async function pdfKitJogo(kit, pecasPorCodigo, evento, usuario) {
+  const itens = (kit.pecas || []).map((c) => pecasPorCodigo.get(c) || { codigo: c }).sort((a, b) => TIPOS_PECA.findIndex((t) => t.id === a.tipo) - TIPOS_PECA.findIndex((t) => t.id === b.tipo) || (Number(a.numero) || 999) - (Number(b.numero) || 999));
+  const porTipo = {}; itens.forEach((p) => { porTipo[p.tipo] = (porTipo[p.tipo] || 0) + 1; });
+  const faltaram = kit.faltaram || [];
+  await baixarPdfGestao({ departamento: "Rouparia", titulo: "KIT DE JOGO", subtitulo: kit.titulo + (kit.data ? " · " + formatarData(kit.data) : ""), usuario, arquivo: "Kit_de_jogo",
+    faixaInfo: [["Jogo", kit.titulo || "-"], ["Data", formatarData(kit.data)], ["Categoria", kit.categoria ? labelCategoriaEvento(kit.categoria) : "-"], ["Situação", ({ montando: "Montando", saiu: "Saiu para o jogo", voltou: "Conferido na volta" })[kit.status] || "-"]],
+    kpis: [{ label: "Peças no kit", valor: String(itens.length), cor: "navy", sub: Object.keys(porTipo).length + " tipos" }, ...(evento && evento.convocacao ? [{ label: "Convocados", valor: String((evento.convocacao.titulares || []).length + (evento.convocacao.reservas || []).length), cor: "navy", sub: "titulares e reservas" }] : []),
+      ...(kit.status === "voltou" ? [{ label: "Faltaram na volta", valor: String(faltaram.length), cor: faltaram.length ? "vermelho" : "verde", sub: faltaram.length ? "ver lista" : "voltou tudo" }] : [])],
+    secoes: [
+      { titulo: "Resumo por peça", head: ["Peça", "Quantidade", "Números"], body: TIPOS_PECA.filter((t) => porTipo[t.id]).map((t) => [t.label, String(porTipo[t.id]), itens.filter((p) => p.tipo === t.id && p.numero).map((p) => p.numero).join(", ")]) },
+      { titulo: "Conferência", head: ["Código", "Peça", "Tamanho", "Número", "Saiu", "Voltou"], body: itens.map((p) => [p.codigo, tipoPeca(p.tipo).label, p.tamanho, p.numero, "[  ]", kit.status === "voltou" ? (faltaram.includes(p.codigo) ? "Faltou" : "Sim") : "[  ]"]) },
+    ],
+    notas: ["Marque cada peça na saída e na volta. Pelo app, a conferência é feita lendo o QR de cada peça."] });
+}
+
+/* ---------- Ficha da peça ---------- */
+function FichaPecaRouparia({ peca, usuario, pode, onFechar, onMudou }) {
+  const { useState, useEffect } = React;
+  const [hist, setHist] = useState(null);
+  const [f, setF] = useState({ tamanho: peca.tamanho || "", numero: peca.numero || "", descricao: peca.descricao || "", estado: peca.estado || "boa" });
+  const [salvando, setSalvando] = useState(false);
+  const [msg, setMsg] = useState(null);
+  useEffect(() => { db.collection(COL_ROUPA_MOV).where("pecas", "array-contains", peca.codigo).get().then((s) => setHist(s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ((b.em && b.em.seconds) || 0) - ((a.em && a.em.seconds) || 0)))).catch(() => setHist([])); }, [peca.codigo]);
+  async function salvar(extra, mov) {
+    setSalvando(true); setMsg(null);
+    try {
+      const lote = db.batch();
+      lote.update(db.collection(COL_ROUPA_PECAS).doc(peca.codigo), { ...f, ...(extra || {}), atualizado_em: firebase.firestore.FieldValue.serverTimestamp() });
+      if (mov) await registrarMovRouparia(lote, usuario, { pecas: [peca.codigo], ...mov });
+      await lote.commit(); setMsg({ ok: true, t: "Salvo." }); onMudou && onMudou();
+    } catch (e) { setMsg({ ok: false, t: "Não consegui salvar: " + e.message }); }
+    setSalvando(false);
+  }
+  const set = (c) => (e) => setF((x) => ({ ...x, [c]: e.target.value }));
+  const nomeMov = { cadastro: "Cadastrada", entrega: "Entregue a", devolucao: "Devolvida por", kit_add: "Entrou no kit", kit_saida: "Saiu no kit", kit_volta: "Voltou do kit", kit_falta: "Faltou na volta do kit", baixa: "Baixa", retorno: "Voltou para a rouparia", edicao: "Editada" };
+  return (
+    <div className="lanc-fundo" onClick={onFechar}>
+      <div className="lanc-folha" role="dialog" aria-modal="true" aria-label={"Peça " + peca.codigo} onClick={(e) => e.stopPropagation()}>
+        <div className="lanc-topo">
+          <span className="lanc-foto"><Icone nome="rouparia" /></span>
+          <div className="lanc-quem"><b>{peca.codigo}</b><span>{rotuloPeca(peca)}</span></div>
+          <button type="button" className="lanc-fechar" onClick={onFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
+        </div>
+        <div className="lanc-corpo">
+          <div className="lanc-cartao roupa-ficha-topo">
+            <QrCode texto={peca.codigo} tamanho={112} />
+            <div>
+              <span className={"roupa-local l-" + peca.local}>{LOCAIS_PECA[peca.local] || peca.local}</span>
+              {peca.local === "atleta" && <p><b>{peca.atleta_nome}</b></p>}
+              {peca.local === "kit" && peca.kit_titulo && <p>{peca.kit_titulo}</p>}
+              {peca.categoria && <p className="muted">{labelCategoria(peca.categoria) || peca.categoria}</p>}
+            </div>
+          </div>
+          {pode && (
+            <div className="lanc-cartao">
+              <div className="lanc-secao">Dados da peça</div>
+              <div className="form-grid roupa-grid">
+                <div className="field"><label>Tamanho</label><select value={f.tamanho} onChange={set("tamanho")}><option value="">-</option>{TAMANHOS_PECA.map((t) => <option key={t}>{t}</option>)}</select></div>
+                <div className="field"><label>Número</label><input value={f.numero} onChange={set("numero")} inputMode="numeric" /></div>
+                <div className="field"><label>Modelo</label><input value={f.descricao} onChange={set("descricao")} placeholder="Ex.: jogo azul 2026" /></div>
+                <div className="field"><label>Estado</label><select value={f.estado} onChange={set("estado")}>{ESTADOS_PECA.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+              </div>
+              <div className="form-acoes" style={{ flexWrap: "wrap" }}>
+                {peca.local !== "rouparia" && <button type="button" className="pill-btn" disabled={salvando} onClick={() => salvar({ local: "rouparia", atleta_id: "", atleta_nome: "", kit_id: "", kit_titulo: "" }, { tipo: "retorno", atleta_id: peca.atleta_id || "", atleta_nome: peca.atleta_nome || "", obs: "Antes: " + (LOCAIS_PECA[peca.local] || peca.local) })}>Voltar para a rouparia</button>}
+                {pecaAtiva(peca) && <button type="button" className="link-btn perigo" disabled={salvando} onClick={async () => { if (await confirmarApp("Marcar " + peca.codigo + " como extraviada?")) salvar({ local: "extraviada", kit_id: "" }, { tipo: "baixa", obs: "Extraviada" + (peca.atleta_nome ? " (estava com " + peca.atleta_nome + ")" : ""), atleta_id: peca.atleta_id || "", atleta_nome: peca.atleta_nome || "" }); }}>Extraviada</button>}
+                {pecaAtiva(peca) && <button type="button" className="link-btn perigo" disabled={salvando} onClick={async () => { if (await confirmarApp("Descartar " + peca.codigo + "? Ela sai do estoque, mas o histórico fica.")) salvar({ local: "descartada", atleta_id: "", atleta_nome: "", kit_id: "" }, { tipo: "baixa", obs: "Descartada" }); }}>Descartar</button>}
+                <button type="button" className="pill-btn primary" disabled={salvando} onClick={() => salvar(null, { tipo: "edicao", obs: [f.tamanho !== (peca.tamanho || "") && "tam. " + f.tamanho, f.numero !== (peca.numero || "") && "nº " + f.numero, f.estado !== peca.estado && "estado: " + f.estado].filter(Boolean).join(", ") })}>{salvando ? "Salvando..." : "Salvar"}</button>
+              </div>
+              {msg && <div className={msg.ok ? "comp-enviado" : "form-erro"}>{msg.t}</div>}
+            </div>
+          )}
+          <div className="lanc-cartao">
+            <div className="lanc-secao">Histórico</div>
+            {!hist ? <Carregando /> : !hist.length ? <p className="muted">Nada registrado ainda.</p> : (
+              <ul className="roupa-hist">{hist.map((h) => <li key={h.id}><b>{nomeMov[h.tipo] || h.tipo}{["entrega", "devolucao"].includes(h.tipo) && h.atleta_nome ? " " + h.atleta_nome : ""}{h.kit_titulo ? " · " + h.kit_titulo : ""}</b><small>{formatarData(h.dia)} · {h.por_nome}{h.obs ? " · " + h.obs : ""}</small></li>)}</ul>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Cadastro de peças ---------- */
+function FolhaCadastroPecas({ usuario, onFechar, onCriadas }) {
+  const { useState } = React;
+  const [f, setF] = useState({ tipo: "CJ", tamanho: "M", descricao: "", categoria: "", quantidade: "1", numeros: "" });
+  const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState(null);
+  const [criadas, setCriadas] = useState(null);
+  const t = tipoPeca(f.tipo);
+  const nums = t.numerada ? numerosDaFaixa(f.numeros) : [];
+  const qtd = t.numerada && nums.length ? nums.length : Math.max(0, Math.min(300, parseInt(f.quantidade, 10) || 0));
+  const set = (c) => (e) => setF((x) => ({ ...x, [c]: e.target.value }));
+  async function salvar() {
+    if (!qtd) { setErro(t.numerada ? "Informe os números (ex.: 1-25) ou a quantidade." : "Informe a quantidade."); return; }
+    setSalvando(true); setErro(null);
+    try { const cods = await cadastrarPecasRouparia(f, nums, qtd, usuario); setCriadas(cods); onCriadas && onCriadas(cods); }
+    catch (e) { setErro("Não consegui cadastrar: " + e.message); }
+    setSalvando(false);
+  }
+  return (
+    <div className="lanc-fundo" onClick={onFechar}>
+      <div className="lanc-folha" role="dialog" aria-modal="true" aria-label="Cadastrar peças" onClick={(e) => e.stopPropagation()}>
+        <div className="lanc-topo"><span className="lanc-foto"><Icone nome="rouparia" /></span><div className="lanc-quem"><b>Cadastrar peças</b><span>Cada peça ganha um código para a etiqueta</span></div><button type="button" className="lanc-fechar" onClick={onFechar} aria-label="Fechar"><Icone nome="fechar" /></button></div>
+        <div className="lanc-corpo">
+          {criadas ? (
+            <div className="lanc-cartao">
+              <div className="comp-enviado">{criadas.length} peça{criadas.length === 1 ? "" : "s"} cadastrada{criadas.length === 1 ? "" : "s"}: {criadas[0]}{criadas.length > 1 ? " até " + criadas[criadas.length - 1] : ""}.</div>
+              <p className="muted">Baixe as etiquetas e mande imprimir em etiqueta de tecido (nylon ou cetim com fita de resina, ou termocolante). Papel comum não aguenta a lavagem.</p>
+              <div className="form-acoes"><button type="button" className="pill-btn" onClick={() => { setCriadas(null); setF((x) => ({ ...x, numeros: "", quantidade: "1" })); }}>Cadastrar mais</button>
+                <button type="button" className="pill-btn primary" onClick={() => pdfEtiquetasRouparia(criadas.map((c, k) => ({ codigo: c, tipo: f.tipo, tamanho: f.tamanho, descricao: f.descricao, numero: nums[k] || "" })))}><Icone nome="pdf" />Etiquetas destas peças</button></div>
+            </div>
+          ) : (
+            <div className="lanc-cartao">
+              <div className="form-grid roupa-grid">
+                <div className="field"><label>Peça</label><select value={f.tipo} onChange={set("tipo")}>{TIPOS_PECA.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></div>
+                <div className="field"><label>Tamanho</label><select value={f.tamanho} onChange={set("tamanho")}>{TAMANHOS_PECA.map((x) => <option key={x}>{x}</option>)}</select></div>
+                <div className="field"><label>Modelo</label><input value={f.descricao} onChange={set("descricao")} placeholder="Ex.: jogo azul 2026" /></div>
+                <div className="field"><label>Categoria</label><select value={f.categoria} onChange={set("categoria")}><option value="">Todas</option>{CATEGORIAS_TIME.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></div>
+                {t.numerada && <div className="field"><label>Números</label><input value={f.numeros} onChange={set("numeros")} placeholder="Ex.: 1-25 ou 1, 7, 10" /></div>}
+                {(!t.numerada || !nums.length) && <div className="field"><label>Quantidade</label><input value={f.quantidade} onChange={set("quantidade")} inputMode="numeric" /></div>}
+              </div>
+              <p className="muted" style={{ fontSize: 12.5 }}>{qtd ? "Vai criar " + qtd + " peça" + (qtd === 1 ? "" : "s") + " de " + t.label.toLowerCase() + (nums.length ? " (nº " + nums.slice(0, 8).join(", ") + (nums.length > 8 ? "..." : "") + ")" : "") + ", tamanho " + f.tamanho + "." : "Informe quantas peças."} Para tamanhos diferentes, cadastre um tamanho por vez.</p>
+              {erro && <div className="form-erro">{erro}</div>}
+              <div className="form-acoes"><button type="button" className="pill-btn primary" disabled={salvando || !qtd} onClick={salvar}>{salvando ? "Cadastrando..." : "Cadastrar"}</button></div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Entrega ao atleta: lê as peças, o atleta assina, sai o termo ---------- */
+function FolhaEntregaRouparia({ usuario, atletas, pecas, atletaInicial, onFechar, onMudou }) {
+  const { useState } = React;
+  const [atletaId, setAtletaId] = useState(atletaInicial || "");
+  const [lista, setLista] = useState([]);
+  const [lendo, setLendo] = useState(false);
+  const [obs, setObs] = useState("");
+  const [assinar, setAssinar] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+  const [feito, setFeito] = useState(null);
+  const [erro, setErro] = useState(null);
+  const porCod = new Map(pecas.map((p) => [p.codigo, p]));
+  const atleta = atletas.find((a) => a.id === atletaId);
+  const emMaos = pecas.filter((p) => p.local === "atleta" && p.atleta_id === atletaId);
+  function adicionar(codigo) {
+    const p = porCod.get(codigo);
+    if (!p) return { ok: false, msg: "peça não cadastrada" };
+    if (!pecaAtiva(p)) return { ok: false, msg: (LOCAIS_PECA[p.local] || p.local).toLowerCase() };
+    if (p.local === "atleta" && p.atleta_id === atletaId) return { ok: false, msg: "já está com este atleta" };
+    if (lista.includes(codigo)) return { ok: false, msg: "já está na lista" };
+    setLista((l) => (l.includes(codigo) ? l : [...l, codigo]));
+    return { ok: true, msg: rotuloPeca(p) + (p.local === "atleta" ? " (estava com " + p.atleta_nome + ")" : p.local === "kit" ? " (estava em kit)" : "") };
+  }
+  async function salvar(ass) {
+    setSalvando(true); setErro(null);
+    try {
+      const lote = db.batch(); const nome = nomeExibicao(atleta);
+      lista.forEach((c) => lote.update(db.collection(COL_ROUPA_PECAS).doc(c), { local: "atleta", atleta_id: atletaId, atleta_nome: nome, kit_id: "", kit_titulo: "", atualizado_em: firebase.firestore.FieldValue.serverTimestamp() }));
+      const ref = db.collection(COL_ROUPA_MOV).doc();
+      const mov = { tipo: "entrega", pecas: lista, atleta_id: atletaId, atleta_nome: nome, categoria: atleta.categoria || "", obs: obs.trim(), assinatura: ass ? ass.img : "", assinatura_w: ass ? ass.w : 0, assinatura_h: ass ? ass.h : 0, ...quemRegistra(usuario), dia: hojeISO() };
+      lote.set(ref, { ...mov, em: firebase.firestore.FieldValue.serverTimestamp() });
+      await lote.commit(); setFeito({ id: ref.id, ...mov }); onMudou && onMudou();
+    } catch (e) { setErro("Não consegui salvar: " + e.message); }
+    setSalvando(false);
+  }
+  return (
+    <div className="lanc-fundo" onClick={onFechar}>
+      <div className="lanc-folha" role="dialog" aria-modal="true" aria-label="Entrega de material" onClick={(e) => e.stopPropagation()}>
+        <div className="lanc-topo">
+          <span className="lanc-foto">{atleta && atleta.foto ? <img src={atleta.foto} alt="" /> : atleta ? iniciaisNome(nomeExibicao(atleta)) : <Icone nome="rouparia" />}</span>
+          <div className="lanc-quem"><b>{atleta ? nomeExibicao(atleta) : "Entrega de material"}</b><span>{atleta ? "Entrega de material" + (atleta.categoria ? " · " + rotuloCategoriasAtleta(atleta) : "") : "Escolha o atleta e leia as peças"}</span></div>
+          <button type="button" className="lanc-fechar" onClick={onFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
+        </div>
+        <div className="lanc-corpo">
+          {feito ? (
+            <div className="lanc-cartao">
+              <div className="comp-enviado">Entrega registrada: {feito.pecas.length} peça{feito.pecas.length === 1 ? "" : "s"} com {feito.atleta_nome}{feito.assinatura ? ", com a assinatura do atleta" : ", sem assinatura"}.</div>
+              <div className="form-acoes"><button type="button" className="pill-btn" onClick={onFechar}>Fechar</button><button type="button" className="pill-btn primary" onClick={() => pdfTermoEntrega(feito, porCod, atleta, usuario)}><Icone nome="pdf" />Termo de entrega</button></div>
+            </div>
+          ) : (
+            <React.Fragment>
+              <div className="lanc-cartao">
+                <div className="field"><label>Atleta</label>
+                  <select value={atletaId} onChange={(e) => { setAtletaId(e.target.value); setLista([]); }}>
+                    <option value="">Escolha o atleta</option>
+                    {ordenarPorPosicao(atletas.filter((a) => !a.inativo)).map((a) => <option key={a.id} value={a.id}>{nomeExibicao(a)}{a.categoria ? " · " + rotuloCategoriasAtleta(a) : ""}</option>)}
+                  </select>
+                </div>
+                {atleta && <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>{emMaos.length ? "Já está com " + emMaos.length + " peça" + (emMaos.length === 1 ? "" : "s") + ": " + emMaos.map((p) => tipoPeca(p.tipo).label + (p.tamanho ? " " + p.tamanho : "")).join(", ") + "." : "Não está com nenhuma peça da rouparia."}</p>}
+              </div>
+              {atleta && (
+                <div className="lanc-cartao">
+                  <div className="lanc-secao">Peças desta entrega</div>
+                  <div className="form-acoes" style={{ justifyContent: "flex-start", marginTop: 0 }}><button type="button" className="pill-btn primary" onClick={() => setLendo(true)}><Icone nome="qr" />Ler peças</button></div>
+                  {!lista.length ? <p className="muted">Leia o QR de cada peça. Dá para ler várias seguidas.</p> : (
+                    <ul className="roupa-lidas">{lista.map((c) => { const p = porCod.get(c) || {}; return <li key={c}><span><b>{c}</b><small>{rotuloPeca(p)}</small></span><button type="button" className="link-btn" onClick={() => setLista((l) => l.filter((x) => x !== c))}>Tirar</button></li>; })}</ul>
+                  )}
+                  <div className="field"><label>Observação</label><input value={obs} onChange={(e) => setObs(e.target.value)} placeholder="Opcional" /></div>
+                </div>
+              )}
+              {atleta && lista.length > 0 && (
+                <div className="lanc-cartao">
+                  <div className="lanc-secao">Assinatura do atleta</div>
+                  {assinar ? <PadAssinatura salvando={salvando} rotulo="Confirmar entrega" onCancelar={() => setAssinar(false)} onPronto={(a) => salvar(a)} /> : (
+                    <div className="form-acoes" style={{ justifyContent: "flex-start", flexWrap: "wrap" }}>
+                      <button type="button" className="pill-btn primary" onClick={() => setAssinar(true)}>Atleta assina na tela</button>
+                      <button type="button" className="link-btn" disabled={salvando} onClick={async () => { if (await confirmarApp("Registrar a entrega sem a assinatura do atleta?")) salvar(null); }}>Registrar sem assinatura</button>
+                    </div>
+                  )}
+                </div>
+              )}
+              {erro && <div className="form-erro">{erro}</div>}
+            </React.Fragment>
+          )}
+        </div>
+      </div>
+      {lendo && <LeitorCodigoPeca continuo titulo={"Entrega para " + nomeExibicao(atleta)} dica="Leia as peças uma a uma" onLer={adicionar} onFechar={() => setLendo(false)} />}
+    </div>
+  );
+}
+
+/* ---------- Devolução: lê as peças e elas voltam para a rouparia ---------- */
+function FolhaDevolucaoRouparia({ usuario, pecas, onFechar, onMudou }) {
+  const { useState } = React;
+  const [lista, setLista] = useState([]);
+  const [gastas, setGastas] = useState([]);
+  const [lendo, setLendo] = useState(true);
+  const [salvando, setSalvando] = useState(false);
+  const [feito, setFeito] = useState(null);
+  const [erro, setErro] = useState(null);
+  const porCod = new Map(pecas.map((p) => [p.codigo, p]));
+  function adicionar(codigo) {
+    const p = porCod.get(codigo);
+    if (!p) return { ok: false, msg: "peça não cadastrada" };
+    if (p.local === "rouparia") return { ok: false, msg: "já está na rouparia" };
+    if (p.local === "descartada") return { ok: false, msg: "descartada" };
+    if (lista.includes(codigo)) return { ok: false, msg: "já está na lista" };
+    setLista((l) => (l.includes(codigo) ? l : [...l, codigo]));
+    return { ok: true, msg: p.local === "atleta" ? "estava com " + p.atleta_nome : (LOCAIS_PECA[p.local] || "").toLowerCase() };
+  }
+  async function salvar() {
+    setSalvando(true); setErro(null);
+    try {
+      const lote = db.batch(); const grupos = new Map();
+      lista.forEach((c) => {
+        const p = porCod.get(c);
+        lote.update(db.collection(COL_ROUPA_PECAS).doc(c), { local: "rouparia", atleta_id: "", atleta_nome: "", kit_id: "", kit_titulo: "", ...(gastas.includes(c) ? { estado: "gasta" } : {}), atualizado_em: firebase.firestore.FieldValue.serverTimestamp() });
+        const k = p.local === "atleta" ? "a:" + p.atleta_id : "x:" + p.local; if (!grupos.has(k)) grupos.set(k, { p, cods: [] }); grupos.get(k).cods.push(c);
+      });
+      for (const { p, cods } of grupos.values()) await registrarMovRouparia(lote, usuario, { tipo: p.local === "atleta" ? "devolucao" : "retorno", pecas: cods, atleta_id: p.atleta_id || "", atleta_nome: p.atleta_nome || "", obs: p.local === "atleta" ? "" : "Antes: " + (LOCAIS_PECA[p.local] || p.local) });
+      await lote.commit(); setFeito(lista.length); onMudou && onMudou();
+    } catch (e) { setErro("Não consegui salvar: " + e.message); }
+    setSalvando(false);
+  }
+  return (
+    <div className="lanc-fundo" onClick={onFechar}>
+      <div className="lanc-folha" role="dialog" aria-modal="true" aria-label="Devolução de material" onClick={(e) => e.stopPropagation()}>
+        <div className="lanc-topo"><span className="lanc-foto"><Icone nome="rouparia" /></span><div className="lanc-quem"><b>Devolução</b><span>As peças lidas voltam para a rouparia</span></div><button type="button" className="lanc-fechar" onClick={onFechar} aria-label="Fechar"><Icone nome="fechar" /></button></div>
+        <div className="lanc-corpo">
+          {feito !== null ? (
+            <div className="lanc-cartao"><div className="comp-enviado">{feito} peça{feito === 1 ? "" : "s"} de volta na rouparia.</div><div className="form-acoes"><button type="button" className="pill-btn primary" onClick={onFechar}>Fechar</button></div></div>
+          ) : (
+            <div className="lanc-cartao">
+              <div className="form-acoes" style={{ justifyContent: "flex-start", marginTop: 0 }}><button type="button" className="pill-btn" onClick={() => setLendo(true)}><Icone nome="qr" />Ler peças</button></div>
+              {!lista.length ? <p className="muted">Nenhuma peça lida ainda.</p> : (
+                <ul className="roupa-lidas">{lista.map((c) => { const p = porCod.get(c) || {}; return (
+                  <li key={c}><span><b>{c}</b><small>{rotuloPeca(p)}{p.atleta_nome ? " · " + p.atleta_nome : ""}</small></span>
+                    <label className="roupa-gasta"><input type="checkbox" checked={gastas.includes(c)} onChange={(e) => setGastas((g) => (e.target.checked ? [...g, c] : g.filter((x) => x !== c)))} /> gasta</label>
+                    <button type="button" className="link-btn" onClick={() => setLista((l) => l.filter((x) => x !== c))}>Tirar</button></li>); })}</ul>
+              )}
+              {erro && <div className="form-erro">{erro}</div>}
+              <div className="form-acoes"><button type="button" className="pill-btn primary" disabled={!lista.length || salvando} onClick={salvar}>{salvando ? "Salvando..." : "Confirmar devolução"}</button></div>
+            </div>
+          )}
+        </div>
+      </div>
+      {lendo && feito === null && <LeitorCodigoPeca continuo titulo="Devolução" dica="Leia as peças que estão voltando" onLer={adicionar} onFechar={() => setLendo(false)} />}
+    </div>
+  );
+}
+
+/* ---------- Kit de jogo: montar lendo as peças, saída e conferência na volta ---------- */
+function FolhaKitJogo({ usuario, kit: kitInicial, evento, pecas, pode, onFechar, onMudou }) {
+  const { useState } = React;
+  const [kit, setKit] = useState(kitInicial);
+  const [lendo, setLendo] = useState(null);
+  const [voltaram, setVoltaram] = useState([]);
+  const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState(null);
+  const [locais, setLocais] = useState({});
+  const porCod = new Map(pecas.map((p) => [p.codigo, { ...p, ...(locais[p.codigo] || {}) }]));
+  const itens = (kit.pecas || []).map((c) => porCod.get(c) || { codigo: c }).sort((a, b) => TIPOS_PECA.findIndex((t) => t.id === a.tipo) - TIPOS_PECA.findIndex((t) => t.id === b.tipo) || (Number(a.numero) || 999) - (Number(b.numero) || 999));
+  const convocados = evento && evento.convocacao ? (evento.convocacao.titulares || []).length + (evento.convocacao.reservas || []).length : 0;
+  const porTipo = {}; itens.forEach((p) => { porTipo[p.tipo] = (porTipo[p.tipo] || 0) + 1; });
+  const ref = db.collection(COL_ROUPA_KITS).doc(kit.id);
+  async function adicionar(codigo) {
+    const p = porCod.get(codigo);
+    if (!p) return { ok: false, msg: "peça não cadastrada" };
+    if ((kit.pecas || []).includes(codigo)) return { ok: false, msg: "já está no kit" };
+    if (p.local !== "rouparia") return { ok: false, msg: p.local === "atleta" ? "está com " + p.atleta_nome + "; faça a devolução antes" : (LOCAIS_PECA[p.local] || p.local).toLowerCase() };
+    const lote = db.batch();
+    lote.update(ref, { pecas: firebase.firestore.FieldValue.arrayUnion(codigo), atualizado_em: firebase.firestore.FieldValue.serverTimestamp() });
+    lote.update(db.collection(COL_ROUPA_PECAS).doc(codigo), { local: "kit", kit_id: kit.id, kit_titulo: kit.titulo, atualizado_em: firebase.firestore.FieldValue.serverTimestamp() });
+    await lote.commit();
+    setKit((k) => ({ ...k, pecas: [...(k.pecas || []), codigo] })); setLocais((l) => ({ ...l, [codigo]: { local: "kit", kit_id: kit.id } }));
+    return { ok: true, msg: rotuloPeca(p) };
+  }
+  async function tirar(codigo) {
+    const lote = db.batch();
+    lote.update(ref, { pecas: firebase.firestore.FieldValue.arrayRemove(codigo) });
+    lote.update(db.collection(COL_ROUPA_PECAS).doc(codigo), { local: "rouparia", kit_id: "", kit_titulo: "", atualizado_em: firebase.firestore.FieldValue.serverTimestamp() });
+    await lote.commit(); setKit((k) => ({ ...k, pecas: (k.pecas || []).filter((c) => c !== codigo) })); setLocais((l) => ({ ...l, [codigo]: { local: "rouparia", kit_id: "" } })); onMudou && onMudou();
+  }
+  function conferir(codigo) {
+    if (!(kit.pecas || []).includes(codigo)) return { ok: false, msg: "não é deste kit" };
+    if (voltaram.includes(codigo)) return { ok: false, msg: "já conferida" };
+    setVoltaram((v) => (v.includes(codigo) ? v : [...v, codigo]));
+    return { ok: true, msg: rotuloPeca(porCod.get(codigo) || {}) };
+  }
+  async function mudarStatus(status) {
+    setSalvando(true); setErro(null);
+    try {
+      const lote = db.batch();
+      if (status === "saiu") {
+        lote.update(ref, { status: "saiu", saiu_em: hojeISO(), saiu_por: nomeUsuario(usuario) });
+        await registrarMovRouparia(lote, usuario, { tipo: "kit_saida", pecas: kit.pecas || [], kit_id: kit.id, kit_titulo: kit.titulo });
+      } else if (status === "voltou") {
+        const faltaram = (kit.pecas || []).filter((c) => !voltaram.includes(c));
+        lote.update(ref, { status: "voltou", voltou_em: hojeISO(), conferido_por: nomeUsuario(usuario), voltaram, faltaram });
+        voltaram.forEach((c) => lote.update(db.collection(COL_ROUPA_PECAS).doc(c), { local: "rouparia", kit_id: "", kit_titulo: "", atualizado_em: firebase.firestore.FieldValue.serverTimestamp() }));
+        if (voltaram.length) await registrarMovRouparia(lote, usuario, { tipo: "kit_volta", pecas: voltaram, kit_id: kit.id, kit_titulo: kit.titulo });
+        if (faltaram.length) await registrarMovRouparia(lote, usuario, { tipo: "kit_falta", pecas: faltaram, kit_id: kit.id, kit_titulo: kit.titulo });
+      }
+      await lote.commit();
+      setKit((k) => ({ ...k, status, ...(status === "voltou" ? { voltaram, faltaram: (k.pecas || []).filter((c) => !voltaram.includes(c)) } : {}) }));
+      if (status === "voltou") setLocais((l) => { const n = { ...l }; voltaram.forEach((c) => { n[c] = { local: "rouparia", kit_id: "" }; }); return n; });
+      onMudou && onMudou();
+    } catch (e) { setErro("Não consegui salvar: " + e.message); }
+    setSalvando(false);
+  }
+  async function baixaFaltas() {
+    const pend = (kit.faltaram || []).filter((c) => { const p = porCod.get(c); return p && p.local === "kit" && p.kit_id === kit.id; });
+    if (!pend.length || !(await confirmarApp("Marcar " + pend.length + " peça" + (pend.length === 1 ? "" : "s") + " como extraviada" + (pend.length === 1 ? "" : "s") + "?"))) return;
+    const lote = db.batch();
+    pend.forEach((c) => lote.update(db.collection(COL_ROUPA_PECAS).doc(c), { local: "extraviada", atualizado_em: firebase.firestore.FieldValue.serverTimestamp() }));
+    await registrarMovRouparia(lote, usuario, { tipo: "baixa", pecas: pend, kit_id: kit.id, kit_titulo: kit.titulo, obs: "Extraviada no jogo" });
+    await lote.commit(); setLocais((l) => { const n = { ...l }; pend.forEach((c) => { n[c] = { local: "extraviada" }; }); return n; }); onMudou && onMudou();
+  }
+  const faltandoAgora = (kit.faltaram || []).filter((c) => { const p = porCod.get(c); return p && p.local === "kit" && p.kit_id === kit.id; });
+  const status = kit.status || "montando";
+  return (
+    <div className="lanc-fundo" onClick={onFechar}>
+      <div className="lanc-folha" role="dialog" aria-modal="true" aria-label="Kit de jogo" onClick={(e) => e.stopPropagation()}>
+        <div className="lanc-topo"><span className="lanc-foto"><Icone nome="jogos" /></span><div className="lanc-quem"><b>{kit.titulo}</b><span>Kit de jogo · {formatarData(kit.data)}{kit.categoria ? " · " + labelCategoriaEvento(kit.categoria) : ""}</span></div><button type="button" className="lanc-fechar" onClick={onFechar} aria-label="Fechar"><Icone nome="fechar" /></button></div>
+        <div className="lanc-corpo">
+          <div className="roupa-etapas">{[["montando", "Montar"], ["saiu", "Saiu"], ["voltou", "Conferido"]].map(([k, l], i) => <span key={k} className={"roupa-etapa" + (status === k ? " atual" : "") + (["montando", "saiu", "voltou"].indexOf(status) > i ? " feita" : "")}><i>{i + 1}</i>{l}</span>)}</div>
+          <div className="lanc-cartao">
+            <div className="roupa-kit-resumo">
+              <div><b>{itens.length}</b><small>peças</small></div>
+              <div><b>{porTipo.CJ || 0}</b><small>camisas de jogo</small></div>
+              {convocados > 0 && <div><b>{convocados}</b><small>convocados</small></div>}
+              {status === "voltou" && <div className={(kit.faltaram || []).length ? "ruim" : "bom"}><b>{(kit.faltaram || []).length}</b><small>faltaram</small></div>}
+            </div>
+            {convocados > 0 && status === "montando" && (porTipo.CJ || 0) + (porTipo.GO || 0) < convocados && <p className="roupa-alerta"><Icone nome="m_alerta" />Ainda faltam camisas para os {convocados} convocados.</p>}
+            {pode && (
+              <div className="form-acoes" style={{ justifyContent: "flex-start", flexWrap: "wrap" }}>
+                {status === "montando" && <button type="button" className="pill-btn primary" onClick={() => setLendo("add")}><Icone nome="qr" />Ler peças do kit</button>}
+                {status === "montando" && itens.length > 0 && <button type="button" className="pill-btn" disabled={salvando} onClick={() => mudarStatus("saiu")}>Kit saiu para o jogo</button>}
+                {status === "saiu" && <button type="button" className="pill-btn primary" onClick={() => setLendo("volta")}><Icone nome="qr" />Conferir a volta</button>}
+                {status === "saiu" && <button type="button" className="pill-btn" disabled={salvando} onClick={async () => { const f = (kit.pecas || []).length - voltaram.length; if (!f || (await confirmarApp(f + " peça" + (f === 1 ? "" : "s") + " não foram lidas na volta. Fechar a conferência assim mesmo?"))) mudarStatus("voltou"); }}>Fechar conferência ({voltaram.length}/{itens.length})</button>}
+                {status === "voltou" && faltandoAgora.length > 0 && <button type="button" className="link-btn perigo" onClick={baixaFaltas}>Dar baixa nas que faltaram</button>}
+                <button type="button" className="pill-btn" onClick={() => pdfKitJogo(kit, porCod, evento, usuario)}><Icone nome="pdf" />PDF de conferência</button>
+              </div>
+            )}
+            {erro && <div className="form-erro">{erro}</div>}
+          </div>
+          {status === "voltou" && faltandoAgora.length > 0 && (
+            <div className="lanc-cartao"><div className="lanc-secao">Ainda não voltaram</div><ul className="roupa-lidas">{faltandoAgora.map((c) => <li key={c} className="falta"><span><b>{c}</b><small>{rotuloPeca(porCod.get(c) || {})}</small></span></li>)}</ul><p className="muted" style={{ fontSize: 12.5 }}>Quando aparecerem, é só ler na Devolução.</p></div>
+          )}
+          <div className="lanc-cartao">
+            <div className="lanc-secao">Peças no kit</div>
+            {!itens.length ? <p className="muted">Nenhuma peça ainda. Leia o QR de cada peça que vai para o jogo.</p> : (
+              <ul className="roupa-lidas">{itens.map((p) => { const ok = voltaram.includes(p.codigo); const faltou = status === "voltou" && (kit.faltaram || []).includes(p.codigo); return (
+                <li key={p.codigo} className={ok ? "ok" : faltou ? "falta" : ""}><span><b>{p.codigo}</b><small>{rotuloPeca(p)}</small></span>
+                  {status === "saiu" && <span className="roupa-conf">{ok ? "Voltou" : "Falta ler"}</span>}
+                  {faltou && <span className="roupa-conf">Faltou</span>}
+                  {pode && status === "montando" && <button type="button" className="link-btn" onClick={() => tirar(p.codigo)}>Tirar</button>}</li>); })}</ul>
+            )}
+          </div>
+        </div>
+      </div>
+      {lendo === "add" && <LeitorCodigoPeca continuo titulo={"Kit · " + kit.titulo} dica="Leia as peças que vão para o jogo" onLer={adicionar} onFechar={() => { setLendo(null); onMudou && onMudou(); }} />}
+      {lendo === "volta" && <LeitorCodigoPeca continuo titulo={"Volta · " + kit.titulo} dica={"Conferidas " + voltaram.length + " de " + itens.length} onLer={conferir} onFechar={() => setLendo(null)} />}
+    </div>
+  );
+}
+
+/* ---------- Página ---------- */
+function PaginaRouparia({ usuario }) {
+  const { useState, useEffect } = React;
+  const pode = podeEditarRouparia(usuario);
+  const [dados, setDados] = useState(null);
+  const [erro, setErro] = useState(null);
+  const [aba, setAba] = useState("Estoque");
+  const [folha, setFolha] = useState(null);
+  const [lendo, setLendo] = useState(false);
+  const [filtro, setFiltro] = useState({ busca: "", tipo: "", tamanho: "", local: "ativas" });
+  const vmPecas = useVerMais(20), vmAtletas = useVerMais(12), vmMov = useVerMais(15), vmKits = useVerMais(8);
+  async function carregar() {
+    try {
+      const [pecas, kits, mov, atletas, eventos] = await Promise.all([carregarPecasRouparia(), carregarKitsRouparia(), carregarMovRouparia(300), db.collection(COL_ATLETAS).get().then((s) => s.docs.map((d) => ({ id: d.id, ...d.data() }))), carregarEventos()]);
+      setDados({ pecas, kits, mov, atletas, eventos }); setErro(null);
+    } catch (e) { setErro(e.message); }
+  }
+  useEffect(() => { carregar(); }, []);
+  if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
+  if (!dados) return <div className="page"><Carregando /></div>;
+  const { pecas, kits, mov, atletas, eventos } = dados;
+  const porCod = new Map(pecas.map((p) => [p.codigo, p]));
+  const ativas = pecas.filter(pecaAtiva);
+  const conta = (l) => ativas.filter((p) => p.local === l).length;
+  const filtradas = pecas.filter((p) => (filtro.local === "ativas" ? pecaAtiva(p) : filtro.local === "todas" ? true : p.local === filtro.local)
+    && (!filtro.tipo || p.tipo === filtro.tipo) && (!filtro.tamanho || p.tamanho === filtro.tamanho)
+    && (!filtro.busca || normalizarBusca([p.codigo, p.numero && "n" + p.numero, p.numero, p.atleta_nome, p.descricao, tipoPeca(p.tipo).label].join(" ")).includes(normalizarBusca(filtro.busca))))
+    .sort((a, b) => a.codigo.localeCompare(b.codigo));
+  const tiposUsados = TIPOS_PECA.filter((t) => ativas.some((p) => p.tipo === t.id));
+  const tamsUsados = TAMANHOS_PECA.filter((t) => ativas.some((p) => p.tamanho === t));
+  const comAtletas = new Map(); ativas.filter((p) => p.local === "atleta").forEach((p) => { if (!comAtletas.has(p.atleta_id)) comAtletas.set(p.atleta_id, { nome: p.atleta_nome, pecas: [] }); comAtletas.get(p.atleta_id).pecas.push(p); });
+  const listaComAtletas = [...comAtletas.entries()].sort((a, b) => String(a[1].nome).localeCompare(String(b[1].nome), "pt-BR"));
+  const entregas = mov.filter((m) => m.tipo === "entrega");
+  const hoje = hojeISO();
+  const limite = (() => { const d = new Date(hoje + "T12:00:00"); d.setDate(d.getDate() - 7); return d.toISOString().slice(0, 10); })();
+  const jogos = eventos.filter((e) => e.tipo === "jogo" && (e.data || "") >= limite).sort((a, b) => (a.data || "").localeCompare(b.data || "")).slice(0, 30);
+  const kitDoJogo = (e) => kits.find((k) => k.evento_id === e.id);
+  const kitsSemJogo = kits.filter((k) => !k.evento_id || !jogos.some((e) => e.id === k.evento_id)).sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+  async function novoKit(e) {
+    const dadosKit = e ? { evento_id: e.id, titulo: tituloEvento(e) || ("Jogo" + (e.adversario ? " x " + e.adversario : "")), data: e.data || hoje, categoria: e.categoria || "" } : { evento_id: "", titulo: "Kit avulso", data: hoje, categoria: "" };
+    const ref = await db.collection(COL_ROUPA_KITS).add({ ...dadosKit, status: "montando", pecas: [], criado_em: firebase.firestore.FieldValue.serverTimestamp(), ...quemRegistra(usuario) });
+    await carregar();
+    setFolha({ tipo: "kit", kit: { id: ref.id, ...dadosKit, status: "montando", pecas: [] }, evento: e || null });
+  }
+  function abrirPorCodigo(codigo) {
+    const p = porCod.get(codigo);
+    if (!p) return { ok: false, msg: "peça não cadastrada" };
+    setFolha({ tipo: "peca", peca: p });
+    return { ok: true };
+  }
+  const statusKit = (k) => !k ? "Sem kit" : k.status === "saiu" ? "Saiu · " + (k.pecas || []).length + " peças" : k.status === "voltou" ? ((k.faltaram || []).length ? "Faltaram " + k.faltaram.length : "Voltou tudo") : "Montando · " + (k.pecas || []).length + " peças";
+  const corKit = (k) => !k ? "" : k.status === "voltou" ? ((k.faltaram || []).length ? " ruim" : " bom") : k.status === "saiu" ? " saiu" : " montando";
+  const nomeMovLista = { cadastro: "Cadastro", entrega: "Entrega", devolucao: "Devolução", kit_saida: "Kit saiu", kit_volta: "Kit voltou", kit_falta: "Faltou no kit", baixa: "Baixa", retorno: "Voltou para a rouparia", edicao: "Edição" };
+  async function pdfEstoque() {
+    await baixarPdfGestao({ departamento: "Rouparia", titulo: "ESTOQUE DA ROUPARIA", subtitulo: "Posição em " + formatarData(hoje), usuario, arquivo: "Estoque_rouparia",
+      kpis: [{ label: "Peças", valor: String(ativas.length), cor: "navy", sub: "em uso" }, { label: "Na rouparia", valor: String(conta("rouparia")), cor: "verde", sub: "disponíveis" }, { label: "Com atletas", valor: String(conta("atleta")), cor: "navy", sub: comAtletas.size + " atletas" }, { label: "Em kits", valor: String(conta("kit")), cor: "navy", sub: "de jogo" }, { label: "Extraviadas", valor: String(pecas.filter((p) => p.local === "extraviada").length), cor: pecas.some((p) => p.local === "extraviada") ? "vermelho" : "verde", sub: "no total" }],
+      secoes: [
+        { titulo: "Por peça e tamanho (na rouparia / total)", head: ["Peça", ...tamsUsados, "Total"], body: tiposUsados.map((t) => [t.label, ...tamsUsados.map((tm) => { const l = ativas.filter((p) => p.tipo === t.id && p.tamanho === tm); return l.length ? l.filter((p) => p.local === "rouparia").length + " / " + l.length : ""; }), String(ativas.filter((p) => p.tipo === t.id).length)]) },
+        { titulo: "Material com os atletas", head: ["Atleta", "Peças", "Itens"], body: listaComAtletas.map(([, v]) => [v.nome, String(v.pecas.length), v.pecas.map((p) => tipoPeca(p.tipo).label + (p.tamanho ? " " + p.tamanho : "") + (p.numero ? " nº " + p.numero : "")).join(", ")]) },
+        { titulo: "Extraviadas", head: ["Código", "Peça", "Tamanho", "Número", "Última com"], body: pecas.filter((p) => p.local === "extraviada").map((p) => [p.codigo, tipoPeca(p.tipo).label, p.tamanho, p.numero, p.atleta_nome || p.kit_titulo || ""]) },
+      ],
+      notas: ["Peças descartadas não entram nas contas. Cada peça tem um código próprio na etiqueta (QR), lido pela câmera do celular no MeuCT."] });
+  }
+  return (
+    <div className="page roupa-pagina">
+      <div className="page-head">
+        <div><h1>Rouparia</h1><div className="crumb">MeuCT · EC Meia Noite SAF · estoque, entregas e kits de jogo</div></div>
+        <div className="page-head-acoes"><button type="button" className="pill-btn primary" onClick={() => setLendo(true)}><Icone nome="qr" />Ler código</button></div>
+      </div>
+      <div className="roupa-kpis">
+        <div><b>{ativas.length}</b><small>peças em uso</small></div>
+        <div><b>{conta("rouparia")}</b><small>na rouparia</small></div>
+        <div><b>{conta("atleta")}</b><small>com {comAtletas.size} atleta{comAtletas.size === 1 ? "" : "s"}</small></div>
+        <div><b>{conta("kit")}</b><small>em kits de jogo</small></div>
+        <div className={pecas.some((p) => p.local === "extraviada") ? "ruim" : ""}><b>{pecas.filter((p) => p.local === "extraviada").length}</b><small>extraviadas</small></div>
+      </div>
+      <div className="treino-topo"><TabSelect opcoes={["Estoque", "Entregas", "Kits de jogo", "Histórico"]} valor={aba} onChange={setAba} /></div>
+
+      {aba === "Estoque" && (
+        <React.Fragment>
+          <div className="panel">
+            <div className="panel-head"><h3>Por peça e tamanho</h3>
+              <div className="roupa-acoes">
+                {pode && <button type="button" className="pill-btn" onClick={() => setFolha({ tipo: "cadastro" })}><Icone nome="m_mais" />Cadastrar peças</button>}
+                <button type="button" className="pill-btn" onClick={pdfEstoque}><Icone nome="pdf" />Relatório</button>
+              </div>
+            </div>
+            {!ativas.length ? <div className="panel-body"><p className="muted">Nenhuma peça cadastrada ainda. {pode ? "Comece em \"Cadastrar peças\": cada peça ganha um código para a etiqueta." : ""}</p></div> : (
+              <div className="panel-body roupa-quadro-wrap">
+                <table className="roupa-quadro"><thead><tr><th>Peça</th>{tamsUsados.map((t) => <th key={t}>{t}</th>)}<th>Total</th></tr></thead>
+                  <tbody>{tiposUsados.map((t) => <tr key={t.id}><th>{t.label}</th>{tamsUsados.map((tm) => { const l = ativas.filter((p) => p.tipo === t.id && p.tamanho === tm); const r = l.filter((p) => p.local === "rouparia").length; return <td key={tm} className={l.length && !r ? "zerado" : ""}>{l.length ? <button type="button" className="link-btn" onClick={() => setFiltro((f) => ({ ...f, tipo: t.id, tamanho: tm }))} title={r + " na rouparia de " + l.length}><b>{r}</b><small>/{l.length}</small></button> : ""}</td>; })}<td><b>{ativas.filter((p) => p.tipo === t.id).length}</b></td></tr>)}</tbody>
+                </table>
+                <p className="muted" style={{ fontSize: 12 }}>Na rouparia / total de cada tamanho. Em vermelho: nenhuma disponível. Toque num número para ver as peças.</p>
+              </div>
+            )}
+          </div>
+          <div className="panel">
+            <div className="panel-head"><h3>Peças</h3>{pode && filtradas.length > 0 && <button type="button" className="pill-btn" onClick={() => pdfEtiquetasRouparia(filtradas.slice(0, 480))}><Icone nome="pdf" />Etiquetas ({Math.min(480, filtradas.length)})</button>}</div>
+            <div className="panel-body">
+              <div className="roupa-filtros">
+                <input value={filtro.busca} onChange={(e) => setFiltro((f) => ({ ...f, busca: e.target.value }))} placeholder="Buscar código, número ou atleta" aria-label="Buscar peças" />
+                <select value={filtro.tipo} onChange={(e) => setFiltro((f) => ({ ...f, tipo: e.target.value }))} aria-label="Peça"><option value="">Todas as peças</option>{TIPOS_PECA.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
+                <select value={filtro.tamanho} onChange={(e) => setFiltro((f) => ({ ...f, tamanho: e.target.value }))} aria-label="Tamanho"><option value="">Todos os tamanhos</option>{TAMANHOS_PECA.map((t) => <option key={t}>{t}</option>)}</select>
+                <select value={filtro.local} onChange={(e) => setFiltro((f) => ({ ...f, local: e.target.value }))} aria-label="Onde está"><option value="ativas">Em uso</option>{Object.entries(LOCAIS_PECA).map(([k, l]) => <option key={k} value={k}>{l}</option>)}<option value="todas">Todas</option></select>
+              </div>
+              {!filtradas.length ? <p className="muted">Nenhuma peça com esses filtros.</p> : (
+                <React.Fragment>
+                  <ul className="roupa-pecas">{filtradas.map((p, i) => (
+                    <li key={p.codigo} className={vmPecas.classe(i, filtradas.length).trim()}><button type="button" onClick={() => setFolha({ tipo: "peca", peca: p })}>
+                      <span className="roupa-cod">{p.codigo}</span>
+                      <span className="roupa-desc"><b>{tipoPeca(p.tipo).label}{p.numero ? " · nº " + p.numero : ""}</b><small>{[p.tamanho && "Tam. " + p.tamanho, p.descricao, (ESTADOS_PECA.find((e) => e[0] === p.estado) || [])[1]].filter(Boolean).join(" · ")}</small></span>
+                      <span className={"roupa-local l-" + p.local}>{p.local === "atleta" ? p.atleta_nome : LOCAIS_PECA[p.local]}</span>
+                    </button></li>))}</ul>
+                  {vmPecas.botao(filtradas.length, "peças")}
+                </React.Fragment>
+              )}
+            </div>
+          </div>
+        </React.Fragment>
+      )}
+
+      {aba === "Entregas" && (
+        <React.Fragment>
+          {pode && <div className="roupa-acoes-grandes">
+            <button type="button" onClick={() => setFolha({ tipo: "entrega" })}><Icone nome="rouparia" /><b>Entregar ao atleta</b><small>Lê as peças e o atleta assina</small></button>
+            <button type="button" onClick={() => setFolha({ tipo: "devolucao" })}><Icone nome="m_voltar" /><b>Devolução</b><small>As peças voltam para a rouparia</small></button>
+          </div>}
+          <div className="panel">
+            <div className="panel-head"><h3>Com os atletas</h3><span className="muted">{conta("atleta")} peças</span></div>
+            <div className="panel-body">
+              {!listaComAtletas.length ? <p className="muted">Nenhum atleta com material da rouparia.</p> : (
+                <React.Fragment>
+                  <ul className="roupa-atletas">{listaComAtletas.map(([id, v], i) => { const a = atletas.find((x) => x.id === id); return (
+                    <li key={id} className={vmAtletas.classe(i, listaComAtletas.length).trim()}>
+                      <span className="lanc-foto pequena">{a && a.foto ? <img src={a.foto} alt="" /> : iniciaisNome(v.nome || "?")}</span>
+                      <span className="roupa-desc"><b>{v.nome}</b><small>{v.pecas.map((p) => tipoPeca(p.tipo).label + (p.tamanho ? " " + p.tamanho : "") + (p.numero ? " nº " + p.numero : "")).join(" · ")}</small></span>
+                      <span className="roupa-n">{v.pecas.length}</span>
+                      {pode && <button type="button" className="link-btn" onClick={() => setFolha({ tipo: "entrega", atleta: id })}>Entregar mais</button>}
+                    </li>); })}</ul>
+                  {vmAtletas.botao(listaComAtletas.length, "atletas")}
+                </React.Fragment>
+              )}
+            </div>
+          </div>
+          <div className="panel">
+            <div className="panel-head"><h3>Entregas recentes</h3></div>
+            <div className="panel-body">
+              {!entregas.length ? <p className="muted">Nenhuma entrega registrada.</p> : (
+                <React.Fragment>
+                  <ul className="roupa-mov">{entregas.map((m, i) => (
+                    <li key={m.id} className={vmMov.classe(i, entregas.length).trim()}>
+                      <span className="roupa-desc"><b>{m.atleta_nome}</b><small>{formatarData(m.dia)} · {(m.pecas || []).length} peça{(m.pecas || []).length === 1 ? "" : "s"} · por {m.por_nome}{m.assinatura ? " · assinado" : " · sem assinatura"}</small></span>
+                      <button type="button" className="pill-btn" onClick={() => pdfTermoEntrega(m, porCod, atletas.find((a) => a.id === m.atleta_id), usuario)}><Icone nome="pdf" />Termo</button>
+                    </li>))}</ul>
+                  {vmMov.botao(entregas.length, "entregas")}
+                </React.Fragment>
+              )}
+            </div>
+          </div>
+        </React.Fragment>
+      )}
+
+      {aba === "Kits de jogo" && (
+        <React.Fragment>
+          <div className="panel">
+            <div className="panel-head"><h3>Jogos da agenda</h3>{pode && <button type="button" className="pill-btn" onClick={() => novoKit(null)}><Icone nome="m_mais" />Kit avulso</button>}</div>
+            <div className="panel-body">
+              {!jogos.length ? <p className="muted">Nenhum jogo na agenda a partir da semana passada. Os jogos cadastrados em Jogos aparecem aqui.</p> : (
+                <ul className="roupa-jogos">{jogos.map((e) => { const k = kitDoJogo(e); const conv = e.convocacao ? (e.convocacao.titulares || []).length + (e.convocacao.reservas || []).length : 0; return (
+                  <li key={e.id}>
+                    <span className="roupa-data"><b>{formatarData(e.data).slice(0, 5)}</b><small>{e.hora || ""}</small></span>
+                    <span className="roupa-desc"><b>{tituloEvento(e)}</b><small>{[categoriasDoEvento(e).map(labelCategoriaEvento).join(", "), conv ? conv + " convocados" : ""].filter(Boolean).join(" · ")}</small></span>
+                    <span className={"roupa-kit-st" + corKit(k)}>{statusKit(k)}</span>
+                    {k ? <button type="button" className="pill-btn" onClick={() => setFolha({ tipo: "kit", kit: k, evento: e })}>Abrir kit</button> : pode && <button type="button" className="pill-btn primary" onClick={() => novoKit(e)}>Montar kit</button>}
+                  </li>); })}</ul>
+              )}
+            </div>
+          </div>
+          {kitsSemJogo.length > 0 && (
+            <div className="panel">
+              <div className="panel-head"><h3>Outros kits</h3></div>
+              <div className="panel-body">
+                <ul className="roupa-jogos">{kitsSemJogo.map((k, i) => (
+                  <li key={k.id} className={vmKits.classe(i, kitsSemJogo.length).trim()}>
+                    <span className="roupa-data"><b>{formatarData(k.data).slice(0, 5)}</b><small>{(k.data || "").slice(0, 4)}</small></span>
+                    <span className="roupa-desc"><b>{k.titulo}</b><small>{(k.pecas || []).length} peças</small></span>
+                    <span className={"roupa-kit-st" + corKit(k)}>{statusKit(k)}</span>
+                    <button type="button" className="pill-btn" onClick={() => setFolha({ tipo: "kit", kit: k, evento: eventos.find((e) => e.id === k.evento_id) || null })}>Abrir kit</button>
+                  </li>))}</ul>
+                {vmKits.botao(kitsSemJogo.length, "kits")}
+              </div>
+            </div>
+          )}
+        </React.Fragment>
+      )}
+
+      {aba === "Histórico" && (
+        <div className="panel">
+          <div className="panel-head"><h3>Movimentações</h3><span className="muted">últimas {mov.length}</span></div>
+          <div className="panel-body">
+            {!mov.length ? <p className="muted">Nada registrado ainda.</p> : (
+              <React.Fragment>
+                <ul className="roupa-mov">{mov.map((m, i) => (
+                  <li key={m.id} className={vmMov.classe(i, mov.length).trim()}>
+                    <span className={"roupa-tag t-" + m.tipo}>{nomeMovLista[m.tipo] || m.tipo}</span>
+                    <span className="roupa-desc"><b>{m.atleta_nome || m.kit_titulo || ((m.pecas || []).length === 1 ? m.pecas[0] : (m.qtd || (m.pecas || []).length) + " peças")}</b><small>{formatarData(m.dia)} · {(m.qtd || (m.pecas || []).length)} peça{(m.qtd || (m.pecas || []).length) === 1 ? "" : "s"} · {m.por_nome}{m.obs ? " · " + m.obs : ""}</small></span>
+                  </li>))}</ul>
+                {vmMov.botao(mov.length, "movimentações")}
+              </React.Fragment>
+            )}
+          </div>
+        </div>
+      )}
+
+      {lendo && <LeitorCodigoPeca titulo="Abrir peça" onLer={abrirPorCodigo} onFechar={() => setLendo(false)} />}
+      {folha && folha.tipo === "peca" && <FichaPecaRouparia peca={porCod.get(folha.peca.codigo) || folha.peca} usuario={usuario} pode={pode} onFechar={() => setFolha(null)} onMudou={carregar} />}
+      {folha && folha.tipo === "cadastro" && <FolhaCadastroPecas usuario={usuario} onFechar={() => setFolha(null)} onCriadas={carregar} />}
+      {folha && folha.tipo === "entrega" && <FolhaEntregaRouparia usuario={usuario} atletas={atletas} pecas={pecas} atletaInicial={folha.atleta} onFechar={() => setFolha(null)} onMudou={carregar} />}
+      {folha && folha.tipo === "devolucao" && <FolhaDevolucaoRouparia usuario={usuario} pecas={pecas} onFechar={() => setFolha(null)} onMudou={carregar} />}
+      {folha && folha.tipo === "kit" && <FolhaKitJogo usuario={usuario} kit={folha.kit} evento={folha.evento} pecas={pecas} pode={pode} onFechar={() => { setFolha(null); carregar(); }} onMudou={carregar} />}
+    </div>
+  );
+}
+
 /* ---------- Relatórios da Comissão técnica: treinos feitos, métodos e conteúdos, atletas por categoria, posição e idade ---------- */
 function podeRelComissao(u) { return !!u && (u.role === "admin" || ["treinador", "preparacao", "campo", "desempenho", "diretoria"].some((m) => (u.modulos || []).includes(m))); }
 function minutosSessao(e) {
@@ -20721,7 +21688,13 @@ const MP_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@" + MP_VER
 const MP_MODELO = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
 const PONTO = { nariz: 0, orelhaE: 7, orelhaD: 8, ombroE: 11, ombroD: 12, cotoveloE: 13, cotoveloD: 14, punhoE: 15, punhoD: 16, quadrilE: 23, quadrilD: 24, joelhoE: 25, joelhoD: 26, tornozeloE: 27, tornozeloD: 28, calcanharE: 29, calcanharD: 30, peE: 31, peD: 32 };
 const LIGACOES_POSE = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [27, 29], [29, 31], [27, 31], [24, 26], [26, 28], [28, 30], [30, 32], [28, 32], [7, 11], [8, 12]];
-let poseDetector = null, poseCarregando = null, poseRelogio = 0;
+let poseDetector = null, poseCarregando = null, poseRelogio = 0, poseDelegado = "", poseCriarCpu = null;
+/** Em alguns Android a GPU do celular não devolve o corpo: troca o detector para o processador (CPU). */
+async function poseNoProcessador() {
+  if (poseDelegado === "CPU" || !poseCriarCpu) return poseDetector;
+  try { const novo = await poseCriarCpu(); try { poseDetector && poseDetector.close(); } catch (e) { /* nada */ } poseDetector = novo; poseDelegado = "CPU"; poseCarregando = Promise.resolve(novo); } catch (e) { /* fica a GPU */ }
+  return poseDetector;
+}
 function carregarPose() {
   if (poseDetector) return Promise.resolve(poseDetector);
   if (!poseCarregando) {
@@ -20730,7 +21703,8 @@ function carregarPose() {
       const vis = await importar(MP_BASE + "/vision_bundle.mjs");
       const arquivos = await vis.FilesetResolver.forVisionTasks(MP_BASE + "/wasm");
       const criar = (delegate) => vis.PoseLandmarker.createFromOptions(arquivos, { baseOptions: { modelAssetPath: MP_MODELO, delegate }, runningMode: "VIDEO", numPoses: 1, minPoseDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
-      try { poseDetector = await criar("GPU"); } catch (e) { poseDetector = await criar("CPU"); }
+      poseCriarCpu = () => criar("CPU");
+      try { poseDetector = await criar("GPU"); poseDelegado = "GPU"; } catch (e) { poseDetector = await criar("CPU"); poseDelegado = "CPU"; }
       return poseDetector;
     })().catch((e) => { poseCarregando = null; throw e; });
   }
@@ -21150,6 +22124,209 @@ function PainelMetasCamera({ atleta, registrosAtleta, lista, pode, onSalvar }) {
   );
 }
 
+/* ---- Boneco que mostra como fazer cada teste (traço simples, animado em loop) ----
+   O boneco é montado por ângulos: tronco a partir do quadril, coxa e perna a partir do quadril, braço e antebraço a partir do ombro.
+   Ângulos em graus a partir da vertical para baixo; positivo vai para a direita do desenho (para a frente, na vista de lado). */
+const BON = { coxa: 20, perna: 20, tronco: 25, braco: 13, antebraco: 12, cabeca: 5.5, chao: 104 };
+function montarBoneco(p) {
+  const r = (d) => (d * Math.PI) / 180;
+  const baixo = (a, L) => ({ x: Math.sin(r(a)) * L, y: Math.cos(r(a)) * L });
+  const soma = (A, v) => ({ x: A.x + v.x, y: A.y + v.y });
+  const frente = p.vista === "frente";
+  const H = { x: p.x, y: p.y };
+  const HL = { x: H.x - (frente ? 5 : 0), y: H.y }, HR = { x: H.x + (frente ? 5 : 0), y: H.y };
+  const perna = (Q, l) => { const [a, b, ka = 1, kb = 1] = l; const J = soma(Q, baixo(a, BON.coxa * ka)); return { Q, J, T: soma(J, baixo(b, BON.perna * kb)) }; };
+  const L = perna(HL, p.pl), R = perna(HR, p.pr);
+  const sobe = { x: Math.sin(r(p.t || 0)), y: -Math.cos(r(p.t || 0)) };
+  const N = { x: H.x + sobe.x * BON.tronco, y: H.y + sobe.y * BON.tronco };
+  const C = { x: N.x + sobe.x * (BON.cabeca + 2.5), y: N.y + sobe.y * (BON.cabeca + 2.5) };
+  const SL = { x: N.x - (frente ? 8 : 0), y: N.y + 2 }, SR = { x: N.x + (frente ? 8 : 0), y: N.y + 2 };
+  const braco = (S, b) => { const [a, c, ka = 1, kb = 1] = b; const E = soma(S, baixo(a, BON.braco * ka)); return { S, E, M: soma(E, baixo(c, BON.antebraco * kb)) }; };
+  const pe = (T, lado) => (frente ? { x: T.x + lado * 3.5, y: T.y + 1.5 } : { x: T.x + 6 * Math.cos(r(p.pe || 0)), y: T.y + 6 * Math.sin(r(p.pe || 0)) + 1 });
+  return { frente, H, N, C, L: { ...L, P: pe(L.T, -1) }, R: { ...R, P: pe(R.T, 1) }, BL: braco(SL, p.bl), BR: braco(SR, p.br), HL, HR };
+}
+/** Resolve a altura do quadril: com apoio, o pé de apoio fica no chão (ou na caixa). */
+function resolverPose(p) {
+  const q = { ...p, y: 0 };
+  if (p.y !== undefined) return { ...p };
+  const b = montarBoneco(q);
+  const chao = (p.chao || BON.chao) - 2.5;
+  const apoio = p.apoio === "l" ? b.L.T.y : p.apoio === "r" ? b.R.T.y : Math.max(b.L.T.y, b.R.T.y);
+  return { ...p, y: chao - apoio };
+}
+function misturarPose(a, b, k) {
+  if (a.vista !== b.vista) return k < 1 ? a : b;
+  const n = (x, y) => x + (y - x) * k;
+  const lista = (x, y) => x.map((v, i) => n(v, y[i] === undefined ? (i > 1 ? 1 : 0) : y[i]));
+  return { ...a, x: n(a.x, b.x), y: n(a.y, b.y), t: n(a.t || 0, b.t || 0), pe: n(a.pe || 0, b.pe || 0), pl: lista(a.pl, b.pl), pr: lista(a.pr, b.pr), bl: lista(a.bl, b.bl), br: lista(a.br, b.br) };
+}
+const suave = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+/* Poses de partida */
+const B_LADO = { vista: "lado", x: 60, t: 0, pl: [0, 0], pr: [0, 0], bl: [-20, 60], br: [-20, 60], apoio: "ambos" }; // mãos na cintura
+const B_FRENTE = { vista: "frente", x: 60, t: 0, pl: [-3, 0], pr: [3, 0], bl: [-35, 40], br: [35, -40], apoio: "ambos" };
+const bp = (base, extra) => ({ ...base, ...extra });
+/* Cenas: quadros com o tempo (ms) para chegar a cada pose; o mesmo quadro repetido segura a posição. */
+function cenaBoneco(teste, opcao) {
+  const espelho = (q) => ({ ...q, x: 120 - q.x, t: -(q.t || 0), pl: q.pr.map((v, i) => (i < 2 ? -v : v)), pr: q.pl.map((v, i) => (i < 2 ? -v : v)), bl: q.br.map((v, i) => (i < 2 ? -v : v)), br: q.bl.map((v, i) => (i < 2 ? -v : v)), apoio: q.apoio === "l" ? "r" : q.apoio === "r" ? "l" : q.apoio });
+  if (teste === "postural") {
+    const lado = opcao === "perfil_d" || opcao === "perfil_e";
+    const pe = lado ? bp(B_LADO, { bl: [-4, -2], br: [4, 3] }) : bp(B_FRENTE, { bl: [-10, -4], br: [10, 4] });
+    const resp = lado ? bp(pe, { t: 0.6 }) : bp(pe, { bl: [-11, -5], br: [11, 5] });
+    return { quadros: [{ p: pe, ms: 0, rotulo: "Parado, braços soltos" }, { p: resp, ms: 1600 }, { p: pe, ms: 1600 }], destaque: null,
+      camera: "Celular parado, na altura do quadril, a uns 3 m, sem inclinar.",
+      dicas: ["Roupa justa e corpo inteiro na foto", lado ? "Lado " + (opcao === "perfil_d" ? "direito" : "esquerdo") + " virado para a câmera" : opcao === "costas" ? "De costas para a câmera" : "De frente para a câmera", "Olhar para a frente, pés na largura do quadril"] };
+  }
+  if (teste === "agachamento") {
+    if (opcao === "queda") {
+      const caixa = bp(B_FRENTE, { chao: 86, bl: [-15, -10], br: [15, 10] });
+      const ar1 = bp(caixa, { y: 54, chao: undefined, pl: [-4, 2], pr: [4, -2], bl: [-30, -20], br: [30, 20] });
+      const aterra = bp(B_FRENTE, { pl: [-9, 7, 0.55, 0.9], pr: [9, -7, 0.55, 0.9], bl: [-25, -10], br: [25, 10] });
+      const sobe = bp(B_FRENTE, { y: 40, pl: [-2, 0], pr: [2, 0], bl: [-160, -170], br: [160, 170] });
+      const final = bp(B_FRENTE, { bl: [-15, -10], br: [15, 10] });
+      return { quadros: [{ p: caixa, ms: 0, rotulo: "Em pé na caixa" }, { p: caixa, ms: 700 }, { p: ar1, ms: 280, rotulo: "Cai com os dois pés" }, { p: aterra, ms: 250, rotulo: "Aterrissa e já salta" }, { p: sobe, ms: 300 }, { p: aterra, ms: 320 }, { p: final, ms: 500, rotulo: "Aterrissa e fica parado" }, { p: final, ms: 900 }],
+        caixa: { x: 36, w: 48, y: 86 }, destaque: null,
+        camera: "Câmera de frente, na altura do joelho, a uns 3 m.", dicas: ["Caixa de 30 a 40 cm", "Cai com os dois pés juntos e salta o mais alto que puder", "Joelhos e pés à vista o tempo todo"] };
+    }
+    if (opcao === "bipodal") {
+      const pe = bp(B_FRENTE, { pl: [-5, 0], pr: [5, 0], bl: [-15, 0, 0.5, 0.5], br: [15, 0, 0.5, 0.5] });
+      const baixo = bp(pe, { pl: [-11, 7, 0.5, 0.88], pr: [11, -7, 0.5, 0.88] });
+      return { quadros: [{ p: pe, ms: 0, rotulo: "Pés na largura dos ombros" }, { p: baixo, ms: 1100, rotulo: "Desce até a coxa ficar paralela" }, { p: baixo, ms: 300 }, { p: pe, ms: 1000, rotulo: "Sobe sem travar o joelho" }, { p: pe, ms: 400 }],
+        destaque: null, camera: "Câmera de frente, na altura do joelho, a uns 3 m.", dicas: ["Braços à frente", "Grave de 3 a 5 repetições seguidas", "Calcanhar no chão o tempo todo"] };
+    }
+    const pe = bp(B_FRENTE, {});
+    const umPe = bp(pe, { apoio: "l", pr: [7, 0, 0.45, 1] });
+    const baixo = bp(umPe, { pl: [-2, 2, 0.7, 0.93], t: 2 });
+    const q = [{ p: pe, ms: 0, rotulo: "Mãos na cintura" }, { p: umPe, ms: 600, rotulo: "Tira um pé do chão" }, { p: umPe, ms: 300 }, { p: baixo, ms: 1000, rotulo: "Desce devagar" }, { p: baixo, ms: 250 }, { p: umPe, ms: 900, rotulo: "Sobe" }, { p: baixo, ms: 1000, rotulo: "Repete de 3 a 5 vezes" }, { p: umPe, ms: 900 }, { p: pe, ms: 600 }];
+    const dir = opcao !== "sls_e";
+    return { quadros: dir ? q : q.map((x) => ({ ...x, p: espelho(x.p) })), destaque: dir ? "pl" : "pr",
+      camera: "Câmera de frente, na altura do joelho, a uns 3 m.", dicas: ["Apoio na perna " + (dir ? "direita" : "esquerda") + " (em verde)", "Desce até uns 60° de joelho, sem pressa", "Joelho, quadril e pé à vista"] };
+  }
+  if (teste === "adm") {
+    const pe = bp(B_LADO, {});
+    if (opcao === "flex_quadril") {
+      const m = bp(pe, { apoio: "l", pr: [112, 8] });
+      return { quadros: [{ p: pe, ms: 0, rotulo: "Em pé, de lado" }, { p: m, ms: 1200, rotulo: "Leva o joelho ao peito" }, { p: m, ms: 1800, rotulo: "Segura 2 segundos" }, { p: pe, ms: 900 }, { p: pe, ms: 500 }], destaque: "pr",
+        camera: "Câmera de lado, na altura do quadril, a uns 3 m.", dicas: ["Lado avaliado virado para a câmera", "Tronco reto, sem jogar para trás", "Vai até o máximo e segura"] };
+    }
+    if (opcao === "flex_joelho") {
+      const m = bp(pe, { apoio: "l", pr: [-4, -150] });
+      return { quadros: [{ p: pe, ms: 0, rotulo: "Em pé, de lado" }, { p: m, ms: 1200, rotulo: "Leva o calcanhar ao glúteo" }, { p: m, ms: 1800, rotulo: "Segura 2 segundos" }, { p: pe, ms: 900 }, { p: pe, ms: 500 }], destaque: "pr",
+        camera: "Câmera de lado, na altura do joelho, a uns 3 m.", dicas: ["Lado avaliado virado para a câmera", "Coxa parada, só a perna dobra", "Pode apoiar a mão numa parede"] };
+    }
+    if (opcao === "dorsiflexao") {
+      const ini = { vista: "lado", x: 62, t: 0, pl: [-28, 6], pr: [26, -6], bl: [50, 60], br: [50, 60], apoio: "r" };
+      const m = bp(ini, { pr: [36, -28], pl: [-24, 14] });
+      return { quadros: [{ p: ini, ms: 0, rotulo: "Pé da frente perto da parede" }, { p: m, ms: 1100, rotulo: "Leva o joelho até a parede" }, { p: m, ms: 1500, rotulo: "Calcanhar não sai do chão" }, { p: ini, ms: 900 }, { p: ini, ms: 400 }], destaque: "pr", parede: 92,
+        camera: "Câmera de lado, na altura do tornozelo, a uns 2 m.", dicas: ["Mãos na parede", "Calcanhar da frente sempre no chão", "Afasta o pé até o joelho mal encostar"] };
+    }
+    if (opcao === "abd_ombro") {
+      const f = bp(B_FRENTE, { bl: [-8, -4], br: [8, 4] });
+      const m = bp(f, { bl: [-172, -176], br: [172, 176] });
+      return { quadros: [{ p: f, ms: 0, rotulo: "De frente, braços soltos" }, { p: m, ms: 1400, rotulo: "Abre os braços pelo lado até o alto" }, { p: m, ms: 1600, rotulo: "Segura 2 segundos" }, { p: f, ms: 1100 }, { p: f, ms: 400 }], destaque: "bl",
+        camera: "Câmera de frente, na altura do peito, a uns 3 m.", dicas: ["Palma para a frente", "Sem inclinar o tronco", "Braços esticados"] };
+    }
+    const f = bp(pe, { bl: [-4, -2], br: [4, 3] });
+    const m = bp(f, { br: [172, 176] });
+    return { quadros: [{ p: f, ms: 0, rotulo: "De lado, braço solto" }, { p: m, ms: 1400, rotulo: "Leva o braço à frente até o alto" }, { p: m, ms: 1600, rotulo: "Segura 2 segundos" }, { p: f, ms: 1100 }, { p: f, ms: 400 }], destaque: "br",
+      camera: "Câmera de lado, na altura do ombro, a uns 3 m.", dicas: ["Lado avaliado virado para a câmera", "Braço esticado, sem arquear as costas", "Vai até o máximo e segura"] };
+  }
+  if (teste === "cmj") {
+    const pe = bp(B_LADO, {});
+    const desce = bp(pe, { t: 28, pl: [48, -32], pr: [48, -32] });
+    const ar = bp(pe, { y: 43, pe: 50 });
+    const aterra = bp(pe, { t: 14, pl: [30, -20], pr: [30, -20] });
+    return { quadros: [{ p: pe, ms: 0, rotulo: "Mãos na cintura" }, { p: pe, ms: 500 }, { p: desce, ms: 450, rotulo: "Desce rápido" }, { p: ar, ms: 260, rotulo: "Salta o mais alto que puder" }, { p: ar, ms: 120 }, { p: aterra, ms: 280, rotulo: "Aterrissa nos mesmos pés" }, { p: pe, ms: 450 }, { p: pe, ms: 700 }],
+      destaque: null, camera: "Câmera de lado, no chão ou na altura do tornozelo, em câmera lenta.", dicas: ["Pés à vista do começo ao fim", "Pernas esticadas no ar", "Um salto por vídeo"] };
+  }
+  if (teste === "equilibrio") {
+    const pe = bp(B_FRENTE, {});
+    const um = bp(pe, { apoio: "l", pr: [5, 0, 0.96, 0.22] });
+    const oscila1 = bp(um, { t: 2.5, x: 61 }), oscila2 = bp(um, { t: -2, x: 59.5 });
+    const q = [{ p: pe, ms: 0, rotulo: "Mãos na cintura" }, { p: um, ms: 600, rotulo: "Dobra a outra perna para trás" }, { p: oscila1, ms: 700, rotulo: "Segura 30 segundos" }, { p: oscila2, ms: 900 }, { p: oscila1, ms: 900 }, { p: um, ms: 700 }, { p: pe, ms: 600 }];
+    const dir = opcao !== "eq_e";
+    return { quadros: dir ? q : q.map((x) => ({ ...x, p: espelho(x.p) })), destaque: dir ? "pl" : "pr",
+      camera: "Câmera de frente, na altura do quadril, a uns 3 m.", dicas: ["Apoio no pé " + (dir ? "direito" : "esquerdo") + " (em verde)", "Olhar fixo num ponto à frente", "Se o pé encostar, segue o teste"] };
+  }
+  if (teste === "salto_h") {
+    const dois = opcao === "horizontal", d = opcao !== "hop_e";
+    const pe = { vista: "lado", x: 34, t: 0, pl: dois ? [0, 0] : [-8, -95], pr: [0, 0], bl: [-8, -4], br: [8, 6], apoio: dois ? "ambos" : "r" };
+    const desce = bp(pe, { t: 32, pr: [50, -34], pl: dois ? [50, -34] : [-2, -110], bl: [-55, -45], br: [-50, -40] });
+    const ar = bp(pe, { x: 82, y: 44, t: 18, pr: [24, 4], pl: dois ? [24, 4] : [-14, -80], bl: [80, 95], br: [90, 100], apoio: undefined, pe: 20 });
+    const aterra = bp(pe, { x: 128, t: 26, pr: [42, -28], pl: dois ? [42, -28] : [-4, -105], bl: [40, 60], br: [45, 60] });
+    const fim = bp(pe, { x: 128 });
+    return { quadros: [{ p: pe, ms: 0, rotulo: "Ponta do pé no começo da fita" }, { p: pe, ms: 500 }, { p: desce, ms: 450, rotulo: "Balança os braços" }, { p: ar, ms: 380, rotulo: "Salta para a frente" }, { p: aterra, ms: 380, rotulo: dois ? "Aterrissa com os dois pés" : "Aterrissa no mesmo pé" }, { p: fim, ms: 500, rotulo: "Segura 2 segundos" }, { p: fim, ms: 1000 }],
+      largura: 180, fita: [34, 134], destaque: dois ? null : "pr", espelhoLado: !d,
+      camera: "Câmera de lado, parada, a uns 4 m, com a fita e o salto inteiros.", dicas: ["Fita de 1 m no chão, na linha do salto", dois ? "Dois pés juntos na saída e na chegada" : "Salta e cai na perna " + (d ? "direita" : "esquerda"), "Tem que segurar a aterrissagem"] };
+  }
+  return null;
+}
+function BonecoExercicio({ teste, opcao }) {
+  const { useState, useEffect, useRef, useMemo } = React;
+  const cena = useMemo(() => cenaBoneco(teste, opcao), [teste, opcao]);
+  const [agora, setAgora] = useState(0);
+  const [tocando, setTocando] = useState(() => { try { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } });
+  const inicio = useRef(performance.now());
+  const quadros = useMemo(() => (cena ? cena.quadros.map((q) => ({ ...q, p: resolverPose(q.p) })) : []), [cena]);
+  const total = quadros.reduce((s, q) => s + q.ms, 0) || 1;
+  useEffect(() => {
+    if (!tocando || !cena) return;
+    let vivo = true; inicio.current = performance.now() - agora;
+    const f = () => { if (!vivo) return; setAgora((performance.now() - inicio.current) % total); requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+    return () => { vivo = false; };
+  }, [tocando, cena, total]);
+  useEffect(() => { setAgora(0); inicio.current = performance.now(); }, [teste, opcao]);
+  if (!cena) return null;
+  // pose do momento
+  let acc = 0, pose = quadros[0].p, rotulo = quadros[0].rotulo;
+  for (let i = 1; i < quadros.length; i++) {
+    const q = quadros[i];
+    if (agora <= acc + q.ms) { pose = misturarPose(quadros[i - 1].p, q.p, suave(q.ms ? (agora - acc) / q.ms : 1)); break; }
+    acc += q.ms; pose = q.p;
+  }
+  for (let i = 0, a = 0; i < quadros.length; i++) { a += quadros[i].ms; if (quadros[i].rotulo && agora >= a - quadros[i].ms) rotulo = quadros[i].rotulo; }
+  const b = montarBoneco(pose);
+  const W = cena.largura || 120;
+  const verde = "#1E7446", forte = "#0F172A", fraco = "#A3ADBB";
+  const cor = (k, longe) => (cena.destaque === k ? verde : longe ? fraco : forte);
+  const seg = (pts, k, longe) => <polyline points={pts.map((q) => q.x.toFixed(1) + "," + q.y.toFixed(1)).join(" ")} fill="none" stroke={cor(k, longe)} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />;
+  const lado = !b.frente;
+  const desenho = (
+    <g transform={cena.espelhoLado ? "translate(" + W + ",0) scale(-1,1)" : undefined}>
+      {cena.caixa && <rect x={cena.caixa.x} y={cena.caixa.y} width={cena.caixa.w} height={BON.chao - cena.caixa.y} rx="2" fill="#E2E8F0" stroke="#CBD5E1" />}
+      {cena.parede && <line x1={cena.parede} y1="20" x2={cena.parede} y2={BON.chao} stroke="#94A3B8" strokeWidth="3" />}
+      <line x1="4" y1={BON.chao} x2={W - 4} y2={BON.chao} stroke="#CBD5E1" strokeWidth="1.6" />
+      {cena.fita && <g><line x1={cena.fita[0]} y1={BON.chao} x2={cena.fita[1]} y2={BON.chao} stroke="#F2B53A" strokeWidth="3" />{[0, 0.25, 0.5, 0.75, 1].map((k) => <line key={k} x1={cena.fita[0] + (cena.fita[1] - cena.fita[0]) * k} y1={BON.chao - 3} x2={cena.fita[0] + (cena.fita[1] - cena.fita[0]) * k} y2={BON.chao + 3} stroke="#B7791F" strokeWidth="1.2" />)}<text x={(cena.fita[0] + cena.fita[1]) / 2} y={BON.chao + 5.5} fontSize="5" textAnchor="middle" fill="#8A6100" transform={cena.espelhoLado ? "translate(" + ((cena.fita[0] + cena.fita[1])) + ",0) scale(-1,1)" : undefined}>1 m</text></g>}
+      {lado && seg([b.BL.S, b.BL.E, b.BL.M], "bl", true)}
+      {lado && seg([b.L.Q, b.L.J, b.L.T, b.L.P], "pl", true)}
+      {!lado && seg([b.HL, b.L.J, b.L.T, b.L.P], "pl")}
+      {!lado && seg([b.HR, b.R.J, b.R.T, b.R.P], "pr")}
+      {lado && seg([b.R.Q, b.R.J, b.R.T, b.R.P], "pr")}
+      {!lado && <line x1={b.HL.x} y1={b.HL.y} x2={b.HR.x} y2={b.HR.y} stroke={forte} strokeWidth="3.4" strokeLinecap="round" />}
+      <line x1={b.H.x} y1={b.H.y} x2={b.N.x} y2={b.N.y} stroke={forte} strokeWidth="3.6" strokeLinecap="round" />
+      {!lado && <line x1={b.BL.S.x} y1={b.BL.S.y} x2={b.BR.S.x} y2={b.BR.S.y} stroke={forte} strokeWidth="3.4" strokeLinecap="round" />}
+      {!lado && seg([b.BL.S, b.BL.E, b.BL.M], "bl")}
+      {seg([b.BR.S, b.BR.E, b.BR.M], "br")}
+      <circle cx={b.C.x} cy={b.C.y} r={BON.cabeca} fill="#fff" stroke={forte} strokeWidth="3" />
+      {lado && <polyline points={(b.C.x + 5.6) + "," + (b.C.y - 1.6) + " " + (b.C.x + 8.2) + "," + (b.C.y + 0.8) + " " + (b.C.x + 5.6) + "," + (b.C.y + 1.8)} fill="none" stroke={forte} strokeWidth="2" strokeLinejoin="round" />}
+    </g>
+  );
+  return (
+    <div className="cam-boneco">
+      <div className="cam-boneco-palco">
+        <svg viewBox={"0 0 " + W + " 112"} role="img" aria-label={"Como fazer: " + cena.quadros.filter((q) => q.rotulo).map((q) => q.rotulo).join(", ")}>{desenho}</svg>
+        <button type="button" className="cam-boneco-play" onClick={() => setTocando(!tocando)} aria-label={tocando ? "Pausar" : "Tocar"}>{tocando ? <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg> : <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>}</button>
+        <div className="cam-boneco-passo" aria-live="off">{rotulo}</div>
+      </div>
+      <div className="cam-boneco-txt">
+        <b>Como fazer</b>
+        <ul>{cena.dicas.map((d) => <li key={d}>{d}</li>)}</ul>
+        <p className="cam-boneco-cam"><Icone nome="camera" />{cena.camera}</p>
+      </div>
+    </div>
+  );
+}
+
 /* ---- Captura: câmera ao vivo ou arquivo do aparelho, tudo processado aqui ---- */
 function desenharPose(ctx, P, cor) {
   if (!P) return;
@@ -21202,31 +22379,52 @@ function desenharMedidas(ctx, medidas) {
   });
   ctx.restore();
 }
-/** Processa um vídeo inteiro, quadro a quadro, e devolve a série de poses. */
-async function processarVideo(video, det, aoProgresso, lento) {
+/** Vídeo gravado pelo navegador (webm do Android) chega sem duração; acha a duração real antes de analisar. */
+async function garantirDuracaoVideo(video, dica) {
+  if (isFinite(video.duration) && video.duration > 0) return video.duration;
+  await new Promise((r) => {
+    const f = () => { if (isFinite(video.duration) && video.duration > 0) { video.removeEventListener("durationchange", f); r(); } };
+    video.addEventListener("durationchange", f); setTimeout(() => { video.removeEventListener("durationchange", f); r(); }, 5000);
+    try { video.currentTime = 1e7; } catch (e) { r(); }
+  });
+  await new Promise((r) => { video.onseeked = () => r(); setTimeout(r, 1500); try { video.currentTime = 0; } catch (e) { r(); } });
+  return isFinite(video.duration) && video.duration > 0 ? video.duration : (dica || 0);
+}
+/** Processa um vídeo inteiro, quadro a quadro, e devolve a série de poses.
+ *  Toca o vídeo e lê cada quadro; se o celular pausar o vídeo (o Android faz isso para economizar), segue quadro a quadro pelo tempo. */
+async function processarVideo(video, det, aoProgresso, lento, duracao) {
   const serie = [];
   const w = video.videoWidth, h = video.videoHeight;
+  const dur = duracao || (isFinite(video.duration) ? video.duration : 0);
   video.muted = true; video.currentTime = 0;
-  await new Promise((r) => { if (video.readyState >= 2) r(); else video.onloadeddata = () => r(); });
+  await new Promise((r) => { if (video.readyState >= 2) r(); else { video.onloadeddata = () => r(); setTimeout(r, 3000); } });
+  let ate = 0;
   if (typeof video.requestVideoFrameCallback === "function") {
-    await new Promise((resolve, reject) => {
-      let acabou = false;
+    ate = await new Promise((resolve, reject) => {
+      let acabou = false, ultimoQuadro = performance.now(), ultimoT = 0;
+      const fim = (t) => { if (acabou) return; acabou = true; clearInterval(vigia); resolve(t); };
       const passo = (agora, meta) => {
         if (acabou) return;
-        try { serie.push({ t: meta.mediaTime, P: detectarPose(det, video, w, h) }); } catch (e) { acabou = true; reject(e); return; }
-        if (aoProgresso && video.duration) aoProgresso(meta.mediaTime / video.duration);
+        ultimoQuadro = performance.now(); ultimoT = meta.mediaTime;
+        try { serie.push({ t: meta.mediaTime, P: detectarPose(det, video, w, h) }); } catch (e) { acabou = true; clearInterval(vigia); reject(e); return; }
+        if (aoProgresso && dur) aoProgresso(meta.mediaTime / dur);
         if (!video.ended) video.requestVideoFrameCallback(passo);
       };
-      video.onended = () => { acabou = true; resolve(); };
+      const vigia = setInterval(() => { if (performance.now() - ultimoQuadro > 2500) fim(ultimoT || -1); }, 500);
+      video.onended = () => fim(Infinity);
       video.playbackRate = lento ? 0.25 : 0.5;
       video.requestVideoFrameCallback(passo);
-      video.play().catch(reject);
+      video.play().catch(() => fim(ultimoT || -1));
     });
-  } else {
-    const dt = lento ? 1 / 120 : 1 / 30;
-    for (let t = 0; t <= video.duration; t += dt) {
-      video.currentTime = t; await new Promise((r) => { video.onseeked = () => r(); });
-      serie.push({ t, P: detectarPose(det, video, w, h) }); if (aoProgresso) aoProgresso(t / video.duration);
+  } else ate = -1;
+  if (ate !== Infinity) {
+    // o vídeo não tocou até o fim: continua pulando de quadro em quadro
+    video.pause();
+    const dt = lento ? 1 / 120 : 1 / 30, total = dur || 30;
+    for (let t = Math.max(0, ate + dt); t <= total; t += dt) {
+      const ok = await new Promise((r) => { const tm = setTimeout(() => r(false), 2000); video.onseeked = () => { clearTimeout(tm); r(true); }; video.currentTime = t; });
+      if (!ok) break;
+      serie.push({ t, P: detectarPose(det, video, w, h) }); if (aoProgresso) aoProgresso(t / total);
     }
   }
   video.pause();
@@ -21295,13 +22493,14 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
     try {
       if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") { try { await DeviceOrientationEvent.requestPermission(); } catch (e) { /* sem sensor */ } }
       parar(); setEstado("ligando");
-      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: fr ? "user" : "environment", width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: fr ? "user" : "environment", width: { ideal: modo === "video" ? 1280 : 1920 }, height: { ideal: modo === "video" ? 720 : 1080 } }, audio: false });
       fluxo.current = s; vid.current.srcObject = s; await vid.current.play(); setEstado("aovivo");
       const det = await carregarPose();
       const minha = geracao.current; let quadro = 0;
       const laco = () => {
         if (minha !== geracao.current || !fluxo.current || !vid.current || !tela.current) return;
         const v = vid.current, c = tela.current;
+        if (v.videoWidth && gravador.current && gravador.current.state === "recording" && ++quadro % 3) { requestAnimationFrame(laco); return; }
         if (v.videoWidth) {
           if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
           const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
@@ -21336,8 +22535,9 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
     const tipo = ["video/mp4", "video/webm;codecs=vp9", "video/webm"].find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
     const g = new MediaRecorder(fluxo.current, tipo ? { mimeType: tipo } : undefined);
     g.ondataavailable = (e) => { if (e.data.size) pedacos.current.push(e.data); };
-    g.onstop = () => { const b = new Blob(pedacos.current, { type: g.mimeType || "video/webm" }); parar(); onVideo(b); };
-    gravador.current = g; g.start(); setEstado("gravando");
+    const inicio = performance.now();
+    g.onstop = () => { const b = new Blob(pedacos.current, { type: g.mimeType || "video/webm" }); parar(); onVideo(b, { duracao: (performance.now() - inicio) / 1000 }); };
+    gravador.current = g; g.start(500); setEstado("gravando");
   }
   function escolherArquivo(e) {
     const f = e.target.files && e.target.files[0]; e.target.value = "";
@@ -21453,16 +22653,24 @@ function TesteCamera({ teste, onResultado }) {
       setRes({ resultado, quadro: canvas, pontos: pontosNormalizados(P, canvas.width, canvas.height), aspecto: cam1(canvas.width / canvas.height) }); setTrabalhando(null);
     } catch (e) { falha(e); }
   }
-  async function analisarVideo(arquivo) {
+  async function analisarVideo(arquivo, info) {
     setErro(null); setRes(null); setVoo(null); setSalto(null); setTrabalhando("Preparando o vídeo...");
     try {
-      const det = await carregarPose();
+      let det = await carregarPose();
       const v = videoRef.current; if (v.src) URL.revokeObjectURL(v.src);
       v.src = URL.createObjectURL(arquivo);
       await new Promise((r, j) => { v.onloadedmetadata = () => r(); v.onerror = () => j(new Error("o navegador não abriu esse vídeo")); });
+      const duracao = await garantirDuracaoVideo(v, info && info.duracao);
       const maxDur = teste === "equilibrio" ? 45 : 30;
-      if (v.duration > maxDur) throw new Error("o vídeo tem mais de " + maxDur + " segundos. Corte só o movimento.");
-      const serie = await processarVideo(v, det, (p) => setTrabalhando("Analisando quadro a quadro... " + Math.round(Math.min(1, p) * 100) + "%"), teste === "cmj" || teste === "salto_h");
+      if (duracao > maxDur + 1) throw new Error("o vídeo tem mais de " + maxDur + " segundos. Corte só o movimento.");
+      const lento = teste === "cmj" || teste === "salto_h";
+      const prog = (p) => setTrabalhando("Analisando quadro a quadro... " + Math.round(Math.min(1, p) * 100) + "%");
+      let serie = await processarVideo(v, det, prog, lento, duracao);
+      if (serie.length && serie.filter((f) => f.P).length < serie.length * 0.2 && poseDelegado === "GPU") {
+        setTrabalhando("Tentando de novo pelo processador do celular...");
+        det = await poseNoProcessador(); serie = await processarVideo(v, det, prog, lento, duracao);
+      }
+      if (!serie.length) throw new Error("o celular não conseguiu ler os quadros deste vídeo. Tente gravar de novo ou use \"Usar vídeo do aparelho\" com um vídeo da câmera do celular.");
       serieRef.current = serie;
       if (teste === "cmj") {
         const fps = quadrosPorSegundo(serie);
@@ -21535,7 +22743,7 @@ function TesteCamera({ teste, onResultado }) {
           <TabSelect opcoes={["Direito", "Esquerdo"]} valor={ladoAdm === "D" ? "Direito" : "Esquerdo"} onChange={(v) => setLadoAdm(v === "Direito" ? "D" : "E")} tamanho="sm" />
         </React.Fragment>}
       </div>
-      <p className="cam-instrucao">{instrucao}</p>
+      {!res && !salto && !trabalhando ? <BonecoExercicio teste={teste} opcao={opcao} /> : <p className="cam-instrucao">{instrucao}</p>}
       {!res && !salto && !trabalhando && <PalcoCamera modo={ehFoto ? "foto" : "video"} onFoto={analisarFoto} onVideo={analisarVideo} ajuda={ehFoto ? "Tire a foto ou use uma do aparelho" : "Grave o movimento ou use um vídeo do aparelho"} desenharAoVivo={aoVivoAdm} comGuia={teste === "postural" || teste === "equilibrio"} />}
       {salto && (
         <div className="cam-calib">
@@ -21548,7 +22756,7 @@ function TesteCamera({ teste, onResultado }) {
           {pxPorCm > 0 && <div className="cam-resultado-cmj"><b>{String(cam1(distSalto)).replace(".", ",")} cm</b><span>da ponta do pé na saída ao calcanhar na chegada · voo {Math.round(salto.med.tempo * 1000)} ms</span></div>}
         </div>
       )}
-      <video ref={videoRef} playsInline muted style={{ display: "none" }} />
+      <video ref={videoRef} playsInline muted className={"cam-video-analise" + (trabalhando ? " ativo" : "")} aria-hidden="true" />
       {trabalhando && <div className="cam-trabalhando">{trabalhando}</div>}
       {erro && <div className="form-erro">{erro}</div>}
       {res && res.quadro && <QuadroAnalisado canvas={res.quadro} />}
@@ -21712,7 +22920,7 @@ function AvatarAtletaCam({ atleta, tamanho }) {
   return <span className="cam-avatar" style={{ width: tamanho, height: tamanho, fontSize: Math.round(tamanho * 0.34) }}>{atleta && atleta.foto ? <img loading="lazy" decoding="async" src={atleta.foto} alt="" /> : iniciaisNome(nomeExibicao(atleta) || "?")}</span>;
 }
 
-function FichaCameraAtleta({ atleta, lista, pode, onAvaliar, onVoltar, usuario, registrosAtleta, onSalvar }) {
+function FichaCameraAtleta({ atleta, lista, pode, onAvaliar, onVoltar, usuario, registrosAtleta, onSalvar, rotuloVoltar }) {
   const { useState } = React;
   const ultimas = ultimasPorTesteCamera(lista);
   const opcoesGraf = ultimas.map((r) => ({ k: chaveTesteCamera(r.camera), rot: resumoTesteCamera(r.camera), medidas: (r.camera.medidas || []).filter((m) => typeof m.valor === "number") })).filter((x) => x.medidas.length);
@@ -21738,7 +22946,7 @@ function FichaCameraAtleta({ atleta, lista, pode, onAvaliar, onVoltar, usuario, 
   const alertas = ultimas.reduce((n, r) => n + (r.camera.alertas || []).length, 0);
   return (
     <div className="cam-ficha">
-      <button type="button" className="link-btn cam-voltar" onClick={onVoltar}>‹ Todos os atletas</button>
+      <button type="button" className="link-btn cam-voltar" onClick={onVoltar}>{rotuloVoltar || "‹ Todos os atletas"}</button>
       <div className="cam-ficha-topo">
         <AvatarAtletaCam atleta={atleta} tamanho={88} />
         <div className="cam-ficha-nome">
@@ -21818,6 +23026,60 @@ function FichaCameraAtleta({ atleta, lista, pode, onAvaliar, onVoltar, usuario, 
 }
 
 /** Aba "Câmera" da Fisioterapia: atletas em cartões, ficha de cada um e a bateria da categoria. */
+/** Ficha do atleta (aba Saúde): avaliação por câmera junto com os outros lançamentos, com atalho para avaliar. */
+function PainelCameraAtleta({ atleta, registros, usuario, onRecarregar }) {
+  const { useState } = React;
+  const [aberto, setAberto] = useState(false);
+  const [folha, setFolha] = useState(false);
+  const vm = useVerMais(4);
+  const pode = podeLancar("fisioterapia");
+  const regs = registros || [];
+  const lista = avaliacoesCameraDoAtleta({ [atleta.id]: regs }, atleta.id);
+  if (!lista.length && !pode) return null;
+  const ultimos = []; const vistos = new Set();
+  lista.forEach((r) => { const k = r.camera.teste + "|" + r.camera.opcao + "|" + (r.camera.lado || ""); if (!vistos.has(k)) { vistos.add(k); ultimos.push(r); } });
+  const metas = statusMetasCamera(regs);
+  async function salvar(id, reg) { await adicionarRegistro(id, "fisio", reg); avisarAtletaMudou(); limparCacheLeitura(); onRecarregar && onRecarregar(); }
+  return (
+    <div className="panel cam-perfil">
+      <div className="panel-head"><h3>Avaliação por câmera</h3>
+        <div className="cam-perfil-acoes">
+          {lista.length > 0 && <button type="button" className="pill-btn" onClick={() => setAberto(true)}>Ficha da câmera</button>}
+          {pode && <button type="button" className="pill-btn primary" onClick={() => setFolha(true)}><Icone nome="camera" />Nova avaliação</button>}
+        </div>
+      </div>
+      <div className="panel-body">
+        {!lista.length ? <p className="muted" style={{ margin: 0 }}>Nenhuma avaliação por câmera ainda. Postura, agachamento, amplitude, saltos e equilíbrio pelo celular.</p> : (
+          <React.Fragment>
+            <div className="cam-perfil-resumo">
+              <span><b>{lista.length}</b> avaliaç{lista.length === 1 ? "ão" : "ões"}</span>
+              <span>Última em <b>{formatarData(lista[0].data)}</b></span>
+              {metas && <span className={"dm-tag" + (metas.cumpridas === metas.total ? " ok" : "")}>Metas {metas.cumpridas}/{metas.total}</span>}
+            </div>
+            <ul className="cam-perfil-lista">{ultimos.map((r, i) => {
+              const at = (r.camera.medidas || []).filter((m) => m.atencao);
+              const princ = at[0] || (r.camera.medidas || [])[0];
+              return (
+                <li key={r.id || i} className={vm.classe(i, ultimos.length).trim()}>
+                  <span className={"cam-perfil-ponto" + (at.length ? " at" : "")} aria-hidden="true" />
+                  <span className="cam-perfil-desc"><b>{resumoTesteCamera(r.camera)}</b><small>{formatarData(r.data)}{princ ? " · " + princ.rotulo + ": " + princ.texto : ""}</small></span>
+                  {at.length > 0 && <span className="cam-perfil-at">{at.length} ponto{at.length === 1 ? "" : "s"} de atenção</span>}
+                </li>); })}</ul>
+            {vm.botao(ultimos.length, "testes")}
+          </React.Fragment>
+        )}
+      </div>
+      {aberto && (
+        <div className="cam-perfil-modal" role="dialog" aria-modal="true" aria-label={"Avaliação por câmera de " + nomeExibicao(atleta)}>
+          <div className="cam-perfil-modal-corpo">
+            <FichaCameraAtleta atleta={atleta} lista={lista} registrosAtleta={regs} usuario={usuario} pode={pode} onSalvar={salvar} onAvaliar={() => setFolha(true)} onVoltar={() => setAberto(false)} rotuloVoltar="‹ Voltar ao perfil" />
+          </div>
+        </div>
+      )}
+      {folha && <FolhaAvaliacaoCamera atletas={[atleta]} atletaInicial={atleta} usuario={usuario} onFechar={() => setFolha(false)} onSalvo={salvar} />}
+    </div>
+  );
+}
 function PainelCameraFisio({ usuario, atletas, registros, onSalvar }) {
   const { useState } = React;
   const [folha, setFolha] = useState(null); // { atleta } | { bateria: true }
@@ -22978,7 +24240,7 @@ function paginasDaBusca(usuario) {
     { id: "admin", label: "Painel geral" }, { id: "agenda", label: "Agenda geral" }, { id: "minha_agenda", label: "Minha agenda" }, { id: "aniversariantes", label: "Aniversariantes" }, { id: "encaminhamentos", label: "Encaminhamentos" }, { id: "atas", label: "Atas de reunião" }, { id: "documentos", label: "Documentos" },
     { id: "treinador", label: "Campograma" }, { id: "avaliacao", label: "Atletas em avaliação" }, { id: "liberacao", label: "Liberação de atletas" }, { id: "captacao", label: "Captação" }, { id: "agenda_campo", label: "Agenda da Comissão técnica" }, { id: "qts", label: "QTS semanal das categorias" },
     { id: "treinos", label: "Treinos" }, { id: "goleiros", label: "Goleiros" }, { id: "preparacao", label: "Preparação Física" },
-    { id: "monitoramento", label: "Monitoramento" }, { id: "desempenho", label: "Desempenho" }, { id: "jogos", label: "Jogos" },
+    { id: "monitoramento", label: "Monitoramento" }, { id: "desempenho", label: "Desempenho" }, { id: "jogos", label: "Jogos" }, { id: "rouparia", label: "Rouparia" },
     { id: "agenda_saude", label: "Agenda de Saúde e performance" }, { id: "palestras_saude", label: "Palestras e lista de presença" }, { id: "cadastro_atletas", label: "Cadastro de atletas" },
     { id: "fisioterapia", label: "Fisioterapia" }, { id: "medicina", label: "Medicina" }, { id: "nutricao", label: "Nutrição" },
     { id: "psicologia", label: "Psicologia" }, { id: "social", label: "Serviço Social" },
@@ -23643,16 +24905,16 @@ function ViewAgenda({ usuario, onNavigate, setor, categoria }) {
   useEffect(() => {
     if (setorAtivo) return;
     const [a, m] = mes.split("-").map(Number);
-    const ini = segundaDaSemana(isoDeData(new Date(a, m - 1, 1, 12)));
-    const semanas = Array.from({ length: 6 }, (_, i) => somarDiasISO(ini, i * 7)).filter((w) => !(w in qtsPessoais));
+    const ini = segundaDaSemana(isoMaisDias(isoDeData(new Date(a, m - 1, 1, 12)), -new Date(a, m - 1, 1, 12).getDay()));
+    const semanas = Array.from({ length: 7 }, (_, i) => somarDiasISO(ini, i * 7)).filter((w) => !(w in qtsPessoais));
     if (!semanas.length) return;
     Promise.all(semanas.map((w) => carregarQtsPessoalSemana(w).catch(() => []))).then((l) => setQtsPessoais((x) => { const n = { ...x }; semanas.forEach((w, i) => { n[w] = l[i]; }); return n; }));
   }, [mes, setorAtivo]);
   useEffect(() => {
     if (!comQts) return;
     const [a, m] = mes.split("-").map(Number);
-    const ini = segundaDaSemana(isoDeData(new Date(a, m - 1, 1, 12)));
-    const semanas = Array.from({ length: 6 }, (_, i) => somarDiasISO(ini, i * 7)).filter((w) => !(w in qtsPorSemana));
+    const ini = segundaDaSemana(isoMaisDias(isoDeData(new Date(a, m - 1, 1, 12)), -new Date(a, m - 1, 1, 12).getDay()));
+    const semanas = Array.from({ length: 7 }, (_, i) => somarDiasISO(ini, i * 7)).filter((w) => !(w in qtsPorSemana));
     if (!semanas.length) return;
     Promise.all(semanas.map((w) => carregarQts(w).catch(() => null))).then((l) => setQtsPorSemana((x) => { const n = { ...x }; semanas.forEach((w, i) => { n[w] = l[i]; }); return n; }));
   }, [mes, comQts]);
@@ -23672,7 +24934,7 @@ function ViewAgenda({ usuario, onNavigate, setor, categoria }) {
 
   const [ano, mesNum] = mes.split("-").map(Number);
   const primeiro = new Date(ano, mesNum - 1, 1, 12);
-  const deslocamento = (primeiro.getDay() + 6) % 7; // semana começa na segunda
+  const deslocamento = primeiro.getDay(); // semana começa no domingo
   const diasNoMes = new Date(ano, mesNum, 0).getDate();
   const semanas = Math.ceil((deslocamento + diasNoMes) / 7);
   const inicio = isoMaisDias(isoDeData(primeiro), -deslocamento);
@@ -23748,7 +25010,7 @@ function ViewAgenda({ usuario, onNavigate, setor, categoria }) {
             </div>
           </div>
           <div className="cal">
-            {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((d) => <div key={d} className="cal-semana">{d}</div>)}
+            {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((d) => <div key={d} className="cal-semana">{d}</div>)}
             {grade.map((iso) => {
               const evs = porDia[iso] || [];
               const foraDoMes = iso.slice(0, 7) !== mes;
@@ -24145,7 +25407,7 @@ function ViewMinhaAgenda({ usuario, onNavigate }) {
 
   const [ano, mesNum] = mes.split("-").map(Number);
   const primeiro = new Date(ano, mesNum - 1, 1, 12);
-  const deslocamento = (primeiro.getDay() + 6) % 7;
+  const deslocamento = primeiro.getDay(); // semana começa no domingo
   const diasNoMes = new Date(ano, mesNum, 0).getDate();
   const nSemanas = Math.ceil((deslocamento + diasNoMes) / 7);
   const inicioGrade = isoMaisDias(isoDeData(primeiro), -deslocamento);
@@ -24154,7 +25416,7 @@ function ViewMinhaAgenda({ usuario, onNavigate }) {
 
   /* Meu QTS da pessoa: semanas da grade do mês e as 2 semanas seguintes a hoje (Próximos dias). */
   useEffect(() => {
-    const semanas = Array.from({ length: nSemanas }, (_, i) => somarDiasISO(inicioGrade, i * 7));
+    const semanas = Array.from({ length: nSemanas + 1 }, (_, i) => somarDiasISO(segundaDaSemana(inicioGrade), i * 7));
     const extra = [segundaDaSemana(hoje), somarDiasISO(segundaDaSemana(hoje), 7), somarDiasISO(segundaDaSemana(hoje), 14)];
     const faltam = [...new Set([...semanas, ...extra])].filter((w) => !((pessoaId + "_" + w) in grades));
     if (!faltam.length) return;
@@ -24284,7 +25546,7 @@ function ViewMinhaAgenda({ usuario, onNavigate }) {
             </div>
           </div>
           <div className="cal">
-            {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((d) => <div key={d} className="cal-semana">{d}</div>)}
+            {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((d) => <div key={d} className="cal-semana">{d}</div>)}
             {grade.map((iso) => {
               const evs = porDia[iso] || [];
               return (
@@ -27303,6 +28565,7 @@ function acoesRapidas(usuario) {
   if (podeVerMonitoramento(usuario)) l.push({ id: "pse", label: "PSE do treino de hoje", icone: "monitoramento" });
   if (mods.some((m) => ["treinador", "diretoria"].includes(m)) || usuario.role === "admin") l.push({ id: "presenca", label: "Presença do treino", icone: "treinos" });
   if (mods.some((m) => ["treinador", "psicologia", "diretoria"].includes(m)) || usuario.role === "admin") l.push({ id: "checkin", label: "Check-in do dia", icone: "monitoramento" });
+  if (temPermissao(usuario, "fisioterapia")) l.push({ id: "camera", label: "Avaliação por câmera", icone: "camera" });
   if (usuarioEhEquipe(usuario)) { l.push({ id: "restricao", label: "Nova restrição", icone: "fisioterapia" }); l.push({ id: "encaminhar", label: "Encaminhar", icone: "encaminhar" }); }
   return l;
 }
@@ -27316,6 +28579,7 @@ function executarAcaoRapida(id, usuario, ir, abrirRestricao) {
     }).catch(() => ir("monitoramento"));
   } else if (id === "presenca") ir("treinos");
   else if (id === "checkin") { abaMonitoramentoPendente = "links"; ir("monitoramento"); }
+  else if (id === "camera") { try { localStorage.setItem("meuct:abaFisio", "Câmera"); } catch (e) { /* nada */ } ir("fisioterapia"); window.dispatchEvent(new Event("meuct:abaFisio")); }
   else if (id === "restricao") abrirRestricao();
   else if (id === "encaminhar") { encaminhamentoNovoPendente = true; ir("encaminhamentos"); }
 }
@@ -36415,7 +37679,7 @@ async function minhaAssinatura(forcar) {
 }
 
 /** Quadro para desenhar a assinatura com o dedo, a caneta ou o mouse. Devolve um PNG recortado. */
-function PadAssinatura({ onPronto, onCancelar, salvando }) {
+function PadAssinatura({ onPronto, onCancelar, salvando, rotulo }) {
   const { useRef, useEffect, useState } = React;
   const tela = useRef(null);
   const desenhando = useRef(false);
@@ -36453,7 +37717,7 @@ function PadAssinatura({ onPronto, onCancelar, salvando }) {
       <div className="pad-acoes">
         <button type="button" className="pill-btn" onClick={limpar} disabled={vazio || salvando}>Limpar</button>
         {onCancelar && <button type="button" className="pill-btn" onClick={onCancelar} disabled={salvando}>Cancelar</button>}
-        <button type="button" className="pill-btn primary" onClick={pronto} disabled={vazio || salvando}>{salvando ? "Salvando..." : "Salvar assinatura"}</button>
+        <button type="button" className="pill-btn primary" onClick={pronto} disabled={vazio || salvando}>{salvando ? "Salvando..." : rotulo || "Salvar assinatura"}</button>
       </div>
     </div>
   );
@@ -39254,6 +40518,7 @@ function AppLogado({ usuario }) {
     cadastro_atletas: <ViewElenco key="cadastro" usuario={usuario} cadastro />,
     avaliacao: <ViewAvaliacao usuario={usuario} />,
     liberacao: podeIndicarLiberacao(usuario) || podeConfirmarLiberacao(usuario) ? <PaginaLiberacao usuario={usuario} /> : null,
+    rouparia: usuarioEhEquipe(usuario) ? <PaginaRouparia usuario={usuario} /> : null,
     captacao: podeEditarCaptacao(usuario) ? <ViewCaptacao usuario={usuario} onNavigate={navegar} /> : null,
     agenda_campo: <ViewAgenda key="campo" setor="campo" usuario={usuario} onNavigate={navegar} />,
     agenda_saude: <ViewAgenda key="saude" setor="saude" usuario={usuario} onNavigate={navegar} />,
