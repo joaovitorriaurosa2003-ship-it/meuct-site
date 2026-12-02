@@ -196,6 +196,27 @@ service cloud.firestore {
       );
     }
     // ---------- Comissao tecnica (cadastro escolhido em cada jogo) ----------
+    // Rouparia: peças (id = código da etiqueta), movimentações (só criadas, nunca editadas), kits de jogo e o contador dos códigos.
+    match /ct_rouparia_pecas/{id} {
+      allow read: if ctEhEquipe();
+      allow create, update: if ctTemAcesso('rouparia');
+      allow delete: if ctPodeApagar();
+    }
+    match /ct_rouparia_mov/{id} {
+      allow read: if ctEhEquipe();
+      allow create: if ctTemAcesso('rouparia') && request.resource.data.por_uid == request.auth.uid;
+      allow update: if false;
+      allow delete: if ctPodeApagar();
+    }
+    match /ct_rouparia_kits/{id} {
+      allow read: if ctEhEquipe();
+      allow create, update: if ctTemAcesso('rouparia');
+      allow delete: if ctPodeApagar();
+    }
+    match /ct_rouparia_cfg/{id} {
+      allow read: if ctEhEquipe();
+      allow write: if ctTemAcesso('rouparia');
+    }
     // Liberação (dispensa) de atletas: a Comissão técnica indica e cancela a própria indicação; só o admin confirma ou mantém.
     match /ct_liberacoes/{id} {
       allow read: if ctEhEquipe();
