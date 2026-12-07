@@ -111,38 +111,38 @@ service cloud.firestore {
     }
 
     match /ct_atletas/{atletaId}/ct_psi_avaliacoes/{docId} {
-      allow read: if ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('psicologia'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     // A Medicina também grava lesões e mudanças de fase (Quadro do DM); o resto da Fisio continua só com a Fisio.
     match /ct_atletas/{atletaId}/ct_fisio_registros/{docId} {
-      allow read: if ctTemAcesso('fisioterapia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('fisioterapia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('fisioterapia') || (ctTemAcesso('medicina') && request.resource.data.tipo == 'Lesão'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /ct_atletas/{atletaId}/ct_fisiologia_dados/{docId} {
-      allow read: if ctTemAcesso('fisiologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('fisiologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('fisiologia'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /ct_atletas/{atletaId}/ct_social_acompanhamento/{docId} {
-      allow read: if ctTemAcesso('social') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('social') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('social'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /ct_atletas/{atletaId}/ct_performance_jogos/{docId} {
-      allow read: if ctTemAcesso('desempenho') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('desempenho') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('desempenho'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /ct_atletas/{atletaId}/ct_medicina_registros/{docId} {
-      allow read: if ctTemAcesso('medicina') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('medicina') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('medicina'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
@@ -151,37 +151,37 @@ service cloud.firestore {
     // Versões collection group — necessárias pro carregamento em lote
     // (o front-end usa collectionGroup pra montar o semáforo e os gráficos).
     match /{path=**}/ct_psi_avaliacoes/{docId} {
-      allow read: if ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('psicologia'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /{path=**}/ct_fisio_registros/{docId} {
-      allow read: if ctTemAcesso('fisioterapia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('fisioterapia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('fisioterapia') || (ctTemAcesso('medicina') && request.resource.data.tipo == 'Lesão'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /{path=**}/ct_fisiologia_dados/{docId} {
-      allow read: if ctTemAcesso('fisiologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('fisiologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('fisiologia'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /{path=**}/ct_social_acompanhamento/{docId} {
-      allow read: if ctTemAcesso('social') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('social') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('social'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /{path=**}/ct_performance_jogos/{docId} {
-      allow read: if ctTemAcesso('desempenho') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('desempenho') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('desempenho'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /{path=**}/ct_medicina_registros/{docId} {
-      allow read: if ctTemAcesso('medicina') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('medicina') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('medicina'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
@@ -195,31 +195,40 @@ service cloud.firestore {
         (get(/databases/$(database)/documents/ct_usuarios/$(request.auth.uid)).data.modulos.size() > 0 && ctEmailOk())
       );
     }
+    // Visão restrita: quem o admin marcou (visao_restrita) só lê os dados das próprias áreas, além de agenda, conversas e avisos.
+    function ctEhEquipeAmpla() {
+      return ctEhEquipe() && (ctEhAdmin() || ctMeuCadastro().get('visao_restrita', false) != true);
+    }
+    // Tem pelo menos um destes módulos (ou é admin/Diretoria).
+    function ctTemAlgum(lista) {
+      return ctEstaLogado() && (ctEhAdmin() || (ctEmailOk()
+        && (ctMeuCadastro().get('modulos', []).hasAny(lista) || 'diretoria' in ctMeuCadastro().get('modulos', []))));
+    }
     // ---------- Comissao tecnica (cadastro escolhido em cada jogo) ----------
     // Rouparia: peças (id = código da etiqueta), movimentações (só criadas, nunca editadas), kits de jogo e o contador dos códigos.
     match /ct_rouparia_pecas/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['rouparia']);
       allow create, update: if ctTemAcesso('rouparia');
       allow delete: if ctPodeApagar();
     }
     match /ct_rouparia_mov/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['rouparia']);
       allow create: if ctTemAcesso('rouparia') && request.resource.data.por_uid == request.auth.uid;
       allow update: if false;
       allow delete: if ctPodeApagar();
     }
     match /ct_rouparia_kits/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['rouparia']);
       allow create, update: if ctTemAcesso('rouparia');
       allow delete: if ctPodeApagar();
     }
     match /ct_rouparia_cfg/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['rouparia']);
       allow write: if ctTemAcesso('rouparia');
     }
     // Liberação (dispensa) de atletas: a Comissão técnica indica e cancela a própria indicação; só o admin confirma ou mantém.
     match /ct_liberacoes/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['treinador', 'preparacao']);
       allow create: if ctEhAdmin() || ((ctTemAcesso('treinador') || ctTemAcesso('preparacao') || ctTemAcesso('campo'))
         && request.resource.data.status == 'indicado' && request.resource.data.indicado_por_uid == request.auth.uid);
       allow update: if ctEhAdmin() || ((ctTemAcesso('treinador') || ctTemAcesso('preparacao') || ctTemAcesso('campo'))
@@ -230,7 +239,7 @@ service cloud.firestore {
     }
 
     match /ct_comissao/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['treinador', 'desempenho', 'preparacao']);
       allow create, update: if ((ctEhAdmin() || ctTemAcesso('treinador') || ctTemAcesso('desempenho'))
         && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() < 61)
         && ctAutoriaMantida();
@@ -239,7 +248,7 @@ service cloud.firestore {
 
     // ---------- Times adversarios (nome, cidade, estadio, competicoes e escudo) ----------
     match /ct_times/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['treinador', 'desempenho', 'preparacao']);
       allow create, update: if ((ctEhAdmin() || ctTemAcesso('treinador') || ctTemAcesso('desempenho'))
         && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 60
         && (!('escudo' in request.resource.data) || request.resource.data.escudo == null || (request.resource.data.escudo is string && request.resource.data.escudo.size() < 250000)))
@@ -261,7 +270,7 @@ service cloud.firestore {
       return ctEhAdmin() || ctTemAcesso('psicologia') || ctTemAcesso('fisiologia') || ctTemAcesso('treinador');
     }
     function ctPodeVerCheckin() {
-      return ctEhAdmin() || ctTemAcesso('psicologia') || ctTemAcesso('fisiologia') || ctTemAcesso('fisioterapia') || ctTemAcesso('medicina') || ctTemAcesso('treinador') || ctEhEquipe();
+      return ctEhAdmin() || ctTemAcesso('psicologia') || ctTemAcesso('fisiologia') || ctTemAcesso('fisioterapia') || ctTemAcesso('medicina') || ctTemAcesso('treinador') || ctEhEquipeAmpla();
     }
     // A página do atleta lê só o próprio link (pelo token); listar os links é só pra equipe.
     match /ct_checkin_links/{token} {
@@ -297,6 +306,44 @@ service cloud.firestore {
       allow create: if ctCheckinValido(id);
       allow update: if ctEhAdmin();
       allow delete: if ctPodeApagar() || ctPodeGerirCheckin();
+    }
+
+    // ---------- Exercícios de casa (link individual, sem login) ----------
+    function ctPodeGerirCasa() {
+      return ctEhAdmin() || ctTemAcesso('fisioterapia') || ctTemAcesso('preparacao');
+    }
+    function ctPodeVerCasa() {
+      return ctPodeGerirCasa() || ctTemAcesso('medicina') || ctTemAcesso('treinador') || ctEhEquipeAmpla() || ctPodeCruzar();
+    }
+    // O atleta lê só o próprio plano (pelo token); listar é só pra equipe.
+    match /ct_casa_planos/{token} {
+      allow get: if true;
+      allow list: if ctPodeVerCasa();
+      allow create, update: if ctPodeGerirCasa();
+      allow delete: if ctPodeApagar() || ctPodeGerirCasa();
+    }
+    // Sessão feita em casa: só cria (não edita), no máximo 20 por exercício e dia, de um plano ativo daquele atleta.
+    function ctCasaValida(id) {
+      let d = request.resource.data;
+      let plano = get(/databases/$(database)/documents/ct_casa_planos/$(d.token)).data;
+      return d.keys().hasOnly(['token', 'atletaId', 'data', 'exercicio', 'sessao', 'series', 'reps', 'duracao_s', 'camera', 'criado_em'])
+        && d.token is string && d.token.size() >= 16 && d.token.size() <= 64
+        && d.data is string && d.data.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && d.exercicio is string && d.exercicio in plano.ids
+        && d.sessao is int && d.sessao >= 1 && d.sessao <= 20
+        && id == d.token + '_' + d.data + '_' + d.exercicio + '_' + string(d.sessao)
+        && plano.ativo == true
+        && plano.atletaId == d.atletaId
+        && d.series is int && d.series >= 0 && d.series <= 20
+        && d.reps is int && d.reps >= 0 && d.reps <= 500
+        && d.duracao_s is int && d.duracao_s >= 0 && d.duracao_s <= 3600
+        && d.camera is bool
+        && d.criado_em == request.time;
+    }
+    match /ct_casa_sessoes/{id} {
+      allow read: if ctPodeVerCasa();
+      allow create: if ctCasaValida(id);
+      allow delete: if ctPodeApagar() || ctPodeGerirCasa();
     }
 
 
@@ -370,7 +417,7 @@ match /ct_captacao_privado/{id} {
 
     // ---------- Scout de goleiros (aba Goleiros dos Treinadores) ----------
     match /ct_goleiros/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['treinador']);
       allow create, update: if (ctTemAcesso('treinador'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
@@ -385,13 +432,13 @@ match /ct_captacao_privado/{id} {
 
     // Nutrição (DM): a Nutrição lança; o DM e a comissão técnica veem
     match /ct_atletas/{atletaId}/ct_nutricao_registros/{docId} {
-      allow read: if ctTemAcesso('nutricao') || ctTemAcesso('fisioterapia') || ctTemAcesso('medicina') || ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('nutricao') || ctTemAcesso('fisioterapia') || ctTemAcesso('medicina') || ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('nutricao'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
     match /{path=**}/ct_nutricao_registros/{docId} {
-      allow read: if ctTemAcesso('nutricao') || ctTemAcesso('fisioterapia') || ctTemAcesso('medicina') || ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipe();
+      allow read: if ctTemAcesso('nutricao') || ctTemAcesso('fisioterapia') || ctTemAcesso('medicina') || ctTemAcesso('psicologia') || ctTemAcesso('treinador') || ctPodeCruzar() || ctEhEquipeAmpla();
       allow create, update: if (ctTemAcesso('nutricao'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
@@ -432,15 +479,15 @@ match /ct_captacao_privado/{id} {
     }
 
     match /ct_cardapio/{semana} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['nutricao']);
       allow create, update: if ctTemAcesso('nutricao');
       allow delete: if ctPodeApagar() || ctTemAcesso('nutricao');
     }
 
     // ---------- Entre setores e rotina (29/10/2026) ----------
     match /ct_restricoes/{id} {
-      allow read: if ctEhEquipe();
-      allow create: if ctEhEquipe() && request.resource.data.criado_por == request.auth.uid;
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['fisioterapia', 'medicina', 'treinador', 'preparacao']);
+      allow create: if (ctEhEquipeAmpla() || ctTemAlgum(['fisioterapia', 'medicina', 'treinador', 'preparacao'])) && request.resource.data.criado_por == request.auth.uid;
       allow update: if (ctPodeApagar() || ctEhAutor())
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
@@ -455,25 +502,37 @@ match /ct_captacao_privado/{id} {
     }
 
     match /ct_alertas/{id} {
-      allow read, create: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla();
+      allow create: if ctEhEquipe();
       allow delete: if ctPodeApagar();
     }
 
     match /ct_retorno_jogo/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['fisioterapia', 'medicina', 'treinador', 'preparacao']);
       allow create, update: if ctTemAcesso('fisioterapia') || ctTemAcesso('medicina') || ctTemAcesso('preparacao');
       allow delete: if ctPodeApagar();
     }
 
     match /ct_viagens/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['social', 'treinador']);
       allow create, update: if (ctTemAcesso('social') || ctTemAcesso('treinador'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
 
+    // Avaliação física (composição corporal, protocolo de Faulkner): Preparação Física e Nutrição lançam; uma por atleta e dia.
+    match /ct_avaliacao_fisica/{id} {
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['preparacao', 'nutricao', 'treinador', 'fisioterapia', 'medicina']);
+      allow create, update: if (ctTemAcesso('preparacao') || ctTemAcesso('nutricao'))
+        && request.resource.data.atletaId is string
+        && request.resource.data.data is string && request.resource.data.data.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && id == request.resource.data.atletaId + '_' + request.resource.data.data
+        && ctAutoriaMantida();
+      allow delete: if ctPodeApagar() || ctEhAutor();
+    }
+
     match /ct_testes_fisicos/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['preparacao', 'treinador']);
       allow create, update: if (ctTemAcesso('preparacao'))
         && ctAutoriaMantida();
       allow delete: if ctPodeApagar() || ctEhAutor();
@@ -505,7 +564,7 @@ match /ct_captacao_privado/{id} {
 
     // Avaliação por constructos dos atletas em avaliação: cada setor grava o seu (sem a Diretoria).
     match /ct_avaliacao_entrada/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['treinador', 'preparacao', 'desempenho', 'psicologia', 'fisioterapia', 'medicina', 'nutricao', 'social']);
       allow create, update: if (ctEhEquipe()
         && request.resource.data.autor_uid == request.auth.uid
         && (ctEhAdmin() || request.resource.data.modulo in ctMeuCadastro().modulos))
@@ -540,7 +599,7 @@ match /ct_captacao_privado/{id} {
 
     // ---------- Campeonatos (inscritos, tabela, cartões, classificação) ----------
     match /ct_campeonatos/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['treinador', 'desempenho', 'preparacao']);
       allow create, update: if ((ctEhAdmin() || ctPodeJogos() || ctTemAcesso('diretoria'))
         && request.resource.data.nome is string
         && request.resource.data.nome.size() > 0
@@ -653,7 +712,7 @@ match /ct_captacao_privado/{id} {
 
     // Quartos e camas dos alojamentos (um documento só, "quartos"). A equipe lê; o Serviço Social e o admin editam.
     match /ct_alojamento/{id} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['social']);
       allow create, update: if ctTemAcesso('social') && id == 'quartos'
         && request.resource.data.grupos is list && request.resource.data.grupos.size() > 0 && request.resource.data.grupos.size() <= 6
         && request.resource.data.atualizado_por == request.auth.uid;
@@ -662,7 +721,7 @@ match /ct_captacao_privado/{id} {
 
     // Cronograma do dia da Fisioterapia (um documento por dia). No futuro, o atleta lê só o dia em que aparece (atletas_ids).
     match /ct_cronograma_fisio/{dia} {
-      allow read: if ctEhEquipe();
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['fisioterapia', 'medicina']);
       allow create, update: if ctTemAcesso('fisioterapia');
       allow delete: if ctEhAdmin() || ctTemAcesso('fisioterapia');
     }
