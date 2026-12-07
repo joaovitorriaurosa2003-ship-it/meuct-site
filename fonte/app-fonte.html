@@ -2474,6 +2474,8 @@ tr.linha-clicavel td:first-child{text-decoration:underline; text-decoration-colo
 .af-cor{width:10px; height:10px; border-radius:50%; display:inline-block;} .af-cor.verde{background:#4CAF7A;} .af-cor.amarelo{background:#F2B53A;} .af-cor.vermelho{background:#E8625A;}
 .af-nota{font-size:12.5px; margin:4px 20px 12px;}
 .af-boneco{width:100%; max-width:640px; display:block; margin:0 auto;} .af-boneco.menor{max-width:460px;}
+.af-local{width:8px; height:14px; border-radius:50%; display:inline-block; background:rgba(220,38,38,.35); border:1.4px solid #DC2626;}
+.af-ponto, .af-ponto:focus{outline:none;}
 .af-ponto.ativo .mapa-corpo-rotulo{fill:#0F172A; text-decoration:underline;}
 .af-pulso{animation:afPulso 1.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center;}
 @keyframes afPulso{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.35; transform:scale(1.35);}}
@@ -2518,6 +2520,45 @@ tr.linha-clicavel td:first-child{text-decoration:underline; text-decoration-colo
   .panel > .af-tabela-caixa{display:none;} .af-cards{display:flex; flex-direction:column; padding:4px 14px 0;} .af-tabela-caixa{padding:0 12px;} .af-resumo{padding:12px 14px;} .af-lancar > *:not(.af-tabela-caixa){margin-left:14px; margin-right:14px;} .af-import, .af-classes, .af-painel{padding-left:14px; padding-right:14px;}
   .af-import-linha{grid-template-columns:1fr auto; } .af-import-linha select{grid-column:1 / -1;} .af-import-status{grid-column:1 / -1;}
   .af-hist-linha{grid-template-columns:80px 1fr auto;} .af-hist-linha > span:nth-child(3){grid-column:1 / -1; order:5;} .af-gordura{min-width:0; flex:1;} .af-ficha-topo{flex-direction:column;} .af-kpis{grid-template-columns:repeat(3,1fr);} .af-kpi{padding:6px 8px;} .af-kpi b{font-size:13.5px;} }
+.gk-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));}
+.gk-barra-abas{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+.gk-lista-tit{font-size:11.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding:14px 20px 4px;}
+.gk-sem-resumo{font-size:12.5px; color:var(--muted); padding:10px 20px 0;}
+.gk-semana{display:grid; grid-template-columns:repeat(7,minmax(120px,1fr)); gap:8px; padding:12px 20px 18px; overflow-x:auto;}
+.gk-dia{display:flex; flex-direction:column; gap:6px; background:#F7F9FA; border-radius:12px; padding:8px; min-height:140px;}
+.gk-dia.hoje{outline:2px solid var(--navy);}
+.gk-dia-cab{display:flex; justify-content:space-between; font-size:12px;} .gk-dia-cab b{color:var(--navy);} .gk-dia-cab span{color:var(--muted);}
+.gk-item{display:flex; flex-direction:column; gap:1px; text-align:left; border-radius:10px; padding:7px 8px; font:inherit; border:1px solid var(--line-soft); background:#fff;}
+.gk-item b{font-size:12px; color:var(--navy);} .gk-item span{font-size:12px; color:var(--ink-2); line-height:1.3;} .gk-item small{font-size:11px; color:var(--muted);}
+.gk-item.treino{cursor:pointer;} .gk-item.treino.feito{border-left:3px solid #16A34A;} .gk-item.treino:not(.feito){border-left:3px solid #D97706;}
+.gk-item.jogo{background:#0E1A31; border-color:#0E1A31;} .gk-item.jogo b, .gk-item.jogo span{color:#fff;} .gk-item.jogo small{color:#CBD5E1;}
+.gk-novo{border:1px dashed var(--line); background:none; border-radius:10px; padding:6px; font:inherit; font-size:12px; color:var(--muted); cursor:pointer; margin-top:auto;}
+.gk-bib-filtro{padding:12px 20px 0;}
+.gk-bib{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; padding:12px 20px 16px;}
+.gk-bib-item{display:flex; flex-direction:column; gap:4px; border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px;}
+.gk-bib-item.vm-oculto{display:none;}
+.gk-bib-cab{display:flex; justify-content:space-between; gap:8px; align-items:flex-start;} .gk-bib-cab b{color:var(--navy); font-size:13.5px;}
+.gk-bib-item p{margin:0; font-size:12.5px; color:var(--ink-2); line-height:1.4;} .gk-bib-item small{font-size:11.5px; color:var(--muted);} .gk-bib-cont{color:#166534 !important;}
+.gk-bib-acoes{display:flex; gap:12px; margin-top:4px;}
+.gk-mes{width:auto; min-width:150px;}
+.gk-num{padding:14px 20px 0;}
+.gk-analise{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px; padding:16px 20px;}
+.gk-analise h4{margin:0 0 8px; font-size:12px; color:var(--navy); text-transform:uppercase; letter-spacing:.08em;}
+.gk-barras{display:flex; flex-direction:column; gap:6px;}
+.gk-barra{display:grid; grid-template-columns:minmax(110px,1.2fr) 2fr 52px; gap:8px; align-items:center; font-size:12px;} .gk-barra span{color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.gk-barra div{height:10px; background:#F1F5F9; border-radius:999px; overflow:hidden;} .gk-barra i{display:block; height:100%; background:var(--navy); border-radius:999px;} .gk-barra b{text-align:right; color:var(--navy);}
+.gk-rel{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; padding:14px 20px 6px;} .gk-rel .field{margin:0; min-width:180px;}
+.gk-metas{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px;}
+.gk-metas-lista{display:flex; flex-direction:column; padding:6px 20px 14px;} .gk-metas-res{font-size:12px; color:var(--muted); padding:6px 0;}
+.gk-metas-form{display:flex; flex-direction:column; gap:4px; padding:10px 20px 14px;} .gk-metas-form .cam-meta-linha input[type=text]{width:70px;}
+.gk-multi{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; padding:10px 14px; background:#0E1A31; border-radius:14px; color:#fff; font-size:13px; font-weight:700;}
+.gk-multi .chip-filtro{background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.25);} .gk-multi .chip-filtro.on{background:#fff; color:#0E1A31;}
+.tg-pres{display:flex; flex-direction:column; gap:8px; padding:12px 20px 16px;}
+.tg-pres-dur{max-width:200px; margin:0;}
+.tg-pres-linha{display:grid; grid-template-columns:minmax(120px,1fr) auto auto 90px; gap:10px; align-items:center;} .tg-pres-linha > b{color:var(--navy); font-size:13.5px;}
+.tg-pres-pse{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted);} .tg-pres-pse select{width:auto;}
+.tg-pres-carga{font-size:12.5px; color:var(--navy); font-weight:700;}
+@media (max-width:700px){ .gk-semana{grid-template-columns:repeat(7,150px);} .tg-pres-linha{grid-template-columns:1fr auto;} .tg-pres-linha .chips-linha{grid-column:1 / -1;} .gk-metas{grid-template-columns:1fr;} .gk-bib, .gk-analise, .gk-semana, .tg-pres{padding-left:14px; padding-right:14px;} }
 .cam-nota-fantasma{font-size:12.5px; color:var(--muted); margin:2px 0 0;}
 .cam-trabalhando{padding:14px; background:#F7F9FA; border:1px solid var(--line); border-radius:12px; font-size:13.5px; color:var(--navy); font-weight:600; margin:8px 0;}
 .cam-medidas{display:flex; flex-direction:column; margin-top:10px; border:1px solid var(--line-soft); border-radius:12px; overflow:hidden; background:#fff;}
@@ -6204,7 +6245,7 @@ let CONFIG_APP = {};
 const TIPOS_REGISTRO_FISIO = ["Avaliação", "Tratamento", "Evolução", "Alta"];
 /* Conteúdos do treino de goleiros (técnica, tática individual, comportamental); editáveis em Personalizar o app. */
 const CONTEUDOS_GOLEIRO = {
-  tecnica: ["Posição base", "Empunhadura e encaixe", "Deslocamentos", "Queda baixa", "Queda média", "Queda alta", "Defesa com os pés", "1x1 (bloqueio e abafa)", "Saída em cruzamento (soco e encaixe)", "Reposição com as mãos", "Reposição com os pés", "Tiro de meta", "Domínio e passe"],
+  tecnica: ["Posição base", "Empunhadura e encaixe", "Deslocamentos", "Queda baixa", "Queda média", "Queda alta", "Defesa com os pés", "1x1 (bloqueio e abafa)", "Entrada completa", "Saída em cruzamento (soco e encaixe)", "Reposição com as mãos", "Reposição com os pés", "Tiro de meta", "Domínio e passe"],
   tatica: ["Posicionamento (ângulo e distância do gol)", "Leitura e cobertura de bola nas costas", "Desmarque de apoio na construção", "Orientação corporal ao receber", "Decisão de sair ou ficar", "Organização da barreira", "Controle da área na bola parada", "Reposição rápida na transição"],
   comportamental: ["Liderança", "Comunicação verbal (comando da defesa)", "Comunicação corporal", "Concentração e foco", "Controle emocional depois do erro", "Coragem e atitude", "Confiança", "Tomada de decisão"],
 };
@@ -6233,6 +6274,8 @@ function aplicarConfigApp(cfg) {
   trocarLista(SETORES_PALESTRA, (L.setores_palestra && L.setores_palestra.length) ? L.setores_palestra : PADROES_CONFIG.setoresPalestra);
   trocarLista(TIPOS_REGISTRO_FISIO, (L.tipos_fisio && L.tipos_fisio.length) ? L.tipos_fisio : PADROES_CONFIG.tiposFisio);
   trocarLista(CONTEUDOS_GOLEIRO.tecnica, (L.gol_tecnica && L.gol_tecnica.length) ? L.gol_tecnica : PADROES_CONFIG.golTecnica);
+  // conteúdos novos do padrão entram também em listas já personalizadas
+  ["Entrada completa"].forEach((c) => { if (!CONTEUDOS_GOLEIRO.tecnica.includes(c)) CONTEUDOS_GOLEIRO.tecnica.push(c); });
   trocarLista(CONTEUDOS_GOLEIRO.tatica, (L.gol_tatica && L.gol_tatica.length) ? L.gol_tatica : PADROES_CONFIG.golTatica);
   trocarLista(CONTEUDOS_GOLEIRO.comportamental, (L.gol_comportamental && L.gol_comportamental.length) ? L.gol_comportamental : PADROES_CONFIG.golComportamental);
   if (typeof LIMITES_CAMERA !== "undefined") { const lc = L.limites_camera || {}; Object.keys(PADROES_CONFIG.limitesCamera).forEach((k) => { LIMITES_CAMERA[k] = typeof lc[k] === "number" && !isNaN(lc[k]) ? lc[k] : PADROES_CONFIG.limitesCamera[k]; }); }
@@ -13453,6 +13496,7 @@ function dadosScoutGoleiro(s) {
     peso_antes: curto(s.peso_antes, 8), peso_depois: curto(s.peso_depois, 8), nota: curto(s.nota, 4),
     obs_adversario: curto(s.obs_adversario, 2000), relatorio: curto(s.relatorio, 4000),
     lances: (s.lances || []).slice(-800), relogio: s.relogio || null, duracao: Number(s.duracao) || null,
+    ao_vivo: !!s.ao_vivo, finalizado: !!s.finalizado, finalizado_em: s.finalizado ? (s.finalizado_em || new Date().toISOString()) : null,
     entrada_min: s.entrada_min === undefined || s.entrada_min === "" ? null : s.entrada_min,
     saida_min: s.saida_min === undefined || s.saida_min === "" ? null : s.saida_min,
     atualizado_em: firebase.firestore.FieldValue.serverTimestamp(),
@@ -13542,8 +13586,8 @@ function useAutoSalvarScout(s, ativo, usuario, aoGravar) {
   return { status, gravar, idRef };
 }
 
-function autoSrvDe(s) { return !!s.evento_id || s.tipo === "jogo"; }
-function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, relogioJogo, durJogo, onTrocar, reservas }) {
+function autoSrvDe(s) { return !!s.evento_id || s.tipo === "jogo" || !!s.ao_vivo; }
+function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, relogioJogo, durJogo, onTrocar, reservas, relogioComp, onEncerrarTodos, travarGoleiro, sinalEncerrar, onEncerrado }) {
   const { useState, useEffect } = React;
   const [s, setS] = useState(() => JSON.parse(JSON.stringify(inicial)));
   const [tempo, setTempo] = useState(() => { const r = (inicial.relogio || relogioJogo || {}); return r.fase === "2t" || r.fase === "fim" ? 2 : 1; });
@@ -13552,13 +13596,14 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
   /* Relógio: se o jogo já está com o cronômetro do pós-jogo rodando, usa ele; senão, o do próprio scout. */
   const dur = Number(s.duracao) || Number(durJogo) || 80;
   const usaRelogioJogo = !!(relogioJogo && relogioJogo.fase && relogioJogo.fase !== "pre");
-  const rel = usaRelogioJogo ? relogioJogo : (s.relogio || { fase: "pre", ajuste: 0 });
+  const rel = usaRelogioJogo ? relogioJogo : relogioComp ? relogioComp.rel : (s.relogio || { fase: "pre", ajuste: 0 });
   useEffect(() => {
     if (rel.fase !== "1t" && rel.fase !== "2t") return undefined;
     const t = setInterval(() => setAgora(Date.now()), 1000);
     return () => clearInterval(t);
   }, [rel.fase]);
   useEffect(() => { if (rel.fase === "2t") setTempo(2); else if (rel.fase === "1t") setTempo(1); }, [rel.fase]);
+  useEffect(() => { if (relogioComp && JSON.stringify(relogioComp.rel) !== JSON.stringify(s.relogio || null)) setS((x) => ({ ...x, relogio: relogioComp.rel, duracao: x.duracao || dur })); }, [relogioComp && JSON.stringify(relogioComp.rel)]);
   const minuto = minutoDoRelogio(rel, dur, Date.now());
   void agora;
   const [salvando, setSalvando] = useState(false);
@@ -13566,7 +13611,7 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
   const aoVivo = !!s.evento_id;
   /* Scout de jogo (ao vivo ou lançado à mão) grava sozinho a cada toque; o de treino guarda rascunho no aparelho até salvar. */
   const autoSrv = autoSrvDe(s);
-  const chaveRasc = React.useRef("scout:" + (inicial.evento_id ? inicial.evento_id + ":" + (inicial.goleiro_id || "") : inicial.id || "novo")).current;
+  const chaveRasc = React.useRef("scout:" + (inicial.evento_id ? inicial.evento_id + ":" + (inicial.goleiro_id || "") : inicial.id || "novo:" + (inicial.goleiro_id || ""))).current;
   const rasc = useRascunho(chaveRasc, s, (v) => setS(v));
   const auto = useAutoSalvarScout(s, autoSrv, usuario, () => rasc.limpar());
   const set = (c) => (e) => setS((x) => ({ ...x, [c]: e.target.value }));
@@ -13603,15 +13648,35 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
       return y;
     });
   }
+  function comRelogio(x, novo) {
+    const relNovo = { ...(x.relogio || { fase: "pre", ajuste: 0 }), ...novo };
+    const txt = novo.fase === "1t" ? "Início do 1º tempo" : novo.fase === "int" ? "Intervalo" : novo.fase === "2t" ? "Início do 2º tempo" : novo.fase === "fim" ? "Fim de jogo" : null;
+    const y = { ...x, relogio: relNovo, duracao: x.duracao || dur };
+    return txt ? { ...y, lances: [...(y.lances || []), { tipo: "relogio", txt, min: minutoDoRelogio(relNovo, dur, Date.now()), t: novo.fase === "2t" || novo.fase === "fim" ? 2 : 1, em: new Date().toISOString() }] } : y;
+  }
   function setRelogio(novo) {
-    setS((x) => {
-      const relNovo = { ...(x.relogio || { fase: "pre", ajuste: 0 }), ...novo };
-      const txt = novo.fase === "1t" ? "Início do 1º tempo" : novo.fase === "int" ? "Intervalo" : novo.fase === "2t" ? "Início do 2º tempo" : novo.fase === "fim" ? "Fim de jogo" : null;
-      const y = { ...x, relogio: relNovo, duracao: x.duracao || dur };
-      return txt ? { ...y, lances: [...(y.lances || []), { tipo: "relogio", txt, min: minutoDoRelogio(relNovo, dur, Date.now()), t: novo.fase === "2t" || novo.fase === "fim" ? 2 : 1, em: new Date().toISOString() }] } : y;
-    });
+    if (relogioComp) { relogioComp.set(novo); setS((x) => comRelogio(x, novo)); setAgora(Date.now()); return; }
+    setS((x) => comRelogio(x, novo));
     setAgora(Date.now());
   }
+  /** Encerrar: fecha o relógio (se for o do scout), marca o scout como finalizado, grava e sai. */
+  async function encerrar(silencioso) {
+    if (silencioso !== true) silencioso = false;
+    if (!s.goleiro_id) { setErro("Escolha o goleiro."); return; }
+    let novo = s;
+    if (!usaRelogioJogo && rel.fase && rel.fase !== "fim" && rel.fase !== "pre") novo = comRelogio(novo, { fase: "fim" });
+    novo = { ...novo, finalizado: true, finalizado_em: new Date().toISOString() };
+    setS(novo); setSalvando(true); setErro(null);
+    try {
+      const dados = dadosScoutGoleiro(novo);
+      const id = auto.idRef.current || novo.id;
+      if (id) await db.collection(COL_GOLEIROS).doc(id).set(dados, { merge: true });
+      else { const ref = await db.collection(COL_GOLEIROS).add({ ...dados, criado_por: usuario.id, criado_por_nome: usuario.nome || usuario.email || "", criado_em: firebase.firestore.FieldValue.serverTimestamp() }); auto.idRef.current = ref.id; }
+      rasc.limpar(); limparCacheLeitura();
+      if (silencioso) { setSalvando(false); onEncerrado && onEncerrado(auto.idRef.current || id); } else onFechar(true, auto.idRef.current || id);
+    } catch (e) { setErro(msgErroScout(e)); setSalvando(false); }
+  }
+  useEffect(() => { if (sinalEncerrar) encerrar(true); }, [sinalEncerrar]);
   async function confirmarTroca(paraId) {
     const para = (reservas || []).find((g) => g.id === paraId);
     if (!para) return;
@@ -13670,9 +13735,9 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
             {!usaRelogioJogo && (rel.fase === "pre" || !rel.fase) && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "1t", t1: Date.now() })}>Iniciar 1º tempo</button>}
             {!usaRelogioJogo && rel.fase === "1t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "int" })}>Intervalo</button>}
             {!usaRelogioJogo && rel.fase === "int" && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "2t", t2: Date.now() })}>Iniciar 2º tempo</button>}
-            {!usaRelogioJogo && rel.fase === "2t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "fim" })}>Encerrar</button>}
-            {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: ((s.relogio || {}).ajuste || 0) - 1 })} aria-label="Menos um minuto">-1'</button>}
-            {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: ((s.relogio || {}).ajuste || 0) + 1 })} aria-label="Mais um minuto">+1'</button>}
+            {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) - 1 })} aria-label="Menos um minuto">-1'</button>}
+            {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) + 1 })} aria-label="Mais um minuto">+1'</button>}
+            <button type="button" className="pill-btn perigo" disabled={salvando} onClick={onEncerrarTodos || encerrar}>{onEncerrarTodos ? "Encerrar scout de todos" : "Encerrar scout"}</button>
             {aoVivo && onTrocar && (reservas || []).length > 0 && (s.saida_min === null || s.saida_min === undefined) && <button type="button" className="pill-btn" onClick={() => setEscolhendoTroca((v) => !v)}><IconeLance tipo="troca" /> Trocar goleiro</button>}
           </div>
         </div>
@@ -13690,7 +13755,7 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
       <div className="form-panel" style={{ borderTop: "none" }}>
         <div className="form-grid">
           <div className="field"><label>Goleiro</label>
-            <select value={s.goleiro_id} disabled={aoVivo && !!onTrocar} onChange={(e) => escolherGoleiro(e.target.value)}>
+            <select value={s.goleiro_id} disabled={(aoVivo && !!onTrocar) || !!travarGoleiro} onChange={(e) => escolherGoleiro(e.target.value)}>
               <option value="">Escolha</option>
               {goleiros.map((g) => <option key={g.id} value={g.id}>{nomeExibicao(g)}{g.categoria ? " · " + g.categoria : ""}</option>)}
             </select>
@@ -13759,7 +13824,7 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
         {erro && <div className="access-note" style={{ background: "var(--vermelho-bg)", borderColor: "var(--vermelho)" }}><span>{erro}</span></div>}
         <div className="treino-acoes-fim" style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
           {!autoSrv && <button className="pill-btn" onClick={() => onFechar(false)}>Cancelar</button>}
-          <button className="pill-btn primary" disabled={salvando} onClick={salvar}>{salvando ? "Salvando..." : autoSrv ? "Concluir scout" : "Salvar scout"}</button>
+          <button className="pill-btn primary" disabled={salvando} onClick={autoSrv ? (onEncerrarTodos || encerrar) : salvar}>{salvando ? "Salvando..." : autoSrv ? (onEncerrarTodos ? "Concluir o scout de todos" : "Concluir scout") : "Salvar scout"}</button>
         </div>
       </div>
     </div>
@@ -13792,8 +13857,8 @@ function DetalheScoutGoleiro({ s, onVoltar, onEditar, onPdf, podeApagar, onApaga
   return (
     <div className="panel">
       <div className="panel-head">
-        <h3>{s.goleiro_nome} · {s.tipo === "jogo" ? "Jogo" + (s.adversario ? " x " + s.adversario : "") : "Treino"} · {formatarData(s.data)}</h3>
-        <button className="pill-btn" onClick={onVoltar}>Voltar</button>
+        <h3>{s.goleiro_nome} · {s.tipo === "jogo" ? "Jogo" + (s.adversario ? " x " + s.adversario : "") : "Treino"} · {formatarData(s.data)}{s.finalizado ? " · finalizado" : ""}</h3>
+        {onVoltar && <button className="pill-btn" onClick={onVoltar}>Voltar</button>}
       </div>
       <div className="panel-body">
         {s.tipo === "jogo" && <div className="scout-emcampo" style={{ margin: "0 0 12px" }}>{textoEmCampoGoleiro(s, Number(s.duracao) || 80)}</div>}
@@ -13993,6 +14058,7 @@ function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, on
   const [erro, setErro] = useState(null);
   const [gid, setGid] = useState(goleiros[0] ? goleiros[0].id : "");
   const [versao, setVersao] = useState(0);
+  const [reabertos, setReabertos] = useState({});
   const escolhido = React.useRef(false);
   useEffect(() => {
     db.collection(COL_GOLEIROS).where("evento_id", "==", evento.id).get()
@@ -14023,6 +14089,8 @@ function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, on
   if (!goleiros.length) return <div className="panel"><div className="empty-state">Nenhum goleiro no elenco. Defina a posição Goleiro no cadastro do atleta.</div></div>;
   const g = goleiros.find((x) => x.id === gid) || goleiros[0];
   const existente = scouts.find((x) => x.goleiro_id === g.id);
+  const finalizado = existente && existente.finalizado && !reabertos[g.id];
+  async function reabrir() { try { await db.collection(COL_GOLEIROS).doc(existente.id).set({ finalizado: false, finalizado_em: null }, { merge: true }); setReabertos((r) => ({ ...r, [g.id]: true })); setScouts(null); setVersao((v) => v + 1); } catch (e) { setErro(msgErroScout(e)); } }
   return (
     <React.Fragment>
       {erro && <div className="access-note" style={{ background: "var(--amarelo-bg)", borderColor: "var(--amarelo)" }}><span>{erro}</span></div>}
@@ -14031,9 +14099,16 @@ function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, on
           {goleiros.map((x) => { const sx = scouts.find((y) => y.goleiro_id === x.id); const fora = sx && sx.saida_min !== null && sx.saida_min !== undefined; return <button key={x.id} type="button" className={"chip-filtro" + (x.id === g.id ? " on" : "")} onClick={() => { if (x.id === g.id) return; escolhido.current = true; setScouts(null); setGid(x.id); setVersao((v) => v + 1); }}>{nomeExibicao(x)}{sx ? (fora ? " · saiu " + sx.saida_min + "'" : " · scout") : ""}</button>; })}
         </div>
       )}
-      <EditorScoutGoleiro key={g.id + ":" + (existente ? existente.id : "novo")} embutido inicial={existente || scoutGoleiroDoJogo(evento, g)} goleiros={goleiros} usuario={usuario}
-        relogioJogo={relogioJogo} durJogo={durJogo} reservas={goleiros.filter((x) => x.id !== g.id)} onTrocar={trocar}
-        onFechar={() => setVersao((v) => v + 1)} />
+      {finalizado ? (
+        <React.Fragment>
+          <div className="access-note" style={{ background: "var(--verde-bg)", borderColor: "var(--verde)" }}><span><b>Scout de {existente.goleiro_nome} encerrado.</b> Os números abaixo já estão no relatório dos goleiros.</span></div>
+          <DetalheScoutGoleiro s={existente} onEditar={podeLancar("treinador") ? reabrir : null} onPdf={async () => { try { await carregarBiblioteca("pdf"); baixarScoutGoleiroPdf(existente, usuario); } catch (e) { avisoApp("Não consegui gerar o PDF: " + e.message); } }} />
+        </React.Fragment>
+      ) : (
+        <EditorScoutGoleiro key={g.id + ":" + (existente ? existente.id : "novo")} embutido inicial={existente || scoutGoleiroDoJogo(evento, g)} goleiros={goleiros} usuario={usuario}
+          relogioJogo={relogioJogo} durJogo={durJogo} reservas={goleiros.filter((x) => x.id !== g.id)} onTrocar={trocar}
+          onFechar={() => { setReabertos((r) => ({ ...r, [g.id]: false })); setScouts(null); setVersao((v) => v + 1); }} />
+      )}
     </React.Fragment>
   );
 }
@@ -14064,6 +14139,7 @@ const BIBLIOTECA_GOLEIRO = [
   { id: "salto_alto", nome: "Defesa alta com salto", grupo: "defesa", desc: "Bolas no ângulo, impulsão e espalmada para fora.", tecnica: ["Queda alta"] },
   { id: "reacao", nome: "Reação: finalizações em sequência", grupo: "defesa", desc: "Série de finalizações rápidas, recuperação de posição entre uma e outra.", tecnica: ["Queda baixa", "Queda média"], tatica: ["Posicionamento (ângulo e distância do gol)"], comportamental: ["Concentração e foco"] },
   { id: "rebote", nome: "Rebote e segunda bola", grupo: "defesa", desc: "Primeira defesa e reação imediata ao rebote.", tecnica: ["Queda baixa"], comportamental: ["Concentração e foco"] },
+  { id: "entrada_completa", nome: "Entrada completa", grupo: "defesa", desc: "Bola rasteira ou na meia altura vindo de frente: entrada completa com o corpo atrás da bola, encaixe e proteção, sem rebote.", tecnica: ["Entrada completa", "Empunhadura e encaixe"] },
   { id: "um_contra_um", nome: "1x1 com saída aos pés", grupo: "saida", desc: "Atacante vem conduzindo; tempo de saída, bloqueio e abafa.", tecnica: ["1x1 (bloqueio e abafa)"], tatica: ["Decisão de sair ou ficar"], comportamental: ["Coragem e atitude"] },
   { id: "cruzamento", nome: "Saída em cruzamento com contato", grupo: "saida", desc: "Cruzamentos dos dois lados com oposição, decisão de sair ou ficar.", tecnica: ["Saída em cruzamento (soco e encaixe)"], tatica: ["Decisão de sair ou ficar"], comportamental: ["Comunicação verbal (comando da defesa)"] },
   { id: "escanteio", nome: "Escanteio e falta lateral", grupo: "saida", desc: "Bolas paradas com área cheia, comunicação e ataque à bola.", tecnica: ["Saída em cruzamento (soco e encaixe)"], tatica: ["Controle da área na bola parada", "Organização da barreira"], comportamental: ["Comunicação verbal (comando da defesa)", "Liderança"] },
@@ -14091,14 +14167,30 @@ function grupoDoConteudoGol(c) {
   const g = GRUPOS_CONTEUDO_GOL.find((x) => (CONTEUDOS_GOLEIRO[x.id] || []).includes(c));
   return g ? g.id : "tecnica";
 }
+/** Espaços de uma atividade (várias escolhas; o modelo antigo tinha só uma). */
+function espacosAtividadeGol(a) { if (Array.isArray(a.espacos)) return a.espacos; return a.espaco ? String(a.espaco).split(" + ").filter(Boolean) : []; }
 function atividadeGolVazia(base) {
   const b = base || {};
-  return { uid: idCurto(), ex_id: b.id || "", nome: b.nome || "", metodo: b.metodo || "", series: "", repeticoes: "", duracao: "", pausa: "", transicao: "",
-    espaco: b.espaco || "", oposicao: b.oposicao || "", tecnica: (b.tecnica || []).slice(), tatica: (b.tatica || []).slice(), comportamental: (b.comportamental || []).slice(), demanda_fisica: "" };
+  const espacos = espacosAtividadeGol(b);
+  return { uid: idCurto(), ex_id: b.id || "", nome: b.nome || "", metodo: b.metodo || "", series: b.series || "", repeticoes: b.repeticoes || "", duracao: b.duracao || "", pausa: b.pausa || "", transicao: "",
+    espacos, espaco: espacos.join(" + "), oposicao: b.oposicao || "", tecnica: (b.tecnica || []).slice(), tatica: (b.tatica || []).slice(), comportamental: (b.comportamental || []).slice(), demanda_fisica: b.demanda_fisica || "" };
+}
+/** Biblioteca: as atividades padrão mais as que a comissão salvou (ct_biblioteca_goleiro). */
+let BIBLIOTECA_GOLEIRO_PROPRIA = [];
+const COL_BIB_GOLEIRO = "ct_biblioteca_goleiro";
+function bibliotecaGoleiroCompleta() { return [...BIBLIOTECA_GOLEIRO, ...BIBLIOTECA_GOLEIRO_PROPRIA.map((b) => ({ ...b, propria: true }))]; }
+async function carregarBibliotecaGoleiro() {
+  try { const sn = await db.collection(COL_BIB_GOLEIRO).get(); BIBLIOTECA_GOLEIRO_PROPRIA = sn.docs.map((d) => ({ ...d.data(), id: "p_" + d.id, doc_id: d.id })).sort((a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR")); }
+  catch (e) { BIBLIOTECA_GOLEIRO_PROPRIA = []; }
+  return BIBLIOTECA_GOLEIRO_PROPRIA;
+}
+function ChipsMultiGol({ opcoes, valor, onChange }) {
+  const v = valor || [];
+  return <div className="chips-linha">{opcoes.map((f) => <button key={f} type="button" aria-pressed={v.includes(f)} className={"chip-filtro" + (v.includes(f) ? " on" : "")} onClick={() => onChange(v.includes(f) ? v.filter((x) => x !== f) : [...v, f])}>{f}</button>)}</div>;
 }
 function treinoGolVazio(goleiros, usuario) {
   return { modelo: "v2", data: hojeISO(), hora: "", local: "", categoria: "", goleiros: (goleiros || []).map((g) => g.id), responsavel: usuario ? nomeUsuario(usuario) : "",
-    objetivo: "", obj_tecnica: [], obj_tatica: [], obj_comportamental: [], demanda_esperada: "", atividades: [], notas_conteudo: {}, obs: "", status: "planejado" };
+    objetivo: "", obj_tecnica: [], obj_tatica: [], obj_comportamental: [], demanda_esperada: "", atividades: [], notas_conteudo: {}, obs: "", status: "planejado", presenca: {}, pse: {}, duracao_real: "" };
 }
 /** Lê qualquer treino (o antigo, com exercícios e nota por exercício, ou o novo) no formato novo. */
 function normalizarTreinoGol(t) {
@@ -14167,9 +14259,11 @@ async function salvarTreinoGol(t, usuario) {
     obj_tecnica: _lim(t.obj_tecnica, 20), obj_tatica: _lim(t.obj_tatica, 20), obj_comportamental: _lim(t.obj_comportamental, 20), demanda_esperada: t.demanda_esperada || "",
     atividades: (t.atividades || []).slice(0, 20).map((a) => ({ uid: a.uid, ex_id: a.ex_id || "", nome: String(a.nome || "").slice(0, 80), metodo: a.metodo || "",
       series: String(a.series || "").slice(0, 4), repeticoes: String(a.repeticoes || "").slice(0, 4), duracao: String(a.duracao || "").slice(0, 5), pausa: String(a.pausa || "").slice(0, 5), transicao: String(a.transicao || "").slice(0, 4),
-      espaco: a.espaco || "", oposicao: a.oposicao || "", tecnica: _lim(a.tecnica, 15), tatica: _lim(a.tatica, 15), comportamental: _lim(a.comportamental, 15), demanda_fisica: a.demanda_fisica || "",
+      espacos: _lim(espacosAtividadeGol(a), 6, 40), espaco: espacosAtividadeGol(a).join(" + ").slice(0, 200), oposicao: a.oposicao || "", tecnica: _lim(a.tecnica, 15), tatica: _lim(a.tatica, 15), comportamental: _lim(a.comportamental, 15), demanda_fisica: a.demanda_fisica || "",
       ...(a.volume_texto ? { volume_texto: String(a.volume_texto).slice(0, 60) } : {}), ...(a.obs ? { obs: String(a.obs).slice(0, 300) } : {}) })),
-    notas_conteudo: notas, obs: String(t.obs || "").slice(0, 2000), status: t.status === "realizado" ? "realizado" : "planejado", atualizado_em: firebase.firestore.FieldValue.serverTimestamp() };
+    notas_conteudo: notas, obs: String(t.obs || "").slice(0, 2000), status: t.status === "realizado" ? "realizado" : "planejado",
+    presenca: limparPresencaGol(t.presenca), pse: limparPseGol(t.pse), duracao_real: num(t.duracao_real) ? Math.min(600, Math.round(num(t.duracao_real))) : null,
+    atualizado_em: firebase.firestore.FieldValue.serverTimestamp() };
   if (t.id) {
     // treino antigo passa para o modelo novo: as notas por exercício viram notas por conteúdo
     if (t.notas_antigas && Object.keys(t.notas_antigas).length) {
@@ -14181,6 +14275,13 @@ async function salvarTreinoGol(t, usuario) {
   const ref = await db.collection(COL_TREINOS_GOLEIRO).add({ ...dados, criado_por: usuario.id, criado_por_nome: nomeUsuario(usuario), criado_em: firebase.firestore.FieldValue.serverTimestamp() });
   return ref.id;
 }
+const PRESENCA_GOL = [["presente", "Presente"], ["ausente", "Ausente"], ["poupado", "Poupado"], ["lesionado", "Lesionado"]];
+function limparPresencaGol(p) { const o = {}; Object.entries(p || {}).forEach(([g, v]) => { if (PRESENCA_GOL.some((x) => x[0] === v)) o[g] = v; }); return o; }
+function limparPseGol(p) { const o = {}; Object.entries(p || {}).forEach(([g, v]) => { const n = Number(v); if (Number.isInteger(n) && n >= 0 && n <= 10) o[g] = n; }); return o; }
+/** Minutos do treino: o que foi registrado depois, ou o planejado. */
+function minutosTreinoGol(t) { return num(t.duracao_real) || duracaoTreinoGol(normalizarTreinoGol(t)) || 0; }
+/** Carga (PSE x minutos) de um goleiro no treino, só se estava presente e com PSE. */
+function cargaTreinoGol(t, gid) { const p = (t.pse || {})[gid]; const pr = (t.presenca || {})[gid]; return typeof p === "number" && pr !== "ausente" ? p * minutosTreinoGol(t) : null; }
 function msgErroTreinoGol(e) { return /permission/i.test(e.message) ? "Os treinos de goleiros ainda não estão liberados no banco. O admin precisa publicar as regras novas." : "Não consegui salvar: " + e.message; }
 
 function ChipsOpcaoGol({ opcoes, valor, onChange }) {
@@ -14215,7 +14316,7 @@ function EditorTreinoGoleiro({ inicial, goleiros, usuario, onFechar }) {
     catch (e) { setErro(msgErroTreinoGol(e)); setSalvando(false); }
   }
   const dur = duracaoTreinoGol(t);
-  const daBib = BIBLIOTECA_GOLEIRO.filter((b) => b.grupo === grupoBib);
+  const daBib = bibliotecaGoleiroCompleta().filter((b) => b.grupo === grupoBib);
   const C = CONTEUDOS_GOLEIRO;
   return (
     <div className="treino-editor tg2">
@@ -14262,7 +14363,7 @@ function EditorTreinoGoleiro({ inicial, goleiros, usuario, onFechar }) {
             <div className="tg-bib-grade">
               {daBib.map((b) => (
                 <button key={b.id} type="button" className="tg-bib-item" onClick={() => addAtividade(b)} title={b.desc}>
-                  <b>+ {b.nome}</b><small>{[...(b.tecnica || []), ...(b.tatica || [])].slice(0, 2).join(" · ")}</small><span>{b.desc}</span>
+                  <b>+ {b.nome}</b><small>{b.propria ? "Da comissão · " : ""}{[...(b.tecnica || []), ...(b.tatica || [])].slice(0, 2).join(" · ")}</small><span>{b.desc}</span>
                 </button>
               ))}
             </div>
@@ -14305,7 +14406,7 @@ function EditorTreinoGoleiro({ inicial, goleiros, usuario, onFechar }) {
                   <div className="field" style={{ gridColumn: "span 3" }}><label>Duração da atividade</label><div className="treino-total">{fmtNum(d) || "-"} <span>min{num(a.transicao) ? " + " + a.transicao + " de transição" : ""}</span></div></div>
                 </div>
                 <div className="plano-subtitulo">Espaço</div>
-                <div className="field"><label>Onde</label><ChipsOpcaoGol opcoes={ESPACOS_GOLEIRO} valor={a.espaco} onChange={(v) => setA(a.uid, { espaco: v })} /></div>
+                <div className="field"><label>Onde (pode marcar mais de um)</label><ChipsMultiGol opcoes={ESPACOS_GOLEIRO} valor={espacosAtividadeGol(a)} onChange={(v) => setA(a.uid, { espacos: v, espaco: v.join(" + ") })} /></div>
                 <div className="field"><label>Oposição</label><ChipsOpcaoGol opcoes={OPOSICAO_GOLEIRO} valor={a.oposicao} onChange={(v) => setA(a.uid, { oposicao: v })} /></div>
                 <div className="plano-subtitulo">Conteúdos</div>
                 <div className="form-grid">
@@ -14409,6 +14510,21 @@ function CampoTreinoGoleiro({ treino, goleiros, usuario, onVoltar, onEditar, onA
           <div className="seg-linha dica-app" style={{ padding: "8px 16px 12px" }}>1 muito abaixo · 2 abaixo · 3 na média · 4 bom · 5 excelente. Toque de novo na nota para apagar.</div>
         </div>
       )}
+      {gs.length > 0 && !antigo && (
+        <div className="panel">
+          <div className="panel-head"><h3>Presença e esforço (PSE)</h3><small className="muted">{minutosTreinoGol(t)} min · carga = PSE x minutos</small></div>
+          <div className="tg-pres">
+            <div className="field tg-pres-dur"><label>Duração real (min)</label><input type="text" inputMode="numeric" maxLength={3} value={t.duracao_real || ""} placeholder={String(duracaoTreinoGol(t) || "")} onChange={(e) => setT((x) => ({ ...x, duracao_real: e.target.value.replace(/[^0-9]/g, "") }))} onBlur={() => gravar({ duracao_real: num(t.duracao_real) ? Math.min(600, Math.round(num(t.duracao_real))) : null })} /></div>
+            {gs.map((gid) => { const pr = (t.presenca || {})[gid] || ""; const p = (t.pse || {})[gid]; const c = cargaTreinoGol(t, gid); return (
+              <div key={gid} className="tg-pres-linha">
+                <b>{nomes[gid]}</b>
+                <div className="chips-linha">{PRESENCA_GOL.map(([v, l]) => <button key={v} type="button" aria-pressed={pr === v} className={"chip-filtro" + (pr === v ? " on" : "")} onClick={() => { const nv = pr === v ? null : v; setT((x) => ({ ...x, presenca: { ...(x.presenca || {}), [gid]: nv || undefined } })); gravar({ caminho: ["presenca", gid], valor: nv || firebase.firestore.FieldValue.delete() }); }}>{l}</button>)}</div>
+                <label className="tg-pres-pse">PSE <select value={typeof p === "number" ? p : ""} aria-label={"PSE de " + nomes[gid]} onChange={(e) => { const v = e.target.value === "" ? null : Number(e.target.value); setT((x) => ({ ...x, pse: { ...(x.pse || {}), [gid]: v === null ? undefined : v } })); gravar({ caminho: ["pse", gid], valor: v === null ? firebase.firestore.FieldValue.delete() : v }); }}><option value="">-</option>{Array.from({ length: 11 }, (_, i) => <option key={i} value={i}>{i}</option>)}</select></label>
+                <span className="tg-pres-carga">{c !== null ? "Carga " + Math.round(c) : ""}</span>
+              </div>); })}
+          </div>
+        </div>
+      )}
       <div className="panel">
         <div className="caixa-form" style={{ borderTop: 0 }}>
           <div className="field"><label>Observações do treino</label><textarea rows={3} maxLength={2000} value={t.obs || ""} onChange={(e) => setT((x) => ({ ...x, obs: e.target.value }))} onBlur={() => gravar({ obs: t.obs || "" })} placeholder="Como foi a sessão, ajustes para a próxima" /></div>
@@ -14477,21 +14593,26 @@ function EvolucaoTreinoGoleiro({ treinos, goleiros }) {
 }
 
 /** Aba Treinos dos goleiros: lista, montar, ir para o campo. */
-function TreinosGoleiro({ usuario, goleiros }) {
+function TreinosGoleiro({ usuario, goleiros, categoria, pedido, onMudou }) {
   const { useState, useEffect } = React;
   const [treinos, setTreinos] = useState(null);
   const [editando, setEditando] = useState(null);
   const [campo, setCampo] = useState(null);
   const [erro, setErro] = useState(null);
   const [baixando, setBaixando] = useState(null);
-  const vm = useVerMais(10);
+  const vm = useVerMais(10), vmProx = useVerMais(6);
   const pode = podeTreinoGoleiro(usuario);
   useVoltar(editando || campo, () => { setEditando(null); setCampo(null); carregar(); });
   function carregar() {
-    return db.collection(COL_TREINOS_GOLEIRO).get().then((s) => { setTreinos(s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ((b.data || "") + (b.hora || "")).localeCompare((a.data || "") + (a.hora || "")))); setErro(null); })
+    return db.collection(COL_TREINOS_GOLEIRO).get().then((s) => { setTreinos(s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => treinoDoGoleiroNaCategoria(t, goleiros, categoria)).sort((a, b) => ((b.data || "") + (b.hora || "")).localeCompare((a.data || "") + (a.hora || "")))); setErro(null); if (onMudou) onMudou(); })
       .catch((e) => { setTreinos([]); setErro(msgErroTreinoGol(e)); });
   }
   useEffect(() => { carregar(); }, []);
+  useEffect(() => {
+    if (!pedido) return;
+    if (pedido.tipo === "abrir") { setEditando(null); setCampo(pedido.id); }
+    if (pedido.tipo === "novo" && pode) { setCampo(null); setEditando({ ...treinoGolVazio(goleiros, usuario), data: pedido.data, categoria: categoria || "" }); }
+  }, [pedido && pedido.n]);
   if (!treinos) return <SkeletonPanel />;
   if (editando) return <EditorTreinoGoleiro inicial={editando} goleiros={goleiros} usuario={usuario} onFechar={(salvo, id, irCampo) => { setEditando(null); carregar().then(() => { if (salvo && irCampo && id) setCampo(id); }); }} />;
   const atual = campo && treinos.find((t) => t.id === campo);
@@ -14511,15 +14632,18 @@ function TreinosGoleiro({ usuario, goleiros }) {
       {erro && <div className="access-note" style={{ background: "var(--amarelo-bg)", borderColor: "var(--amarelo)" }}><span>{erro}</span></div>}
       <div className="panel">
         <div className="panel-head"><h3>Treinos de goleiros ({treinos.length})</h3>{pode && <button type="button" className="pill-btn primary" onClick={() => setEditando(treinoGolVazio(goleiros, usuario))} disabled={!goleiros.length}>+ Novo treino</button>}</div>
-        {treinos.length === 0 ? <div className="empty-state">Nenhum treino de goleiros ainda. Monte o primeiro com as atividades da biblioteca.</div> : (
-          <div className="treino-lista">
-            {treinos.map((t0, i) => {
+        {treinos.length === 0 ? <div className="empty-state">Nenhum treino de goleiros ainda. Monte o primeiro com as atividades da biblioteca.</div> : (() => {
+          const hj = hojeISO();
+          const prox = treinos.filter((t) => (t.data || "") >= hj && t.status !== "realizado").slice().reverse();
+          const feitos = treinos.filter((t) => !((t.data || "") >= hj && t.status !== "realizado"));
+          const item = (t0, i, total, vmx) => {
               const t = normalizarTreinoGol(t0);
               const m = mediaNotasTreino(t0);
               const temas = conteudosDoTreinoGol(t).flatMap((g) => g.itens).slice(0, 4);
               const nAt = (t.atividades || []).length;
+              const pres = Object.values(t.presenca || {}); const nPres = pres.filter((x) => x === "presente").length;
               return (
-                <div key={t.id} className={"treino-item" + vm.classe(i, treinos.length)}>
+                <div key={t.id} className={"treino-item" + vmx.classe(i, total)}>
                   <div className="treino-data"><b>{(t.data || "").slice(8, 10)}/{(t.data || "").slice(5, 7)}</b><span>{diaSemanaCurto(t.data)} {t.hora || ""}</span></div>
                   <div className="treino-info">
                     <b>{t.objetivo || temas.slice(0, 2).join(" · ") || "Treino de goleiros"}</b>
@@ -14529,6 +14653,7 @@ function TreinosGoleiro({ usuario, goleiros }) {
                     <span className="treino-selos">
                       {nAt ? <i className="badge verde">{nAt} atividade{nAt === 1 ? "" : "s"}</i> : <i className="badge neutro">Sem atividades</i>}
                       {m !== null ? <i className={"badge " + corNota(m)}>Avaliado · {fmtNota(m)}</i> : t.status === "realizado" ? <i className="badge verde">Realizado</i> : (t.data || "") < hojeISO() ? <i className="badge amarelo">Sem avaliação</i> : null}
+                      {pres.length > 0 && <i className="badge neutro">Presença {nPres}/{(t.goleiros || []).length}</i>}
                     </span>
                   </div>
                   <div className="treino-botoes">
@@ -14538,27 +14663,22 @@ function TreinosGoleiro({ usuario, goleiros }) {
                   </div>
                 </div>
               );
-            })}
-            {vm.botao(treinos.length, "treinos")}
-          </div>
-        )}
+          };
+          return (
+            <React.Fragment>
+              <div className="gk-lista-tit">Próximos ({prox.length})</div>
+              {!prox.length ? <div className="empty-state" style={{ padding: "14px 20px" }}>Nenhum treino planejado.</div> : <div className="treino-lista">{prox.map((t, i) => item(t, i, prox.length, vmProx))}{vmProx.botao(prox.length, "treinos")}</div>}
+              <div className="gk-lista-tit">Realizados ({feitos.length})</div>
+              {!feitos.length ? <div className="empty-state" style={{ padding: "14px 20px" }}>Nenhum treino realizado ainda.</div> : <div className="treino-lista">{feitos.map((t, i) => item(t, i, feitos.length, vm))}{vm.botao(feitos.length, "treinos")}</div>}
+            </React.Fragment>
+          );
+        })()}
       </div>
-      {goleiros.length > 0 && <EvolucaoTreinoGoleiro treinos={treinos} goleiros={goleiros} />}
     </React.Fragment>
   );
 }
 
-function GoleirosAbas({ usuario, atletas, categoria }) {
-  const [aba, setAba] = React.useState("Treinos");
-  const goleiros = goleirosDoElenco(atletas);
-  return (
-    <React.Fragment>
-      <div className="barra-abas"><TabSelect abas opcoes={["Treinos", "Jogos (scout)"]} valor={aba} onChange={setAba} /></div>
-      {aba === "Treinos" ? <TreinosGoleiro usuario={usuario} goleiros={goleiros} /> : <PainelGoleiros usuario={usuario} atletas={atletas} categoria={categoria} />}
-    </React.Fragment>
-  );
-}
-function PainelGoleiros({ usuario, atletas, categoria }) {
+function PainelGoleiros({ usuario, atletas, categoria, onMudou }) {
   const { useState, useEffect } = React;
   const ehAdmin = usuario.role === "admin";
   const goleiros = goleirosDoElenco(atletas);
@@ -14569,13 +14689,16 @@ function PainelGoleiros({ usuario, atletas, categoria }) {
   useVoltar(editando, () => { setEditando(null); limparCacheLeitura(); carregar(); });
   const [escolhendoJogo, setEscolhendoJogo] = useState(false);
   useVoltar(escolhendoJogo, () => setEscolhendoJogo(false));
+  const [escolhaGol, setEscolhaGol] = useState(null); // { titulo, opcoes, evento, tipo }
+  const [varios, setVarios] = useState(null);
+  useVoltar(escolhaGol || varios, () => { setEscolhaGol(null); setVarios(null); carregar(); });
   const [aberto, setAberto] = useState(null);
   useVoltar(aberto, () => setAberto(null));
   const vm = useVerMais(8);
   useBibliotecas("pdf");
 
   function carregar() {
-    return carregarScoutsGoleiro().then((l) => { setScouts(l); setSemRegra(false); })
+    return carregarScoutsGoleiro().then((l) => { setScouts(l); setSemRegra(false); if (onMudou) onMudou(); })
       .catch((e) => { if (/permission/i.test(e.message)) setSemRegra(true); setScouts([]); });
   }
   useEffect(() => { carregar(); }, []);
@@ -14585,15 +14708,31 @@ function PainelGoleiros({ usuario, atletas, categoria }) {
     return <EditorScoutGoleiro inicial={editando} goleiros={goleiros} usuario={usuario}
       onFechar={(salvo, novoId) => { const id = editando.id || novoId; setEditando(null); if (salvo) carregar().then(() => { if (id) setAberto(id); }); }} />;
   }
+  if (varios) {
+    return <ScoutVariosGoleiros iniciais={varios} goleiros={goleiros} usuario={usuario} onFechar={(salvo, id) => { setVarios(null); carregar().then(() => { if (id) setAberto(id); }); }} />;
+  }
+  if (escolhaGol) {
+    return <EscolhaGoleirosScout titulo={escolhaGol.titulo} goleiros={escolhaGol.opcoes} inicial={escolhaGol.inicial} onCancelar={() => setEscolhaGol(null)}
+      onConfirmar={(ids) => {
+        const ev = escolhaGol.evento;
+        const iniciais = ids.map((gid) => {
+          const g = goleiros.find((x) => x.id === gid) || escolhaGol.opcoes.find((x) => x.id === gid);
+          const ex = ev && scouts.find((x) => x.evento_id === ev.id && x.goleiro_id === gid);
+          return ex || (ev ? scoutGoleiroDoJogo(ev, g) : { ...scoutGoleiroVazio(g, escolhaGol.tipo), ao_vivo: true });
+        });
+        setEscolhaGol(null);
+        if (iniciais.length === 1) setEditando(iniciais[0]); else setVarios(iniciais);
+      }} />;
+  }
   if (escolhendoJogo) {
     return <EscolhaJogoScout scouts={scouts} onCancelar={() => setEscolhendoJogo(false)}
-      onAvulso={() => { setEscolhendoJogo(false); setEditando(scoutGoleiroVazio(goleiros.find((g) => g.id === filtro) || goleiros[0], "jogo")); }}
+      onAvulso={() => { setEscolhendoJogo(false); setEscolhaGol({ titulo: "Scout de jogo avulso: quais goleiros?", opcoes: goleiros, tipo: "jogo", inicial: [filtro !== "todos" ? filtro : (goleiros[0] || {}).id].filter(Boolean) }); }}
       onEscolher={(ev) => {
         const doJogo = goleirosDoJogo(ev, atletas);
+        const opcoes = [...doJogo, ...goleiros.filter((g) => !doJogo.some((x) => x.id === g.id))];
         const g = doJogo.find((x) => x.id === filtro) || doJogo[0];
-        const existente = scouts.find((x) => x.evento_id === ev.id && x.goleiro_id === (g && g.id));
         setEscolhendoJogo(false);
-        setEditando(existente || scoutGoleiroDoJogo(ev, g));
+        setEscolhaGol({ titulo: "Meia Noite x " + (ev.adversario || "adversário") + ": quais goleiros?", opcoes, evento: ev, tipo: "jogo", inicial: g ? [g.id] : [] });
       }} />;
   }
   const atual = aberto && scouts.find((x) => x.id === aberto);
@@ -14604,7 +14743,7 @@ function PainelGoleiros({ usuario, atletas, categoria }) {
       onApagar={async () => { if (!await confirmarApp("Apagar este scout?")) return; await db.collection(COL_GOLEIROS).doc(atual.id).delete(); setAberto(null); carregar(); }} />;
   }
 
-  const visiveis = scouts.filter((s) => s.tipo === "jogo" && (filtro === "todos" || s.goleiro_id === filtro) && (!categoria || goleiros.some((g) => g.id === s.goleiro_id)));
+  const visiveis = scouts.filter((s) => (s.tipo === "jogo" || s.ao_vivo) && (filtro === "todos" || s.goleiro_id === filtro) && (!categoria || goleiros.some((g) => g.id === s.goleiro_id)));
   const ultimos = visiveis.slice(0, 20);
   const media = (k) => { const v = ultimos.map((s) => resumoScoutGoleiro(s)[k]).filter((x) => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
   const jogos = visiveis.filter((s) => s.tipo === "jogo");
@@ -14617,12 +14756,14 @@ function PainelGoleiros({ usuario, atletas, categoria }) {
             {ehAdmin && <pre className="regra-codigo">{REGRA_GOLEIROS}</pre>}</span>
         </div>
       )}
+      <ResumoJogosGoleiros scouts={scouts} goleiros={goleiros} usuario={usuario} categoria={categoria} />
       <div className="treino-topo">
         <div className="equipe-filtros">
           <button type="button" className={"chip-filtro" + (filtro === "todos" ? " on" : "")} onClick={() => setFiltro("todos")}>Todos</button>
           {goleiros.map((g) => <button key={g.id} type="button" className={"chip-filtro" + (filtro === g.id ? " on" : "")} onClick={() => setFiltro(g.id)}>{nomeExibicao(g)}</button>)}
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {podeLancar("treinador") && <button className="pill-btn" onClick={() => setEscolhaGol({ titulo: "Scout de treino: quais goleiros?", opcoes: goleiros, tipo: "treino", inicial: goleiros.map((g) => g.id) })} disabled={!goleiros.length}>+ Scout de treino</button>}
           {podeLancar("treinador") && <button className="pill-btn primary" onClick={() => setEscolhendoJogo(true)} disabled={!goleiros.length}>+ Scout de jogo (ao vivo)</button>}
         </div>
       </div>
@@ -14654,6 +14795,499 @@ function PainelGoleiros({ usuario, atletas, categoria }) {
         })}
         {vm.botao(visiveis.length, "scouts")}
       </div>
+    </React.Fragment>
+  );
+}
+
+/* =====================================================================
+   Aba Goleiros instrumentalizada: números do mês, sessões, semana, biblioteca,
+   análise, jogos (com relatório de todos os jogos) e metas por goleiro.
+   ===================================================================== */
+const COL_METAS_GOLEIRO = "ct_metas_goleiro";
+const ABAS_GOLEIROS = ["Sessões", "Semana", "Biblioteca", "Análise", "Jogos", "Metas"];
+const fmtPct = (v) => (v === null || v === undefined ? "-" : Math.round(v) + "%");
+const somaCE = (lista) => lista.reduce((a, r) => ({ certo: a.certo + r.certo, errado: a.errado + r.errado }), { certo: 0, errado: 0 });
+const pctCE = (x) => (x.certo + x.errado ? (x.certo * 100) / (x.certo + x.errado) : null);
+/** Minutos em campo de um scout de jogo (entrada e saída; sem troca, o jogo todo). */
+function minutosEmCampoScout(s) {
+  const dur = Number(s.duracao) || 80;
+  const e = s.entrada_min === null || s.entrada_min === undefined ? 0 : Number(s.entrada_min);
+  const sa = s.saida_min === null || s.saida_min === undefined ? dur : Number(s.saida_min);
+  return Math.max(0, sa - e);
+}
+/** Números de um conjunto de scouts de jogo (um goleiro ou todos). */
+function numerosJogosGoleiro(scouts) {
+  const rs = scouts.map(resumoScoutGoleiro);
+  const geral = somaCE(rs.map((r) => r.geral)), def = somaCE(rs.map((r) => r.grupos.defesa)), sai = somaCE(rs.map((r) => r.grupos.saida)), rep = somaCE(rs.map((r) => r.grupos.reposicao));
+  const gols = rs.reduce((n, r) => n + r.gols, 0), minutos = scouts.reduce((n, s) => n + minutosEmCampoScout(s), 0);
+  const notas = scouts.map((s) => num(s.nota)).filter((x) => x !== null);
+  const zonas = {}; ZONAS_GOL.forEach((z) => { zonas[z.id] = scouts.reduce((n, s) => n + (Number((s.gols || {})[z.id]) || 0), 0); });
+  return { jogos: scouts.length, gols, minutos, golsPorJogo: scouts.length ? gols / scouts.length : null, golsPor80: minutos ? (gols * 80) / minutos : null,
+    pctGeral: pctCE(geral), pctDefesa: pctCE(def), pctSaida: pctCE(sai), pctReposicao: pctCE(rep), nota: notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null, zonas };
+}
+function treinoDoGoleiroNaCategoria(t, goleiros, categoria) {
+  if (!categoria) return true;
+  return t.categoria === categoria || (t.goleiros || []).some((g) => goleiros.some((x) => x.id === g));
+}
+function realizadoTreinoGol(t) { return t.status === "realizado" || (t.data || "") < hojeISO(); }
+/** Números de treino de um goleiro num conjunto de treinos. */
+function numerosTreinosGoleiro(treinos, gid) {
+  const dele = treinos.filter((t) => (t.goleiros || []).includes(gid) && realizadoTreinoGol(t));
+  const comPres = dele.filter((t) => (t.presenca || {})[gid]);
+  const presentes = comPres.filter((t) => t.presenca[gid] === "presente");
+  const pses = dele.map((t) => (t.pse || {})[gid]).filter((x) => typeof x === "number");
+  const cargas = dele.map((t) => cargaTreinoGol(t, gid)).filter((x) => x !== null);
+  const notas = dele.map((t) => mediaNotasTreino(t, gid)).filter((x) => x !== null);
+  const minutos = dele.filter((t) => ((t.presenca || {})[gid] || "presente") === "presente").reduce((n, t) => n + minutosTreinoGol(t), 0);
+  return { treinos: dele.length, comPresenca: comPres.length, presentes: presentes.length, presenca: comPres.length ? (presentes.length * 100) / comPres.length : null,
+    pse: pses.length ? pses.reduce((a, b) => a + b, 0) / pses.length : null, carga: cargas.reduce((a, b) => a + b, 0), minutos,
+    nota: notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null };
+}
+/* ---- Metas ---- */
+const INDICADORES_META_GOL = [
+  { id: "pct_geral", rotulo: "Acerto geral nos jogos (%)", op: ">=", padrao: 75 },
+  { id: "pct_defesa", rotulo: "Acerto nas defesas (%)", op: ">=", padrao: 80 },
+  { id: "pct_saida", rotulo: "Acerto nas saídas (%)", op: ">=", padrao: 70 },
+  { id: "pct_reposicao", rotulo: "Acerto na reposição (%)", op: ">=", padrao: 75 },
+  { id: "gols_jogo", rotulo: "Gols sofridos por jogo", op: "<=", padrao: 1 },
+  { id: "nota_treino", rotulo: "Nota média nos treinos (1 a 5)", op: ">=", padrao: 3.5 },
+  { id: "presenca", rotulo: "Presença nos treinos (%)", op: ">=", padrao: 90 },
+];
+/** Valores atuais para as metas: últimos 5 jogos e treinos dos últimos 30 dias. */
+function atuaisMetasGoleiro(gid, treinos, scouts) {
+  const jogos = scouts.filter((s) => s.tipo === "jogo" && s.goleiro_id === gid).slice(0, 5);
+  const j = numerosJogosGoleiro(jogos);
+  const desde = isoMaisDias(hojeISO(), -30);
+  const tr = numerosTreinosGoleiro(treinos.filter((t) => (t.data || "") >= desde), gid);
+  return { pct_geral: j.pctGeral, pct_defesa: j.pctDefesa, pct_saida: j.pctSaida, pct_reposicao: j.pctReposicao, gols_jogo: j.golsPorJogo, nota_treino: tr.nota, presenca: tr.presenca, _jogos: jogos.length };
+}
+function statusMetasGoleiro(metas, atuais) {
+  return INDICADORES_META_GOL.filter((i) => metas && typeof metas[i.id] === "number").map((i) => {
+    const alvo = metas[i.id], v = atuais[i.id];
+    const ok = v === null || v === undefined ? null : i.op === ">=" ? v >= alvo : v <= alvo;
+    return { ...i, alvo, atual: v, ok };
+  });
+}
+const fmtMetaGol = (i, v) => (v === null || v === undefined ? "-" : /pct|presenca/.test(i.id) ? Math.round(v) + "%" : String(Math.round(v * 10) / 10).replace(".", ","));
+/* ---- PDFs ---- */
+function periodoGoleiros(p) { const h = hojeISO(); return p === "90d" ? isoMaisDias(h, -90) : p === "ano" ? h.slice(0, 4) + "-01-01" : ""; }
+const ROTULO_PERIODO_GOL = { "90d": "Últimos 90 dias", ano: "Este ano", tudo: "Tudo" };
+async function pdfJogosGoleiros(scouts, goleiros, periodo, usuario, categoria) {
+  const desde = periodoGoleiros(periodo);
+  const jogos = scouts.filter((s) => s.tipo === "jogo" && (!desde || (s.data || "") >= desde) && (!categoria || goleiros.some((g) => g.id === s.goleiro_id)));
+  const tot = numerosJogosGoleiro(jogos);
+  const ids = Array.from(new Set(jogos.map((s) => s.goleiro_id)));
+  const porGol = ids.map((id) => { const l = jogos.filter((s) => s.goleiro_id === id); return { nome: (l[0] || {}).goleiro_nome || "Goleiro", n: numerosJogosGoleiro(l) }; }).sort((a, b) => b.n.jogos - a.n.jogos);
+  const p = (v) => fmtPct(v), d = (v, c) => (v === null ? "-" : fmtBr(v, c === undefined ? 1 : c));
+  await baixarPdfGestao({ departamento: "Treinamento de goleiros", titulo: "RELATÓRIO DOS JOGOS DOS GOLEIROS", subtitulo: ROTULO_PERIODO_GOL[periodo] + (categoria ? " · " + labelCategoria(categoria) : ""), usuario,
+    arquivo: "Goleiros_jogos_" + (categoria ? labelCategoria(categoria) : "todas").replace(/\s+/g, "_") + "_" + hojeISO(),
+    faixaInfo: [["Período", ROTULO_PERIODO_GOL[periodo]], ["Categoria", categoria ? labelCategoria(categoria) : "Todas"], ["Jogos com scout", String(tot.jogos)], ["Emitido em", formatarData(hojeISO())]],
+    kpis: [{ label: "Jogos", valor: String(tot.jogos), cor: "navy", sub: tot.minutos + " min em campo" }, { label: "Gols sofridos", valor: String(tot.gols), cor: "navy", sub: d(tot.golsPorJogo, 2) + " por jogo" },
+      { label: "Acerto geral", valor: p(tot.pctGeral), cor: corPct(tot.pctGeral === null ? null : Math.round(tot.pctGeral)) === "neutro" ? "navy" : corPct(Math.round(tot.pctGeral)), sub: "defesas " + p(tot.pctDefesa) }, { label: "Nota média", valor: d(tot.nota), cor: "navy", sub: "de 0 a 10" }],
+    secoes: [
+      { titulo: "Por goleiro", head: ["Goleiro", "Jogos", "Min", "Gols", "Gols/80'", "Geral", "Defesas", "Saídas", "Reposição", "Nota"], body: porGol.map((x) => [x.nome, String(x.n.jogos), String(x.n.minutos), String(x.n.gols), d(x.n.golsPor80, 2), p(x.n.pctGeral), p(x.n.pctDefesa), p(x.n.pctSaida), p(x.n.pctReposicao), d(x.n.nota)]) },
+      { titulo: "Jogos", head: ["Data", "Goleiro", "Adversário", "Competição", "Min", "Gols", "Geral", "Nota"], body: jogos.slice().sort((a, b) => (b.data || "").localeCompare(a.data || "")).map((s) => { const r = resumoScoutGoleiro(s); return [formatarData(s.data), s.goleiro_nome || "-", s.adversario || "-", s.competicao || "-", String(minutosEmCampoScout(s)), String(r.gols), p(r.pctGeral), s.nota || "-"]; }) },
+      { titulo: "Gols sofridos por zona do gol (visto do campo)", head: ["Zona", "Gols"], body: ZONAS_GOL.map((z) => [z.label, String(tot.zonas[z.id] || 0)]).filter((x) => x[1] !== "0") },
+    ].filter((sec) => sec.body.length),
+    notas: ["Acerto = ações certas sobre o total de ações do scout (defesas, saídas e reposição). Gols por 80' = gols sofridos proporcionais a 80 minutos em campo.", "Só entram os jogos com scout de goleiro registrado no MeuCT."] });
+}
+async function pdfRelatorioGoleiro(g, treinos, scouts, metas, periodo, usuario) {
+  const desde = periodoGoleiros(periodo);
+  const tr = treinos.filter((t) => (t.goleiros || []).includes(g.id) && (!desde || (t.data || "") >= desde)).sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+  const jg = scouts.filter((s) => s.tipo === "jogo" && s.goleiro_id === g.id && (!desde || (s.data || "") >= desde));
+  const nt = numerosTreinosGoleiro(tr, g.id), nj = numerosJogosGoleiro(jg);
+  const porC = {}; tr.forEach((t) => Object.entries(notasConteudoGol(normalizarTreinoGol(t), g.id)).forEach(([c, v]) => { if (v) (porC[c] = porC[c] || []).push(Number(v)); }));
+  const st = statusMetasGoleiro(metas, atuaisMetasGoleiro(g.id, treinos, scouts));
+  const d = (v, c) => (v === null ? "-" : fmtBr(v, c === undefined ? 1 : c));
+  const rotPres = Object.fromEntries(PRESENCA_GOL);
+  await baixarPdfGestao({ departamento: "Treinamento de goleiros", titulo: "RELATÓRIO DO GOLEIRO", subtitulo: nomeExibicao(g) + " · " + ROTULO_PERIODO_GOL[periodo], usuario,
+    arquivo: "Goleiro_" + (nomeExibicao(g) || "goleiro").replace(/\s+/g, "_") + "_" + hojeISO(),
+    faixaInfo: [["Goleiro", nomeExibicao(g)], ["Categoria", rotuloCategoriasAtleta(g) || "-"], ["Período", ROTULO_PERIODO_GOL[periodo]], ["Emitido em", formatarData(hojeISO())]],
+    kpis: [{ label: "Treinos", valor: String(nt.treinos), cor: "navy", sub: nt.presenca !== null ? "presença " + fmtPct(nt.presenca) : nt.minutos + " min" }, { label: "Nota nos treinos", valor: d(nt.nota), cor: nt.nota === null ? "navy" : corNota(nt.nota) || "navy", sub: "PSE médio " + d(nt.pse) },
+      { label: "Jogos", valor: String(nj.jogos), cor: "navy", sub: nj.gols + " gols sofridos" }, { label: "Acerto nos jogos", valor: fmtPct(nj.pctGeral), cor: nj.pctGeral === null ? "navy" : corPct(Math.round(nj.pctGeral)), sub: "defesas " + fmtPct(nj.pctDefesa) }],
+    secoes: [
+      st.length ? { titulo: "Metas", head: ["Meta", "Alvo", "Atual", "Situação"], body: st.map((x) => [x.rotulo, (x.op === ">=" ? "a partir de " : "até ") + fmtMetaGol(x, x.alvo), fmtMetaGol(x, x.atual), x.ok === null ? "Sem dados" : x.ok ? "Atingida" : "Abaixo"]), pills: { 3: (v) => (v === "Atingida" ? "verde" : v === "Abaixo" ? "vermelho" : "neutro") } } : null,
+      tr.length ? { titulo: "Treinos", head: ["Data", "Tema", "Presença", "Min", "PSE", "Carga", "Nota"], body: tr.map((t) => [formatarData(t.data), (t.objetivo || conteudosDoTreinoGol(normalizarTreinoGol(t)).flatMap((x) => x.itens).slice(0, 2).join(" · ") || "Treino de goleiros").slice(0, 60), rotPres[(t.presenca || {})[g.id]] || "-", String(minutosTreinoGol(t)), typeof (t.pse || {})[g.id] === "number" ? String(t.pse[g.id]) : "-", cargaTreinoGol(t, g.id) !== null ? String(Math.round(cargaTreinoGol(t, g.id))) : "-", d(mediaNotasTreino(t, g.id))]) } : null,
+      Object.keys(porC).length ? { titulo: "Notas por conteúdo nos treinos (1 a 5)", head: ["Conteúdo", "Grupo", "Média", "Avaliações"], body: Object.entries(porC).map(([c, vs]) => [c, (GRUPOS_CONTEUDO_GOL.find((x) => x.id === grupoDoConteudoGol(c)) || {}).label || "", d(vs.reduce((a, b) => a + b, 0) / vs.length), String(vs.length)]).sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0])) } : null,
+      jg.length ? { titulo: "Jogos", head: ["Data", "Adversário", "Min", "Gols", "Geral", "Defesas", "Saídas", "Reposição", "Nota"], body: jg.map((s) => { const r = resumoScoutGoleiro(s); return [formatarData(s.data), s.adversario || "-", String(minutosEmCampoScout(s)), String(r.gols), fmtPct(r.pctGeral), fmtPct(r.pctDefesa), fmtPct(r.pctSaida), fmtPct(r.pctReposicao), s.nota || "-"]; }) } : null,
+    ].filter(Boolean),
+    notas: ["Carga do treino = PSE x minutos. Presença conta só os treinos com presença registrada.", "Metas: jogos = últimos 5 com scout; treinos = últimos 30 dias."] });
+}
+/* ---- Cadastro rápido de goleiro ---- */
+function FolhaNovoGoleiro({ categoria, onFechar, onSalvo }) {
+  const { useState } = React;
+  const [f, setF] = useState({ nome: "", apelido: "", data_nascimento: "", categoria: categoria ? labelCategoria(categoria) : "" });
+  const [erro, setErro] = useState(null);
+  const [salvando, setSalvando] = useState(false);
+  const set = (k) => (e) => setF((x) => { const n = { ...x, [k]: e.target.value }; if (k === "data_nascimento" && !x.categoria) n.categoria = categoriaPorNascimento(e.target.value) || ""; return n; });
+  async function salvar() {
+    const nome = f.nome.trim().replace(/\s+/g, " ");
+    if (nome.length < 3) { setErro("Escreva o nome completo."); return; }
+    setSalvando(true); setErro(null);
+    try {
+      const id = await salvarAtletaComPrivado(null, { nome: nome.slice(0, 80), apelido: f.apelido.trim().slice(0, 40), data_nascimento: f.data_nascimento || null, posicao: "Goleiro", categoria: f.categoria || "" }, { origem: "goleiros", pendente_vinculo: false });
+      avisarAtletaMudou(); onSalvo(id);
+    } catch (e) { setErro(/permission/i.test(e.message) ? "Seu acesso não permite cadastrar atletas. Peça ao administrador." : "Não consegui cadastrar: " + e.message); setSalvando(false); }
+  }
+  return (
+    <div className="lanc-fundo" onClick={onFechar}>
+      <div className="lanc-folha" role="dialog" aria-label="Cadastrar goleiro" onClick={(e) => e.stopPropagation()}>
+        <div className="lanc-topo"><span className="lanc-foto"><Icone nome="goleiros" /></span><div className="lanc-quem"><b>Cadastrar goleiro</b><span>Entra no elenco já com a posição Goleiro</span></div><button type="button" className="lanc-fechar" aria-label="Fechar" onClick={onFechar}><Icone nome="fechar" /></button></div>
+        <div className="lanc-corpo">
+          <div className="field"><label>Nome completo</label><input type="text" maxLength={80} value={f.nome} onChange={set("nome")} autoFocus /></div>
+          <div className="form-grid">
+            <div className="field"><label>Apelido (opcional)</label><input type="text" maxLength={40} value={f.apelido} onChange={set("apelido")} /></div>
+            <div className="field"><label>Data de nascimento</label><input type="date" value={f.data_nascimento} onChange={set("data_nascimento")} /></div>
+          </div>
+          <div className="field"><label>Categoria</label><select value={f.categoria} onChange={set("categoria")}><option value="">Escolha</option>{CATEGORIAS_TIME.map((c) => <option key={c.id} value={c.label}>{c.label}</option>)}</select></div>
+          <p className="muted" style={{ fontSize: 12.5 }}>Os outros dados (documentos, contato, foto) ficam no Cadastro de atletas.</p>
+          {erro && <div className="form-erro">{erro}</div>}
+          <div className="form-acoes"><button type="button" className="pill-btn" onClick={onFechar}>Cancelar</button><button type="button" className="pill-btn primary" disabled={salvando} onClick={salvar}>{salvando ? "Cadastrando..." : "Cadastrar goleiro"}</button></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+/* ---- Semana ---- */
+function SemanaGoleiros({ treinos, jogos, goleiros, pode, onAbrir, onNovo }) {
+  const { useState } = React;
+  const h = hojeISO();
+  const [ini, setIni] = useState(() => isoMaisDias(h, -new Date(h + "T12:00:00").getDay()));
+  const dias = Array.from({ length: 7 }, (_, i) => isoMaisDias(ini, i));
+  const nomes = {}; goleiros.forEach((g) => { nomes[g.id] = nomeExibicao(g); });
+  const tDoDia = (d) => treinos.filter((t) => t.data === d).sort((a, b) => (a.hora || "").localeCompare(b.hora || ""));
+  const jDoDia = (d) => jogos.filter((e) => e.data === d);
+  const minSemana = dias.reduce((n, d) => n + tDoDia(d).reduce((m, t) => m + minutosTreinoGol(t), 0), 0);
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Semana dos goleiros</h3>
+        <div className="treino-bloco-acoes"><button type="button" className="pill-btn" aria-label="Semana anterior" onClick={() => setIni(isoMaisDias(ini, -7))}>‹</button><button type="button" className="pill-btn" onClick={() => setIni(isoMaisDias(h, -new Date(h + "T12:00:00").getDay()))}>Hoje</button><button type="button" className="pill-btn" aria-label="Próxima semana" onClick={() => setIni(isoMaisDias(ini, 7))}>›</button></div></div>
+      <div className="gk-sem-resumo">{formatarData(dias[0])} a {formatarData(dias[6])} · {dias.reduce((n, d) => n + tDoDia(d).length, 0)} treinos · {minSemana} min · {dias.reduce((n, d) => n + jDoDia(d).length, 0)} jogos</div>
+      <div className="gk-semana">
+        {dias.map((d) => (
+          <div key={d} className={"gk-dia" + (d === h ? " hoje" : "")}>
+            <div className="gk-dia-cab"><b>{diaSemanaCurto(d)}</b><span>{d.slice(8, 10)}/{d.slice(5, 7)}</span></div>
+            {jDoDia(d).map((e) => <div key={e.id} className="gk-item jogo"><b>Jogo</b><span>x {e.adversario || "adversário"}{e.hora ? " · " + e.hora : ""}</span><small>{labelCategoriaEvento(e.categoria)}</small></div>)}
+            {tDoDia(d).map((t) => { const n = normalizarTreinoGol(t); const av = mediaNotasTreino(t); return (
+              <button key={t.id} type="button" className={"gk-item treino" + (realizadoTreinoGol(t) ? " feito" : "")} onClick={() => onAbrir(t.id)}>
+                <b>{t.hora || "Treino"}</b><span>{(n.objetivo || conteudosDoTreinoGol(n).flatMap((x) => x.itens)[0] || "Treino de goleiros").slice(0, 40)}</span>
+                <small>{minutosTreinoGol(t)} min · {(t.goleiros || []).map((g) => nomes[g]).filter(Boolean).length} gol.{av !== null ? " · nota " + fmtNota(av) : ""}</small>
+              </button>); })}
+            {pode && <button type="button" className="gk-novo" onClick={() => onNovo(d)}>+ Treino</button>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+/* ---- Biblioteca (padrão + da comissão) ---- */
+function BibliotecaGoleiros({ usuario, pode, onMudou }) {
+  const { useState } = React;
+  const [, setVer] = useState(0);
+  const [form, setForm] = useState(null);
+  const [grupo, setGrupo] = useState("todos");
+  const [erro, setErro] = useState(null);
+  const vm = useVerMais(18);
+  const grupos = [...GRUPOS_GOLEIRO, { id: "geral", label: "Situação de jogo" }];
+  const lista = bibliotecaGoleiroCompleta().filter((b) => grupo === "todos" || b.grupo === grupo);
+  async function salvar() {
+    if (!form.nome.trim()) { setErro("Dê um nome à atividade."); return; }
+    const dados = { nome: form.nome.trim().slice(0, 80), grupo: form.grupo || "defesa", desc: String(form.desc || "").slice(0, 300), metodo: form.metodo || "",
+      series: String(form.series || "").slice(0, 4), repeticoes: String(form.repeticoes || "").slice(0, 4), duracao: String(form.duracao || "").slice(0, 5), pausa: String(form.pausa || "").slice(0, 5),
+      espacos: (form.espacos || []).slice(0, 6), oposicao: form.oposicao || "", tecnica: _lim(form.tecnica, 15), tatica: _lim(form.tatica, 15), comportamental: _lim(form.comportamental, 15), demanda_fisica: form.demanda_fisica || "",
+      atualizado_em: firebase.firestore.FieldValue.serverTimestamp() };
+    try {
+      if (form.doc_id) await db.collection(COL_BIB_GOLEIRO).doc(form.doc_id).set(dados, { merge: true });
+      else await db.collection(COL_BIB_GOLEIRO).add({ ...dados, criado_por: usuario.id, criado_por_nome: nomeUsuario(usuario), criado_em: firebase.firestore.FieldValue.serverTimestamp() });
+      await carregarBibliotecaGoleiro(); setForm(null); setErro(null); setVer((v) => v + 1); onMudou && onMudou();
+    } catch (e) { setErro(/permission/i.test(e.message) ? "A biblioteca ainda não está liberada no banco. Publique as regras novas." : "Não consegui salvar: " + e.message); }
+  }
+  async function apagar(b) {
+    if (!(await confirmarApp("Apagar a atividade \"" + b.nome + "\" da biblioteca? Os treinos que já usaram continuam iguais."))) return;
+    try { await db.collection(COL_BIB_GOLEIRO).doc(b.doc_id).delete(); await carregarBibliotecaGoleiro(); setVer((v) => v + 1); } catch (e) { avisoApp("Não consegui apagar: " + e.message); }
+  }
+  const L = LISTAS_PLANO, C = CONTEUDOS_GOLEIRO;
+  const setF = (k, v) => setForm((x) => ({ ...x, [k]: v }));
+  if (form) return (
+    <div className="panel">
+      <div className="panel-head"><h3>{form.doc_id ? "Editar atividade" : "Nova atividade da biblioteca"}</h3><button type="button" className="pill-btn" onClick={() => setForm(null)}>Voltar</button></div>
+      <div className="form-panel" style={{ borderTop: "none" }}>
+        <div className="form-grid">
+          <div className="field"><label>Nome</label><input type="text" maxLength={80} value={form.nome} onChange={(e) => setF("nome", e.target.value)} /></div>
+          <div className="field"><label>Grupo</label><select value={form.grupo} onChange={(e) => setF("grupo", e.target.value)}>{grupos.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}</select></div>
+        </div>
+        <div className="field"><label>Como fazer</label><textarea rows={2} maxLength={300} value={form.desc} onChange={(e) => setF("desc", e.target.value)} /></div>
+        <div className="form-grid plano-grid-4">
+          <CampoNumGol rotulo="Séries" valor={form.series} onChange={(v) => setF("series", v)} />
+          <CampoNumGol rotulo="Repetições" valor={form.repeticoes} onChange={(v) => setF("repeticoes", v)} />
+          <CampoNumGol rotulo="Duração (min)" valor={form.duracao} onChange={(v) => setF("duracao", v)} modo="decimal" />
+          <CampoNumGol rotulo="Pausa (s)" valor={form.pausa} onChange={(v) => setF("pausa", v)} />
+        </div>
+        <div className="field"><label>Método</label><select value={form.metodo} onChange={(e) => setF("metodo", e.target.value)}><option value="">Escolha</option>{L.metodos.filter((m) => m !== "Outros").map((m) => <option key={m}>{m}</option>)}</select></div>
+        <div className="field"><label>Espaço (pode marcar mais de um)</label><ChipsMultiGol opcoes={ESPACOS_GOLEIRO} valor={form.espacos} onChange={(v) => setF("espacos", v)} /></div>
+        <div className="field"><label>Oposição</label><ChipsOpcaoGol opcoes={OPOSICAO_GOLEIRO} valor={form.oposicao} onChange={(v) => setF("oposicao", v)} /></div>
+        <div className="form-grid">
+          <SeletorConteudos rotulo="Técnica" opcoes={C.tecnica} valor={form.tecnica} onChange={(v) => setF("tecnica", v)} />
+          <SeletorConteudos rotulo="Tática individual" opcoes={C.tatica} valor={form.tatica} onChange={(v) => setF("tatica", v)} />
+        </div>
+        <div className="form-grid">
+          <SeletorConteudos rotulo="Comportamental" opcoes={C.comportamental} valor={form.comportamental} onChange={(v) => setF("comportamental", v)} />
+          <div className="field"><label>Demanda física</label><ChipsOpcaoGol opcoes={L.fisicos} valor={form.demanda_fisica} onChange={(v) => setF("demanda_fisica", v)} /></div>
+        </div>
+        {erro && <div className="form-erro">{erro}</div>}
+        <div className="form-acoes"><button type="button" className="pill-btn" onClick={() => setForm(null)}>Cancelar</button><button type="button" className="pill-btn primary" onClick={salvar}>Salvar na biblioteca</button></div>
+      </div>
+    </div>
+  );
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Biblioteca de atividades ({bibliotecaGoleiroCompleta().length})</h3>{pode && <button type="button" className="pill-btn primary" onClick={() => { setErro(null); setForm({ nome: "", grupo: grupo === "todos" ? "defesa" : grupo, desc: "", metodo: "", series: "", repeticoes: "", duracao: "", pausa: "", espacos: [], oposicao: "", tecnica: [], tatica: [], comportamental: [], demanda_fisica: "" }); }}>+ Nova atividade</button>}</div>
+      <div className="gk-bib-filtro"><div className="chips-sugestao">{[{ id: "todos", label: "Todas" }, ...grupos].map((g) => <button key={g.id} type="button" className={"chip-escolha" + (grupo === g.id ? " ativo" : "")} onClick={() => setGrupo(g.id)}>{g.label}</button>)}</div></div>
+      <div className="gk-bib">
+        {lista.map((b, i) => (
+          <div key={b.id} className={"gk-bib-item" + vm.classe(i, lista.length)}>
+            <div className="gk-bib-cab"><b>{b.nome}</b><span className={"badge " + (b.propria ? "verde" : "neutro")}>{b.propria ? "Da comissão" : "Padrão"}</span></div>
+            <p>{b.desc || "-"}</p>
+            <small>{[(grupos.find((g) => g.id === b.grupo) || {}).label, b.metodo, volumeTextoGol(b), espacosAtividadeGol(b).join(" + "), b.oposicao].filter(Boolean).join(" · ")}</small>
+            <small className="gk-bib-cont">{[...(b.tecnica || []), ...(b.tatica || []), ...(b.comportamental || [])].join(" · ")}</small>
+            {b.propria && pode && <div className="gk-bib-acoes"><button type="button" className="link-btn" onClick={() => { setErro(null); setForm({ ...b, espacos: espacosAtividadeGol(b) }); }}>Editar</button>{(usuario.role === "admin" || usuario.pode_apagar || b.criado_por === usuario.id) && <button type="button" className="link-btn perigo" onClick={() => apagar(b)}>Apagar</button>}</div>}
+          </div>
+        ))}
+      </div>
+      {vm.botao(lista.length, "atividades")}
+    </div>
+  );
+}
+/* ---- Análise ---- */
+function BarrasGol({ itens, unidade }) {
+  if (!itens.length) return <div className="muted" style={{ fontSize: 12.5 }}>Sem dados no mês.</div>;
+  const max = Math.max(...itens.map((x) => x[1]), 1);
+  return <div className="gk-barras">{itens.map(([k, v]) => <div key={k} className="gk-barra"><span>{k}</span><div><i style={{ width: (v / max) * 100 + "%" }} /></div><b>{Math.round(v)}{unidade || ""}</b></div>)}</div>;
+}
+function AnaliseGoleiros({ treinos, goleiros, usuario, scouts, metas }) {
+  const { useState } = React;
+  const meses = Array.from(new Set(treinos.map((t) => (t.data || "").slice(0, 7)).filter(Boolean))).sort().reverse();
+  const mesAtual = hojeISO().slice(0, 7);
+  const [mes, setMes] = useState(meses.includes(mesAtual) ? mesAtual : meses[0] || mesAtual);
+  const [rel, setRel] = useState({ gid: (goleiros[0] || {}).id || "", periodo: "90d" });
+  const doMes = treinos.filter((t) => (t.data || "").slice(0, 7) === mes).map((t) => ({ ...normalizarTreinoGol(t), _orig: t }));
+  const feitos = doMes.filter((t) => realizadoTreinoGol(t));
+  const min = feitos.reduce((n, t) => n + minutosTreinoGol(t), 0);
+  const conteudo = {}, grupoMin = {}, metodo = {}, espaco = {}, demanda = {};
+  doMes.forEach((t) => (t.atividades || []).forEach((a) => {
+    const d = duracaoAtividadeGol(a) || 0;
+    GRUPOS_CONTEUDO_GOL.forEach((g) => (a[g.id] || []).forEach((c) => { conteudo[c] = (conteudo[c] || 0) + 1; grupoMin[g.label] = (grupoMin[g.label] || 0) + d; }));
+    if (a.metodo) metodo[a.metodo] = (metodo[a.metodo] || 0) + d;
+    espacosAtividadeGol(a).forEach((e) => { espaco[e] = (espaco[e] || 0) + 1; });
+    if (a.demanda_fisica) demanda[a.demanda_fisica] = (demanda[a.demanda_fisica] || 0) + 1;
+  }));
+  const topo = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n || 10);
+  const porGol = goleiros.map((g) => ({ g, n: numerosTreinosGoleiro(doMes, g.id) })).filter((x) => x.n.treinos);
+  const nomeMes = (m) => { const [a, mm] = m.split("-"); return ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][Number(mm) - 1] + " de " + a; };
+  const gRel = goleiros.find((g) => g.id === rel.gid);
+  return (
+    <React.Fragment>
+      <div className="panel">
+        <div className="panel-head"><h3>Análise do mês</h3><select className="gk-mes" value={mes} aria-label="Mês" onChange={(e) => setMes(e.target.value)}>{(meses.includes(mesAtual) ? meses : [mesAtual, ...meses]).map((m) => <option key={m} value={m}>{nomeMes(m)}</option>)}</select></div>
+        <div className="cam-topo-num gk-num">
+          <div><b>{doMes.length}</b><span>treinos no mês</span></div><div><b>{feitos.length}</b><span>realizados</span></div><div><b>{min}</b><span>minutos</span></div>
+          <div><b>{fmtPct((() => { const ns = porGol.filter((x) => x.n.presenca !== null); return ns.length ? ns.reduce((a, x) => a + x.n.presenca, 0) / ns.length : null; })())}</b><span>presença média</span></div>
+          <div><b>{fmtNota((() => { const v = feitos.map((t) => mediaNotasTreino(t._orig)).filter((x) => x !== null); return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null; })())}</b><span>nota média</span></div>
+        </div>
+        <div className="gk-analise">
+          <div><h4>Minutos por tipo de conteúdo</h4><BarrasGol itens={topo(grupoMin)} unidade=" min" /></div>
+          <div><h4>Conteúdos mais trabalhados (atividades)</h4><BarrasGol itens={topo(conteudo, 10)} /></div>
+          <div><h4>Métodos (minutos)</h4><BarrasGol itens={topo(metodo)} unidade=" min" /></div>
+          <div><h4>Espaços (atividades)</h4><BarrasGol itens={topo(espaco)} /></div>
+          <div><h4>Demanda física (atividades)</h4><BarrasGol itens={topo(demanda)} /></div>
+        </div>
+        {porGol.length > 0 && (
+          <div className="table-wrap" style={{ padding: "0 20px 16px" }}>
+            <table>
+              <thead><tr><th>Goleiro</th><th>Treinos</th><th>Presença</th><th>Minutos</th><th>PSE médio</th><th>Carga</th><th>Nota</th></tr></thead>
+              <tbody>{porGol.map(({ g, n }) => <tr key={g.id}><td><b>{nomeExibicao(g)}</b></td><td>{n.treinos}</td><td>{fmtPct(n.presenca)}</td><td>{n.minutos}</td><td>{n.pse === null ? "-" : fmtBr(n.pse, 1)}</td><td>{Math.round(n.carga) || "-"}</td><td><span className={"badge " + corNota(n.nota)}>{n.nota === null ? "-" : fmtNota(Math.round(n.nota * 10) / 10)}</span></td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      <div className="panel">
+        <div className="panel-head"><h3>Relatório por goleiro</h3></div>
+        <div className="gk-rel">
+          <div className="field"><label>Goleiro</label><select value={rel.gid} onChange={(e) => setRel((r) => ({ ...r, gid: e.target.value }))}>{goleiros.map((g) => <option key={g.id} value={g.id}>{nomeExibicao(g)}</option>)}</select></div>
+          <div className="field"><label>Período</label><select value={rel.periodo} onChange={(e) => setRel((r) => ({ ...r, periodo: e.target.value }))}>{Object.entries(ROTULO_PERIODO_GOL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+          <button type="button" className="pill-btn primary" disabled={!gRel} onClick={() => pdfRelatorioGoleiro(gRel, treinos, scouts, (metas[rel.gid] || {}).metas, rel.periodo, usuario).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />PDF do goleiro</button>
+        </div>
+        <p className="muted" style={{ fontSize: 12.5, margin: "0 20px 14px" }}>Treinos (presença, PSE, carga e notas por conteúdo), jogos com scout e metas, juntos num PDF.</p>
+      </div>
+      {goleiros.length > 0 && <EvolucaoTreinoGoleiro treinos={treinos} goleiros={goleiros} />}
+    </React.Fragment>
+  );
+}
+/* ---- Jogos: resumo por goleiro e relatório de todos os jogos ---- */
+function ResumoJogosGoleiros({ scouts, goleiros, usuario, categoria }) {
+  const { useState } = React;
+  const [periodo, setPeriodo] = useState("ano");
+  const desde = periodoGoleiros(periodo);
+  const jogos = scouts.filter((s) => s.tipo === "jogo" && (!desde || (s.data || "") >= desde) && (!categoria || goleiros.some((g) => g.id === s.goleiro_id)));
+  const ids = Array.from(new Set(jogos.map((s) => s.goleiro_id)));
+  const linhas = ids.map((id) => { const l = jogos.filter((s) => s.goleiro_id === id); return { id, nome: (l[0] || {}).goleiro_nome || "Goleiro", n: numerosJogosGoleiro(l) }; }).sort((a, b) => b.n.jogos - a.n.jogos);
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Jogos dos goleiros</h3>
+        <div className="treino-bloco-acoes"><select className="gk-mes" value={periodo} aria-label="Período" onChange={(e) => setPeriodo(e.target.value)}>{Object.entries(ROTULO_PERIODO_GOL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+          <button type="button" className="pill-btn" disabled={!jogos.length} onClick={() => pdfJogosGoleiros(scouts, goleiros, periodo, usuario, categoria).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />Relatório de todos os jogos</button></div></div>
+      {!linhas.length ? <div className="empty-state">Nenhum jogo com scout de goleiro nesse período.</div> : (
+        <div className="table-wrap" style={{ padding: "4px 20px 16px" }}>
+          <table>
+            <thead><tr><th>Goleiro</th><th>Jogos</th><th>Minutos</th><th>Gols</th><th>Gols/80'</th><th>Geral</th><th>Defesas</th><th>Saídas</th><th>Reposição</th><th>Nota</th></tr></thead>
+            <tbody>{linhas.map((x) => <tr key={x.id}><td><b>{x.nome}</b></td><td>{x.n.jogos}</td><td>{x.n.minutos}</td><td>{x.n.gols}</td><td>{x.n.golsPor80 === null ? "-" : fmtBr(x.n.golsPor80, 2)}</td>
+              {["pctGeral", "pctDefesa", "pctSaida", "pctReposicao"].map((k) => <td key={k}><span className={"badge " + corPct(x.n[k] === null ? null : Math.round(x.n[k]))}>{fmtPct(x.n[k])}</span></td>)}<td>{x.n.nota === null ? "-" : fmtBr(x.n.nota, 1)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+/* ---- Metas ---- */
+function MetasGoleiros({ goleiros, treinos, scouts, metas, usuario, pode, onMudou }) {
+  const { useState } = React;
+  const [editando, setEditando] = useState(null); // { gid, valores }
+  const [erro, setErro] = useState(null);
+  async function salvar() {
+    const m = {}; Object.entries(editando.valores).forEach(([k, v]) => { const n = num(v.valor); if (v.on && n !== null) m[k] = n; });
+    try { await db.collection(COL_METAS_GOLEIRO).doc(editando.gid).set({ metas: m, atualizado_por: usuario.id, atualizado_por_nome: nomeUsuario(usuario), atualizado_em: firebase.firestore.FieldValue.serverTimestamp() }); setEditando(null); setErro(null); onMudou(); }
+    catch (e) { setErro(/permission/i.test(e.message) ? "As metas ainda não estão liberadas no banco. Publique as regras novas." : "Não consegui salvar: " + e.message); }
+  }
+  if (!goleiros.length) return <div className="panel"><div className="empty-state">Nenhum goleiro no elenco.</div></div>;
+  return (
+    <div className="gk-metas">
+      {goleiros.map((g) => {
+        const mg = (metas[g.id] || {}).metas || {};
+        const st = statusMetasGoleiro(mg, atuaisMetasGoleiro(g.id, treinos, scouts));
+        const ed = editando && editando.gid === g.id;
+        const nOk = st.filter((x) => x.ok).length;
+        return (
+          <div key={g.id} className="panel">
+            <div className="panel-head"><h3>{nomeExibicao(g)}</h3>
+              <div className="treino-bloco-acoes">
+                <button type="button" className="pill-btn" onClick={() => pdfRelatorioGoleiro(g, treinos, scouts, mg, "90d", usuario).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />PDF</button>
+                {pode && !ed && <button type="button" className="pill-btn" onClick={() => { setErro(null); setEditando({ gid: g.id, valores: Object.fromEntries(INDICADORES_META_GOL.map((i) => [i.id, { on: st.length ? typeof mg[i.id] === "number" : true, valor: String(typeof mg[i.id] === "number" ? mg[i.id] : i.padrao).replace(".", ",") }])) }); }}>{st.length ? "Editar metas" : "Definir metas"}</button>}
+              </div></div>
+            {ed ? (
+              <div className="gk-metas-form">
+                {INDICADORES_META_GOL.map((i) => { const v = editando.valores[i.id]; return (
+                  <label key={i.id} className="cam-meta-linha"><input type="checkbox" checked={v.on} onChange={(e) => setEditando((x) => ({ ...x, valores: { ...x.valores, [i.id]: { ...v, on: e.target.checked } } }))} />
+                    <span>{i.rotulo}</span><small>{i.op === ">=" ? "a partir de" : "até"}</small>
+                    <input type="text" inputMode="decimal" aria-label={"Alvo de " + i.rotulo} value={v.valor} onChange={(e) => setEditando((x) => ({ ...x, valores: { ...x.valores, [i.id]: { on: true, valor: e.target.value } } }))} /></label>); })}
+                {erro && <div className="form-erro">{erro}</div>}
+                <div className="form-acoes"><button type="button" className="pill-btn" onClick={() => setEditando(null)}>Cancelar</button><button type="button" className="pill-btn primary" onClick={salvar}>Salvar metas</button></div>
+              </div>
+            ) : !st.length ? <div className="empty-state">Sem metas definidas.</div> : (
+              <div className="gk-metas-lista">
+                <div className="gk-metas-res">{nOk} de {st.length} metas atingidas · jogos: últimos 5 com scout · treinos: últimos 30 dias</div>
+                {st.map((x) => (
+                  <div key={x.id} className={"cam-meta " + (x.ok === true ? "ok" : x.ok === false ? "falta" : "sem")}>
+                    <span className="cam-meta-ico">{x.ok === true ? <Icone nome="m_check" /> : x.ok === false ? <Icone nome="fechar" /> : "?"}</span>
+                    <span className="cam-meta-txt"><b>{x.rotulo}</b><small>Alvo {x.op === ">=" ? "a partir de " : "até "}{fmtMetaGol(x, x.alvo)} · atual {fmtMetaGol(x, x.atual)}</small></span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+/* ---- Escolha dos goleiros do scout e scout de vários goleiros ao mesmo tempo ---- */
+function EscolhaGoleirosScout({ titulo, goleiros, inicial, onCancelar, onConfirmar }) {
+  const { useState } = React;
+  const [sel, setSel] = useState(inicial || (goleiros[0] ? [goleiros[0].id] : []));
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>{titulo}</h3><button className="pill-btn" onClick={onCancelar}>Cancelar</button></div>
+      <div className="seg-linha" style={{ paddingTop: 12 }}>Escolha um ou mais goleiros. Com mais de um, o relógio é o mesmo e você alterna entre eles com um toque.</div>
+      <div style={{ padding: "8px 20px 18px" }}>
+        <div className="chips-sugestao">{goleiros.map((g) => <button key={g.id} type="button" aria-pressed={sel.includes(g.id)} className={"chip-escolha" + (sel.includes(g.id) ? " ativo" : "")} onClick={() => setSel((l) => (l.includes(g.id) ? l.filter((x) => x !== g.id) : [...l, g.id]))}>{nomeExibicao(g)}{g.categoria ? " · " + g.categoria : ""}</button>)}</div>
+        <div className="form-acoes"><button type="button" className="pill-btn primary" disabled={!sel.length} onClick={() => onConfirmar(sel)}>Começar o scout{sel.length > 1 ? " de " + sel.length + " goleiros" : ""}</button></div>
+      </div>
+    </div>
+  );
+}
+function ScoutVariosGoleiros({ iniciais, goleiros, usuario, onFechar }) {
+  const { useState } = React;
+  const [ativo, setAtivo] = useState(iniciais[0].goleiro_id);
+  const [rel, setRel] = useState(() => (iniciais.find((x) => x.relogio && x.relogio.fase) || {}).relogio || { fase: "pre", ajuste: 0 });
+  const [sinal, setSinal] = useState(0);
+  const feitos = React.useRef({});
+  const relogioComp = { rel, set: (novo) => setRel((r) => ({ ...r, ...novo })) };
+  function encerrado(gid, id) {
+    feitos.current[gid] = id || true;
+    if (iniciais.every((x) => feitos.current[x.goleiro_id])) { limparCacheLeitura(); onFechar(true, typeof feitos.current[ativo] === "string" ? feitos.current[ativo] : null); }
+  }
+  return (
+    <React.Fragment>
+      <div className="gk-multi">
+        <span>Scout de {iniciais.length} goleiros:</span>
+        {iniciais.map((x) => <button key={x.goleiro_id} type="button" className={"chip-filtro" + (ativo === x.goleiro_id ? " on" : "")} aria-pressed={ativo === x.goleiro_id} onClick={() => setAtivo(x.goleiro_id)}>{x.goleiro_nome}</button>)}
+      </div>
+      {iniciais.map((x) => (
+        <div key={x.goleiro_id} style={{ display: ativo === x.goleiro_id ? "block" : "none" }}>
+          <EditorScoutGoleiro inicial={x} goleiros={goleiros} usuario={usuario} travarGoleiro relogioComp={relogioComp}
+            sinalEncerrar={sinal} onEncerrado={(id) => encerrado(x.goleiro_id, id)} onEncerrarTodos={() => setSinal((v) => v + 1)}
+            onFechar={() => onFechar(true)} />
+        </div>
+      ))}
+    </React.Fragment>
+  );
+}
+/* ---- A aba ---- */
+function GoleirosAbas({ usuario, atletas, categoria }) {
+  const { useState, useEffect } = React;
+  const [aba, setAbaEstado] = useState(() => { try { const a = localStorage.getItem("meuct:abaGoleiros"); return ABAS_GOLEIROS.includes(a) ? a : "Sessões"; } catch (e) { return "Sessões"; } });
+  const setAba = (a) => { setAbaEstado(a); try { localStorage.setItem("meuct:abaGoleiros", a); } catch (e) { /* sem storage */ } };
+  const [dados, setDados] = useState(null);
+  const [pedido, setPedido] = useState(null);
+  const [novoGol, setNovoGol] = useState(false);
+  const pode = podeTreinoGoleiro(usuario);
+  const goleiros = goleirosDoElenco(atletas);
+  async function carregar() {
+    const seguro = (p, vazio) => p.catch(() => vazio);
+    const [treinos, scouts, eventos, metasSnap] = await Promise.all([
+      seguro(db.collection(COL_TREINOS_GOLEIRO).get().then((s) => s.docs.map((d) => ({ id: d.id, ...d.data() }))), []),
+      seguro(carregarScoutsGoleiro(), []), seguro(carregarEventos(), []),
+      seguro(db.collection(COL_METAS_GOLEIRO).get().then((s) => Object.fromEntries(s.docs.map((d) => [d.id, d.data()]))), {}),
+      carregarBibliotecaGoleiro(),
+    ]);
+    setDados({ treinos, scouts, jogos: eventos.filter((e) => e.tipo === "jogo" && (!categoria || eventoDaCategoria(e, categoria))), metas: metasSnap });
+  }
+  useEffect(() => { carregar(); }, []);
+  if (!dados) return <SkeletonPanel />;
+  const treinos = dados.treinos.filter((t) => treinoDoGoleiroNaCategoria(t, goleiros, categoria));
+  const h = hojeISO(), mes = h.slice(0, 7);
+  const doMes = treinos.filter((t) => (t.data || "").slice(0, 7) === mes);
+  const minMes = doMes.filter(realizadoTreinoGol).reduce((n, t) => n + minutosTreinoGol(t), 0);
+  const presencas = doMes.flatMap((t) => Object.values(t.presenca || {}));
+  const semAval = treinos.filter((t) => realizadoTreinoGol(t) && mediaNotasTreino(t) === null).length;
+  const jogosMes = dados.scouts.filter((s) => s.tipo === "jogo" && (s.data || "").slice(0, 7) === mes && (!categoria || goleiros.some((g) => g.id === s.goleiro_id)));
+  return (
+    <React.Fragment>
+      <div className="kpi-row gk-kpis">
+        <div className="kpi-card"><div className="label">Treinos de goleiros no mês</div><div className="value">{doMes.length}</div></div>
+        <div className="kpi-card acento-verde"><div className="label">Minutos treinados no mês</div><div className="value verde">{minMes}</div></div>
+        <div className="kpi-card"><div className="label">Presença no mês</div><div className="value">{presencas.length ? Math.round((presencas.filter((x) => x === "presente").length * 100) / presencas.length) + "%" : "-"}</div></div>
+        <div className="kpi-card acento-amarelo"><div className="label">Treinos sem avaliação</div><div className="value amarelo">{semAval}</div></div>
+        <div className="kpi-card"><div className="label">Jogos com scout no mês</div><div className="value">{Array.from(new Set(jogosMes.map((s) => s.evento_id || s.id))).length}</div></div>
+      </div>
+      <div className="barra-abas gk-barra-abas"><TabSelect abas opcoes={ABAS_GOLEIROS} valor={aba} onChange={setAba} />
+        {pode && <button type="button" className="pill-btn" onClick={() => setNovoGol(true)}>+ Cadastrar goleiro</button>}</div>
+      {aba === "Sessões" && <TreinosGoleiro usuario={usuario} goleiros={goleiros} categoria={categoria} pedido={pedido} onMudou={carregar} />}
+      {aba === "Semana" && <SemanaGoleiros treinos={treinos} jogos={dados.jogos} goleiros={goleiros} pode={pode} onAbrir={(id) => { setPedido({ tipo: "abrir", id, n: Date.now() }); setAba("Sessões"); }} onNovo={(d) => { setPedido({ tipo: "novo", data: d, n: Date.now() }); setAba("Sessões"); }} />}
+      {aba === "Biblioteca" && <BibliotecaGoleiros usuario={usuario} pode={pode} onMudou={carregar} />}
+      {aba === "Análise" && <AnaliseGoleiros treinos={treinos} goleiros={goleiros} usuario={usuario} scouts={dados.scouts} metas={dados.metas} />}
+      {aba === "Jogos" && <PainelGoleiros usuario={usuario} atletas={atletas} categoria={categoria} onMudou={carregar} />}
+      {aba === "Metas" && <MetasGoleiros goleiros={goleiros} treinos={treinos} scouts={dados.scouts} metas={dados.metas} usuario={usuario} pode={pode} onMudou={carregar} />}
+      {novoGol && <FolhaNovoGoleiro categoria={categoria} onFechar={() => setNovoGol(false)} onSalvo={() => setNovoGol(false)} />}
     </React.Fragment>
   );
 }
@@ -21588,7 +22222,9 @@ function casarNomeAtleta(nome, atletas) {
 /* ---- Boneco das dobras: o mesmo corpo do mapa de lesões, de frente e de costas, com os 4 pontos ---- */
 const COR_PONTO = { verde: COR_MAPA.verde, amarelo: COR_MAPA.amarelo, vermelho: COR_MAPA.vermelho, sem: COR_MAPA.azul };
 // Pontos no desenho de 200 x 460 de cada vista. Lado direito do atleta: na frente, metade esquerda da figura; nas costas, a direita.
-const PONTOS_DOBRAS = { abdominal: { vista: "frente", x: 92, y: 180 }, suprailiaca: { vista: "frente", x: 75, y: 203 }, subescapular: { vista: "costas", x: 121, y: 133 }, tricipital: { vista: "costas", x: 142, y: 132 } };
+// giro: direção da prega (0 = vertical; negativo = oblíqua, de cima para dentro a baixo para fora no desenho)
+const PONTOS_DOBRAS = { abdominal: { vista: "frente", x: 92, y: 180, giro: 0 }, suprailiaca: { vista: "frente", x: 75, y: 203, giro: -40 }, subescapular: { vista: "costas", x: 121, y: 133, giro: -35 }, tricipital: { vista: "costas", x: 142, y: 132, giro: 0 } };
+const COR_LOCAL_DOBRA = "#DC2626";
 function BonecoDobras({ dobras, anteriores, medias, destaque, onEscolher, compacto: menor }) {
   const estreita = useTelaEstreita();
   const G = GEOMETRIA_CORPO, Lt = MAPA_LAYOUT.larguraTotal, At = MAPA_LAYOUT.alturaTotal, m = MAPA_LAYOUT.margem;
@@ -21596,7 +22232,7 @@ function BonecoDobras({ dobras, anteriores, medias, destaque, onEscolher, compac
     const p = PONTOS_DOBRAS[d.id], [ox, oy] = origemVista(p.vista);
     const v = dobras ? numBr(dobras[d.id]) : null, ant = anteriores ? numBr(anteriores[d.id]) : null;
     const dif = v !== null && ant !== null ? v - ant : null;
-    return { d, ax: ox + p.x, ay: oy + p.y, esq: p.vista === "frente", v, dif, cor: medias ? corDobra(v, medias[d.id]) : v !== null ? "verde" : "sem",
+    return { d, ax: ox + p.x, ay: oy + p.y, giro: p.giro, esq: p.vista === "frente", v, dif, cor: medias ? corDobra(v, medias[d.id]) : v !== null ? "verde" : "sem",
       valor: (v !== null ? fmtBr(v) + " mm" : "sem medida") + (dif !== null ? (Math.abs(dif) < 0.05 ? " · igual" : " · " + (dif > 0 ? "↑ " : "↓ ") + fmtBr(Math.abs(dif))) : "") };
   });
   // rótulos na margem, sem sobrepor
@@ -21629,8 +22265,9 @@ function BonecoDobras({ dobras, anteriores, medias, destaque, onEscolher, compac
           return (
             <g key={p.d.id} className={"af-ponto" + (ativo ? " ativo" : "")} onClick={onEscolher ? () => onEscolher(p.d.id) : undefined} style={onEscolher ? { cursor: "pointer" } : undefined}>
               {!estreita && <polyline points={`${p.ax},${p.ay} ${p.esq ? xe + 10 : xe - 10},${p.ly} ${xe},${p.ly}`} fill="none" stroke={cor} strokeWidth={ativo ? 1.8 : 1.1} />}
-              {ativo && <circle cx={p.ax} cy={p.ay} r="13" fill="none" stroke="#0F172A" strokeWidth="1.6" className="af-pulso" />}
-              <circle cx={p.ax} cy={p.ay} r="7" fill={cor} stroke="#FFFFFF" strokeWidth="1.8" />
+              <ellipse cx={p.ax} cy={p.ay} rx="7" ry="15" transform={`rotate(${p.giro} ${p.ax} ${p.ay})`} fill={COR_LOCAL_DOBRA} fillOpacity={ativo ? 0.55 : 0.35} stroke={COR_LOCAL_DOBRA} strokeWidth="1.4" />
+              {ativo && <g transform={`rotate(${p.giro} ${p.ax} ${p.ay})`}><ellipse cx={p.ax} cy={p.ay} rx="11" ry="19" fill="none" stroke={COR_LOCAL_DOBRA} strokeWidth="1.6" className="af-pulso" /></g>}
+              <circle cx={p.ax} cy={p.ay} r="5" fill={cor} stroke="#FFFFFF" strokeWidth="1.6" />
               {onEscolher && <circle cx={p.ax} cy={p.ay} r="16" fill="transparent" />}
               {!estreita && <text x={p.esq ? xe - 4 : xe + 4} y={p.ly + 3.6} textAnchor={p.esq ? "end" : "start"} className="mapa-corpo-rotulo">{p.d.rotulo}</text>}
               {!estreita && <text x={p.esq ? xe - 4 : xe + 4} y={p.ly + 16} textAnchor={p.esq ? "end" : "start"} className="mapa-corpo-detalhe">{p.valor}</text>}
@@ -21651,7 +22288,7 @@ function ComoMedirDobra({ id }) {
   return <div className="af-como">{d ? <React.Fragment><b>{d.rotulo}</b><span>{d.como}</span></React.Fragment> : <span>Toque num ponto do boneco ou num campo de dobra para ver onde medir. Meça sempre do lado direito, com o mesmo avaliador se possível.</span>}</div>;
 }
 function LegendaGordura({ semDobras }) {
-  return <div className="af-legenda">{["verde", "amarelo", "vermelho"].map((c) => <span key={c}><i className={"af-cor " + c} />{ROTULO_COR_GORDURA[c]}</span>)}{!semDobras && <span className="muted">Pontos do boneco: cada dobra comparada à média do grupo (verde até a média, amarelo até 20% acima, vermelho mais que isso)</span>}</div>;
+  return <div className="af-legenda">{["verde", "amarelo", "vermelho"].map((c) => <span key={c}><i className={"af-cor " + c} />{ROTULO_COR_GORDURA[c]}</span>)}{!semDobras && <span><i className="af-local" />Local da dobra</span>}{!semDobras && <span className="muted">Ponto no meio: a dobra comparada à média do grupo (verde até a média, amarelo até 20% acima, vermelho mais que isso)</span>}</div>;
 }
 function GraficoEvolucaoGordura({ lista }) {
   const l = lista.filter((a) => typeof a.gordura === "number").slice().reverse();
