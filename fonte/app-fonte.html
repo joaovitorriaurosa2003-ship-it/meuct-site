@@ -2342,6 +2342,12 @@ tr.linha-clicavel td:first-child{text-decoration:underline; text-decoration-colo
 .cam-hud .cam-vivo{position:static;}
 .cam-hud-fechar{width:44px; height:44px; border-radius:50%; border:none; background:rgba(14,26,49,.7); color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;}
 .cam-hud-fechar .icone{width:20px; height:20px;}
+.cam-hud-chaves{display:flex; gap:8px; align-items:center;}
+.cam-hud-chave{height:36px; padding:0 14px; border-radius:999px; border:1.5px solid rgba(255,255,255,.5); background:rgba(14,26,49,.7); color:#CBD5E1; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;}
+.cam-hud-chave.on{background:#fff; color:#0E1A31; border-color:#fff;}
+.cam-fantasma-leg{align-self:center; margin-top:6px; background:rgba(14,26,49,.7); color:#E2E8F0; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px;}
+.cam-reps-vivo{position:absolute; right:16px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; background:rgba(14,26,49,.78); color:#fff; border-radius:18px; padding:10px 16px; pointer-events:none;}
+.cam-reps-vivo b{font-size:56px; line-height:1; font-weight:800;} .cam-reps-vivo span{font-size:12px; font-weight:700; color:#CBD5E1;}
 .cam-checks{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; align-self:center; max-width:560px;}
 .cam-checks span{display:inline-flex; align-items:center; gap:6px; background:rgba(14,26,49,.75); color:#FDE68A; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px;}
 .cam-checks span i{width:8px; height:8px; border-radius:50%; background:#F2B53A;}
@@ -2405,6 +2411,114 @@ tr.linha-clicavel td:first-child{text-decoration:underline; text-decoration-colo
 .cam-opcoes{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px;}
 .cam-opcoes select{max-width:100%;}
 .cam-instrucao{font-size:13px; color:var(--muted); margin:6px 0 10px; line-height:1.45;}
+.cam-boneco-cab{display:flex; align-items:center; justify-content:space-between; gap:10px;} .cam-boneco-ouvir{font-weight:700; font-size:12.5px;}
+.cam-roteiros{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+.cam-roteiro-btn{display:flex; flex-direction:column; gap:4px; text-align:left; border:1.5px solid var(--navy); background:#fff; border-radius:14px; padding:12px 14px; cursor:pointer; font:inherit;}
+.cam-roteiro-btn b{color:var(--navy); font-size:13.5px;} .cam-roteiro-btn small{color:var(--muted); font-size:12px; line-height:1.4;}
+.cam-roteiro-barra{height:6px; border-radius:999px; background:#E2E8F0; overflow:hidden; margin:10px 0 8px;} .cam-roteiro-barra i{display:block; height:100%; background:var(--navy); transition:width .3s;}
+.cam-roteiro-passos{display:flex; flex-wrap:wrap; gap:4px 6px; list-style:none; margin:0 0 8px; padding:0;} .cam-roteiro-passos li{font-size:11.5px; padding:3px 8px; border-radius:999px; background:#F1F5F9; color:var(--muted);}
+.cam-roteiro-passos li.feito{background:#E2E8F0; color:var(--ink-2); text-decoration:line-through;} .cam-roteiro-passos li.atual{background:var(--navy); color:#fff; font-weight:700;}
+.cam-roteiro-agora{display:flex; align-items:center; gap:10px; flex-wrap:wrap;} .cam-roteiro-agora span{font-size:12px; color:var(--muted);} .cam-roteiro-agora b{color:var(--navy); flex:1;}
+.cam-rel{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+.cam-rel-status{display:flex; flex-direction:column; gap:2px; padding:12px 14px; border-radius:12px; background:#F1F5F9; border-left:4px solid #94A3B8;} .cam-rel-status b{color:var(--navy); font-size:15px;} .cam-rel-status span{font-size:12.5px; color:var(--muted);}
+.cam-rel-status.apto{background:#F0FDF4; border-color:#16A34A;} .cam-rel-status.nao{background:#FEF2F2; border-color:#DC2626;} .cam-rel-status.incompleto{background:#FFFBEB; border-color:#D97706;}
+.cam-rel-itens{display:flex; flex-direction:column;} .cam-rel-nota{font-size:12px; margin:0;}
+.cam-rel-flags{margin:0; padding-left:18px; font-size:13px; color:var(--ink-2);}
+.cam-triagem-topo{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 20px; border-bottom:1px solid var(--line-soft);}
+.cam-triagem-acoes{display:flex; gap:8px; flex-wrap:wrap;}
+.cam-topo-num .alto b{color:#B91C1C;} .cam-topo-num .mod b{color:#B45309;}
+.cam-triagem-lista{display:flex; flex-direction:column; padding:4px 20px 10px;}
+.cam-triagem-linha{display:grid; grid-template-columns:28px 40px minmax(140px,1.2fr) 110px 2fr auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line-soft);}
+.cam-triagem-pos{font-weight:800; color:var(--muted); text-align:center;}
+.cam-triagem-nome{display:flex; flex-direction:column; min-width:0;} .cam-triagem-nome b{color:var(--navy); font-size:13.5px;} .cam-triagem-nome small{color:var(--muted); font-size:12px;}
+.cam-triagem-nivel{font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; text-align:center; background:#F1F5F9; color:#64748B;}
+.cam-triagem-nivel.alto{background:#FEE2E2; color:#991B1B;} .cam-triagem-nivel.moderado{background:#FEF3C7; color:#92400E;} .cam-triagem-nivel.baixo{background:#DCFCE7; color:#166534;}
+.cam-triagem-flags{display:flex; flex-wrap:wrap; gap:4px;} .cam-triagem-flags i{font-style:normal; font-size:11.5px; padding:3px 8px; border-radius:999px; background:#FFF7ED; color:#9A3412; border:1px solid #FED7AA;} .cam-triagem-flags small{color:var(--muted); font-size:12px;}
+@media (max-width:700px){ .cam-roteiros{grid-template-columns:1fr;} .cam-triagem-topo{padding:12px 14px;} .cam-triagem-lista{padding:4px 14px 10px;} .cam-triagem-linha{grid-template-columns:24px 36px 1fr auto; } .cam-triagem-flags{grid-column:2 / -1;} .cam-triagem-linha > .pill-btn{grid-column:2 / -1; justify-self:start;} }
+.cam-topo-acoes{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.cam-triagem-cat{margin:0 0 10px;}
+.cam-casa{padding:10px 20px 16px; display:flex; flex-direction:column; gap:10px;}
+.cam-casa-form{display:flex; flex-direction:column; gap:6px;}
+.cam-casa-linha{grid-template-columns:auto 1fr 64px auto 64px !important;} .cam-casa-linha input[type=number]{width:64px !important;}
+.cam-casa-lista{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px;}
+.cam-casa-ex{display:flex; flex-direction:column; gap:2px; border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px;} .cam-casa-ex b{color:var(--navy); font-size:13.5px;} .cam-casa-ex span{font-weight:700; font-size:13px;} .cam-casa-ex small{color:var(--muted); font-size:12px;}
+.cam-casa-adesao{display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:13px;} .cam-casa-dias{display:flex; gap:4px;} .cam-casa-dias i{width:14px; height:14px; border-radius:4px; background:#E2E8F0;} .cam-casa-dias i.on{background:var(--navy);}
+.cam-casa-obs{margin:0; font-size:13px; color:var(--ink-2); background:#F7F9FA; border-radius:10px; padding:8px 12px;}
+.cam-casa-link{display:flex; gap:8px; flex-wrap:wrap; align-items:center;} .cam-casa-link input{flex:1; min-width:180px; font-size:12.5px;} .cam-casa-link a.pill-btn{text-decoration:none;}
+@media (max-width:700px){ .cam-casa{padding:10px 14px 14px;} .cam-casa-linha{grid-template-columns:auto 1fr 56px !important;} .cam-casa-linha small{display:none;} }
+.casa-obs{font-size:13.5px; background:rgba(255,255,255,0.06); border-radius:12px; padding:10px 12px; margin-bottom:12px; color:var(--mn-text);}
+.casa-lista{display:flex; flex-direction:column; gap:8px;}
+.casa-ex{display:flex; justify-content:space-between; align-items:center; gap:10px; text-align:left; padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:#fff; font:inherit; cursor:pointer;}
+.casa-ex span{display:flex; flex-direction:column; gap:2px;} .casa-ex b{font-size:15px;} .casa-ex small{font-size:12.5px; color:var(--mn-text-2);} .casa-ex em{font-style:normal; font-size:12.5px; font-weight:800; color:var(--pitch); white-space:nowrap;}
+.casa-ex.feito{border-color:rgba(43,209,126,0.5);} .casa-ex.feito em{color:var(--mn-text-2);}
+.casa-exec{display:flex; flex-direction:column; gap:12px;}
+.casa-voltar{align-self:flex-start; border:none; background:none; color:var(--mn-text-2); font:inherit; font-weight:700; cursor:pointer; padding:0;}
+.casa-progresso{display:flex; flex-direction:column; gap:2px;} .casa-progresso b{font-size:16px;} .casa-progresso span{font-size:13px; color:var(--mn-text-2);}
+.casa-boneco .cam-boneco{background:#fff; color:#0F172A; border-radius:16px;}
+.casa-exec .pill-btn.primary{width:100%; justify-content:center;}
+.af-topo{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+.af-resumo{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 20px; border-bottom:1px solid var(--line-soft);}
+.af-ordem{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted);} .af-ordem select{width:auto;}
+.af-tabela-caixa{overflow-x:auto; padding:0 20px;}
+.af-tabela{width:100%; border-collapse:collapse; font-size:12.5px; min-width:980px;}
+.af-tabela th{font-size:11px; font-weight:700; color:var(--muted); text-align:center; padding:10px 6px; border-bottom:1px solid var(--line); white-space:normal; line-height:1.25;}
+.af-tabela td{text-align:center; padding:8px 6px; border-bottom:1px solid var(--line-soft); font-variant-numeric:tabular-nums;}
+.af-tabela .nome{text-align:left; min-width:170px;} .af-tabela td.nome b{display:block; color:var(--navy); font-size:13px;} .af-tabela td.nome small{color:var(--muted); font-size:11.5px;}
+.af-tabela tbody tr{cursor:pointer;} .af-tabela tbody tr:hover{background:#F7F9FA;} .af-tabela tr.vm-oculto{display:none;}
+.af-tabela tfoot td{font-weight:800; color:var(--navy); border-top:2px solid var(--line); background:#F7F9FA;}
+.af-tabela th.foco{color:var(--navy); background:#EEF2F6;}
+.af-entrada{min-width:820px;} .af-entrada tbody tr{cursor:default;} .af-entrada input{width:64px; padding:6px 6px; text-align:center; font-size:13px;}
+.af-pill{display:inline-block; min-width:62px; padding:3px 8px; border-radius:999px; font-weight:800; font-size:12px; background:#F1F5F9; color:#64748B;}
+.af-pill.verde{background:#DCFCE7; color:#166534;} .af-pill.amarelo{background:#FEF3C7; color:#92400E;} .af-pill.vermelho{background:#FEE2E2; color:#991B1B;}
+.af-legenda{display:flex; flex-wrap:wrap; gap:6px 16px; padding:12px 20px; font-size:12px; color:var(--ink-2); align-items:center;} .af-legenda span{display:flex; align-items:center; gap:6px;}
+.af-cor{width:10px; height:10px; border-radius:50%; display:inline-block;} .af-cor.verde{background:#4CAF7A;} .af-cor.amarelo{background:#F2B53A;} .af-cor.vermelho{background:#E8625A;}
+.af-nota{font-size:12.5px; margin:4px 20px 12px;}
+.af-boneco{width:100%; max-width:640px; display:block; margin:0 auto;} .af-boneco.menor{max-width:460px;}
+.af-ponto.ativo .mapa-corpo-rotulo{fill:#0F172A; text-decoration:underline;}
+.af-pulso{animation:afPulso 1.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center;}
+@keyframes afPulso{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.35; transform:scale(1.35);}}
+@media (prefers-reduced-motion: reduce){ .af-pulso{animation:none;} }
+.af-como{display:flex; flex-direction:column; gap:3px; background:#F7F9FA; border-radius:12px; padding:10px 14px; font-size:13px; color:var(--ink-2); line-height:1.45; max-width:520px; margin:6px auto 0;} .af-como b{color:var(--navy);}
+.af-form{display:flex; flex-direction:column; gap:10px;}
+.af-form-boneco{display:flex; flex-direction:column; gap:4px; padding:6px 0 4px;}
+.af-form-campos{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px 10px;} .af-form-campos .field{margin:0;}
+.af-calc{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--muted); padding:10px 12px; border-radius:12px; background:#F7F9FA;} .af-calc b{color:var(--navy); margin-left:4px;}
+.af-lancar{padding:14px 0 16px;} .af-lancar > *:not(.af-tabela-caixa){margin-left:20px; margin-right:20px;}
+.af-lancar-cab{display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap; margin:8px 0;} .af-lancar-cab .field{margin:0; min-width:170px;} .af-lancar-cab .af-nota{margin:0 0 6px; flex:1;}
+.af-ficha{display:flex; flex-direction:column; gap:8px;}
+.af-ficha-topo{display:flex; gap:12px; flex-wrap:wrap; align-items:stretch;}
+.af-gordura{display:flex; flex-direction:column; gap:2px; padding:12px 16px; border-radius:14px; background:#F1F5F9; border-left:4px solid #94A3B8; min-width:190px;} .af-gordura small{font-size:11.5px; color:var(--muted); font-weight:700;} .af-gordura b{font-size:28px; color:var(--navy); line-height:1.1;} .af-gordura span{font-size:12px; color:var(--muted);}
+.af-gordura.verde{background:#F0FDF4; border-color:#16A34A;} .af-gordura.amarelo{background:#FFFBEB; border-color:#D97706;} .af-gordura.vermelho{background:#FEF2F2; border-color:#DC2626;}
+.af-kpis{display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px; flex:1;}
+.af-kpi{display:flex; flex-direction:column; gap:1px; border:1px solid var(--line-soft); border-radius:12px; padding:8px 10px;} .af-kpi small{font-size:11px; color:var(--muted);} .af-kpi b{font-size:15px; color:var(--navy);} .af-kpi em{font-style:normal; font-size:11.5px; color:var(--muted);}
+.af-ficha .af-legenda, .af-ficha .af-nota, .af-painel .af-legenda{padding-left:0; margin-left:0;}
+.af-evol{width:100%; max-width:520px; display:block; margin:4px auto;} .af-eixo{font-size:8.5px; fill:#94A3B8;} .af-eixo.forte{fill:#0E1A31; font-weight:800;}
+.af-hist{display:flex; flex-direction:column;}
+.af-hist-linha{display:grid; grid-template-columns:90px 70px 1fr auto auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line-soft); font-size:12.5px;} .af-hist-linha b{color:var(--navy);}
+.af-painel{padding:14px 20px 16px;}
+.af-classes{padding:16px 20px; display:flex; flex-direction:column; gap:16px;}
+.af-classe-cab{display:flex; justify-content:space-between; gap:10px; font-size:13.5px;} .af-classe-cab b{color:var(--navy);} .af-classe-cab span{color:var(--muted);}
+.af-barra{height:14px; border-radius:999px; background:#F1F5F9; overflow:hidden; margin:6px 0;} .af-barra i{display:block; height:100%; border-radius:999px;} .af-barra i.verde{background:#16A34A;} .af-barra i.amarelo{background:#D97706;} .af-barra i.vermelho{background:#DC2626;}
+.af-classe-nomes{display:flex; flex-wrap:wrap; gap:6px;}
+.af-chip{border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 10px; font:inherit; font-size:12px; cursor:pointer; color:var(--ink-2);}
+.af-classes .af-nota{margin:0;}
+.af-import{padding:14px 20px 16px; display:flex; flex-direction:column; gap:10px;} .af-import textarea{font-family:ui-monospace,monospace; font-size:12.5px;} .af-import .af-nota{margin:0;}
+.af-import-lista{display:flex; flex-direction:column;}
+.af-import-linha{display:grid; grid-template-columns:minmax(160px,1.2fr) 80px minmax(200px,1.4fr) 110px; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line-soft);}
+.af-import-nome{display:flex; flex-direction:column;} .af-import-nome b{color:var(--navy); font-size:13px;} .af-import-nome small{color:var(--muted); font-size:11.5px;}
+.af-import-status{font-size:12px; font-weight:700; color:var(--muted);} .af-import-linha.ok .af-import-status{color:#166534;} .af-import-linha.nao .af-import-status, .af-import-linha.duvida .af-import-status{color:#B45309;}
+.af-import-linha.nao, .af-import-linha.duvida, .af-import-linha.parecido{background:#FFFBEB;}
+.af-import-linha.parecido .af-import-status{color:#B45309;}
+.af-cards{display:none;}
+.af-card{display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:center; width:100%; text-align:left; border:none; border-bottom:1px solid var(--line-soft); background:none; padding:10px 0; font:inherit; cursor:pointer;}
+.af-card.media{cursor:default; background:#F7F9FA; padding:10px 8px; border-radius:10px; border:none; margin-top:6px;}
+.af-card-n{font-weight:800; color:var(--muted); font-size:12px; text-align:center;} .af-card-nome{display:flex; flex-direction:column; min-width:0;} .af-card-nome b{color:var(--navy); font-size:13.5px;} .af-card-nome small{color:var(--muted); font-size:11.5px;}
+.af-resumo .cam-topo-num{flex-wrap:wrap;}
+@media (max-width:700px){ .af-resumo .cam-topo-num{display:grid; grid-template-columns:repeat(3,1fr); width:100%;} .af-resumo .cam-topo-num div{min-width:0; padding:8px 10px;} .af-resumo .cam-topo-num b{font-size:18px;} .af-painel .af-tabela-caixa{display:block;}
+  .panel > .af-tabela-caixa{display:none;} .af-cards{display:flex; flex-direction:column; padding:4px 14px 0;} .af-tabela-caixa{padding:0 12px;} .af-resumo{padding:12px 14px;} .af-lancar > *:not(.af-tabela-caixa){margin-left:14px; margin-right:14px;} .af-import, .af-classes, .af-painel{padding-left:14px; padding-right:14px;}
+  .af-import-linha{grid-template-columns:1fr auto; } .af-import-linha select{grid-column:1 / -1;} .af-import-status{grid-column:1 / -1;}
+  .af-hist-linha{grid-template-columns:80px 1fr auto;} .af-hist-linha > span:nth-child(3){grid-column:1 / -1; order:5;} .af-gordura{min-width:0; flex:1;} .af-ficha-topo{flex-direction:column;} .af-kpis{grid-template-columns:repeat(3,1fr);} .af-kpi{padding:6px 8px;} .af-kpi b{font-size:13.5px;} }
+.cam-nota-fantasma{font-size:12.5px; color:var(--muted); margin:2px 0 0;}
 .cam-trabalhando{padding:14px; background:#F7F9FA; border:1px solid var(--line); border-radius:12px; font-size:13.5px; color:var(--navy); font-weight:600; margin:8px 0;}
 .cam-medidas{display:flex; flex-direction:column; margin-top:10px; border:1px solid var(--line-soft); border-radius:12px; overflow:hidden; background:#fff;}
 .cam-medida{display:flex; justify-content:space-between; gap:12px; padding:8px 12px; border-top:1px solid var(--line-soft); font-size:13px;}
@@ -4770,6 +4884,9 @@ async function excluirAtleta(atletaId) {
  * (que negariam mesmo, mas isso evita a rejeição quebrar o carregamento
  * das áreas que ELE pode ver).
  */
+/** Visão restrita: cada área só é lida por quem as regras deixam (o próprio módulo, Treinadores ou relatórios cruzados). */
+const LEITORES_AREA = { psi: ["psicologia", "treinador"], fisio: ["fisioterapia", "treinador"], fisiologia: ["fisiologia", "treinador"], medicina: ["medicina", "treinador"], social: ["social", "treinador"], performance: ["desempenho", "treinador"], nutricao: ["nutricao", "fisioterapia", "medicina", "psicologia", "treinador"] };
+function areaLegivelRestrito(usuario, chave) { return !visaoRestrita(usuario) || usuario.pode_cruzar === true || (LEITORES_AREA[chave] || []).some((m) => (usuario.modulos || []).includes(m)); }
 async function carregarPermitido(usuario) {
   const mapaAreaModulo = { psi: "psicologia", fisio: "fisioterapia", fisiologia: "fisiologia", medicina: "medicina", social: "social", performance: "desempenho" };
   const resultado = { atletas: [], psiData: {}, fisioData: {}, fisiologiaData: {}, medicinaData: {}, socialData: {}, perfData: {}, nutricaoData: {} };
@@ -4777,9 +4894,9 @@ async function carregarPermitido(usuario) {
   // tudo ao mesmo tempo: atletas, nutrição e as áreas que a pessoa pode ver
   await Promise.all([
     carregarAtletas().then((l) => { resultado.atletas = l; }),
-    (usuarioEhEquipe(usuario) || podeVerNutricao(usuario)) ? carregarTodosRegistros("nutricao").then((r) => { resultado.nutricaoData = r; }).catch(() => {}) : Promise.resolve(),
+    (usuarioEhEquipe(usuario) || podeVerNutricao(usuario)) && areaLegivelRestrito(usuario, "nutricao") ? carregarTodosRegistros("nutricao").then((r) => { resultado.nutricaoData = r; }).catch(() => {}) : Promise.resolve(),
     ...Object.entries(mapaAreaModulo)
-      .filter(([, modulo]) => usuarioEhEquipe(usuario) || podeVerArea(usuario, modulo))
+      .filter(([chave, modulo]) => (usuarioEhEquipe(usuario) || podeVerArea(usuario, modulo)) && areaLegivelRestrito(usuario, chave))
       .map(async ([chave]) => { resultado[chaveParaCampo[chave]] = await carregarTodosRegistros(chave); }),
   ]);
 
@@ -5056,6 +5173,7 @@ async function carregarAtletas() {
  * Retorna um objeto { [atletaId]: [registros ordenados por data desc] }.
  */
 async function carregarTodosRegistros(chave) {
+  if (!areaLegivelRestrito(usuarioLogadoGlobal, chave)) return {};
   const porAtleta = await lerComCache("registros:" + chave, async () => {
     const textoPromessa = buscarTextoClinico(chave);
     const snap = await db.collectionGroup(SUBCOLS[chave]).get();
@@ -5988,6 +6106,7 @@ const ICONES = {
   monitoramento: [["path", { d: "M4.5 17.5a8.5 8.5 0 1 1 15 0" }], ["path", { d: "m12 13.5 3.6-4.2" }], ["circle", { cx: 12, cy: 13.8, r: 1.3 }]],
   treinos: [["rect", { x: 5, y: 4, width: 14, height: 17, rx: 2.5 }], ["path", { d: "M9 4V3h6v1" }], ["circle", { cx: 12, cy: 12.5, r: 3.2 }], ["path", { d: "M12 9.3v3.2l2 1.4" }]],
   goleiros: [["path", { d: "M3 19V6.5h18V19" }], ["path", { d: "M3 10.5h18M3 14.5h18M7.5 6.5V19M12 6.5V19M16.5 6.5V19" }]],
+  avalfisica: [["circle", { cx: 12, cy: 4.5, r: 2.2 }], ["path", { d: "M8 8.5h8l-1.2 6.5H9.2zM9.6 15l-.6 6M14.4 15l.6 6M8 8.5 5 13M16 8.5l3 4.5" }], ["circle", { cx: 14.2, cy: 11.5, r: 0.9 }]],
   preparacao: [["path", { d: "M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" }], ["rect", { x: 5, y: 7, width: 3, height: 10, rx: 1.2 }], ["rect", { x: 16, y: 7, width: 3, height: 10, rx: 1.2 }]],
   sino: [["path", { d: "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z" }], ["path", { d: "M10 20a2 2 0 0 0 4 0" }]],
   avisos: [["path", { d: "M4 10v4a1.5 1.5 0 0 0 1.5 1.5H8l6 4.5V4L8 8.5H5.5A1.5 1.5 0 0 0 4 10z" }], ["path", { d: "M17.5 9a4 4 0 0 1 0 6M8 15.5 9.2 20" }]],
@@ -6135,7 +6254,33 @@ function ocultoNosPerfis(u, chave, id) {
     return lista.includes(id);
   });
 }
-function paginaOculta(u, id) { return ocultoNosPerfis(u, "menu", id); }
+/* ---- Visão restrita: quem o admin marcar vê só as páginas dos próprios módulos (mais agenda, conversas, avisos e aniversariantes). ---- */
+const PAGINAS_COMUNS_RESTRITO = ["agenda", "minha_agenda", "aniversariantes", "conversas", "avisos", "atualizacoes", "usuarios", "configuracoes"];
+const PAGINAS_DO_MODULO = {
+  psicologia: ["psicologia", "palestras_saude", "agenda_saude", "encaminhamentos"],
+  fisioterapia: ["fisioterapia", "quadro_dm", "agenda_saude", "encaminhamentos"],
+  medicina: ["medicina", "quadro_dm", "agenda_saude", "encaminhamentos"],
+  nutricao: ["nutricao", "avaliacao_fisica", "agenda_saude", "encaminhamentos"],
+  social: ["social", "cadastro_atletas", "social_documentos", "social_viagens", "social_quartos", "social_fds", "agenda_saude", "encaminhamentos"],
+  desempenho: ["desempenho", "jogos", "agenda_campo", "encaminhamentos"],
+  treinador: ["treinador", "avaliacao", "liberacao", "captacao", "agenda_campo", "qts", "palestras_campo", "treinos", "goleiros", "preparacao", "avaliacao_fisica", "monitoramento", "desempenho", "jogos", "encaminhamentos"],
+  preparacao: ["preparacao", "avaliacao_fisica", "monitoramento", "treinos", "agenda_campo", "qts", "encaminhamentos"],
+  rouparia: ["rouparia"],
+};
+/** A Diretoria e o admin nunca ficam restritos. */
+function visaoRestrita(u) { return !!u && u.role !== "admin" && u.visao_restrita === true && !(u.modulos || []).includes("diretoria"); }
+function paginasPermitidasRestrito(u) {
+  const ok = new Set(PAGINAS_COMUNS_RESTRITO);
+  (u.modulos || []).forEach((m) => (PAGINAS_DO_MODULO[m] || []).forEach((id) => ok.add(id)));
+  return ok;
+}
+function paginaPermitida(u, id) { return !visaoRestrita(u) || paginasPermitidasRestrito(u).has(id); }
+/** Primeira página do próprio módulo (para onde vai quem tem a visão restrita ao entrar). */
+function paginaInicialRestrito(u) {
+  for (const m of u.modulos || []) { const l = PAGINAS_DO_MODULO[m]; if (l && l.length) return l[0]; }
+  return "agenda";
+}
+function paginaOculta(u, id) { if (!paginaPermitida(u, id)) return true; return ocultoNosPerfis(u, "menu", id); }
 function rotuloPaginaCfg(id, padrao) { const t = ((CONFIG_APP.textos || {}).paginas || {})[id]; return t || padrao; }
 function abaPerfilOculta(u, id) { return id !== "Resumo" && ocultoNosPerfis(u, "perfil_abas", id); }
 function lancamentoDesligado(u, id) { return ocultoNosPerfis(u, "lancar", id); }
@@ -6148,7 +6293,7 @@ const ROTULO_PAGINA = {
   admin: "Painel geral", personalizar: "Personalizar o app", configuracoes: "Configurações", elenco: "Elenco", atualizacoes: "Atualizações", relatorios: "Relatórios", usuarios: "Usuários",
   psicologia: "Psicologia", fisioterapia: "Fisioterapia", fisiologia: "Fisiologia", medicina: "Medicina", nutricao: "Nutrição",
   social: "Serviço Social", desempenho: "Desempenho", treinador: "Campograma", preparacao: "Preparação Física", treinos: "Treinos", goleiros: "Goleiros", qts: "QTS",
-  agenda: "Agenda geral", minha_agenda: "Minha agenda", atas: "Atas de reunião", documentos: "Documentos", aniversariantes: "Aniversariantes", encaminhamentos: "Encaminhamentos", quadro_dm: "Quadro do DM", avaliacao: "Atletas em avaliação", liberacao: "Liberação de atletas", rouparia: "Rouparia", captacao: "Captação", diretoria: "Diretoria", cadastro_atletas: "Cadastro de atletas", social_documentos: "Documentos dos atletas", social_viagens: "Viagens", social_quartos: "Quartos e alojamentos", social_fds: "Fim de semana", palestras_campo: "Palestras", palestras_saude: "Palestras", agenda_campo: "Agenda da Comissão técnica", agenda_dm: "Agenda de Saúde e performance", agenda_social: "Agenda de Saúde e performance", agenda_saude: "Agenda de Saúde e performance", meu_qts: "Meu QTS", jogos: "Jogos", monitoramento: "Monitoramento", avisos: "Avisos", conversas: "Conversas",
+  agenda: "Agenda geral", minha_agenda: "Minha agenda", atas: "Atas de reunião", documentos: "Documentos", aniversariantes: "Aniversariantes", encaminhamentos: "Encaminhamentos", quadro_dm: "Quadro do DM", avaliacao: "Atletas em avaliação", liberacao: "Liberação de atletas", rouparia: "Rouparia", avaliacao_fisica: "Avaliação física", captacao: "Captação", diretoria: "Diretoria", cadastro_atletas: "Cadastro de atletas", social_documentos: "Documentos dos atletas", social_viagens: "Viagens", social_quartos: "Quartos e alojamentos", social_fds: "Fim de semana", palestras_campo: "Palestras", palestras_saude: "Palestras", agenda_campo: "Agenda da Comissão técnica", agenda_dm: "Agenda de Saúde e performance", agenda_social: "Agenda de Saúde e performance", agenda_saude: "Agenda de Saúde e performance", meu_qts: "Meu QTS", jogos: "Jogos", monitoramento: "Monitoramento", avisos: "Avisos", conversas: "Conversas",
 };
 
 /** Quantas atualizações o usuário ainda não viu (zera ao abrir a aba Atualizações). */
@@ -6202,6 +6347,7 @@ function HubBar({ current, categoria, onNavigate, usuario, onSair, naoLidas, avi
   ] : [];
   const itensSetorDepois = equipe ? [
     { id: "preparacao", label: "Preparação Física", icone: "preparacao" },
+    { id: "avaliacao_fisica", label: "Avaliação física", icone: "avalfisica" },
     { id: "monitoramento", label: "Monitoramento", icone: "monitoramento" },
     { id: "desempenho", label: "Desempenho", icone: "desempenho" },
     { id: "jogos", label: "Jogos", icone: "jogos" },
@@ -6231,7 +6377,7 @@ function HubBar({ current, categoria, onNavigate, usuario, onSair, naoLidas, avi
   const itensCampo = equipe ? [
     sub("atletas", "Atletas", "elenco", ["treinador", "avaliacao", "liberacao", "captacao"]),
     sub("planejamento", "Planejamento", "agenda", ["agenda_campo", "qts", "palestras_campo", "treinos", "goleiros"]),
-    sub("performance", "Performance", "desempenho", ["preparacao", "monitoramento", "desempenho", "jogos"]),
+    sub("performance", "Performance", "desempenho", ["preparacao", "avaliacao_fisica", "monitoramento", "desempenho", "jogos"]),
     ...(paginaOculta(usuario, "rouparia") ? [] : [{ id: "rouparia", label: "Rouparia", icone: "rouparia" }]),
   ].filter((x) => !x.subgrupo || x.itens.length) : [];
   /* Saúde e performance: o Serviço Social vira subgrupo com acompanhamento, cadastro, documentos e viagens. */
@@ -7113,7 +7259,7 @@ function itensMenuAtleta(a, op) {
    ===================================================================== */
 const GRUPOS_PAGINAS_CFG = [
   { titulo: "Principal", ids: ["admin", "agenda", "minha_agenda", "aniversariantes"] },
-  { titulo: "Comissão técnica", ids: ["treinador", "avaliacao", "liberacao", "captacao", "agenda_campo", "qts", "palestras_campo", "treinos", "goleiros", "preparacao", "monitoramento", "desempenho", "jogos", "rouparia"] },
+  { titulo: "Comissão técnica", ids: ["treinador", "avaliacao", "liberacao", "captacao", "agenda_campo", "qts", "palestras_campo", "treinos", "goleiros", "preparacao", "avaliacao_fisica", "monitoramento", "desempenho", "jogos", "rouparia"] },
   { titulo: "Saúde e performance", ids: ["agenda_saude", "palestras_saude", "fisioterapia", "medicina", "quadro_dm", "nutricao", "psicologia", "social", "cadastro_atletas", "social_documentos", "social_viagens", "social_quartos", "social_fds"] },
   { titulo: "Gestão e comunicação", ids: ["relatorios", "usuarios", "conversas", "atualizacoes", "avisos", "encaminhamentos", "atas", "documentos"] },
 ];
@@ -12057,6 +12203,7 @@ function PerfilAtleta({ atletaId, onBack, dados, onRecarregar, usuario }) {
       {aba === "Desempenho" && (
         <React.Fragment>
           <PainelJogosAtleta atleta={atleta} dados={dados} />
+          <PainelAvalFisicaAtleta atleta={atleta} usuario={usuario || usuarioLogadoGlobal} />
           <div className="panel">
             <div className="panel-head"><h3>Radar de atributos</h3></div>
             <div className="panel-body" style={{padding:"16px 20px 20px"}}><RadarAtleta dados={dados} atletaId={atletaId} /></div>
@@ -17245,6 +17392,13 @@ function PainelAcessosUsuarios({ usuarioAtual }) {
     setSalvandoId(null);
   }
 
+  async function alternarRestrita(usr) {
+    setSalvandoId(usr.id);
+    try { await db.collection(COL_USUARIOS).doc(usr.id).update({ visao_restrita: !usr.visao_restrita }); registrarAuditoria(usr.visao_restrita ? "abriu a visão" : "restringiu a visão", usr.email || usr.id, usr.nome || ""); await carregar(); }
+    catch (e) { setErro("Não consegui mudar a visão: " + e.message); }
+    setSalvandoId(null);
+  }
+
   async function alternarCruzar(usr) {
     setSalvandoId(usr.id);
     try { await db.collection(COL_USUARIOS).doc(usr.id).update({ pode_cruzar: !usr.pode_cruzar }); await carregar(); }
@@ -17279,9 +17433,9 @@ function PainelAcessosUsuarios({ usuarioAtual }) {
           <div className="busca-usuarios"><input type="search" placeholder="Buscar pelo nome ou e-mail" value={buscaUsu} onChange={(e) => setBuscaUsu(e.target.value)} aria-label="Buscar usuário" />{buscaUsu.trim() && <span className="muted">{usuarios.filter((u) => usuarioPassaBusca(u, buscaUsu)).length} encontrado(s)</span>}</div>
           <div className="panel-body">
             <table>
-              <thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Pode apagar</th><th>Cruzamentos</th><th>Módulos liberados</th></tr></thead>
+              <thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Pode apagar</th><th>Cruzamentos</th><th title="Vê só as páginas dos próprios módulos">Vê só o módulo</th><th>Módulos liberados</th></tr></thead>
               <tbody>
-                {usuarios.filter((u) => usuarioPassaBusca(u, buscaUsu)).length === 0 && <tr><td colSpan={6} className="muted">Ninguém com esse nome ou e-mail.</td></tr>}
+                {usuarios.filter((u) => usuarioPassaBusca(u, buscaUsu)).length === 0 && <tr><td colSpan={7} className="muted">Ninguém com esse nome ou e-mail.</td></tr>}
                 {usuarios.filter((u) => usuarioPassaBusca(u, buscaUsu)).map((u) => (
                   <tr key={u.id}>
                     <td style={{fontWeight:600, color:"var(--navy)"}}>
@@ -17318,6 +17472,14 @@ function PainelAcessosUsuarios({ usuarioAtual }) {
                         <button type="button" className={"apagar-toggle cruzar" + (u.pode_cruzar ? " on" : "")} onClick={() => alternarCruzar(u)} disabled={salvandoId === u.id}
                           title={u.pode_cruzar ? "Tirar o acesso aos relatórios cruzados" : "Liberar os relatórios cruzados (lê dados de todas as áreas)"} aria-pressed={!!u.pode_cruzar}>
                           <span className="trilho"><i></i></span>{u.pode_cruzar ? "Sim" : "Não"}
+                        </button>
+                      )}
+                    </td>
+                    <td>
+                      {u.role === "admin" || (u.modulos || []).includes("diretoria") ? <span className="muted">Não ({u.role === "admin" ? "admin" : "diretoria"})</span> : (
+                        <button type="button" className={"apagar-toggle restrita" + (u.visao_restrita ? " on" : "")} onClick={() => alternarRestrita(u)} disabled={salvandoId === u.id}
+                          title={u.visao_restrita ? "Abrir a visão: volta a ver todas as áreas" : "Fechar a visão: vê só as páginas dos próprios módulos, a agenda, conversas, avisos e aniversariantes"} aria-pressed={!!u.visao_restrita}>
+                          <span className="trilho"><i></i></span>{u.visao_restrita ? "Sim" : "Não"}
                         </button>
                       )}
                     </td>
@@ -21318,6 +21480,521 @@ function FolhaKitJogo({ usuario, kit: kitInicial, evento, pecas, pode, onFechar,
 }
 
 /* ---------- Página ---------- */
+/* =====================================================================
+   Avaliação física: composição corporal pelo protocolo de Faulkner (4 dobras).
+   Preparação Física e Nutrição lançam; a equipe vê. Boneco com os pontos das dobras.
+   ===================================================================== */
+const COL_AVAL_FISICA = "ct_avaliacao_fisica";
+const DOBRAS_FAULKNER = [
+  { id: "tricipital", rotulo: "Tricipital", vista: "costas", como: "Vertical, na parte de trás do braço direito, no meio entre o ombro (acrômio) e o cotovelo (olécrano). Braço solto ao lado do corpo." },
+  { id: "subescapular", rotulo: "Subescapular", vista: "costas", como: "Oblíqua (para baixo e para fora), 2 cm abaixo da ponta inferior da escápula direita." },
+  { id: "suprailiaca", rotulo: "Supra-ilíaca", vista: "frente", como: "Oblíqua, logo acima da crista ilíaca direita, na linha axilar média." },
+  { id: "abdominal", rotulo: "Abdominal", vista: "frente", como: "Vertical, 2 cm à direita do umbigo." },
+];
+const FAIXA_GORDURA = { verde: 10, vermelho: 12 };
+function podeLancarAvalFisica(u) { return !!u && !u.simulando && (u.role === "admin" || ["preparacao", "nutricao", "diretoria"].some((m) => (u.modulos || []).includes(m))); }
+/** Altura em metros (aceita 1,82 ou 182). */
+function alturaMetros(v) { const n = numBr(v); if (!n) return null; return n > 3 ? +(n / 100).toFixed(2) : n; }
+/** %G = soma das 4 dobras x 0,153 + 5,783. Só calcula com as 4 dobras. */
+function calcularFaulkner(peso, altura, dobras) {
+  const vals = DOBRAS_FAULKNER.map((d) => numBr(dobras && dobras[d.id]));
+  const p = numBr(peso), a = alturaMetros(altura);
+  const completo = vals.every((v) => v !== null);
+  const soma = completo ? vals.reduce((x, y) => x + y, 0) : null;
+  const gordura = soma !== null ? soma * 0.153 + 5.783 : null;
+  const massa_gorda = gordura !== null && p ? p * gordura / 100 : null;
+  return {
+    soma: soma !== null ? +soma.toFixed(1) : null, gordura: gordura !== null ? +gordura.toFixed(2) : null,
+    massa_gorda: massa_gorda !== null ? +massa_gorda.toFixed(2) : null, massa_magra: massa_gorda !== null ? +(p - massa_gorda).toFixed(2) : null,
+    imc: p && a ? +(p / (a * a)).toFixed(2) : null,
+  };
+}
+function corGordura(g) { return g === null || g === undefined ? "sem" : g < FAIXA_GORDURA.verde ? "verde" : g <= FAIXA_GORDURA.vermelho ? "amarelo" : "vermelho"; }
+const ROTULO_COR_GORDURA = { verde: "Abaixo de 10%", amarelo: "De 10% a 12%", vermelho: "Acima de 12%", sem: "Sem cálculo" };
+/** Cor de cada dobra comparada à média do grupo: até a média verde, até 20% acima amarelo, mais que isso vermelho. */
+function corDobra(v, media) { if (v === null || v === undefined || !media) return "sem"; return v <= media ? "verde" : v <= media * 1.2 ? "amarelo" : "vermelho"; }
+/** Última avaliação de cada atleta (a lista vem da mais nova para a mais antiga). */
+function ultimasAvalFisica(avals) { const m = new Map(); avals.forEach((a) => { if (!m.has(a.atletaId)) m.set(a.atletaId, a); }); return m; }
+function mediasAvalFisica(lista) {
+  const med = (f) => { const v = lista.map(f).filter((x) => typeof x === "number"); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const out = { peso: med((a) => a.peso), altura: med((a) => a.altura), soma: med((a) => a.soma), gordura: med((a) => a.gordura), massa_gorda: med((a) => a.massa_gorda), massa_magra: med((a) => a.massa_magra), imc: med((a) => a.imc) };
+  DOBRAS_FAULKNER.forEach((d) => { out[d.id] = med((a) => a.dobras && a.dobras[d.id]); });
+  return out;
+}
+const ordenarAvalFisica = (l) => l.slice().sort((a, b) => (b.data || "").localeCompare(a.data || "") || ((b.atualizado_em && b.atualizado_em.seconds) || 0) - ((a.atualizado_em && a.atualizado_em.seconds) || 0));
+async function carregarAvalFisica(atletaId) {
+  let q = db.collection(COL_AVAL_FISICA); if (atletaId) q = q.where("atletaId", "==", atletaId);
+  const s = await q.get(); return ordenarAvalFisica(s.docs.map((d) => ({ id: d.id, ...d.data() })));
+}
+/** Grava (ou atualiza) a avaliação do atleta naquele dia: uma por atleta e dia. */
+async function salvarAvalFisica(lista, usuario, existentes) {
+  const ids = new Set((existentes || []).map((x) => x.id));
+  for (let i = 0; i < lista.length; i += 400) {
+    const lote = db.batch();
+    lista.slice(i, i + 400).forEach((r) => {
+      const id = r.atleta.id + "_" + r.data;
+      const c = calcularFaulkner(r.peso, r.altura, r.dobras);
+      const dobras = {}; DOBRAS_FAULKNER.forEach((d) => { dobras[d.id] = numBr(r.dobras[d.id]); });
+      const doc = { atletaId: r.atleta.id, atleta_nome: nomeExibicao(r.atleta), categoria: normalizarCategoria(r.atleta.categoria), data: r.data, protocolo: "Faulkner",
+        peso: numBr(r.peso), altura: alturaMetros(r.altura), dobras, ...c, origem: r.origem || "lancamento", obs: String(r.obs || "").slice(0, 300),
+        avaliador: nomeUsuario(usuario), atualizado_por: uidAtual(), atualizado_em: firebase.firestore.FieldValue.serverTimestamp() };
+      if (!ids.has(id)) { doc.criado_por = uidAtual(); doc.criado_em = firebase.firestore.FieldValue.serverTimestamp(); }
+      lote.set(db.collection(COL_AVAL_FISICA).doc(id), doc, { merge: true });
+    });
+    await lote.commit();
+  }
+}
+/* ---- Importação: texto copiado da planilha/PDF ou arquivo .csv ---- */
+function chaveNomeAtleta(s) { return normalizarBusca(String(s || "").replace(/\(.*?\)/g, " ")).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+function lerTabelaFaulkner(texto) {
+  const out = [];
+  String(texto || "").split(/\r?\n/).forEach((linha) => {
+    const l = linha.trim(); if (!l || /m[eé]dia|nome do jogador|^n[ºo°]/i.test(l)) return;
+    let cel;
+    const pc = l.split(",");
+    if (l.includes("\t")) cel = l.split("\t"); else if (l.includes(";")) cel = l.split(";");
+    else if (pc.length >= 7 && pc.slice(-6).every((c) => /^\s*\d+(\.\d+)?\s*$/.test(c))) cel = pc;
+    else {
+      const m = l.match(/^(?:(\d{1,3})\s+)?(.+?)\s+(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)(?:\s|$)/);
+      if (!m) return; cel = [m[2], m[3], m[4], m[5], m[6], m[7], m[8]];
+    }
+    cel = cel.map((c) => c.trim()).filter((c, i) => !(i === 0 && /^\d{1,3}$/.test(c)));
+    const iNome = cel.findIndex((c) => c && numBr(c) === null); if (iNome < 0) return;
+    const nums = cel.slice(iNome + 1).map(numBr);
+    if (nums.length < 6 || nums.slice(0, 6).some((x) => x === null)) return;
+    out.push({ nome: cel[iNome], peso: nums[0], altura: nums[1], dobras: { tricipital: nums[2], subescapular: nums[3], suprailiaca: nums[4], abdominal: nums[5] } });
+  });
+  return out;
+}
+function casarNomeAtleta(nome, atletas) {
+  const k = chaveNomeAtleta(nome), toks = k.split(" ").filter((t) => t.length > 1);
+  if (!toks.length) return { status: "nao", candidatos: [] };
+  const pontua = (a) => {
+    let best = 0;
+    [a.nome, a.apelido].filter(Boolean).map(chaveNomeAtleta).forEach((n) => {
+      if (n === k) { best = Math.max(best, 100); return; }
+      const nt = n.split(" "), comuns = toks.filter((t) => nt.includes(t)).length;
+      if (comuns === toks.length) best = Math.max(best, 80 + comuns);
+      else if (comuns) best = Math.max(best, 40 + comuns * 10 - Math.abs(nt.length - toks.length));
+    });
+    return best;
+  };
+  const l = atletas.map((a) => ({ a, p: pontua(a) })).filter((x) => x.p >= 50).sort((x, y) => y.p - x.p);
+  if (!l.length) return { status: "nao", candidatos: [] };
+  const top = l[0].p;
+  if (top >= 80 && l.filter((x) => x.p === top).length === 1) return { status: "ok", atleta: l[0].a, candidatos: l.slice(0, 6).map((x) => x.a) };
+  return { status: top >= 80 ? "duvida" : "parecido", candidatos: l.slice(0, 6).map((x) => x.a) };
+}
+/* ---- Boneco das dobras: o mesmo corpo do mapa de lesões, de frente e de costas, com os 4 pontos ---- */
+const COR_PONTO = { verde: COR_MAPA.verde, amarelo: COR_MAPA.amarelo, vermelho: COR_MAPA.vermelho, sem: COR_MAPA.azul };
+// Pontos no desenho de 200 x 460 de cada vista. Lado direito do atleta: na frente, metade esquerda da figura; nas costas, a direita.
+const PONTOS_DOBRAS = { abdominal: { vista: "frente", x: 92, y: 180 }, suprailiaca: { vista: "frente", x: 75, y: 203 }, subescapular: { vista: "costas", x: 121, y: 133 }, tricipital: { vista: "costas", x: 142, y: 132 } };
+function BonecoDobras({ dobras, anteriores, medias, destaque, onEscolher, compacto: menor }) {
+  const estreita = useTelaEstreita();
+  const G = GEOMETRIA_CORPO, Lt = MAPA_LAYOUT.larguraTotal, At = MAPA_LAYOUT.alturaTotal, m = MAPA_LAYOUT.margem;
+  const pontos = DOBRAS_FAULKNER.map((d) => {
+    const p = PONTOS_DOBRAS[d.id], [ox, oy] = origemVista(p.vista);
+    const v = dobras ? numBr(dobras[d.id]) : null, ant = anteriores ? numBr(anteriores[d.id]) : null;
+    const dif = v !== null && ant !== null ? v - ant : null;
+    return { d, ax: ox + p.x, ay: oy + p.y, esq: p.vista === "frente", v, dif, cor: medias ? corDobra(v, medias[d.id]) : v !== null ? "verde" : "sem",
+      valor: (v !== null ? fmtBr(v) + " mm" : "sem medida") + (dif !== null ? (Math.abs(dif) < 0.05 ? " · igual" : " · " + (dif > 0 ? "↑ " : "↓ ") + fmtBr(Math.abs(dif))) : "") };
+  });
+  // rótulos na margem, sem sobrepor
+  ["esq", "dir"].forEach((l) => { let ult = -Infinity; pontos.filter((p) => (p.esq ? "esq" : "dir") === l).sort((a, b) => a.ay - b.ay).forEach((p) => { p.ly = Math.max(p.ay - 14, ult + 8); ult = p.ly + 28; }); });
+  const caixa = estreita ? `${m + 18} 0 364 ${At}` : `0 0 ${Lt} ${At}`;
+  return (
+    <React.Fragment>
+      <svg className={"mapa-corpo af-boneco" + (menor ? " menor" : "") + (estreita ? " compacto" : "")} viewBox={caixa} role="img" aria-label="Corpo de frente e de costas com os pontos das 4 dobras cutâneas">
+        <rect x="0" y="0" width={Lt} height={At} fill={COR_MAPA.fundo} />
+        {["frente", "costas"].map((vista) => {
+          const [ox, oy] = origemVista(vista);
+          const pe = vista === "frente" ? G.peFrente : G.peCostas;
+          const sil = G.silhueta.concat([pe, pe.map(([x, y]) => [200 - x, y])]);
+          const letras = vista === "frente" ? ["D", "E"] : ["E", "D"];
+          return (
+            <g key={vista} transform={`translate(${ox},${oy})`} pointerEvents="none">
+              {sil.map((p, i) => <polygon key={"c" + i} points={_ptsSvg(p)} fill={COR_MAPA.contorno} stroke={COR_MAPA.contorno} strokeWidth="2.6" strokeLinejoin="round" />)}
+              {sil.map((p, i) => <polygon key={"b" + i} points={_ptsSvg(p)} fill={COR_MAPA.base} />)}
+              {G.regioes.filter((g) => g.vista === vista).map((g, i) => <polygon key={g.id + i} points={_ptsSvg(g.pts)} fill={COR_MAPA[g.tipo]} stroke={g.tipo === "cabeca" ? "none" : COR_MAPA.musculoBorda} strokeWidth="1" strokeLinejoin="round" />)}
+              {G.detalhes[vista].map((l, i) => <polyline key={"d" + i} points={_ptsSvg(l)} fill="none" stroke={COR_MAPA.detalhe} strokeWidth="0.8" opacity="0.6" />)}
+              {vista === "frente" && <circle cx="100" cy="182" r="1.8" fill={COR_MAPA.contorno} />}
+              <text x="100" y="-9" textAnchor="middle" className="mapa-corpo-vista">{vista === "frente" ? "FRENTE" : "COSTAS"}</text>
+              <text x="20" y="272" textAnchor="middle" className="mapa-corpo-letra">{letras[0]}</text>
+              <text x="180" y="272" textAnchor="middle" className="mapa-corpo-letra">{letras[1]}</text>
+            </g>
+          );
+        })}
+        {pontos.map((p) => {
+          const xe = p.esq ? m - 6 : Lt - m + 6, ativo = destaque === p.d.id, cor = COR_PONTO[p.cor];
+          return (
+            <g key={p.d.id} className={"af-ponto" + (ativo ? " ativo" : "")} onClick={onEscolher ? () => onEscolher(p.d.id) : undefined} style={onEscolher ? { cursor: "pointer" } : undefined}>
+              {!estreita && <polyline points={`${p.ax},${p.ay} ${p.esq ? xe + 10 : xe - 10},${p.ly} ${xe},${p.ly}`} fill="none" stroke={cor} strokeWidth={ativo ? 1.8 : 1.1} />}
+              {ativo && <circle cx={p.ax} cy={p.ay} r="13" fill="none" stroke="#0F172A" strokeWidth="1.6" className="af-pulso" />}
+              <circle cx={p.ax} cy={p.ay} r="7" fill={cor} stroke="#FFFFFF" strokeWidth="1.8" />
+              {onEscolher && <circle cx={p.ax} cy={p.ay} r="16" fill="transparent" />}
+              {!estreita && <text x={p.esq ? xe - 4 : xe + 4} y={p.ly + 3.6} textAnchor={p.esq ? "end" : "start"} className="mapa-corpo-rotulo">{p.d.rotulo}</text>}
+              {!estreita && <text x={p.esq ? xe - 4 : xe + 4} y={p.ly + 16} textAnchor={p.esq ? "end" : "start"} className="mapa-corpo-detalhe">{p.valor}</text>}
+            </g>
+          );
+        })}
+      </svg>
+      {estreita && (
+        <div className="mapa-corpo-chips af-chips">
+          {pontos.map((p) => <span key={p.d.id} className={(onEscolher ? "clicavel" : "") + (destaque === p.d.id ? " on" : "")} role={onEscolher ? "button" : undefined} tabIndex={onEscolher ? 0 : undefined} onClick={onEscolher ? () => onEscolher(p.d.id) : undefined}><i style={{ background: COR_PONTO[p.cor] }}></i><b>{p.d.rotulo}</b> · {p.valor}</span>)}
+        </div>
+      )}
+    </React.Fragment>
+  );
+}
+function ComoMedirDobra({ id }) {
+  const d = DOBRAS_FAULKNER.find((x) => x.id === id);
+  return <div className="af-como">{d ? <React.Fragment><b>{d.rotulo}</b><span>{d.como}</span></React.Fragment> : <span>Toque num ponto do boneco ou num campo de dobra para ver onde medir. Meça sempre do lado direito, com o mesmo avaliador se possível.</span>}</div>;
+}
+function LegendaGordura({ semDobras }) {
+  return <div className="af-legenda">{["verde", "amarelo", "vermelho"].map((c) => <span key={c}><i className={"af-cor " + c} />{ROTULO_COR_GORDURA[c]}</span>)}{!semDobras && <span className="muted">Pontos do boneco: cada dobra comparada à média do grupo (verde até a média, amarelo até 20% acima, vermelho mais que isso)</span>}</div>;
+}
+function GraficoEvolucaoGordura({ lista }) {
+  const l = lista.filter((a) => typeof a.gordura === "number").slice().reverse();
+  if (l.length < 2) return null;
+  const W = 320, H = 120, px = 30, py = 16;
+  const vs = l.map((a) => a.gordura), min = Math.min(...vs, FAIXA_GORDURA.verde) - 0.5, max = Math.max(...vs, FAIXA_GORDURA.vermelho) + 0.5;
+  const x = (i) => px + (i * (W - px * 2)) / (l.length - 1), y = (v) => H - py - ((v - min) / (max - min)) * (H - py * 2);
+  return (
+    <svg className="af-evol" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Evolução do % de gordura">
+      {[FAIXA_GORDURA.verde, FAIXA_GORDURA.vermelho].map((v) => <g key={v}><line x1={px} x2={W - px} y1={y(v)} y2={y(v)} stroke="#CBD5E1" strokeDasharray="3 3" /><text x={W - px + 3} y={y(v) + 3} className="af-eixo">{v}%</text></g>)}
+      <polyline points={l.map((a, i) => x(i) + "," + y(a.gordura)).join(" ")} fill="none" stroke="#0E1A31" strokeWidth="2" />
+      {l.map((a, i) => <g key={a.id}><circle cx={x(i)} cy={y(a.gordura)} r="4" fill={COR_PONTO[corGordura(a.gordura)]} stroke="#fff" strokeWidth="1.5"><title>{formatarData(a.data) + ": " + fmtBr(a.gordura, 2) + "%"}</title></circle>
+        <text x={x(i)} y={H - 2} textAnchor="middle" className="af-eixo">{formatarData(a.data).slice(0, 5)}</text>
+        {(i === l.length - 1 || i === 0) && <text x={x(i)} y={y(a.gordura) - 8} textAnchor="middle" className="af-eixo forte">{fmtBr(a.gordura, 1)}%</text>}</g>)}
+    </svg>
+  );
+}
+/** Ficha da avaliação física do atleta: boneco pintado, comparação com a anterior, evolução e histórico. */
+function FichaAvalFisica({ atleta, lista, medias, pode, usuario, onNova, onApagar }) {
+  const ult = lista[0], ant = lista[1];
+  const vm = useVerMais(6);
+  if (!ult) return <div className="empty-state">Sem avaliação física deste atleta.{pode && onNova ? " Use Nova avaliação." : ""}</div>;
+  const dif = (k, c) => (ant && typeof ult[k] === "number" && typeof ant[k] === "number" ? ult[k] - ant[k] : null);
+  const kpi = (rot, k, un, c) => { const d = dif(k); return <div className="af-kpi" key={k}><small>{rot}</small><b>{fmtBr(ult[k], c)}{un}</b>{d !== null && <em>{Math.abs(d) < 0.005 ? "=" : (d > 0 ? "↑ " : "↓ ") + fmtBr(Math.abs(d), c)}</em>}</div>; };
+  return (
+    <div className="af-ficha">
+      <div className="af-ficha-topo">
+        <div className={"af-gordura " + corGordura(ult.gordura)}><small>% de gordura (Faulkner)</small><b>{fmtBr(ult.gordura, 2)}%</b><span>{ROTULO_COR_GORDURA[corGordura(ult.gordura)]} · {formatarData(ult.data)}</span></div>
+        <div className="af-kpis">{kpi("Peso", "peso", " kg", 1)}{kpi("Massa gorda", "massa_gorda", " kg", 2)}{kpi("Massa magra", "massa_magra", " kg", 2)}{kpi("IMC", "imc", "", 2)}{kpi("Soma das dobras", "soma", " mm", 1)}</div>
+      </div>
+      <BonecoDobras dobras={ult.dobras} anteriores={ant && ant.dobras} medias={medias} />
+      <LegendaGordura />
+      {ant && <p className="muted af-nota">Setas: diferença para a avaliação de {formatarData(ant.data)}.</p>}
+      <GraficoEvolucaoGordura lista={lista} />
+      <div className="af-hist">
+        {lista.map((a, i) => (
+          <div key={a.id} className={"af-hist-linha" + vm.classe(i, lista.length)}>
+            <b>{formatarData(a.data)}</b><span>{fmtBr(a.peso)} kg</span><span>{DOBRAS_FAULKNER.map((d) => fmtBr(a.dobras && a.dobras[d.id])).join(" / ")} mm</span>
+            <span className={"af-pill " + corGordura(a.gordura)}>{fmtBr(a.gordura, 2)}%</span>
+            {pode && onApagar && (usuario.role === "admin" || usuario.pode_apagar || a.criado_por === uidAtual()) && <button type="button" className="link-btn" onClick={() => onApagar(a)}>Apagar</button>}
+          </div>
+        ))}
+        {vm.botao(lista.length, "avaliações")}
+      </div>
+    </div>
+  );
+}
+/** Lançamento de uma avaliação (um atleta) com o boneco mostrando onde medir. */
+function FormAvalFisica({ atleta, anterior, usuario, existentes, onSalvo, onCancelar }) {
+  const { useState } = React;
+  const [f, setF] = useState({ data: hojeISO(), peso: "", altura: anterior && anterior.altura ? fmtBr(anterior.altura, 2) : "", obs: "", ...Object.fromEntries(DOBRAS_FAULKNER.map((d) => [d.id, ""])) });
+  const [foco, setFoco] = useState(null);
+  const [erro, setErro] = useState(null);
+  const [salvando, setSalvando] = useState(false);
+  const rasc = useRascunho("avalfis:" + atleta.id, f, setF);
+  const dobras = Object.fromEntries(DOBRAS_FAULKNER.map((d) => [d.id, f[d.id]]));
+  const c = calcularFaulkner(f.peso, f.altura, dobras);
+  async function salvar() {
+    if (!numBr(f.peso)) { setErro("Informe o peso."); return; }
+    if (c.soma === null) { setErro("Preencha as 4 dobras."); return; }
+    setSalvando(true); setErro(null);
+    try { await rasc.apos(salvarAvalFisica([{ atleta, data: f.data, peso: f.peso, altura: f.altura, dobras, obs: f.obs }], usuario, existentes)); onSalvo(); }
+    catch (e) { setErro("Não consegui salvar: " + e.message); }
+    setSalvando(false);
+  }
+  const campo = (k, rot, un) => <div className="field" key={k}><label>{rot}{un ? " (" + un + ")" : ""}</label><input type="text" inputMode="decimal" value={f[k]} onFocus={() => setFoco(DOBRAS_FAULKNER.some((d) => d.id === k) ? k : null)} onChange={(e) => setF((x) => ({ ...x, [k]: e.target.value }))} /></div>;
+  return (
+    <div className="af-form">
+      {rasc.faixa}
+      <div className="af-form-boneco"><BonecoDobras dobras={dobras} anteriores={anterior && anterior.dobras} destaque={foco} onEscolher={setFoco} /><ComoMedirDobra id={foco} /></div>
+      <div className="af-form-campos">
+        <div className="field"><label>Data</label><input type="date" value={f.data} onChange={(e) => setF((x) => ({ ...x, data: e.target.value }))} /></div>
+        {campo("peso", "Peso", "kg")}{campo("altura", "Altura", "m")}
+        {DOBRAS_FAULKNER.map((d) => campo(d.id, d.rotulo, "mm"))}
+      </div>
+      <div className="af-calc"><span>Soma <b>{c.soma !== null ? fmtBr(c.soma) + " mm" : "-"}</b></span><span>Gordura <b className={"af-pill " + corGordura(c.gordura)}>{c.gordura !== null ? fmtBr(c.gordura, 2) + "%" : "-"}</b></span><span>Massa gorda <b>{fmtBr(c.massa_gorda, 2)} kg</b></span><span>Massa magra <b>{fmtBr(c.massa_magra, 2)} kg</b></span><span>IMC <b>{fmtBr(c.imc, 2)}</b></span></div>
+      <div className="field"><label>Observação (opcional)</label><input type="text" maxLength={300} value={f.obs} onChange={(e) => setF((x) => ({ ...x, obs: e.target.value }))} /></div>
+      {erro && <div className="form-erro">{erro}</div>}
+      <div className="form-acoes"><button type="button" className="pill-btn" onClick={onCancelar}>Cancelar</button><button type="button" className="pill-btn primary" disabled={salvando} onClick={salvar}>{salvando ? "Salvando..." : "Salvar avaliação"}</button></div>
+    </div>
+  );
+}
+async function pdfAvalFisicaGrupo(linhas, medias, cat, usuario) {
+  const cont = (c) => linhas.filter((x) => corGordura(x.av.gordura) === c).length, tot = linhas.length || 1;
+  await baixarPdfGestao({ departamento: "Preparação Física", titulo: "AVALIAÇÃO FÍSICA · PROTOCOLO DE FAULKNER", subtitulo: cat ? labelCategoria(cat) : "Todas as categorias", usuario, arquivo: "Avaliacao_fisica_Faulkner_" + (cat ? labelCategoria(cat) : "todas").replace(/\s+/g, "_"),
+    faixaInfo: [["Categoria", cat ? labelCategoria(cat) : "Todas"], ["Avaliados", String(linhas.length)], ["Fórmula", "%G = soma x 0,153 + 5,783"], ["Emitido em", formatarData(hojeISO())]],
+    kpis: [{ label: "Abaixo de 10%", valor: String(cont("verde")), cor: "verde", sub: Math.round(cont("verde") / tot * 100) + "% dos avaliados" }, { label: "De 10% a 12%", valor: String(cont("amarelo")), cor: "amarelo", sub: Math.round(cont("amarelo") / tot * 100) + "% dos avaliados" }, { label: "Acima de 12%", valor: String(cont("vermelho")), cor: "vermelho", sub: Math.round(cont("vermelho") / tot * 100) + "% dos avaliados" }, { label: "Média de gordura", valor: fmtBr(medias.gordura, 2) + "%", cor: "navy", sub: "do grupo" }],
+    secoes: [{ titulo: "Jogadores", head: ["Nº", "Atleta", "Data", "Peso", "Alt.", "Tric.", "Subesc.", "Supra.", "Abd.", "Soma", "% Gord.", "MG", "MM", "IMC"],
+      body: [...linhas.map((x, i) => [String(i + 1), x.nome, formatarData(x.av.data), fmtBr(x.av.peso), fmtBr(x.av.altura, 2), ...DOBRAS_FAULKNER.map((d) => fmtBr(x.av.dobras && x.av.dobras[d.id])), fmtBr(x.av.soma), fmtBr(x.av.gordura, 2) + "%", fmtBr(x.av.massa_gorda, 2), fmtBr(x.av.massa_magra, 2), fmtBr(x.av.imc, 2)]),
+        ["", "MÉDIA DO GRUPO", "", fmtBr(medias.peso), fmtBr(medias.altura, 2), ...DOBRAS_FAULKNER.map((d) => fmtBr(medias[d.id])), fmtBr(medias.soma), fmtBr(medias.gordura, 2) + "%", fmtBr(medias.massa_gorda, 2), fmtBr(medias.massa_magra, 2), fmtBr(medias.imc, 2)]],
+      pills: { 10: (v) => { const n = numBr(String(v).replace("%", "")); return v && n !== null && !/MÉDIA/.test(v) ? ({ verde: "verde", amarelo: "amarelo", vermelho: "vermelho" }[corGordura(n)] || "neutro") : "neutro"; } } }],
+    notas: ["Protocolo de Faulkner: soma das dobras tricipital, subescapular, supra-ilíaca e abdominal (mm). %G = soma x 0,153 + 5,783; massa gorda = peso x %G / 100; massa magra = peso - massa gorda; IMC = peso / altura².", "Cores do % de gordura: verde abaixo de 10%, amarelo de 10% a 12%, vermelho acima de 12%. A interpretação dos resultados é do profissional responsável."] });
+}
+function PaginaAvaliacaoFisica({ usuario }) {
+  const { useState, useEffect } = React;
+  const pode = podeLancarAvalFisica(usuario);
+  const [dados, setDados] = useState(null);
+  const [erro, setErro] = useState(null);
+  const [aba, setAba] = useState("Elenco");
+  const [cat, setCat] = useState("");
+  const [ordem, setOrdem] = useState("soma");
+  const [ficha, setFicha] = useState(null); // { atleta, nova }
+  const vm = useVerMais(30);
+  async function carregar() {
+    try { const [atletas, avals] = await Promise.all([carregarAtletas(), carregarAvalFisica()]); setDados({ atletas, avals }); setErro(null); }
+    catch (e) { setErro(e.message); }
+  }
+  useEffect(() => { carregar(); }, []);
+  if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
+  if (!dados) return <div className="page"><Carregando /></div>;
+  const { atletas, avals } = dados;
+  const porId = new Map(atletas.map((a) => [a.id, a]));
+  const ultimas = ultimasAvalFisica(avals);
+  const doFiltro = atletas.filter((a) => !cat || atletaNaCategoria(a, cat));
+  const linhas = doFiltro.filter((a) => ultimas.has(a.id)).map((a) => ({ a, av: ultimas.get(a.id), nome: nomeExibicao(a) }))
+    .sort((x, y) => ordem === "nome" ? ordemNomeAtleta(x.a, y.a) : ((x.av[ordem] ?? 999) - (y.av[ordem] ?? 999)) || ordemNomeAtleta(x.a, y.a));
+  const medias = mediasAvalFisica(linhas.map((x) => x.av));
+  const semAval = doFiltro.filter((a) => !ultimas.has(a.id));
+  const cont = (c) => linhas.filter((x) => corGordura(x.av.gordura) === c).length;
+  const fichaAtleta = ficha && porId.get(ficha.atleta.id);
+  const listaFicha = ficha ? avals.filter((a) => a.atletaId === ficha.atleta.id) : [];
+  async function apagar(a) {
+    if (!(await confirmarApp("Apagar a avaliação física de " + formatarData(a.data) + "? Não dá para desfazer."))) return;
+    try { await db.collection(COL_AVAL_FISICA).doc(a.id).delete(); await carregar(); } catch (e) { avisoApp("Não consegui apagar: " + e.message); }
+  }
+  const abas = ["Elenco", ...(pode ? ["Lançar", "Importar"] : []), "Classificação"];
+  return (
+    <div className="page">
+      <div className="page-head"><div><h1>Avaliação física</h1><div className="crumb">MeuCT · EC Meia Noite SAF · composição corporal pelo protocolo de Faulkner (4 dobras)</div></div></div>
+      <div className="af-topo">
+        <div className="treino-topo"><TabSelect opcoes={abas} valor={aba} onChange={setAba} /></div>
+        <TabSelect opcoes={["Todas", ...CATEGORIAS_TIME.map((c) => c.label)]} valor={cat ? labelCategoria(cat) : "Todas"} onChange={(v) => setCat(v === "Todas" ? "" : normalizarCategoria(v))} tamanho="sm" />
+      </div>
+      {aba === "Elenco" && (
+        <div className="panel">
+          <div className="panel-head"><h3>Última avaliação de cada atleta</h3><button type="button" className="pill-btn" disabled={!linhas.length} onClick={() => pdfAvalFisicaGrupo(linhas, medias, cat, usuario).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />PDF</button></div>
+          <div className="af-resumo">
+            <div className="cam-topo-num"><div><b>{linhas.length}</b><span>avaliados</span></div><div><b>{fmtBr(medias.gordura, 2)}%</b><span>gordura média</span></div><div><b>{cont("verde")}</b><span>abaixo de 10%</span></div><div><b>{cont("amarelo")}</b><span>de 10% a 12%</span></div><div><b>{cont("vermelho")}</b><span>acima de 12%</span></div></div>
+            <label className="af-ordem">Ordenar por <select value={ordem} onChange={(e) => setOrdem(e.target.value)}><option value="soma">Soma das dobras</option><option value="gordura">% de gordura</option><option value="peso">Peso</option><option value="nome">Nome</option></select></label>
+          </div>
+          {!linhas.length ? <div className="empty-state">Nenhuma avaliação física{cat ? " nessa categoria" : ""} ainda.{pode ? " Lance pela aba Lançar ou traga a planilha pela aba Importar." : ""}</div> : (
+            <div className="af-tabela-caixa">
+              <table className="af-tabela">
+                <thead><tr><th>Nº</th><th className="nome">Atleta</th><th>Data</th><th>Peso (kg)</th><th>Altura (m)</th>{DOBRAS_FAULKNER.map((d) => <th key={d.id}>{d.rotulo} (mm)</th>)}<th>Soma (mm)</th><th>% Gordura</th><th>Massa gorda (kg)</th><th>Massa magra (kg)</th><th>IMC</th></tr></thead>
+                <tbody>
+                  {linhas.map((x, i) => (
+                    <tr key={x.a.id} className={vm.classe(i, linhas.length).trim()} onClick={() => setFicha({ atleta: x.a })} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") setFicha({ atleta: x.a }); }}>
+                      <td>{i + 1}</td><td className="nome"><b>{x.nome}</b><small>{rotuloCategoriasAtleta(x.a)}</small></td><td>{formatarData(x.av.data)}</td><td>{fmtBr(x.av.peso)}</td><td>{fmtBr(x.av.altura, 2)}</td>
+                      {DOBRAS_FAULKNER.map((d) => <td key={d.id}>{fmtBr(x.av.dobras && x.av.dobras[d.id])}</td>)}
+                      <td>{fmtBr(x.av.soma)}</td><td><span className={"af-pill " + corGordura(x.av.gordura)}>{fmtBr(x.av.gordura, 2)}%</span></td><td>{fmtBr(x.av.massa_gorda, 2)}</td><td>{fmtBr(x.av.massa_magra, 2)}</td><td>{fmtBr(x.av.imc, 2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot><tr><td /><td className="nome"><b>Média do grupo</b></td><td /><td>{fmtBr(medias.peso)}</td><td>{fmtBr(medias.altura, 2)}</td>{DOBRAS_FAULKNER.map((d) => <td key={d.id}>{fmtBr(medias[d.id])}</td>)}<td>{fmtBr(medias.soma)}</td><td>{fmtBr(medias.gordura, 2)}%</td><td>{fmtBr(medias.massa_gorda, 2)}</td><td>{fmtBr(medias.massa_magra, 2)}</td><td>{fmtBr(medias.imc, 2)}</td></tr></tfoot>
+              </table>
+            </div>
+          )}
+          <div className="af-cards">
+            {linhas.map((x, i) => (
+              <button key={x.a.id} type="button" className={"af-card" + vm.classe(i, linhas.length)} onClick={() => setFicha({ atleta: x.a })}>
+                <span className="af-card-n">{i + 1}</span>
+                <span className="af-card-nome"><b>{x.nome}</b><small>{formatarData(x.av.data)} · {fmtBr(x.av.peso)} kg · soma {fmtBr(x.av.soma)} mm</small></span>
+                <span className={"af-pill " + corGordura(x.av.gordura)}>{fmtBr(x.av.gordura, 2)}%</span>
+              </button>
+            ))}
+            {linhas.length > 0 && <div className="af-card media"><span className="af-card-n" /><span className="af-card-nome"><b>Média do grupo</b><small>{fmtBr(medias.peso)} kg · soma {fmtBr(medias.soma)} mm · IMC {fmtBr(medias.imc, 2)}</small></span><span className="af-pill">{fmtBr(medias.gordura, 2)}%</span></div>}
+          </div>
+          {vm.botao(linhas.length, "atletas")}
+          <LegendaGordura semDobras />
+          {semAval.length > 0 && <p className="muted af-nota">Sem avaliação: {semAval.slice(0, 12).map(nomeExibicao).join(", ")}{semAval.length > 12 ? " e mais " + (semAval.length - 12) : ""}.</p>}
+        </div>
+      )}
+      {aba === "Lançar" && pode && <LancarAvalFisicaGrupo atletas={doFiltro} ultimas={ultimas} existentes={avals} usuario={usuario} onSalvo={carregar} />}
+      {aba === "Importar" && pode && <ImportarAvalFisica atletas={atletas} existentes={avals} usuario={usuario} onSalvo={async () => { await carregar(); setAba("Elenco"); }} />}
+      {aba === "Classificação" && (
+        <div className="panel">
+          <div className="panel-head"><h3>Jogadores por classificação de % de gordura</h3></div>
+          <div className="af-classes">
+            {["verde", "amarelo", "vermelho"].map((c) => { const n = cont(c), pct = linhas.length ? n / linhas.length * 100 : 0; return (
+              <div key={c} className="af-classe">
+                <div className="af-classe-cab"><b>{ROTULO_COR_GORDURA[c]}</b><span>{n} jogador{n === 1 ? "" : "es"} · {fmtBr(pct)}%</span></div>
+                <div className="af-barra"><i className={c} style={{ width: pct + "%" }} /></div>
+                <div className="af-classe-nomes">{linhas.filter((x) => corGordura(x.av.gordura) === c).map((x) => <button key={x.a.id} type="button" className="af-chip" onClick={() => setFicha({ atleta: x.a })}>{x.nome} · {fmtBr(x.av.gordura, 1)}%</button>)}</div>
+              </div>); })}
+            <p className="muted af-nota">Total de {linhas.length} avaliados{cat ? " em " + labelCategoria(cat) : ""}. A contagem muda sozinha a cada avaliação nova.</p>
+          </div>
+        </div>
+      )}
+      {fichaAtleta && (
+        <div className="lanc-fundo" onClick={() => setFicha(null)}>
+          <div className="lanc-folha" role="dialog" aria-label={"Avaliação física de " + nomeExibicao(fichaAtleta)} onClick={(e) => e.stopPropagation()}>
+            <div className="lanc-topo"><span className="lanc-foto">{fichaAtleta.foto ? <img src={fichaAtleta.foto} alt="" /> : iniciaisNome(nomeExibicao(fichaAtleta))}</span><div className="lanc-quem"><b>{nomeExibicao(fichaAtleta)}</b><span>Avaliação física · {rotuloCategoriasAtleta(fichaAtleta)}</span></div><button type="button" className="lanc-fechar" aria-label="Fechar" onClick={() => setFicha(null)}><Icone nome="fechar" /></button></div>
+            <div className="lanc-corpo">
+              {ficha.nova ? <FormAvalFisica atleta={fichaAtleta} anterior={listaFicha[0]} usuario={usuario} existentes={avals} onCancelar={() => setFicha({ atleta: fichaAtleta })} onSalvo={async () => { await carregar(); setFicha({ atleta: fichaAtleta }); }} /> : (
+                <React.Fragment>
+                  {pode && <div className="form-acoes" style={{ marginTop: 0 }}><button type="button" className="pill-btn primary" onClick={() => setFicha({ atleta: fichaAtleta, nova: true })}>Nova avaliação</button></div>}
+                  <FichaAvalFisica atleta={fichaAtleta} lista={listaFicha} medias={mediasAvalFisica([...ultimas.values()].filter((a) => { const at = porId.get(a.atletaId); return at && categoriasDoAtleta(at).some((c) => categoriasDoAtleta(fichaAtleta).includes(c)); }))} pode={pode} usuario={usuario} onApagar={apagar} />
+                </React.Fragment>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+/** Planilha de lançamento: um atleta por linha, como a planilha do protocolo. Grava só as linhas completas. */
+function LancarAvalFisicaGrupo({ atletas, ultimas, existentes, usuario, onSalvo }) {
+  const { useState } = React;
+  const lista = atletas.slice().sort((a, b) => ordemPosicao(a) - ordemPosicao(b) || ordemNomeAtleta(a, b));
+  const [data, setData] = useState(hojeISO());
+  const [v, setV] = useState({});
+  const [foco, setFoco] = useState(null);
+  const [msg, setMsg] = useState(null);
+  const [salvando, setSalvando] = useState(false);
+  const rasc = useRascunho("avalfis:grupo", { data, v }, (x) => { setData(x.data || hojeISO()); setV(x.v || {}); });
+  const vm = useVerMais(25);
+  const linha = (a) => { const u = ultimas.get(a.id); const x = v[a.id] || {}; return { peso: x.peso ?? "", altura: x.altura ?? (u && u.altura ? fmtBr(u.altura, 2) : ""), ...Object.fromEntries(DOBRAS_FAULKNER.map((d) => [d.id, x[d.id] ?? ""])) }; };
+  const set = (id, k, val) => setV((o) => ({ ...o, [id]: { ...(o[id] || {}), [k]: val } }));
+  const prontos = lista.filter((a) => { const l = linha(a); return numBr(l.peso) && calcularFaulkner(l.peso, l.altura, l).soma !== null; });
+  const incompletos = lista.filter((a) => { const l = linha(a); return !prontos.includes(a) && (l.peso !== "" || DOBRAS_FAULKNER.some((d) => l[d.id] !== "")) && v[a.id]; });
+  async function salvar() {
+    if (!prontos.length) { setMsg({ erro: true, t: "Nenhuma linha completa (peso e as 4 dobras)." }); return; }
+    setSalvando(true); setMsg(null);
+    try {
+      await rasc.apos(salvarAvalFisica(prontos.map((a) => { const l = linha(a); return { atleta: a, data, peso: l.peso, altura: l.altura, dobras: l }; }), usuario, existentes));
+      setMsg({ t: prontos.length + " avaliaç" + (prontos.length === 1 ? "ão salva" : "ões salvas") + "." }); setV({}); await onSalvo();
+    } catch (e) { setMsg({ erro: true, t: "Não consegui salvar: " + e.message }); }
+    setSalvando(false);
+  }
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Lançar avaliação do grupo</h3></div>
+      <div className="af-lancar">
+        {rasc.faixa}
+        <div className="af-form-boneco"><BonecoDobras destaque={foco} onEscolher={setFoco} compacto /><ComoMedirDobra id={foco} /></div>
+        <div className="af-lancar-cab"><div className="field"><label>Data da avaliação</label><input type="date" value={data} onChange={(e) => setData(e.target.value)} /></div><p className="muted af-nota">Preencha peso, altura e as 4 dobras. As contas saem sozinhas. Se o atleta já tiver avaliação nessa data, ela é atualizada.</p></div>
+        <div className="af-tabela-caixa">
+          <table className="af-tabela af-entrada">
+            <thead><tr><th className="nome">Atleta</th><th>Peso (kg)</th><th>Altura (m)</th>{DOBRAS_FAULKNER.map((d) => <th key={d.id} className={foco === d.id ? "foco" : ""}>{d.rotulo} (mm)</th>)}<th>Soma</th><th>% Gordura</th></tr></thead>
+            <tbody>
+              {lista.map((a, i) => { const l = linha(a), c = calcularFaulkner(l.peso, l.altura, l); return (
+                <tr key={a.id} className={vm.classe(i, lista.length).trim()}>
+                  <td className="nome"><b>{nomeExibicao(a)}</b><small>{ultimas.get(a.id) ? "Última: " + fmtBr(ultimas.get(a.id).gordura, 1) + "% em " + formatarData(ultimas.get(a.id).data) : "Sem avaliação"}</small></td>
+                  {["peso", "altura", ...DOBRAS_FAULKNER.map((d) => d.id)].map((k) => <td key={k}><input type="text" inputMode="decimal" aria-label={k + " de " + nomeExibicao(a)} value={l[k]} onFocus={() => setFoco(DOBRAS_FAULKNER.some((d) => d.id === k) ? k : null)} onChange={(e) => set(a.id, k, e.target.value)} /></td>)}
+                  <td>{c.soma !== null ? fmtBr(c.soma) : "-"}</td><td>{c.gordura !== null ? <span className={"af-pill " + corGordura(c.gordura)}>{fmtBr(c.gordura, 2)}%</span> : "-"}</td>
+                </tr>); })}
+            </tbody>
+          </table>
+        </div>
+        {vm.botao(lista.length, "atletas")}
+        {incompletos.length > 0 && <p className="muted af-nota">Incompletos (não serão salvos): {incompletos.map(nomeExibicao).join(", ")}.</p>}
+        {msg && <div className={msg.erro ? "form-erro" : "comp-enviado"}>{msg.t}</div>}
+        <div className="form-acoes"><button type="button" className="pill-btn primary" disabled={salvando || !prontos.length} onClick={salvar}>{salvando ? "Salvando..." : "Salvar " + prontos.length + " avaliaç" + (prontos.length === 1 ? "ão" : "ões")}</button></div>
+      </div>
+    </div>
+  );
+}
+/** Traz a planilha do protocolo (texto copiado ou .csv) e liga cada linha a um atleta cadastrado. */
+function ImportarAvalFisica({ atletas, existentes, usuario, onSalvo }) {
+  const { useState } = React;
+  const [texto, setTexto] = useState("");
+  const [data, setData] = useState(hojeISO());
+  const [linhas, setLinhas] = useState(null); // [{ ...linha, escolha: atletaId | "" }]
+  const [msg, setMsg] = useState(null);
+  const [salvando, setSalvando] = useState(false);
+  const vm = useVerMais(40);
+  function ler(t) {
+    const l = lerTabelaFaulkner(t);
+    if (!l.length) { setMsg({ erro: true, t: "Não achei linhas com nome, peso, altura e as 4 dobras." }); setLinhas(null); return; }
+    setMsg(null);
+    setLinhas(l.map((x) => { const m = casarNomeAtleta(x.nome, atletas); return { ...x, casa: m, escolha: m.status === "ok" ? m.atleta.id : "" }; }));
+  }
+  function arquivo(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { setTexto(String(r.result || "")); ler(String(r.result || "")); }; r.readAsText(f); e.target.value = ""; }
+  const usadas = linhas ? linhas.filter((x) => x.escolha) : [];
+  const repetidos = usadas.filter((x, i) => usadas.findIndex((y) => y.escolha === x.escolha) !== i);
+  async function gravar() {
+    if (!usadas.length) return;
+    if (repetidos.length) { setMsg({ erro: true, t: "Tem atleta escolhido em mais de uma linha. Confira antes de gravar." }); return; }
+    setSalvando(true); setMsg(null);
+    try {
+      const porId = new Map(atletas.map((a) => [a.id, a]));
+      await salvarAvalFisica(usadas.map((x) => ({ atleta: porId.get(x.escolha), data, peso: x.peso, altura: x.altura, dobras: x.dobras, origem: "importacao" })), usuario, existentes);
+      setMsg({ t: usadas.length + " avaliações gravadas." }); await onSalvo();
+    } catch (e) { setMsg({ erro: true, t: "Não consegui gravar: " + e.message }); }
+    setSalvando(false);
+  }
+  const nOk = linhas ? linhas.filter((x) => x.casa.status === "ok").length : 0;
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Importar planilha do protocolo</h3></div>
+      <div className="af-import">
+        {!linhas ? (
+          <React.Fragment>
+            <p className="muted af-nota">Cole as linhas da planilha (Nome, Peso, Altura, Tricipital, Subescapular, Supra-ilíaca, Abdominal), copiadas do Excel ou do PDF, ou escolha um arquivo .csv. As colunas calculadas são refeitas aqui.</p>
+            <textarea rows={8} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={"1  João Santos  92,0  2,00  5,0  5,0  9,0  6,0\n2  Breno Zaratin  79,2  1,97  6,0  8,0  4,0  7,0"} aria-label="Linhas da planilha" />
+            {msg && <div className={msg.erro ? "form-erro" : "comp-enviado"}>{msg.t}</div>}
+            <div className="form-acoes"><label className="pill-btn">Escolher arquivo .csv<input type="file" accept=".csv,.txt,text/csv,text/plain" onChange={arquivo} hidden /></label><button type="button" className="pill-btn primary" disabled={!texto.trim()} onClick={() => ler(texto)}>Ler linhas</button></div>
+          </React.Fragment>
+        ) : (
+          <React.Fragment>
+            <div className="af-lancar-cab"><div className="field"><label>Data da avaliação</label><input type="date" value={data} onChange={(e) => setData(e.target.value)} /></div>
+              <p className="af-nota"><b>{linhas.length}</b> linhas lidas · <b>{nOk}</b> ligadas pelo nome · <b>{linhas.length - nOk}</b> para conferir. Linhas sem atleta escolhido não são gravadas.</p></div>
+            <div className="af-import-lista">
+              {linhas.map((x, i) => { const c = calcularFaulkner(x.peso, x.altura, x.dobras); return (
+                <div key={i} className={"af-import-linha " + (x.escolha ? "ok" : x.casa.status) + vm.classe(i, linhas.length)}>
+                  <span className="af-import-nome"><b>{x.nome}</b><small>{fmtBr(x.peso)} kg · {fmtBr(alturaMetros(x.altura), 2)} m · soma {fmtBr(c.soma)} mm</small></span>
+                  <span className={"af-pill " + corGordura(c.gordura)}>{fmtBr(c.gordura, 2)}%</span>
+                  <select value={x.escolha} aria-label={"Atleta para " + x.nome} onChange={(e) => setLinhas((l) => l.map((y, j) => (j === i ? { ...y, escolha: e.target.value } : y)))}>
+                    <option value="">{x.casa.status === "nao" ? "Não encontrei: escolha o atleta" : x.casa.status === "duvida" ? "Mais de um com esse nome: escolha" : x.casa.status === "parecido" ? "Não achei igual: escolha" : "Não gravar esta linha"}</option>
+                    {x.casa.candidatos.length > 0 && <optgroup label="Parecidos">{x.casa.candidatos.map((a) => <option key={a.id} value={a.id}>{a.nome}{a.apelido ? " (" + a.apelido + ")" : ""} · {rotuloCategoriasAtleta(a)}</option>)}</optgroup>}
+                    <optgroup label="Todos os atletas">{atletas.slice().sort(ordemNomeAtleta).map((a) => <option key={a.id} value={a.id}>{a.nome} · {rotuloCategoriasAtleta(a)}</option>)}</optgroup>
+                  </select>
+                  <span className="af-import-status">{x.escolha ? (x.casa.status === "ok" && x.escolha === x.casa.atleta.id ? "Pelo nome" : "Escolhido") : x.casa.status === "nao" ? "Não encontrado" : "Conferir"}</span>
+                </div>); })}
+            </div>
+            {vm.botao(linhas.length, "linhas")}
+            {msg && <div className={msg.erro ? "form-erro" : "comp-enviado"}>{msg.t}</div>}
+            <div className="form-acoes"><button type="button" className="pill-btn" onClick={() => { setLinhas(null); setMsg(null); }}>Voltar</button><button type="button" className="pill-btn primary" disabled={salvando || !usadas.length} onClick={gravar}>{salvando ? "Gravando..." : "Gravar " + usadas.length + " avaliações"}</button></div>
+          </React.Fragment>
+        )}
+      </div>
+    </div>
+  );
+}
+/** No perfil do atleta (aba Desempenho): boneco pintado e a evolução. */
+function PainelAvalFisicaAtleta({ atleta, usuario, onAbrir }) {
+  const { useState, useEffect } = React;
+  const [d, setD] = useState(null);
+  useEffect(() => { let vivo = true; carregarAvalFisica().then((avals) => { if (vivo) setD(avals); }).catch(() => { if (vivo) setD([]); }); return () => { vivo = false; }; }, [atleta.id]);
+  if (!d) return null;
+  const lista = d.filter((a) => a.atletaId === atleta.id);
+  if (!lista.length && !podeLancarAvalFisica(usuario)) return null;
+  const ult = ultimasAvalFisica(d), cats = categoriasDoAtleta(atleta);
+  const medias = mediasAvalFisica([...ult.values()].filter((a) => !cats.length || cats.includes(normalizarCategoria(a.categoria))));
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Avaliação física</h3>{onAbrir && <button type="button" className="pill-btn" onClick={onAbrir}>Abrir avaliação física</button>}</div>
+      <div className="af-painel"><FichaAvalFisica atleta={atleta} lista={lista} medias={medias} pode={false} usuario={usuario} /></div>
+    </div>
+  );
+}
+
 function PaginaRouparia({ usuario }) {
   const { useState, useEffect } = React;
   const pode = podeEditarRouparia(usuario);
@@ -21751,7 +22428,8 @@ const TESTES_CAMERA = [
   { id: "adm", rotulo: "Amplitude de movimento", desc: "Câmera de lado ou de frente, o atleta vai até o máximo do movimento.", fonte: "video" },
   { id: "cmj", rotulo: "Salto vertical (CMJ)", desc: "Vídeo em câmera lenta de lado, pés à vista; altura pelo tempo de voo.", fonte: "video" },
   { id: "equilibrio", rotulo: "Equilíbrio unipodal", desc: "Vídeo de frente, 30 segundos em um pé só; oscilação do quadril e do tronco.", fonte: "video" },
-  { id: "salto_h", rotulo: "Salto horizontal e hop", desc: "Vídeo de lado com uma fita de 1 m no chão; distância e simetria entre as pernas.", fonte: "video" },
+  { id: "salto_h", rotulo: "Salto horizontal e hop", desc: "Vídeo de lado com uma fita de 1 m no chão; hop simples, triplo e cruzado, com a simetria entre as pernas.", fonte: "video" },
+  { id: "ybalance", rotulo: "Y-balance anterior", desc: "Vídeo de lado com uma fita de 1 m no chão; alcance do pé à frente em apoio unipodal.", fonte: "video" },
 ];
 const VISTAS_POSTURAL = [["frente", "De frente"], ["costas", "De costas"], ["perfil_d", "Perfil (lado direito para a câmera)"], ["perfil_e", "Perfil (lado esquerdo para a câmera)"]];
 const MOVIMENTOS_AGACH = [["sls_d", "Agachamento unipodal direito"], ["sls_e", "Agachamento unipodal esquerdo"], ["queda", "Queda de salto (drop jump)"], ["bipodal", "Agachamento bipodal"]];
@@ -21761,9 +22439,12 @@ const MOVIMENTOS_ADM = [
   { id: "dorsiflexao", rotulo: "Dorsiflexão (teste do afundo)", vista: "perfil" },
   { id: "flex_ombro", rotulo: "Flexão de ombro", vista: "perfil" },
   { id: "abd_ombro", rotulo: "Abdução de ombro", vista: "frente" },
+  { id: "rot_ext_ombro", rotulo: "Rotação externa do ombro (90/90)", vista: "perfil" },
+  { id: "rot_int_ombro", rotulo: "Rotação interna do ombro (90/90)", vista: "perfil" },
+  { id: "thomas", rotulo: "Teste de Thomas", vista: "perfil" },
 ];
 /* Limites de atenção para triagem (ajustáveis pela Fisio). Acima deles o resultado sai em amarelo. */
-const LIMITES_CAMERA = { ombros: 3, pelve: 3, cabeca: 4, tronco: 3, joelho_frontal: 8, cabeca_ant: 15, tronco_sag: 6, recurvato: 5, valgo_dinamico: 10, queda_pelve: 6, assimetria_adm: 10, fadiga_valgo: 5, assim_valgo: 5, lsi_hop: 90, oscilacao: 4, toques: 2 };
+const LIMITES_CAMERA = { ombros: 3, pelve: 3, cabeca: 4, tronco: 3, joelho_frontal: 8, cabeca_ant: 15, tronco_sag: 6, recurvato: 5, valgo_dinamico: 10, queda_pelve: 6, assimetria_adm: 10, fadiga_valgo: 5, assim_valgo: 5, lsi_hop: 90, oscilacao: 4, toques: 2, yb_dif: 4, thomas_coxa: 0, thomas_joelho: 80 };
 const lado = (s) => (s === "D" ? "direito" : "esquerdo");
 
 function medirPostural(P, vista) {
@@ -21856,9 +22537,38 @@ function anguloAdm(P, mov, s) {
   if (mov === "flex_joelho") return 180 - (anguloEm(g("quadril"), g("joelho"), g("tornozelo")) || 180);
   if (mov === "dorsiflexao") return Math.abs(anguloComVertical(g("tornozelo"), g("joelho")));
   if (mov === "flex_ombro" || mov === "abd_ombro") return anguloEm(g("quadril"), g("ombro"), g("cotovelo"));
+  if (mov === "rot_ext_ombro" || mov === "rot_int_ombro") {
+    // de lado: 0 = antebraço apontando para a frente na horizontal; rotação externa sobe, interna desce
+    const frente = Math.sign(P[0].x - meio(P[7], P[8]).x) || 1;
+    const c = g("cotovelo"), p = g("punho"); if (c.v < 0.3 || p.v < 0.3) return null;
+    const fx = (p.x - c.x) * frente, cima = c.y - p.y;
+    return mov === "rot_ext_ombro" ? grau(Math.atan2(cima, fx)) : grau(Math.atan2(-cima, fx));
+  }
+  if (mov === "thomas") { const q = g("quadril"), j = g("joelho"); return grau(Math.atan2(q.y - j.y, Math.abs(j.x - q.x) || 0.001)); }
   return null;
 }
+/** Teste de Thomas: deitado na ponta da maca, abraça um joelho; a outra perna pende. Mede a coxa que pende (acima da horizontal = encurtamento do iliopsoas) e a flexão do joelho (pouca flexão = reto femoral). */
+function medirThomas(serie, s) {
+  const g = (P, k) => P[PONTO[k + s]];
+  const v = serie.filter((f) => f.P && g(f.P, "quadril").v > 0.4 && g(f.P, "joelho").v > 0.4 && g(f.P, "tornozelo").v > 0.3);
+  if (v.length < 5) return null;
+  const fim = v.slice(Math.floor(v.length * 0.5)); // segunda metade: a posição já está montada
+  const med = (l) => { const o = l.slice().sort((a, b) => a - b); return o[Math.floor(o.length / 2)]; };
+  const coxa = med(fim.map((f) => anguloAdm(f.P, "thomas", s)));
+  const joelho = med(fim.map((f) => 180 - (anguloEm(g(f.P, "quadril"), g(f.P, "joelho"), g(f.P, "tornozelo")) || 180)));
+  const f = fim[Math.floor(fim.length / 2)];
+  const atC = coxa > LIMITES_CAMERA.thomas_coxa, atJ = joelho < LIMITES_CAMERA.thomas_joelho;
+  const medidas = [
+    { chave: "thomas_coxa_" + s, rotulo: "Coxa " + (s === "D" ? "direita" : "esquerda") + " em relação à horizontal", valor: cam1(coxa), texto: fmtGrau(Math.abs(coxa)) + (coxa > 0 ? " acima da horizontal" : " abaixo da horizontal"), atencao: atC, ancora: g(f.P, "quadril"), linha: { tipo: "segmentos", pts: [g(f.P, "quadril"), g(f.P, "joelho")] } },
+    { chave: "thomas_joelho_" + s, rotulo: "Flexão do joelho " + lado(s), valor: cam1(joelho), texto: fmtGrau(joelho), atencao: atJ, ancora: g(f.P, "joelho"), linha: { tipo: "segmentos", pts: [g(f.P, "quadril"), g(f.P, "joelho"), g(f.P, "tornozelo")] } },
+  ];
+  const alertas = [];
+  if (atC) alertas.push("Thomas positivo para o iliopsoas " + lado(s) + ": coxa " + fmtGrau(coxa) + " acima da horizontal");
+  if (atJ) alertas.push("Pouca flexão do joelho " + lado(s) + " (" + fmtGrau(joelho) + "): possível encurtamento do reto femoral");
+  return { medidas, alertas, quadroChave: f.t };
+}
 function medirAdm(serie, mov, s) {
+  if (mov === "thomas") return medirThomas(serie, s);
   const vals = serie.filter((f) => f.P && f.P[PONTO["joelho" + s]].v > 0.4).map((f) => ({ t: f.t, a: anguloAdm(f.P, mov, s) })).filter((x) => x.a !== null);
   if (vals.length < 3) return null;
   // Máximo robusto: média dos 3 maiores (evita um quadro com erro de detecção).
@@ -21866,8 +22576,8 @@ function medirAdm(serie, mov, s) {
   const max = ord.slice(0, 3).reduce((x, y) => x + y.a, 0) / Math.min(3, ord.length);
   const def = MOVIMENTOS_ADM.find((m) => m.id === mov);
   const fMax = serie.find((f) => f.t === ord[0].t);
-  const junta = { flex_quadril: "quadril", flex_joelho: "joelho", dorsiflexao: "tornozelo", flex_ombro: "ombro", abd_ombro: "ombro" }[mov];
-  const trio = { flex_quadril: ["ombro", "quadril", "joelho"], flex_joelho: ["quadril", "joelho", "tornozelo"], dorsiflexao: ["joelho", "tornozelo", "pe"], flex_ombro: ["quadril", "ombro", "cotovelo"], abd_ombro: ["quadril", "ombro", "cotovelo"] }[mov];
+  const junta = { flex_quadril: "quadril", flex_joelho: "joelho", dorsiflexao: "tornozelo", flex_ombro: "ombro", abd_ombro: "ombro", rot_ext_ombro: "cotovelo", rot_int_ombro: "cotovelo" }[mov];
+  const trio = { flex_quadril: ["ombro", "quadril", "joelho"], flex_joelho: ["quadril", "joelho", "tornozelo"], dorsiflexao: ["joelho", "tornozelo", "pe"], flex_ombro: ["quadril", "ombro", "cotovelo"], abd_ombro: ["quadril", "ombro", "cotovelo"], rot_ext_ombro: ["ombro", "cotovelo", "punho"], rot_int_ombro: ["ombro", "cotovelo", "punho"] }[mov];
   const ponto = (k) => fMax.P[PONTO[k + s]];
   return { medidas: [{ chave: mov + "_" + s, rotulo: def.rotulo + " " + lado(s), valor: cam1(max), texto: fmtGrau(max), ancora: ponto(junta), linha: { tipo: "segmentos", pts: trio.map(ponto) } }], alertas: [], quadroChave: ord[0].t };
 }
@@ -21915,15 +22625,19 @@ const alturaPorVoo = (tv) => (9.81 * tv * tv) / 8 * 100; // cm
 
 /* ---- Testes novos: equilíbrio unipodal e salto horizontal/hop ---- */
 const MOVIMENTOS_EQ = [["eq_d", "Apoio no pé direito"], ["eq_e", "Apoio no pé esquerdo"]];
-const MOVIMENTOS_SALTO_H = [["horizontal", "Salto horizontal (dois pés)"], ["hop_d", "Hop unipodal direito"], ["hop_e", "Hop unipodal esquerdo"]];
+const MOVIMENTOS_SALTO_H = [["horizontal", "Salto horizontal (dois pés)"], ["hop_d", "Hop unipodal direito"], ["hop_e", "Hop unipodal esquerdo"], ["triplo_d", "Triplo hop direito"], ["triplo_e", "Triplo hop esquerdo"], ["cross_d", "Hop cruzado (crossover) direito"], ["cross_e", "Hop cruzado (crossover) esquerdo"]];
+const MOVIMENTOS_YB = [["yb_d", "Apoio no pé direito"], ["yb_e", "Apoio no pé esquerdo"]];
+/** Chave da distância de cada salto (a mesma usada na simetria). */
+const chaveSaltoH = (opcao) => ({ hop_d: "hop_D", hop_e: "hop_E", triplo_d: "triplo_D", triplo_e: "triplo_E", cross_d: "cross_D", cross_e: "cross_E" }[opcao] || "salto_h");
 const ROTULOS_LIMITES_CAMERA = [
   ["ombros", "Inclinação dos ombros (graus)"], ["pelve", "Inclinação da pelve (graus)"], ["cabeca", "Inclinação da cabeça (graus)"], ["tronco", "Desvio lateral do tronco (graus)"],
   ["joelho_frontal", "Joelho em pé, valgo ou varo (graus)"], ["cabeca_ant", "Anteriorização da cabeça (graus)"], ["tronco_sag", "Inclinação do tronco no perfil (graus)"], ["recurvato", "Hiperextensão do joelho (graus)"],
   ["valgo_dinamico", "Valgo dinâmico no agachamento (graus)"], ["queda_pelve", "Queda da pelve no agachamento unipodal (graus)"], ["fadiga_valgo", "Aumento do valgo da 1ª à última repetição (graus)"],
   ["assimetria_adm", "Diferença de amplitude entre os lados (%)"], ["assim_valgo", "Diferença de valgo entre os lados (graus)"], ["lsi_hop", "Simetria mínima no hop (%)"],
   ["oscilacao", "Oscilação lateral do quadril no equilíbrio (% da perna)"], ["toques", "Toques do outro pé no chão no equilíbrio"],
+  ["yb_dif", "Diferença no Y-balance anterior (cm)"], ["thomas_coxa", "Thomas: coxa acima da horizontal (graus)"], ["thomas_joelho", "Thomas: flexão mínima do joelho (graus)"],
 ];
-const CURTO_MEDIDA = { ombros: "Ombros", pelve: "Pelve", cabeca: "Cabeça", tronco_lateral: "Tronco", joelho_D: "Joelho D", joelho_E: "Joelho E", cabeca_anterior: "Cabeça", tronco_sagital: "Tronco", joelho_sagital: "Joelho", prumo: "Prumo", valgo_fundo_D: "Joelho D", valgo_fundo_E: "Joelho E", pelve_fundo: "Pelve", osc_lat: "Quadril" };
+const CURTO_MEDIDA = { thomas_coxa_D: "Coxa D", thomas_coxa_E: "Coxa E", thomas_joelho_D: "Joelho D", thomas_joelho_E: "Joelho E", ombros: "Ombros", pelve: "Pelve", cabeca: "Cabeça", tronco_lateral: "Tronco", joelho_D: "Joelho D", joelho_E: "Joelho E", cabeca_anterior: "Cabeça", tronco_sagital: "Tronco", joelho_sagital: "Joelho", prumo: "Prumo", valgo_fundo_D: "Joelho D", valgo_fundo_E: "Joelho E", pelve_fundo: "Pelve", osc_lat: "Quadril" };
 function curtoMedida(chave) { if (CURTO_MEDIDA[chave]) return CURTO_MEDIDA[chave]; const m = MOVIMENTOS_ADM.find((x) => chave.startsWith(x.id)); return m ? m.rotulo.split(" (")[0].replace("Flexão de ", "Flexão ") : ""; }
 
 function medirEquilibrio(serie, opcao) {
@@ -21972,16 +22686,54 @@ function vooPorPes(serie, idxPes) {
   const tDec = v[i0 - 1].t + (v[i0].t - v[i0 - 1].t) / 2, tAte = v[i1 - 1].t + (v[i1].t - v[i1 - 1].t) / 2;
   return { v, antes: v[i0 - 1], depois: v[Math.min(v.length - 1, i1 + 3)], tempo: tAte - tDec };
 }
+/** Vários saltos seguidos (triplo e cruzado): da ponta do pé antes do primeiro voo ao calcanhar na última aterrissagem. */
+function vooMultiplo(serie, idxPes) {
+  const v = serie.filter((f) => f.P);
+  if (v.length < 10) return null;
+  const pe = (P) => idxPes.reduce((a, i) => a + P[i].y, 0) / idxPes.length;
+  const perna = Math.abs(meio(v[0].P[23], v[0].P[24]).y - meio(v[0].P[27], v[0].P[28]).y) || 1;
+  const base = v.slice(0, Math.max(3, Math.floor(v.length * 0.15))).map((f) => pe(f.P)).sort((a, b) => a - b);
+  const y0 = base[Math.floor(base.length / 2)], lim = 0.06 * perna;
+  const noAr = v.map((f) => pe(f.P) < y0 - lim);
+  // ignora voos de um quadro só (ruído do detector)
+  for (let i = 1; i < noAr.length - 1; i++) if (noAr[i] && !noAr[i - 1] && !noAr[i + 1]) noAr[i] = false;
+  let saltos = 0, i0 = -1, iFim = -1;
+  for (let i = 1; i < noAr.length; i++) {
+    if (noAr[i] && !noAr[i - 1]) { saltos++; if (i0 < 0) i0 = i; }
+    if (!noAr[i] && noAr[i - 1]) iFim = i;
+  }
+  if (i0 < 1 || iFim < 0) return null;
+  return { v, antes: v[i0 - 1], depois: v[Math.min(v.length - 1, iFim + 3)], tempo: v[iFim].t - v[i0].t, saltos };
+}
 function medirSaltoH(serie, opcao) {
-  const pes = opcao === "hop_d" ? { toe: [32], heel: [30], todos: [30, 32] } : opcao === "hop_e" ? { toe: [31], heel: [29], todos: [29, 31] } : { toe: [31, 32], heel: [29, 30], todos: [29, 30, 31, 32] };
-  const r = vooPorPes(serie, pes.todos);
+  const pes = /_d$/.test(opcao) ? { toe: [32], heel: [30], todos: [30, 32] } : /_e$/.test(opcao) ? { toe: [31], heel: [29], todos: [29, 31] } : { toe: [31, 32], heel: [29, 30], todos: [29, 30, 31, 32] };
+  const multi = /^(triplo|cross)/.test(opcao);
+  const r = multi ? vooMultiplo(serie, pes.todos) : vooPorPes(serie, pes.todos);
   if (!r) return null;
   const xm = (P, idx) => idx.reduce((a, i) => a + P[i].x, 0) / idx.length;
   // a ponta do pé na decolagem e o calcanhar na aterrissagem; a direção do salto vem do deslocamento do quadril
   const dir = Math.sign(meio(r.depois.P[23], r.depois.P[24]).x - meio(r.antes.P[23], r.antes.P[24]).x) || 1;
   const pontaX = dir > 0 ? Math.max(...pes.toe.map((i) => r.antes.P[i].x)) : Math.min(...pes.toe.map((i) => r.antes.P[i].x));
   const calcX = dir > 0 ? Math.min(...pes.heel.map((i) => r.depois.P[i].x)) : Math.max(...pes.heel.map((i) => r.depois.P[i].x));
-  return { px: Math.abs(calcX - pontaX), antes: r.antes, depois: r.depois, tempo: r.tempo, pontaY: Math.max(...pes.toe.map((i) => r.antes.P[i].y)), pontaX, calcX, calcY: Math.max(...pes.heel.map((i) => r.depois.P[i].y)), xm };
+  return { px: Math.abs(calcX - pontaX), antes: r.antes, depois: r.depois, tempo: r.tempo, pontaY: Math.max(...pes.toe.map((i) => r.antes.P[i].y)), pontaX, calcX, calcY: Math.max(...pes.heel.map((i) => r.depois.P[i].y)), xm, saltos: multi ? r.saltos : 1 };
+}
+/** Y-balance anterior, de lado: maior alcance da ponta do pé livre à frente da ponta do pé de apoio, com o pé livre perto do chão. */
+function medirYBalance(serie, opcao) {
+  const v = serie.filter((f) => f.P);
+  if (v.length < 10) return null;
+  const s = opcao === "yb_d" ? "D" : "E";
+  const iApoio = s === "D" ? 32 : 31, iLivre = s === "D" ? 31 : 32, iTorn = s === "D" ? 28 : 27, iQuadril = s === "D" ? 24 : 23;
+  const med = (l) => { const o = l.slice().sort((a, b) => a - b); return o[Math.floor(o.length / 2)]; };
+  const frente = Math.sign(med(v.map((f) => f.P[0].x - meio(f.P[7], f.P[8]).x))) || 1;
+  const apoioX = med(v.slice(0, Math.max(3, Math.floor(v.length * 0.2))).map((f) => f.P[iApoio].x));
+  const apoioY = med(v.map((f) => f.P[iApoio].y));
+  const pernaPx = med(v.map((f) => Math.abs(f.P[iTorn].y - f.P[iQuadril].y))) || 1;
+  const cand = v.filter((f) => f.P[iLivre].v > 0.3 && f.P[iLivre].y >= apoioY - 0.2 * pernaPx).map((f) => ({ f, d: (f.P[iLivre].x - apoioX) * frente })).filter((x) => x.d > 0);
+  if (cand.length < 3) return null;
+  const ord = cand.sort((a, b) => b.d - a.d);
+  const px = ord.slice(0, 3).reduce((a, x) => a + x.d, 0) / 3;
+  const fMax = ord[0].f;
+  return { px, antes: fMax, depois: fMax, tempo: 0, pontaY: apoioY, pontaX: apoioX, calcX: fMax.P[iLivre].x, pernaPx: pernaPx * 1.04, lado: s };
 }
 
 /** Repetições do agachamento: cada descida e subida do quadril, com o valgo máximo em cada uma. */
@@ -22049,6 +22801,14 @@ function simetriaCamera(lista) {
   const hd = ult((r) => r.camera.teste === "salto_h" && r.camera.opcao === "hop_d"), he = ult((r) => r.camera.teste === "salto_h" && r.camera.opcao === "hop_e");
   const xd = val(hd, "hop_D"), xe = val(he, "hop_E");
   if (typeof xd === "number" && typeof xe === "number") { const lsi = Math.min(xd, xe) / Math.max(xd, xe, 1) * 100; out.push({ id: "hop", rotulo: "Hop unipodal (distância)", d: String(cam1(xd)).replace(".", ",") + " cm", e: String(cam1(xe)).replace(".", ",") + " cm", indice: cam1(lsi), texto: "simetria de " + String(cam1(lsi)).replace(".", ",") + "%", atencao: lsi < LIMITES_CAMERA.lsi_hop, sim: cam1(lsi) }); }
+  [["triplo", "Triplo hop (distância)"], ["cross", "Hop cruzado (distância)"]].forEach(([id, rot]) => {
+    const rd = ult((r) => r.camera.teste === "salto_h" && r.camera.opcao === id + "_d"), re = ult((r) => r.camera.teste === "salto_h" && r.camera.opcao === id + "_e");
+    const a = val(rd, id + "_D"), b = val(re, id + "_E");
+    if (typeof a === "number" && typeof b === "number") { const lsi = Math.min(a, b) / Math.max(a, b, 1) * 100; out.push({ id, rotulo: rot, d: String(cam1(a)).replace(".", ",") + " cm", e: String(cam1(b)).replace(".", ",") + " cm", indice: cam1(lsi), texto: "simetria de " + String(cam1(lsi)).replace(".", ",") + "%", atencao: lsi < LIMITES_CAMERA.lsi_hop, sim: cam1(lsi) }); }
+  });
+  const yd = ult((r) => r.camera.teste === "ybalance" && r.camera.opcao === "yb_d"), ye = ult((r) => r.camera.teste === "ybalance" && r.camera.opcao === "yb_e");
+  const ya = val(yd, "yb_D"), yb = val(ye, "yb_E");
+  if (typeof ya === "number" && typeof yb === "number") { const dif = Math.abs(ya - yb); out.push({ id: "yb", rotulo: "Y-balance anterior (alcance)", d: String(cam1(ya)).replace(".", ",") + " cm", e: String(cam1(yb)).replace(".", ",") + " cm", indice: cam1(dif), texto: String(cam1(dif)).replace(".", ",") + " cm de diferença", atencao: dif > LIMITES_CAMERA.yb_dif }); }
   const ed = ult((r) => r.camera.teste === "equilibrio" && r.camera.opcao === "eq_d"), ee = ult((r) => r.camera.teste === "equilibrio" && r.camera.opcao === "eq_e");
   const od = val(ed, "osc_lat_D"), oe = val(ee, "osc_lat_E");
   if (typeof od === "number" && typeof oe === "number") { const dif = Math.abs(od - oe) / Math.max(od, oe, 0.1) * 100; out.push({ id: "eq", rotulo: "Oscilação no equilíbrio", d: String(od).replace(".", ",") + "%", e: String(oe).replace(".", ",") + "%", indice: cam1(dif), texto: String(cam1(dif)).replace(".", ",") + "% de diferença", atencao: dif >= 30 }); }
@@ -22061,6 +22821,9 @@ const INDICADORES_META = [
   { id: "pelve_sls", rotulo: "Queda da pelve no agachamento unipodal (graus)", op: "<=", padrao: 6, ler: (l) => { const v = l.filter((x) => x.camera.teste === "agachamento" && /^sls/.test(x.camera.opcao)).slice(0, 2).map((r) => ((r.camera.medidas || []).find((m) => m.chave === "pelve_fundo") || {}).valor).filter((x) => typeof x === "number"); return v.length ? Math.max(...v) : null; } },
   { id: "sim_valgo", rotulo: "Diferença de valgo entre os lados (graus)", op: "<=", padrao: 5, ler: (l) => { const s = simetriaCamera(l).find((x) => x.id === "valgo_sls"); return s ? s.indice : null; } },
   { id: "sim_hop", rotulo: "Simetria no hop unipodal (%)", op: ">=", padrao: 90, ler: (l) => { const s = simetriaCamera(l).find((x) => x.id === "hop"); return s ? s.indice : null; } },
+  { id: "sim_triplo", rotulo: "Simetria no triplo hop (%)", op: ">=", padrao: 90, ler: (l) => { const s = simetriaCamera(l).find((x) => x.id === "triplo"); return s ? s.indice : null; } },
+  { id: "sim_cross", rotulo: "Simetria no hop cruzado (%)", op: ">=", padrao: 90, ler: (l) => { const s = simetriaCamera(l).find((x) => x.id === "cross"); return s ? s.indice : null; } },
+  { id: "sim_yb", rotulo: "Diferença no Y-balance anterior (cm)", op: "<=", padrao: 4, ler: (l) => { const s = simetriaCamera(l).find((x) => x.id === "yb"); return s ? s.indice : null; } },
   { id: "cmj", rotulo: "Altura do CMJ (cm)", op: ">=", padrao: null, ler: (l) => { const r = l.find((x) => x.camera.teste === "cmj"); return r ? ((r.camera.medidas || []).find((m) => m.chave === "altura_cm") || {}).valor : null; } },
   { id: "dorsi", rotulo: "Dorsiflexão, pior lado (graus)", op: ">=", padrao: 35, ler: (l) => { const v = ["D", "E"].map((s) => { const r = l.find((x) => x.camera.teste === "adm" && x.camera.opcao === "dorsiflexao" && x.camera.lado === s); return r && ((r.camera.medidas || []).find((m) => m.chave === "dorsiflexao_" + s) || {}).valor; }); return v.every((x) => typeof x === "number") ? Math.min(...v) : null; } },
   { id: "sim_adm", rotulo: "Diferença de amplitude entre os lados, pior movimento (%)", op: "<=", padrao: 10, ler: (l) => { const s = simetriaCamera(l).filter((x) => x.id.startsWith("adm_")); return s.length ? Math.max(...s.map((x) => x.indice)) : null; } },
@@ -22201,8 +22964,53 @@ function cenaBoneco(teste, opcao) {
     return { quadros: dir ? q : q.map((x) => ({ ...x, p: espelho(x.p) })), destaque: dir ? "pl" : "pr",
       camera: "Câmera de frente, na altura do joelho, a uns 3 m.", dicas: ["Apoio na perna " + (dir ? "direita" : "esquerda") + " (em verde)", "Desce até uns 60° de joelho, sem pressa", "Joelho, quadril e pé à vista"] };
   }
+  if (teste === "casa") {
+    if (opcao === "agachamento") return { ...cenaBoneco("agachamento", "bipodal"), camera: "Celular de frente, apoiado no chão ou numa cadeira, a uns 2 a 3 m, com o corpo inteiro na tela.", dicas: ["Pés na largura dos ombros, braços à frente", "Desce até a coxa ficar paralela ao chão", "Calcanhar no chão o tempo todo"] };
+    if (opcao === "sls_d" || opcao === "sls_e") return { ...cenaBoneco("agachamento", opcao), camera: "Celular de frente, apoiado no chão ou numa cadeira, a uns 2 a 3 m, com o corpo inteiro na tela." };
+    if (opcao === "afundo_d" || opcao === "afundo_e") {
+      const pe = bp(B_LADO, { pr: [14, 0], pl: [-14, 0] });
+      const baixo = bp(B_LADO, { pr: [78, -2], pl: [-12, -80] });
+      return { quadros: [{ p: pe, ms: 0, rotulo: "Um pé à frente, outro atrás" }, { p: pe, ms: 400 }, { p: baixo, ms: 1100, rotulo: "Desce até o joelho de trás quase tocar o chão" }, { p: baixo, ms: 300 }, { p: pe, ms: 1000, rotulo: "Sobe empurrando o pé da frente" }, { p: pe, ms: 400 }], destaque: "pr",
+        camera: "Celular de lado, no chão ou numa cadeira, a uns 2 m, com o corpo inteiro na tela.", dicas: ["Perna " + (opcao === "afundo_d" ? "direita" : "esquerda") + " à frente (em verde)", "Tronco reto", "Joelho da frente alinhado com o pé"] };
+    }
+    if (opcao === "ponte") {
+      const deit = { vista: "lado", x: 64, y: 99, t: -90, pr: [143, 17], pl: [143, 17], bl: [90, 90], br: [90, 90] };
+      const ponte = { vista: "lado", x: 64, y: 86, t: -112, pr: [110, 8], pl: [110, 8], bl: [70, 70], br: [70, 70] };
+      return { quadros: [{ p: deit, ms: 0, rotulo: "Deitado, joelhos dobrados" }, { p: deit, ms: 400 }, { p: ponte, ms: 900, rotulo: "Sobe o quadril" }, { p: ponte, ms: 700, rotulo: "Segura 1 segundo" }, { p: deit, ms: 900, rotulo: "Desce devagar" }, { p: deit, ms: 300 }], destaque: null,
+        camera: "Celular de lado, no chão, a uns 2 m, com o corpo inteiro na tela.", dicas: ["Pés no chão na largura do quadril", "Aperta o glúteo lá em cima", "Sem arquear a lombar"] };
+    }
+    if (opcao === "panturrilha") {
+      const pe = resolverPose(bp(B_LADO, {}));
+      const sobe = { ...pe, y: pe.y - 5, pe: 45 };
+      return { quadros: [{ p: pe, ms: 0, rotulo: "Em pé, de lado" }, { p: sobe, ms: 700, rotulo: "Sobe na ponta dos pés" }, { p: sobe, ms: 500, rotulo: "Segura" }, { p: pe, ms: 800, rotulo: "Desce devagar" }, { p: pe, ms: 300 }], destaque: null,
+        camera: "Celular de lado, a uns 2 m, com os pés à vista.", dicas: ["Pode apoiar a mão na parede", "Sobe o máximo que der", "Desce sem pressa"] };
+    }
+    return null;
+  }
+  if (teste === "ybalance") {
+    const d = opcao !== "yb_e";
+    const pe = bp(B_LADO, { x: 40, apoio: "r" });
+    const alc = bp(pe, { t: 18, pr: [60, -50], pl: [56, 56], apoio: "r" });
+    return { quadros: [{ p: pe, ms: 0, rotulo: "Ponta do pé de apoio no começo da fita" }, { p: pe, ms: 500 }, { p: alc, ms: 1300, rotulo: "Leva o outro pé o mais longe que der, rente ao chão" }, { p: alc, ms: 900, rotulo: "Toca de leve e volta" }, { p: pe, ms: 1100, rotulo: "Sem apoiar o peso no pé da frente" }, { p: pe, ms: 400 }],
+      fita: [44, 104], destaque: "pr", espelhoLado: !d,
+      camera: "Câmera de lado, na altura do tornozelo, a uns 3 m, parada.", dicas: ["Apoio no pé " + (d ? "direito" : "esquerdo") + " (em verde), mãos na cintura", "Fita de 1 m à frente do pé de apoio", "Calcanhar de apoio não sai do chão"] };
+  }
   if (teste === "adm") {
     const pe = bp(B_LADO, {});
+    if (opcao === "thomas") {
+      const deit = { vista: "lado", x: 74, y: 62, t: -90, pr: [84, 4], pl: [84, 4], bl: [100, 100], br: [100, 100] };
+      const abraca = { ...deit, pl: [210, 45], bl: [140, 140], br: [140, 140] };
+      return { quadros: [{ p: deit, ms: 0, rotulo: "Deita na ponta da maca" }, { p: deit, ms: 500 }, { p: abraca, ms: 1200, rotulo: "Abraça o joelho do outro lado" }, { p: abraca, ms: 1800, rotulo: "A perna avaliada fica solta, pendurada" }, { p: deit, ms: 900 }, { p: deit, ms: 400 }],
+        caixa: { x: 20, w: 56, y: 66 }, destaque: "pr",
+        camera: "Câmera de lado, na altura da maca, a uns 2 m.", dicas: ["Lado avaliado virado para a câmera", "Quadril na ponta da maca", "Lombar encostada na maca"] };
+    }
+    if (opcao === "rot_ext_ombro" || opcao === "rot_int_ombro") {
+      const ext = opcao === "rot_ext_ombro";
+      const neutro = bp(pe, { br: [90, 90, 0.35, 1.1] });
+      const m = bp(pe, { br: [90, ext ? 195 : 22, 0.35, 1.1] });
+      return { quadros: [{ p: neutro, ms: 0, rotulo: "Braço aberto a 90°, cotovelo a 90°" }, { p: neutro, ms: 500 }, { p: m, ms: 1300, rotulo: ext ? "Gira o antebraço para cima e para trás" : "Gira o antebraço para baixo" }, { p: m, ms: 1600, rotulo: "Segura 2 segundos" }, { p: neutro, ms: 1000 }, { p: neutro, ms: 400 }], destaque: "br",
+        camera: "Câmera de lado, na altura do ombro, a uns 3 m.", dicas: ["Braço avaliado virado para a câmera", "Cotovelo na altura do ombro, sem descer", "Sem mexer o tronco"] };
+    }
     if (opcao === "flex_quadril") {
       const m = bp(pe, { apoio: "l", pr: [112, 8] });
       return { quadros: [{ p: pe, ms: 0, rotulo: "Em pé, de lado" }, { p: m, ms: 1200, rotulo: "Leva o joelho ao peito" }, { p: m, ms: 1800, rotulo: "Segura 2 segundos" }, { p: pe, ms: 900 }, { p: pe, ms: 500 }], destaque: "pr",
@@ -22247,6 +23055,16 @@ function cenaBoneco(teste, opcao) {
     return { quadros: dir ? q : q.map((x) => ({ ...x, p: espelho(x.p) })), destaque: dir ? "pl" : "pr",
       camera: "Câmera de frente, na altura do quadril, a uns 3 m.", dicas: ["Apoio no pé " + (dir ? "direito" : "esquerdo") + " (em verde)", "Olhar fixo num ponto à frente", "Se o pé encostar, segue o teste"] };
   }
+  if (teste === "salto_h" && /^(triplo|cross)/.test(opcao)) {
+    const d = /_d$/.test(opcao), cruz = opcao.startsWith("cross");
+    const base = { vista: "lado", x: 30, t: 0, pl: [-8, -95], pr: [0, 0], bl: [-8, -4], br: [8, 6], apoio: "r" };
+    const desce = (x) => bp(base, { x, t: 30, pr: [48, -32], pl: [-2, -108], bl: [-50, -40], br: [-45, -36] });
+    const ar = (x) => bp(base, { x, y: 50, t: 16, pr: [22, 4], pl: [-12, -82], bl: [70, 85], br: [80, 90], apoio: undefined, pe: 20 });
+    const fim = bp(base, { x: 166 });
+    return { quadros: [{ p: base, ms: 0, rotulo: "Ponta do pé no começo da fita" }, { p: base, ms: 500 }, { p: desce(30), ms: 380, rotulo: cruz ? "Três saltos cruzando a linha" : "Três saltos seguidos" }, { p: ar(52), ms: 260 }, { p: desce(75), ms: 230 }, { p: ar(98), ms: 260 }, { p: desce(120), ms: 230 }, { p: ar(143), ms: 260 }, { p: desce(166), ms: 260, rotulo: "Aterrissa no mesmo pé" }, { p: fim, ms: 450, rotulo: "Segura 2 segundos" }, { p: fim, ms: 900 }],
+      largura: 200, fita: [30, 80], destaque: "pr", espelhoLado: !d,
+      camera: "Câmera de lado, parada, bem longe (uns 6 m), com a fita e os três saltos inteiros.", dicas: ["Salta e cai sempre na perna " + (d ? "direita" : "esquerda"), cruz ? "Cruza uma linha no chão a cada salto (de lado a lado)" : "Três saltos seguidos, sem parar", "Tem que segurar a última aterrissagem"] };
+  }
   if (teste === "salto_h") {
     const dois = opcao === "horizontal", d = opcao !== "hop_e";
     const pe = { vista: "lado", x: 34, t: 0, pl: dois ? [0, 0] : [-8, -95], pr: [0, 0], bl: [-8, -4], br: [8, 6], apoio: dois ? "ambos" : "r" };
@@ -22260,7 +23078,7 @@ function cenaBoneco(teste, opcao) {
   }
   return null;
 }
-function BonecoExercicio({ teste, opcao }) {
+function BonecoExercicio({ teste, opcao, semCamera }) {
   const { useState, useEffect, useRef, useMemo } = React;
   const cena = useMemo(() => cenaBoneco(teste, opcao), [teste, opcao]);
   const [agora, setAgora] = useState(0);
@@ -22319,9 +23137,9 @@ function BonecoExercicio({ teste, opcao }) {
         <div className="cam-boneco-passo" aria-live="off">{rotulo}</div>
       </div>
       <div className="cam-boneco-txt">
-        <b>Como fazer</b>
+        <div className="cam-boneco-cab"><b>Como fazer</b>{vozDisponivel() && <button type="button" className="link-btn cam-boneco-ouvir" onClick={() => falar([...cena.quadros.filter((q) => q.rotulo).map((q) => q.rotulo), ...cena.dicas, semCamera ? "" : cena.camera].filter(Boolean).join(". "), { forcar: true, urgente: true, rate: 1 })}>Ouvir</button>}</div>
         <ul>{cena.dicas.map((d) => <li key={d}>{d}</li>)}</ul>
-        <p className="cam-boneco-cam"><Icone nome="camera" />{cena.camera}</p>
+        {!semCamera && <p className="cam-boneco-cam"><Icone nome="camera" />{cena.camera}</p>}
       </div>
     </div>
   );
@@ -22461,6 +23279,62 @@ function checarEnquadramento(P, w, h, nivel, parado) {
   itens.push({ id: "parado", ok: !!parado, txt: parado ? "Parado" : "Fique parado" });
   return { itens, tudoOk: itens.every((x) => x.ok) };
 }
+/* ---- Voz que guia o teste (fala do próprio navegador, em português) ---- */
+let camVozLigada = (() => { try { return localStorage.getItem("meuct:camVoz") !== "off"; } catch (e) { return true; } })();
+function camVozSet(v) { camVozLigada = !!v; try { localStorage.setItem("meuct:camVoz", v ? "on" : "off"); } catch (e) { /* sem storage */ } if (!v) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { /* nada */ } } }
+const vozUltima = {};
+function vozDisponivel() { return typeof window !== "undefined" && !!window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined"; }
+function falar(texto, op) {
+  const o = op || {};
+  if (!texto || (!o.forcar && !camVozLigada) || !vozDisponivel()) return;
+  const agora = Date.now(), chave = o.chave || texto;
+  if (o.minIntervalo && vozUltima[chave] && agora - vozUltima[chave] < o.minIntervalo) return;
+  vozUltima[chave] = agora;
+  try {
+    if (o.urgente) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto); u.lang = "pt-BR"; u.rate = o.rate || 1.05;
+    const vs = speechSynthesis.getVoices() || []; const v = vs.find((x) => /^pt[-_]BR/i.test(x.lang)) || vs.find((x) => /^pt/i.test(x.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { /* sem voz */ }
+}
+/** Conta repetições ao vivo pelo movimento de um ponto do corpo, na escala do tronco (serve de pé ou deitado).
+ *  sentido "desce": quadril desce e volta (agachamento, afundo); "sobe": ponto sobe e volta (ponte, panturrilha). */
+function novoContadorReps(cfg) {
+  const c = { ponto: "quadril", sentido: "desce", ida: 0.2, volta: 0.08, ...(cfg || {}) };
+  let n = 0, emRep = false, sm = null, ref = null, T = 0;
+  return (P) => {
+    if (!P) return n;
+    const q = meio(P[23], P[24]), o = meio(P[11], P[12]);
+    T = Math.max(T * 0.995, Math.hypot(o.x - q.x, o.y - q.y));
+    if (!T) return n;
+    const y = c.ponto === "calcanhar" ? (P[29].y + P[30].y) / 2 : q.y;
+    sm = sm === null ? y : sm * 0.6 + y * 0.4;
+    if (ref === null) ref = sm;
+    const desloc = c.sentido === "desce" ? sm - ref : ref - sm;
+    if (!emRep) {
+      // a referência acompanha devagar (se o atleta mudar de lugar), bem mais devagar que uma repetição
+      ref = c.sentido === "desce" ? Math.min(sm, ref + T * 0.0015) : Math.max(sm, ref - T * 0.0015);
+      if (desloc / T > c.ida) emRep = true;
+    } else if (desloc / T < c.volta) { emRep = false; n++; }
+    return n;
+  };
+}
+const NUMEROS_FALA = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove", "vinte"];
+const numeroFalado = (n) => NUMEROS_FALA[n] || String(n);
+/** Esqueleto da última avaliação, por cima da câmera ao vivo, alinhado pelo quadril e na escala do tronco. */
+function desenharFantasma(ctx, fantasma, P) {
+  const G = pontosDeLista(fantasma && fantasma.pontos); if (!G) return;
+  const { width: w, height: h } = ctx.canvas; const a = fantasma.aspecto || w / h;
+  const g = G.map((p) => ({ x: p.x * a, y: p.y }));
+  const gq = meio(g[23], g[24]), go = meio(g[11], g[12]); const gT = Math.hypot(go.x - gq.x, go.y - gq.y) || 0.2;
+  let base, T;
+  if (P && P[23].v > 0.4 && P[24].v > 0.4 && P[11].v > 0.4) { const q = meio(P[23], P[24]), o = meio(P[11], P[12]); base = q; T = Math.hypot(o.x - q.x, o.y - q.y); }
+  else { base = { x: w / 2, y: h * 0.55 }; T = h * 0.2; }
+  const esc = T / gT; const Q = g.map((p) => ({ x: base.x + (p.x - gq.x) * esc, y: base.y + (p.y - gq.y) * esc }));
+  ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = Math.max(2, w / 260); ctx.setLineDash([ctx.lineWidth * 3, ctx.lineWidth * 2.5]); ctx.lineCap = "round";
+  LIGACOES_POSE.forEach(([i, j]) => { ctx.beginPath(); ctx.moveTo(Q[i].x, Q[i].y); ctx.lineTo(Q[j].x, Q[j].y); ctx.stroke(); });
+  ctx.restore();
+}
 /** Contorno de pessoa em pé, para o atleta se encaixar (proporção de 1 x 3,4). */
 function GuiaSilhueta() {
   return (
@@ -22469,20 +23343,34 @@ function GuiaSilhueta() {
     </svg>
   );
 }
-function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) {
-  // modo: "foto" | "video". Ao vivo ocupa a tela, mostra o esqueleto, o guia e a checagem; foto pode sair sozinha.
+function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia, fantasma, contador, onRep, duracaoMax, falaInicio, semArquivo, rotuloAbrir, frontalInicial, mostrarReps }) {
+  // modo: "foto" | "video" | "contar". Ao vivo ocupa a tela, mostra o esqueleto, o guia e a checagem; foto pode sair sozinha.
+  // contar: só ao vivo, conta as repetições e fala os números (exercícios de casa).
   const { useState, useEffect, useRef } = React;
   const vid = useRef(null), tela = useRef(null), fluxo = useRef(null), gravador = useRef(null), pedacos = useRef([]);
   const [estado, setEstado] = useState("parado"); // parado | ligando | aovivo | gravando
-  const [frontal, setFrontal] = useState(false);
+  const [frontal, setFrontal] = useState(!!frontalInicial);
   const [erro, setErro] = useState(null);
   const [vivo, setVivo] = useState(null);
   const [checagem, setChecagem] = useState(null);
   const [auto, setAuto] = useState(modo === "foto");
   const [contagem, setContagem] = useState(null);
+  const [voz, setVoz] = useState(camVozLigada);
+  const [verFantasma, setVerFantasma] = useState(true);
+  const [reps, setReps] = useState(0);
+  const [segundos, setSegundos] = useState(0);
   const arquivoRef = useRef(null), geracao = useRef(0), nivelRef = useRef(null), ultimos = useRef([]), autoRef = useRef(auto), okDesde = useRef(0), contRef = useRef(null);
-  autoRef.current = auto;
-  function parar() { geracao.current++; if (fluxo.current) fluxo.current.getTracks().forEach((t) => t.stop()); fluxo.current = null; setEstado("parado"); setChecagem(null); setContagem(null); contRef.current = null; }
+  const fantasmaRef = useRef(null), contadorRef = useRef(null), repsRef = useRef(0), onRepRef = useRef(onRep), relogio = useRef(null), avisouOk = useRef(false);
+  autoRef.current = auto; fantasmaRef.current = verFantasma ? fantasma : null; onRepRef.current = onRep;
+  function parar() { geracao.current++; if (relogio.current) clearInterval(relogio.current); relogio.current = null; if (fluxo.current) fluxo.current.getTracks().forEach((t) => t.stop()); fluxo.current = null; setEstado("parado"); setChecagem(null); setContagem(null); contRef.current = null; }
+  useEffect(() => { if (contagem) falar(numeroFalado(contagem), { chave: "contagem" + contagem, minIntervalo: 800 }); }, [contagem]);
+  useEffect(() => {
+    if (!checagem || estado === "gravando") return;
+    if (checagem.tudoOk) { if (!avisouOk.current) { avisouOk.current = true; if (modo === "video") falar("Tudo certo. Pode gravar.", { chave: "ok" }); } return; }
+    avisouOk.current = false;
+    const f = checagem.itens.find((i) => !i.ok); if (f) falar(f.txt, { chave: "check", minIntervalo: 5000 });
+  }, [checagem && checagem.itens.map((i) => i.ok).join(""), estado]);
+  function alternarVoz() { const v = !voz; setVoz(v); camVozSet(v); if (v) falar("Voz ligada", { forcar: true }); }
   useEffect(() => {
     const f = (e) => { if (e.beta === null || e.beta === undefined) return; const retrato = window.innerHeight >= window.innerWidth; nivelRef.current = retrato ? Math.abs(e.beta - 90) < 7 && Math.abs(e.gamma) < 7 : Math.abs(Math.abs(e.gamma) - 90) < 7 && Math.abs(e.beta) < 7; };
     window.addEventListener("deviceorientation", f);
@@ -22495,6 +23383,8 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
       parar(); setEstado("ligando");
       const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: fr ? "user" : "environment", width: { ideal: modo === "video" ? 1280 : 1920 }, height: { ideal: modo === "video" ? 720 : 1080 } }, audio: false });
       fluxo.current = s; vid.current.srcObject = s; await vid.current.play(); setEstado("aovivo");
+      contadorRef.current = contador ? novoContadorReps(contador) : null; repsRef.current = 0; setReps(0); avisouOk.current = false;
+      if (modo === "contar") falar(falaInicio || "Câmera pronta. Pode começar.", { chave: "inicio" });
       const det = await carregarPose();
       const minha = geracao.current; let quadro = 0;
       const laco = () => {
@@ -22504,8 +23394,14 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
         if (v.videoWidth) {
           if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
           const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
-          const P = detectarPose(det, v, c.width, c.height); desenharPose(ctx, P);
+          const P = detectarPose(det, v, c.width, c.height);
+          if (fantasmaRef.current) desenharFantasma(ctx, fantasmaRef.current, P);
+          desenharPose(ctx, P);
           if (desenharAoVivo && P) setVivo(desenharAoVivo(P));
+          if (contadorRef.current && (modo === "contar" || (gravador.current && gravador.current.state === "recording"))) {
+            const n = contadorRef.current(P);
+            if (n !== repsRef.current) { repsRef.current = n; setReps(n); falar(numeroFalado(n), { chave: "rep" + n, urgente: true }); if (onRepRef.current) onRepRef.current(n); }
+          }
           if (comGuia) {
             ultimos.current.push(P); if (ultimos.current.length > 12) ultimos.current.shift();
             const L = ultimos.current.filter(Boolean);
@@ -22528,7 +23424,7 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
   function capturarFoto() {
     const v = vid.current; if (!v || !v.videoWidth) return;
     const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
-    c.getContext("2d").drawImage(v, 0, 0); parar(); onFoto(c);
+    c.getContext("2d").drawImage(v, 0, 0); parar(); falar("Foto feita", { chave: "foto" }); onFoto(c);
   }
   function gravar() {
     pedacos.current = [];
@@ -22538,6 +23434,16 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
     const inicio = performance.now();
     g.onstop = () => { const b = new Blob(pedacos.current, { type: g.mimeType || "video/webm" }); parar(); onVideo(b, { duracao: (performance.now() - inicio) / 1000 }); };
     gravador.current = g; g.start(500); setEstado("gravando");
+    contadorRef.current = contador ? novoContadorReps(contador) : null; repsRef.current = 0; setReps(0); setSegundos(0);
+    falar(falaInicio || "Gravando. Pode começar.", { chave: "gravando", urgente: true });
+    let metade = false;
+    relogio.current = setInterval(() => {
+      const s = Math.floor((performance.now() - inicio) / 1000); setSegundos(s);
+      if (duracaoMax) {
+        if (!metade && s >= duracaoMax / 2) { metade = true; falar("Metade", { chave: "metade" }); }
+        if (s >= duracaoMax) { clearInterval(relogio.current); relogio.current = null; falar("Pronto", { chave: "pronto", urgente: true }); if (g.state === "recording") g.stop(); }
+      }
+    }, 250);
   }
   function escolherArquivo(e) {
     const f = e.target.files && e.target.files[0]; e.target.value = "";
@@ -22558,11 +23464,17 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
           <div className="cam-hud">
             <div className="cam-hud-topo">
               {vivo ? <div className="cam-vivo">{vivo}</div> : <span />}
-              <button type="button" className="cam-hud-fechar" onClick={parar} aria-label="Fechar câmera"><Icone nome="fechar" /></button>
+              <div className="cam-hud-chaves">
+                {vozDisponivel() && <button type="button" className={"cam-hud-chave" + (voz ? " on" : "")} aria-pressed={voz} onClick={alternarVoz}>Voz</button>}
+                {fantasma && <button type="button" className={"cam-hud-chave" + (verFantasma ? " on" : "")} aria-pressed={verFantasma} onClick={() => setVerFantasma(!verFantasma)} title={fantasma.rotulo || "Última avaliação"}>Última</button>}
+                <button type="button" className="cam-hud-fechar" onClick={parar} aria-label="Fechar câmera"><Icone nome="fechar" /></button>
+              </div>
             </div>
+            {fantasma && verFantasma && <div className="cam-fantasma-leg">Tracejado: {fantasma.rotulo || "última avaliação"}</div>}
+            {contador && (modo === "contar" || estado === "gravando") && (() => { const m = mostrarReps ? mostrarReps(reps) : [reps, reps === 1 ? "repetição" : "repetições"]; return <div className="cam-reps-vivo" aria-live="polite"><b>{m[0]}</b><span>{m[1]}</span></div>; })()}
             {checagem && <div className="cam-checks">{checagem.itens.map((i) => <span key={i.id} className={i.ok ? "ok" : ""}><i />{i.txt}</span>)}</div>}
             {contagem && <div className="cam-contagem">{contagem}</div>}
-            {estado === "gravando" && <div className="cam-rec">Gravando</div>}
+            {estado === "gravando" && <div className="cam-rec">Gravando {Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, "0")}{duracaoMax ? " de " + Math.floor(duracaoMax / 60) + ":" + String(duracaoMax % 60).padStart(2, "0") : ""}</div>}
             <div className="cam-hud-base">
               {modo === "foto" && estado === "aovivo" && <button type="button" className={"cam-chave-auto" + (auto ? " on" : "")} aria-pressed={auto} onClick={() => setAuto(!auto)}><i />Foto automática</button>}
               <div className="cam-hud-botoes">
@@ -22570,7 +23482,7 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
                 {estado === "aovivo" && modo === "foto" && <button type="button" className="cam-disparo" onClick={capturarFoto} aria-label="Tirar foto"><i /></button>}
                 {estado === "aovivo" && modo === "video" && <button type="button" className="cam-disparo video" onClick={gravar} aria-label="Gravar"><i /></button>}
                 {estado === "gravando" && <button type="button" className="cam-disparo parar" onClick={() => gravador.current && gravador.current.stop()} aria-label="Parar e analisar"><i /></button>}
-                {estado !== "gravando" && <button type="button" className="cam-hud-btn" onClick={parar}>Sair</button>}
+                {estado !== "gravando" && <button type="button" className="cam-hud-btn" onClick={parar}>{modo === "contar" ? "Terminar" : "Sair"}</button>}
               </div>
             </div>
           </div>
@@ -22579,8 +23491,8 @@ function PalcoCamera({ modo, onFoto, onVideo, ajuda, desenharAoVivo, comGuia }) 
       {erro && <div className="form-erro">{erro}</div>}
       {!cheio && (
         <div className="cam-botoes">
-          <button type="button" className="pill-btn primary" onClick={() => ligar(frontal)}><Icone nome="camera" />Abrir câmera</button>
-          <button type="button" className="pill-btn" onClick={() => arquivoRef.current.click()}>{modo === "foto" ? "Usar foto do aparelho" : "Usar vídeo do aparelho"}</button>
+          <button type="button" className="pill-btn primary" onClick={() => ligar(frontal)}><Icone nome="camera" />{rotuloAbrir || "Abrir câmera"}</button>
+          {!semArquivo && modo !== "contar" && <button type="button" className="pill-btn" onClick={() => arquivoRef.current.click()}>{modo === "foto" ? "Usar foto do aparelho" : "Usar vídeo do aparelho"}</button>}
         </div>
       )}
       <input ref={arquivoRef} type="file" accept={modo === "foto" ? "image/*" : "video/*"} hidden onChange={escolherArquivo} />
@@ -22629,11 +23541,11 @@ function TabelaMedidas({ resultado }) {
 }
 
 /** Um teste para um atleta: escolhe as opções, captura, analisa e devolve o resultado pronto para salvar. */
-function TesteCamera({ teste, onResultado }) {
+function TesteCamera({ teste, onResultado, opcaoFixa, ladoFixo, historico }) {
   const { useState, useRef } = React;
-  const [opcao, setOpcao] = useState({ postural: "frente", agachamento: "sls_d", adm: "flex_quadril", cmj: "cmj", equilibrio: "eq_d", salto_h: "horizontal" }[teste]);
+  const [opcao, setOpcao] = useState(opcaoFixa || { postural: "frente", agachamento: "sls_d", adm: "flex_quadril", cmj: "cmj", equilibrio: "eq_d", salto_h: "horizontal", ybalance: "yb_d" }[teste]);
   const [salto, setSalto] = useState(null); // { med, quadro, pts: [], cm }
-  const [ladoAdm, setLadoAdm] = useState("D");
+  const [ladoAdm, setLadoAdm] = useState(ladoFixo || "D");
   const [lentidao, setLentidao] = useState(1);
   const [trabalhando, setTrabalhando] = useState(null);
   const [erro, setErro] = useState(null);
@@ -22663,7 +23575,7 @@ function TesteCamera({ teste, onResultado }) {
       const duracao = await garantirDuracaoVideo(v, info && info.duracao);
       const maxDur = teste === "equilibrio" ? 45 : 30;
       if (duracao > maxDur + 1) throw new Error("o vídeo tem mais de " + maxDur + " segundos. Corte só o movimento.");
-      const lento = teste === "cmj" || teste === "salto_h";
+      const lento = teste === "cmj" || teste === "salto_h" || teste === "ybalance";
       const prog = (p) => setTrabalhando("Analisando quadro a quadro... " + Math.round(Math.min(1, p) * 100) + "%");
       let serie = await processarVideo(v, det, prog, lento, duracao);
       if (serie.length && serie.filter((f) => f.P).length < serie.length * 0.2 && poseDelegado === "GPU") {
@@ -22681,9 +23593,9 @@ function TesteCamera({ teste, onResultado }) {
         setVoo({ ...vd, fps });
         const fAlto = serie.reduce((m, f) => (f.P && (!m.P || (f.P[29].y + f.P[30].y) < (m.P[29].y + m.P[30].y)) ? f : m), {});
         setRes({ quadro: await quadroDoVideo(v, fAlto.t, fAlto.P) });
-      } else if (teste === "salto_h") {
-        const m = medirSaltoH(serie, opcao);
-        if (!m) throw new Error("não achei a decolagem e a aterrissagem. Filme de lado, de longe, com os pés e a fita à vista do começo ao fim.");
+      } else if (teste === "salto_h" || teste === "ybalance") {
+        const m = teste === "ybalance" ? medirYBalance(serie, opcao) : medirSaltoH(serie, opcao);
+        if (!m) throw new Error(teste === "ybalance" ? "não achei o alcance do pé. Filme de lado, com os dois pés e a fita à vista o tempo todo." : "não achei a decolagem e a aterrissagem. Filme de lado, de longe, com os pés e a fita à vista do começo ao fim.");
         const quadro = await quadroDoVideo(v, m.antes.t, m.antes.P);
         const ctx = quadro.getContext("2d"); ctx.save(); ctx.strokeStyle = "#F2B53A"; ctx.lineWidth = Math.max(3, quadro.width / 300);
         [m.pontaX, m.calcX].forEach((x) => { ctx.beginPath(); ctx.moveTo(x, m.pontaY - quadro.height * 0.08); ctx.lineTo(x, m.pontaY + quadro.height * 0.02); ctx.stroke(); }); ctx.restore();
@@ -22713,10 +23625,16 @@ function TesteCamera({ teste, onResultado }) {
     if (teste === "cmj") {
       const alertas = altura > 80 || altura < 5 ? ["Altura fora do esperado. Confira a decolagem, a aterrissagem e se o vídeo é em câmera lenta."] : [];
       onResultado({ teste, opcao: "cmj", medidas: [{ chave: "altura_cm", rotulo: "Altura do salto", valor: cam1(altura), texto: String(cam1(altura)).replace(".", ",") + " cm" }, { chave: "tempo_voo_ms", rotulo: "Tempo de voo", valor: Math.round(tempoVoo * 1000), texto: Math.round(tempoVoo * 1000) + " ms" }], alertas, camera_lenta: fator });
+    } else if (teste === "ybalance") {
+      const S = salto.med.lado; const pct = salto.med.px / salto.med.pernaPx * 100;
+      const alertas = distSalto > 150 || distSalto < 15 ? ["Alcance fora do esperado. Confira a fita e se a câmera estava de lado e parada."] : [];
+      onResultado({ teste, opcao, medidas: [{ chave: "yb_" + S, rotulo: "Alcance anterior, apoio " + lado(S), valor: cam1(distSalto), texto: String(cam1(distSalto)).replace(".", ",") + " cm" }, { chave: "yb_pct_" + S, rotulo: "Alcance em % do comprimento da perna", valor: cam1(pct), texto: String(cam1(pct)).replace(".", ",") + "% (perna estimada pela imagem)" }],
+        alertas, pontos: salto.pontos, aspecto: salto.aspecto, calibracao: { px_por_cm: cam1(pxPorCm * 100) / 100, cm: Number(salto.cm) } });
     } else if (teste === "salto_h") {
-      const chave = opcao === "hop_d" ? "hop_D" : opcao === "hop_e" ? "hop_E" : "salto_h";
-      const alertas = distSalto > 350 || distSalto < 20 ? ["Distância fora do esperado. Confira a fita e se a câmera estava de lado e parada."] : [];
-      onResultado({ teste, opcao, medidas: [{ chave, rotulo: "Distância do salto", valor: cam1(distSalto), texto: String(cam1(distSalto)).replace(".", ",") + " cm" }, { chave: "tempo_voo_h_ms", rotulo: "Tempo de voo", valor: Math.round(salto.med.tempo * 1000), texto: Math.round(salto.med.tempo * 1000) + " ms" }],
+      const chave = chaveSaltoH(opcao); const multi = /^(triplo|cross)/.test(opcao);
+      const alertas = distSalto > (multi ? 900 : 350) || distSalto < 20 ? ["Distância fora do esperado. Confira a fita e se a câmera estava de lado e parada."] : [];
+      if (multi && salto.med.saltos !== 3) alertas.push("Encontrei " + salto.med.saltos + " salto" + (salto.med.saltos === 1 ? "" : "s") + "; o teste pede 3 seguidos. Confira o vídeo.");
+      onResultado({ teste, opcao, medidas: [{ chave, rotulo: multi ? "Distância total dos 3 saltos" : "Distância do salto", valor: cam1(distSalto), texto: String(cam1(distSalto)).replace(".", ",") + " cm" }, { chave: "tempo_voo_h_ms", rotulo: multi ? "Tempo do 1º voo à última aterrissagem" : "Tempo de voo", valor: Math.round(salto.med.tempo * 1000), texto: Math.round(salto.med.tempo * 1000) + " ms" }, ...(multi ? [{ chave: "saltos", rotulo: "Saltos encontrados", valor: salto.med.saltos, texto: String(salto.med.saltos) }] : [])],
         alertas, pontos: salto.pontos, aspecto: salto.aspecto, calibracao: { px_por_cm: cam1(pxPorCm * 100) / 100, cm: Number(salto.cm) } });
     } else onResultado({ teste, opcao, lado: teste === "adm" ? ladoAdm : undefined, medidas: res.resultado.medidas, alertas: res.resultado.alertas, reps: res.resultado.reps, pontos: res.pontos, aspecto: res.aspecto });
     setRes(null); setVoo(null); setSalto(null);
@@ -22728,12 +23646,18 @@ function TesteCamera({ teste, onResultado }) {
     adm: (MOVIMENTOS_ADM.find((m) => m.id === opcao) || {}).vista === "frente" ? "Câmera de frente. O atleta faz o movimento devagar até o máximo e segura 2 segundos." : "Câmera de lado, perpendicular ao movimento. O atleta faz o movimento devagar até o máximo e segura 2 segundos.",
     cmj: "Grave em câmera lenta (120 ou 240 fps), de lado, com os pés à vista. Mãos na cintura, um salto por vídeo.",
     equilibrio: "Câmera de frente, atleta inteiro no vídeo. Mãos na cintura, um pé só, olhando para a frente, por 30 segundos.",
-    salto_h: "Coloque uma fita de 1 metro no chão, na linha do salto. Câmera de lado, parada e longe (uns 4 metros), com a fita e o salto inteiros no vídeo.",
+    salto_h: /^(triplo|cross)/.test(opcao) ? "Fita de 1 metro no chão, na linha dos saltos. Câmera de lado, parada e bem longe (uns 6 metros), com a fita e os três saltos inteiros no vídeo." : "Coloque uma fita de 1 metro no chão, na linha do salto. Câmera de lado, parada e longe (uns 4 metros), com a fita e o salto inteiros no vídeo.",
+    ybalance: "Fita de 1 metro no chão, à frente do pé de apoio. Câmera de lado, parada, na altura do tornozelo, a uns 3 metros, com os dois pés e a fita à vista.",
   }[teste];
   const aoVivoAdm = teste === "adm" ? (P) => { const a = anguloAdm(P, opcao, ladoAdm); return a === null ? null : fmtGrau(a); } : null;
+  const ultimo = ["postural", "agachamento", "adm", "equilibrio"].includes(teste) ? (historico || []).find((r) => r.camera && r.camera.teste === teste && r.camera.opcao === opcao && (teste !== "adm" || r.camera.lado === ladoAdm) && Array.isArray(r.camera.pontos)) : null;
+  const fantasma = ultimo ? { pontos: ultimo.camera.pontos, aspecto: ultimo.camera.aspecto, rotulo: "avaliação de " + formatarData(ultimo.data) } : null;
+  const contador = teste === "agachamento" && opcao !== "queda" ? { ponto: "quadril", sentido: "desce", ida: opcao === "bipodal" ? 0.3 : 0.18, volta: 0.08 } : null;
+  const falaInicio = teste === "equilibrio" ? "Gravando. Tire o pé do chão e segure trinta segundos." : teste === "agachamento" && opcao !== "queda" ? "Gravando. Pode começar as repetições." : teste === "cmj" || teste === "salto_h" ? "Gravando. Pode saltar." : null;
   return (
     <div className="cam-teste">
-      <div className="cam-opcoes">
+      {!opcaoFixa && <div className="cam-opcoes">
+        {teste === "ybalance" && <TabSelect opcoes={MOVIMENTOS_YB.map((x) => x[1])} valor={(MOVIMENTOS_YB.find((x) => x[0] === opcao) || [])[1]} onChange={(v) => setOpcao(MOVIMENTOS_YB.find((x) => x[1] === v)[0])} tamanho="sm" />}
         {teste === "postural" && <TabSelect opcoes={VISTAS_POSTURAL.map((x) => x[1])} valor={(VISTAS_POSTURAL.find((x) => x[0] === opcao) || [])[1]} onChange={(v) => setOpcao(VISTAS_POSTURAL.find((x) => x[1] === v)[0])} tamanho="sm" />}
         {teste === "agachamento" && <TabSelect opcoes={MOVIMENTOS_AGACH.map((x) => x[1])} valor={(MOVIMENTOS_AGACH.find((x) => x[0] === opcao) || [])[1]} onChange={(v) => setOpcao(MOVIMENTOS_AGACH.find((x) => x[1] === v)[0])} tamanho="sm" />}
         {teste === "equilibrio" && <TabSelect opcoes={MOVIMENTOS_EQ.map((x) => x[1])} valor={(MOVIMENTOS_EQ.find((x) => x[0] === opcao) || [])[1]} onChange={(v) => setOpcao(MOVIMENTOS_EQ.find((x) => x[1] === v)[0])} tamanho="sm" />}
@@ -22742,9 +23666,10 @@ function TesteCamera({ teste, onResultado }) {
           <select value={opcao} onChange={(e) => setOpcao(e.target.value)}>{MOVIMENTOS_ADM.map((m) => <option key={m.id} value={m.id}>{m.rotulo}</option>)}</select>
           <TabSelect opcoes={["Direito", "Esquerdo"]} valor={ladoAdm === "D" ? "Direito" : "Esquerdo"} onChange={(v) => setLadoAdm(v === "Direito" ? "D" : "E")} tamanho="sm" />
         </React.Fragment>}
-      </div>
-      {!res && !salto && !trabalhando ? <BonecoExercicio teste={teste} opcao={opcao} /> : <p className="cam-instrucao">{instrucao}</p>}
-      {!res && !salto && !trabalhando && <PalcoCamera modo={ehFoto ? "foto" : "video"} onFoto={analisarFoto} onVideo={analisarVideo} ajuda={ehFoto ? "Tire a foto ou use uma do aparelho" : "Grave o movimento ou use um vídeo do aparelho"} desenharAoVivo={aoVivoAdm} comGuia={teste === "postural" || teste === "equilibrio"} />}
+      </div>}
+      {!res && !salto && !trabalhando ? <BonecoExercicio teste={teste} opcao={opcao} lado={ladoAdm} /> : <p className="cam-instrucao">{instrucao}</p>}
+      {!res && !salto && !trabalhando && <PalcoCamera key={teste + opcao + ladoAdm} modo={ehFoto ? "foto" : "video"} onFoto={analisarFoto} onVideo={analisarVideo} ajuda={ehFoto ? "Tire a foto ou use uma do aparelho" : "Grave o movimento ou use um vídeo do aparelho"} desenharAoVivo={aoVivoAdm} comGuia={teste === "postural" || teste === "equilibrio"} fantasma={fantasma} contador={contador} duracaoMax={teste === "equilibrio" ? 30 : null} falaInicio={falaInicio} />}
+      {!res && !salto && !trabalhando && fantasma && <p className="cam-nota-fantasma">Com a câmera aberta, o esqueleto tracejado mostra a {fantasma.rotulo}, para comparar na hora.</p>}
       {salto && (
         <div className="cam-calib">
           <div className="cam-calib-tit">{salto.pts.length < 2 ? "Toque nas duas pontas da fita (" + (salto.pts.length + 1) + " de 2)" : "Fita marcada. Confira a distância."}</div>
@@ -22753,7 +23678,7 @@ function TesteCamera({ teste, onResultado }) {
             <div className="field"><label>Comprimento da fita (cm)</label><input type="number" value={salto.cm} onChange={(e) => setSalto((x) => ({ ...x, cm: e.target.value }))} /></div>
             {salto.pts.length > 0 && <button type="button" className="pill-btn" onClick={() => setSalto((x) => ({ ...x, pts: [] }))}>Marcar de novo</button>}
           </div>
-          {pxPorCm > 0 && <div className="cam-resultado-cmj"><b>{String(cam1(distSalto)).replace(".", ",")} cm</b><span>da ponta do pé na saída ao calcanhar na chegada · voo {Math.round(salto.med.tempo * 1000)} ms</span></div>}
+          {pxPorCm > 0 && <div className="cam-resultado-cmj"><b>{String(cam1(distSalto)).replace(".", ",")} cm</b><span>{teste === "ybalance" ? "da ponta do pé de apoio à ponta do pé que alcança" : "da ponta do pé na saída ao calcanhar na chegada · " + (salto.med.saltos > 1 ? salto.med.saltos + " saltos em " : "voo ") + Math.round(salto.med.tempo * 1000) + " ms"}</span></div>}
         </div>
       )}
       <video ref={videoRef} playsInline muted className={"cam-video-analise" + (trabalhando ? " ativo" : "")} aria-hidden="true" />
@@ -22788,7 +23713,8 @@ function resumoTesteCamera(r) {
     : r.teste === "agachamento" ? (MOVIMENTOS_AGACH.find((x) => x[0] === r.opcao) || [])[1]
     : r.teste === "adm" ? ((MOVIMENTOS_ADM.find((m) => m.id === r.opcao) || {}).rotulo || "") + " " + lado(r.lado)
     : r.teste === "equilibrio" ? (MOVIMENTOS_EQ.find((x) => x[0] === r.opcao) || [])[1]
-    : r.teste === "salto_h" ? (MOVIMENTOS_SALTO_H.find((x) => x[0] === r.opcao) || [])[1] : "";
+    : r.teste === "salto_h" ? (MOVIMENTOS_SALTO_H.find((x) => x[0] === r.opcao) || [])[1]
+    : r.teste === "ybalance" ? (MOVIMENTOS_YB.find((x) => x[0] === r.opcao) || [])[1] : "";
   return def.rotulo + (nomeOpcao && r.teste !== "cmj" ? " · " + nomeOpcao : "");
 }
 function registroDeCamera(r, usuario) {
@@ -22809,12 +23735,166 @@ function comparacaoCamera(lista, r) {
   return { data: ant.data, delta: (r.camera.medidas || []).map((x) => (typeof m[x.chave] === "number" && typeof x.valor === "number" ? { chave: x.chave, rotulo: x.rotulo, antes: m[x.chave], agora: x.valor, dif: cam1(x.valor - m[x.chave]) } : null)).filter(Boolean) };
 }
 
+/* ---- Roteiros guiados: retorno ao jogo e triagem ---- */
+const ROTEIROS_CAMERA = {
+  rtp: { rotulo: "Retorno ao jogo", desc: "Equilíbrio, agachamento unipodal, dorsiflexão, Y-balance e os três hops, dos dois lados. No fim sai o relatório com os critérios.", passos: [
+    { teste: "equilibrio", opcao: "eq_d" }, { teste: "equilibrio", opcao: "eq_e" }, { teste: "agachamento", opcao: "sls_d" }, { teste: "agachamento", opcao: "sls_e" },
+    { teste: "adm", opcao: "dorsiflexao", lado: "D" }, { teste: "adm", opcao: "dorsiflexao", lado: "E" }, { teste: "ybalance", opcao: "yb_d" }, { teste: "ybalance", opcao: "yb_e" },
+    { teste: "salto_h", opcao: "hop_d" }, { teste: "salto_h", opcao: "hop_e" }, { teste: "salto_h", opcao: "triplo_d" }, { teste: "salto_h", opcao: "triplo_e" }, { teste: "salto_h", opcao: "cross_d" }, { teste: "salto_h", opcao: "cross_e" },
+  ] },
+  triagem: { rotulo: "Triagem", desc: "Postura de frente, agachamento unipodal, dorsiflexão e equilíbrio, dos dois lados. Alimenta o quadro de risco da categoria.", passos: [
+    { teste: "postural", opcao: "frente" }, { teste: "agachamento", opcao: "sls_d" }, { teste: "agachamento", opcao: "sls_e" },
+    { teste: "adm", opcao: "dorsiflexao", lado: "D" }, { teste: "adm", opcao: "dorsiflexao", lado: "E" }, { teste: "equilibrio", opcao: "eq_d" }, { teste: "equilibrio", opcao: "eq_e" },
+  ] },
+};
+function nomePassoCamera(p) {
+  const L = p.lado ? lado(p.lado) : /_d$/.test(p.opcao || "") ? "direito" : "esquerdo";
+  if (p.teste === "postural") return "Postura " + ((VISTAS_POSTURAL.find((x) => x[0] === p.opcao) || [])[1] || "").toLowerCase();
+  if (p.teste === "equilibrio") return "Equilíbrio, pé " + L;
+  if (p.teste === "ybalance") return "Y-balance, apoio " + L;
+  if (p.teste === "adm") return ((MOVIMENTOS_ADM.find((m) => m.id === p.opcao) || {}).rotulo || "").split(" (")[0] + ", lado " + L;
+  if (p.teste === "salto_h" || p.teste === "agachamento") return (((p.teste === "salto_h" ? MOVIMENTOS_SALTO_H : MOVIMENTOS_AGACH).find((x) => x[0] === p.opcao) || [])[1] || "").replace(" (crossover)", "");
+  return resumoTesteCamera({ teste: p.teste, opcao: p.opcao, lado: p.lado });
+}
+const valorCamera = (lista, pred, chave) => { const r = lista.find((x) => x.camera && pred(x.camera)); const m = r && (r.camera.medidas || []).find((y) => y.chave === chave); return m && typeof m.valor === "number" ? m.valor : null; };
+const numBR = (n, casas) => (n === null || n === undefined ? "-" : String(casas === 0 ? Math.round(n) : cam1(n)).replace(".", ","));
+/** Critérios de retorno ao jogo pelos testes de câmera (com os limites da Fisio). A decisão final é clínica. */
+function criteriosRTP(lista) {
+  const L = LIMITES_CAMERA, sim = simetriaCamera(lista), s = (id) => sim.find((x) => x.id === id);
+  const itens = [];
+  const add = (rotulo, alvo, atual, ok) => itens.push({ rotulo, alvo, atual: atual === null || atual === undefined ? null : atual, ok: atual === null || atual === undefined ? null : !!ok });
+  [["hop", "Simetria no hop unipodal"], ["triplo", "Simetria no triplo hop"], ["cross", "Simetria no hop cruzado"]].forEach(([id, rot]) => { const x = s(id); add(rot, "a partir de " + L.lsi_hop + "%", x ? numBR(x.indice) + "%" : null, x && x.indice >= L.lsi_hop); });
+  const yb = s("yb"); add("Diferença no Y-balance anterior", "até " + numBR(L.yb_dif) + " cm", yb ? numBR(yb.indice) + " cm" : null, yb && yb.indice <= L.yb_dif);
+  ["D", "E"].forEach((S) => { const g = valorCamera(lista, (c) => c.teste === "agachamento" && c.opcao === "sls_" + S.toLowerCase(), "valgo_max_" + S); add("Valgo no agachamento unipodal " + lado(S), "até " + numBR(L.valgo_dinamico) + "°", g === null ? null : fmtGrau(Math.max(0, g)), g !== null && g < L.valgo_dinamico); });
+  const pel = ["D", "E"].map((S) => valorCamera(lista, (c) => c.teste === "agachamento" && c.opcao === "sls_" + S.toLowerCase(), "pelve_fundo")).filter((x) => x !== null);
+  add("Queda da pelve no agachamento unipodal (pior lado)", "até " + numBR(L.queda_pelve) + "°", pel.length ? fmtGrau(Math.max(...pel)) : null, pel.length && Math.max(...pel) < L.queda_pelve);
+  const dor = s("adm_dorsiflexao"); add("Diferença de dorsiflexão entre os lados", "até " + numBR(L.assimetria_adm) + "%", dor ? numBR(dor.indice) + "%" : null, dor && dor.indice < L.assimetria_adm);
+  const osc = ["D", "E"].map((S) => valorCamera(lista, (c) => c.teste === "equilibrio" && c.opcao === "eq_" + S.toLowerCase(), "osc_lat_" + S)).filter((x) => x !== null);
+  add("Oscilação no equilíbrio unipodal (pior lado)", "até " + numBR(L.oscilacao) + "% da perna", osc.length ? numBR(Math.max(...osc)) + "%" : null, osc.length && Math.max(...osc) < L.oscilacao);
+  const medidos = itens.filter((x) => x.ok !== null), cumpridos = medidos.filter((x) => x.ok);
+  const status = !medidos.length ? "sem" : cumpridos.length < medidos.length ? "nao" : medidos.length < itens.length ? "incompleto" : "apto";
+  const texto = { sem: "Sem testes suficientes", nao: "Ainda não apto pelos critérios da câmera", incompleto: "Critérios medidos cumpridos, faltam testes", apto: "Apto pelos critérios da câmera" }[status];
+  return { itens, medidos: medidos.length, cumpridos: cumpridos.length, total: itens.length, status, texto };
+}
+async function pdfRetornoCamera(atleta, lista, usuario) {
+  const c = criteriosRTP(lista), sim = simetriaCamera(lista);
+  await baixarPdfGestao({ departamento: "Fisioterapia", titulo: "RETORNO AO JOGO POR CÂMERA", subtitulo: nomeExibicao(atleta), usuario, arquivo: "Retorno_ao_jogo_" + (nomeExibicao(atleta) || "atleta").replace(/\s+/g, "_"),
+    faixaInfo: [["Atleta", nomeExibicao(atleta)], ["Categoria", rotuloCategoriasAtleta(atleta) || "-"], ["Posição", SIGLA_POSICAO[atleta.posicao] || atleta.posicao || "-"], ["Emitido em", formatarData(hojeISO())]],
+    kpis: [
+      { label: "Parecer da câmera", valor: c.status === "apto" ? "Apto" : c.status === "nao" ? "Não apto" : c.status === "incompleto" ? "Incompleto" : "-", cor: c.status === "apto" ? "verde" : c.status === "nao" ? "vermelho" : "amarelo", sub: c.texto },
+      { label: "Critérios cumpridos", valor: c.cumpridos + " de " + c.medidos, cor: "navy", sub: c.total - c.medidos ? (c.total - c.medidos) + " sem medida" : "todos medidos" },
+      { label: "Testes usados", valor: String(lista.length), cor: "navy", sub: lista[0] ? "último em " + formatarData(lista[0].data) : "" },
+    ],
+    secoes: [
+      { titulo: "Critérios", head: ["Critério", "Alvo", "Atual", "Situação"], body: c.itens.map((x) => [x.rotulo, x.alvo, x.atual || "-", x.ok === null ? "Sem medida" : x.ok ? "Cumprido" : "Não cumprido"]), pills: { 3: (v) => (v === "Cumprido" ? "verde" : v === "Não cumprido" ? "vermelho" : "neutro") } },
+      sim.length ? { titulo: "Simetria direita e esquerda", head: ["Teste", "Direito", "Esquerdo", "Resultado"], body: sim.map((x) => [x.rotulo, x.d, x.e, x.texto]) } : null,
+    ].filter(Boolean),
+    notas: ["Critérios calculados pelos testes por câmera (MediaPipe), com os limites definidos pela Fisioterapia. Servem de apoio: a liberação para o jogo é decisão clínica da equipe.", "Simetria (LSI) = lado mais fraco dividido pelo mais forte."] });
+}
+/** Quadro de risco de um atleta pela última avaliação de cada teste da triagem. */
+function triagemAtleta(lista) {
+  const L = LIMITES_CAMERA, flags = []; let medidos = 0;
+  ["D", "E"].forEach((S) => {
+    const sls = (c) => c.teste === "agachamento" && c.opcao === "sls_" + S.toLowerCase();
+    const g = valorCamera(lista, sls, "valgo_max_" + S); if (g !== null) { medidos++; if (g >= L.valgo_dinamico) flags.push("Valgo " + S + " " + fmtGrau(g)); }
+    const p = valorCamera(lista, sls, "pelve_fundo"); if (p !== null && p >= L.queda_pelve) flags.push("Pelve no apoio " + S + " " + fmtGrau(p));
+    const d = valorCamera(lista, (c) => c.teste === "adm" && c.opcao === "dorsiflexao" && c.lado === S, "dorsiflexao_" + S); if (d !== null) { medidos++; if (d < 35) flags.push("Dorsiflexão " + S + " " + fmtGrau(d)); }
+    const o = valorCamera(lista, (c) => c.teste === "equilibrio" && c.opcao === "eq_" + S.toLowerCase(), "osc_lat_" + S); if (o !== null) { medidos++; if (o >= L.oscilacao) flags.push("Equilíbrio " + S + " " + numBR(o) + "%"); }
+  });
+  simetriaCamera(lista).filter((x) => x.atencao).forEach((x) => flags.push("Assimetria: " + x.rotulo.split(" (")[0].toLowerCase()));
+  const post = lista.find((r) => r.camera && r.camera.teste === "postural");
+  if (post) { medidos++; const n = (post.camera.alertas || []).length; if (n) flags.push("Postura: " + n + " ponto" + (n > 1 ? "s" : "")); }
+  const nivel = !medidos ? "sem" : flags.length >= 3 ? "alto" : flags.length ? "moderado" : "baixo";
+  return { flags, score: flags.length, nivel, medidos, data: lista[0] ? lista[0].data : null };
+}
+const NIVEL_TRIAGEM = { alto: "Risco alto", moderado: "Atenção", baixo: "Sem alerta", sem: "Sem dados" };
+function TriagemCameraCategoria({ atletas, registros, cat, onAvaliar, onBateria, pode, usuario }) {
+  const vm = useVerMais(15);
+  const linhas = (atletas || []).filter((a) => !a.inativo && (!cat || atletaNaCategoria(a, cat)))
+    .map((a) => ({ a, t: triagemAtleta(avaliacoesCameraDoAtleta(registros, a.id)) }))
+    .sort((x, y) => (y.t.medidos ? 1 : 0) - (x.t.medidos ? 1 : 0) || y.t.score - x.t.score || ordemNomeAtleta(x.a, y.a));
+  const conta = (n) => linhas.filter((x) => x.t.nivel === n).length;
+  async function pdf() {
+    await baixarPdfGestao({ departamento: "Fisioterapia", titulo: "TRIAGEM POR CÂMERA", subtitulo: cat ? labelCategoria(cat) : "Todas as categorias", usuario, arquivo: "Triagem_camera_" + (cat ? labelCategoria(cat) : "todas").replace(/\s+/g, "_"),
+      faixaInfo: [["Categoria", cat ? labelCategoria(cat) : "Todas"], ["Atletas", String(linhas.length)], ["Emitido em", formatarData(hojeISO())]],
+      kpis: [{ label: "Risco alto", valor: String(conta("alto")), cor: conta("alto") ? "vermelho" : "verde", sub: "3 ou mais pontos" }, { label: "Atenção", valor: String(conta("moderado")), cor: "amarelo", sub: "1 ou 2 pontos" }, { label: "Sem alerta", valor: String(conta("baixo")), cor: "verde", sub: "testes em ordem" }, { label: "Sem dados", valor: String(conta("sem")), cor: "navy", sub: "ainda sem triagem" }],
+      secoes: [{ titulo: "Ranking de risco", head: ["#", "Atleta", "Pontos", "Nível", "Pontos de atenção", "Última"], body: linhas.map((x, i) => [String(i + 1), nomeExibicao(x.a), String(x.t.score), NIVEL_TRIAGEM[x.t.nivel], x.t.flags.join("; ") || "-", x.t.data ? formatarData(x.t.data) : "-"]), pills: { 3: (v) => (v === "Risco alto" ? "vermelho" : v === "Atenção" ? "amarelo" : v === "Sem alerta" ? "verde" : "neutro") } }],
+      notas: ["Pontos de atenção pela última avaliação de cada teste: valgo e queda da pelve no agachamento unipodal, dorsiflexão abaixo de 35°, oscilação no equilíbrio, assimetrias e postura. Limites definidos pela Fisioterapia.", "Triagem por câmera para priorizar avaliações; não é diagnóstico."] });
+  }
+  return (
+    <div className="panel">
+      <div className="cam-triagem-topo">
+        <div className="cam-topo-num">
+          <div className="alto"><b>{conta("alto")}</b><span>risco alto</span></div>
+          <div className="mod"><b>{conta("moderado")}</b><span>atenção</span></div>
+          <div><b>{conta("baixo")}</b><span>sem alerta</span></div>
+          <div><b>{conta("sem")}</b><span>sem dados</span></div>
+        </div>
+        <div className="cam-triagem-acoes">
+          <button type="button" className="pill-btn" onClick={pdf}>PDF da triagem</button>
+          {pode && <button type="button" className="pill-btn primary" onClick={onBateria}><Icone nome="camera" />Triagem da categoria</button>}
+        </div>
+      </div>
+      {!linhas.length ? <div className="empty-state">Nenhum atleta nessa categoria.</div> : (
+        <div className="cam-triagem-lista">
+          {linhas.map(({ a, t }, i) => (
+            <div key={a.id} className={"cam-triagem-linha " + t.nivel + vm.classe(i, linhas.length)}>
+              <span className="cam-triagem-pos">{t.medidos ? i + 1 : "-"}</span>
+              <AvatarAtletaCam atleta={a} tamanho={40} />
+              <span className="cam-triagem-nome"><b>{nomeExibicao(a)}</b><small>{t.data ? "Última: " + formatarData(t.data) : "Sem triagem"}</small></span>
+              <span className={"cam-triagem-nivel " + t.nivel}>{NIVEL_TRIAGEM[t.nivel]}</span>
+              <span className="cam-triagem-flags">{t.flags.length ? t.flags.map((f) => <i key={f}>{f}</i>) : <small>{t.medidos ? "Nenhum ponto de atenção" : "-"}</small>}</span>
+              {pode && <button type="button" className="pill-btn" onClick={() => onAvaliar(a)}>Avaliar</button>}
+            </div>
+          ))}
+        </div>
+      )}
+      {vm.botao(linhas.length, "atletas")}
+    </div>
+  );
+}
+function RelatorioRoteiro({ roteiro, lista, atleta, usuario, onSalvar, salvo }) {
+  if (roteiro === "triagem") {
+    const t = triagemAtleta(lista);
+    return (
+      <div className="cam-rel">
+        <div className={"cam-rel-status " + (t.nivel === "alto" ? "nao" : t.nivel === "moderado" ? "incompleto" : t.nivel === "baixo" ? "apto" : "sem")}><b>{NIVEL_TRIAGEM[t.nivel]}</b><span>{t.score} ponto{t.score === 1 ? "" : "s"} de atenção</span></div>
+        {t.flags.length > 0 && <ul className="cam-rel-flags">{t.flags.map((f) => <li key={f}>{f}</li>)}</ul>}
+      </div>
+    );
+  }
+  const c = criteriosRTP(lista);
+  return (
+    <div className="cam-rel">
+      <div className={"cam-rel-status " + c.status}><b>{c.texto}</b><span>{c.cumpridos} de {c.medidos} critérios medidos cumpridos{c.total > c.medidos ? " · " + (c.total - c.medidos) + " sem medida" : ""}</span></div>
+      <div className="cam-rel-itens">
+        {c.itens.map((x) => (
+          <div key={x.rotulo} className={"cam-meta " + (x.ok === true ? "ok" : x.ok === false ? "falta" : "sem")}>
+            <span className="cam-meta-ico">{x.ok === true ? <Icone nome="m_check" /> : x.ok === false ? <Icone nome="fechar" /> : "?"}</span>
+            <span className="cam-meta-txt"><b>{x.rotulo}</b><small>Alvo {x.alvo} · {x.atual ? "atual " + x.atual : "sem medida"}</small></span>
+          </div>
+        ))}
+      </div>
+      <p className="muted cam-rel-nota">Apoio para a decisão: a liberação para o jogo é decisão clínica da equipe.</p>
+      <div className="form-acoes">
+        <button type="button" className="pill-btn" onClick={() => pdfRetornoCamera(atleta, lista, usuario)}>PDF do relatório</button>
+        {onSalvar && <button type="button" className="pill-btn primary" disabled={salvo} onClick={() => onSalvar(c)}>{salvo ? "Parecer salvo na ficha" : "Salvar parecer na ficha"}</button>}
+      </div>
+    </div>
+  );
+}
+
 /** Folha da avaliação por câmera: um atleta (ficha/Lançar) ou a bateria da categoria. */
-function FolhaAvaliacaoCamera({ atletas, atletaInicial, usuario, onFechar, onSalvo, bateria }) {
-  const { useState } = React;
+function FolhaAvaliacaoCamera({ atletas, atletaInicial, usuario, onFechar, onSalvo, bateria, registros, roteiroInicial, catInicial }) {
+  const { useState, useEffect } = React;
   const [fila, setFila] = useState(() => (atletaInicial ? [atletaInicial] : []));
   const [pos, setPos] = useState(0);
-  const [cat, setCat] = useState("");
+  const [cat, setCat] = useState(catInicial || "");
+  const [rot, setRot] = useState(atletaInicial && roteiroInicial ? roteiroInicial : null);
+  const [rotBateria, setRotBateria] = useState(roteiroInicial === "triagem");
+  const [passo, setPasso] = useState(0);
+  const [hist, setHist] = useState({});
+  const [parecerSalvo, setParecerSalvo] = useState({});
   const [testesBateria, setTestesBateria] = useState(["postural"]);
   const [teste, setTeste] = useState(null);
   const [feitos, setFeitos] = useState({}); // atletaId -> [resultado]
@@ -22824,6 +23904,21 @@ function FolhaAvaliacaoCamera({ atletas, atletaInicial, usuario, onFechar, onSal
   useVoltar(true, onFechar);
   const atual = fila[pos];
   const iniciando = bateria && fila.length === 0;
+  const passos = rot ? ROTEIROS_CAMERA[rot].passos : [];
+  const passoAtual = rot && passo < passos.length ? passos[passo] : null;
+  const fimRoteiro = !!rot && passo >= passos.length;
+  const testeAtivo = rot ? (passoAtual ? passoAtual.teste : null) : teste;
+  // histórico do atleta (para o esqueleto da última avaliação e os relatórios)
+  useEffect(() => {
+    if (!atual || hist[atual.id]) return;
+    const ord = (l) => l.filter((r) => r.subtipo === "camera" && r.camera).sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+    if (registros && registros[atual.id]) { setHist((h) => ({ ...h, [atual.id]: ord(registros[atual.id]) })); return; }
+    db.collection(COL_ATLETAS).doc(atual.id).collection(SUBCOLS.fisio).where("subtipo", "==", "camera").get()
+      .then((snap) => setHist((h) => ({ ...h, [atual.id]: ord(snap.docs.map((d) => ({ id: d.id, ...d.data() }))) })))
+      .catch(() => setHist((h) => ({ ...h, [atual.id]: [] })));
+  }, [atual && atual.id]);
+  const historicoAtual = atual ? [...(feitos[atual.id] || []).slice().reverse().map((r) => ({ data: hojeISO(), camera: registroDeCamera(r, usuario).camera })), ...(hist[atual.id] || [])] : [];
+  useEffect(() => { if (passoAtual) falar((passo ? "Próximo teste: " : "Primeiro teste: ") + nomePassoCamera(passoAtual), { chave: "passo" + passo + (atual ? atual.id : "") }); else if (fimRoteiro) falar("Roteiro concluído.", { chave: "fim" + (atual ? atual.id : "") }); }, [rot, passo, atual && atual.id]);
   async function guardar(r) {
     setSalvando(true); setMsg(null);
     try {
@@ -22831,16 +23926,27 @@ function FolhaAvaliacaoCamera({ atletas, atletaInicial, usuario, onFechar, onSal
       setFeitos((f) => ({ ...f, [atual.id]: [...(f[atual.id] || []), r] }));
       const reg = registroDeCamera(r, usuario);
       setMsg({ t: "Salvo na ficha de " + nomeExibicao(atual) + ".", encaminhar: r.alertas.length ? { atleta_id: atual.id, de_setor: "fisioterapia", para_setor: "preparacao", assunto: "Avaliação por câmera: ponto de atenção", texto: reg.nota } : null });
-      if (bateria) { const restantes = testesBateria.filter((t) => !(feitos[atual.id] || []).concat([r]).some((x) => x.teste === t)); setTeste(restantes[0] || null); } else setTeste(null);
+      if (rot) setPasso((p) => p + 1);
+      else if (bateria) { const restantes = testesBateria.filter((t) => !(feitos[atual.id] || []).concat([r]).some((x) => x.teste === t)); setTeste(restantes[0] || null); } else setTeste(null);
     } catch (e) { setMsg({ erro: true, t: "Não consegui salvar: " + e.message }); }
     setSalvando(false);
   }
+  async function salvarParecer(c) {
+    try {
+      await onSalvo(atual.id, { data: hojeISO(), tipo: "Avaliação", subtipo: "camera_rtp", sinal: c.status === "apto" ? "verde" : "amarelo", avaliador: nomeUsuario(usuario),
+        nota: "Retorno ao jogo por câmera: " + c.texto + " (" + c.cumpridos + " de " + c.medidos + " critérios medidos). " + c.itens.filter((x) => x.ok !== null).map((x) => x.rotulo + ": " + x.atual + (x.ok ? "" : " (fora do alvo " + x.alvo + ")")).join("; "),
+        rtp: { status: c.status, cumpridos: c.cumpridos, medidos: c.medidos, total: c.total, itens: c.itens.map((x) => ({ rotulo: x.rotulo, alvo: x.alvo, atual: x.atual, ok: x.ok })) } });
+      setParecerSalvo((p) => ({ ...p, [atual.id]: true }));
+    } catch (e) { setMsg({ erro: true, t: "Não consegui salvar o parecer: " + e.message }); }
+  }
   function comecarBateria() {
     const l = (atletas || []).filter((a) => !a.inativo && (!cat || atletaNaCategoria(a, cat))).sort((a, b) => ordemPosicao(a) - ordemPosicao(b) || ordemNomeAtleta(a, b));
-    if (!l.length || !testesBateria.length) return;
-    setFila(l); setPos(0); setTeste(testesBateria[0]);
+    if (!l.length || (!rotBateria && !testesBateria.length)) return;
+    setFila(l); setPos(0);
+    if (rotBateria) { setRot("triagem"); setPasso(0); } else setTeste(testesBateria[0]);
   }
-  const proximo = () => { setMsg(null); if (pos + 1 < fila.length) { setPos(pos + 1); setTeste(testesBateria[0]); } else onFechar(); };
+  const proximo = () => { setMsg(null); if (pos + 1 < fila.length) { setPos(pos + 1); if (rot) setPasso(0); else setTeste(testesBateria[0]); } else onFechar(); };
+  const comecarRoteiro = (k) => { setMsg(null); setRot(k); setPasso(0); };
   return (
     <div className="lanc-fundo" onClick={onFechar}>
       <div className="lanc-folha cam-folha" role="dialog" aria-modal="true" aria-label="Avaliação por câmera" onClick={(e) => e.stopPropagation()}>
@@ -22856,15 +23962,34 @@ function FolhaAvaliacaoCamera({ atletas, atletaInicial, usuario, onFechar, onSal
             <div className="lanc-cartao">
               <div className="lanc-secao">Categoria</div>
               <TabSelect opcoes={["Todas", ...CATEGORIAS_TIME.map((c) => c.label)]} valor={cat ? labelCategoria(cat) : "Todas"} onChange={(v) => setCat(v === "Todas" ? "" : normalizarCategoria(v))} tamanho="sm" />
-              <div className="lanc-secao" style={{ marginTop: 12 }}>Testes da bateria</div>
-              <div className="chips-sugestao">{TESTES_CAMERA.map((t) => <button key={t.id} type="button" className={"chip-escolha" + (testesBateria.includes(t.id) ? " ativo" : "")} aria-pressed={testesBateria.includes(t.id)} onClick={() => setTestesBateria((l) => l.includes(t.id) ? l.filter((x) => x !== t.id) : TESTES_CAMERA.map((x) => x.id).filter((x) => x === t.id || l.includes(x)))}>{t.rotulo}</button>)}</div>
+              <div className="lanc-secao" style={{ marginTop: 12 }}>Como avaliar</div>
+              <TabSelect opcoes={["Roteiro de triagem", "Escolher os testes"]} valor={rotBateria ? "Roteiro de triagem" : "Escolher os testes"} onChange={(v) => setRotBateria(v === "Roteiro de triagem")} tamanho="sm" />
+              {rotBateria ? <p className="muted" style={{ fontSize: 12.5 }}>{ROTEIROS_CAMERA.triagem.desc} São {ROTEIROS_CAMERA.triagem.passos.length} passos por atleta, um atrás do outro.</p> : (
+                <div className="chips-sugestao" style={{ marginTop: 8 }}>{TESTES_CAMERA.map((t) => <button key={t.id} type="button" className={"chip-escolha" + (testesBateria.includes(t.id) ? " ativo" : "")} aria-pressed={testesBateria.includes(t.id)} onClick={() => setTestesBateria((l) => l.includes(t.id) ? l.filter((x) => x !== t.id) : TESTES_CAMERA.map((x) => x.id).filter((x) => x === t.id || l.includes(x)))}>{t.rotulo}</button>)}</div>
+              )}
               <p className="muted" style={{ fontSize: 12.5 }}>{(atletas || []).filter((a) => !a.inativo && (!cat || atletaNaCategoria(a, cat))).length} atletas, na ordem das posições.</p>
-              <div className="form-acoes"><button type="button" className="pill-btn primary" disabled={!testesBateria.length} onClick={comecarBateria}>Começar</button></div>
+              <div className="form-acoes"><button type="button" className="pill-btn primary" disabled={!rotBateria && !testesBateria.length} onClick={comecarBateria}>Começar</button></div>
             </div>
           )}
-          {atual && !teste && (
+          {atual && rot && (
+            <div className="lanc-cartao cam-roteiro">
+              <div className="aval-cab"><div className="lanc-secao" style={{ margin: 0 }}>Roteiro: {ROTEIROS_CAMERA[rot].rotulo}</div>
+                {!bateria && <button type="button" className="link-btn" onClick={() => { setRot(null); setPasso(0); }}>Sair do roteiro</button>}</div>
+              <div className="cam-roteiro-barra" role="progressbar" aria-valuemin={0} aria-valuemax={passos.length} aria-valuenow={Math.min(passo, passos.length)}><i style={{ width: (Math.min(passo, passos.length) / passos.length * 100) + "%" }} /></div>
+              <ol className="cam-roteiro-passos">{passos.map((p, i) => <li key={i} className={i < passo ? "feito" : i === passo ? "atual" : ""}>{nomePassoCamera(p)}</li>)}</ol>
+              {passoAtual && <div className="cam-roteiro-agora"><span>Passo {passo + 1} de {passos.length}</span><b>{nomePassoCamera(passoAtual)}</b><button type="button" className="pill-btn" onClick={() => { setMsg(null); setPasso(passo + 1); }}>Pular passo</button></div>}
+              {fimRoteiro && <RelatorioRoteiro roteiro={rot} lista={historicoAtual} atleta={atual} usuario={usuario} onSalvar={rot === "rtp" ? salvarParecer : null} salvo={!!parecerSalvo[atual.id]} />}
+              {fimRoteiro && bateria && <div className="form-acoes"><button type="button" className="pill-btn primary" onClick={proximo}>{pos + 1 < fila.length ? "Próximo atleta" : "Terminar bateria"}</button></div>}
+            </div>
+          )}
+          {atual && !rot && !teste && (
             <div className="lanc-cartao">
-              <div className="lanc-secao">{(feitos[atual.id] || []).length ? "Mais algum teste?" : "Escolha o teste"}</div>
+              {!bateria && !(feitos[atual.id] || []).length && (
+                <div className="cam-roteiros">
+                  {Object.entries(ROTEIROS_CAMERA).map(([k, r]) => <button key={k} type="button" className="cam-roteiro-btn" onClick={() => comecarRoteiro(k)}><b>Roteiro: {r.rotulo} · {r.passos.length} passos</b><small>{r.desc}</small></button>)}
+                </div>
+              )}
+              <div className="lanc-secao">{(feitos[atual.id] || []).length ? "Mais algum teste?" : "Ou escolha um teste"}</div>
               <div className="cam-testes">
                 {TESTES_CAMERA.filter((t) => !bateria || testesBateria.includes(t.id)).map((t) => (
                   <button key={t.id} type="button" className="cam-teste-btn" onClick={() => { setMsg(null); setTeste(t.id); }}>
@@ -22875,11 +24000,11 @@ function FolhaAvaliacaoCamera({ atletas, atletaInicial, usuario, onFechar, onSal
               {bateria && <div className="form-acoes"><button type="button" className="pill-btn primary" onClick={proximo}>{pos + 1 < fila.length ? "Próximo atleta" : "Terminar bateria"}</button></div>}
             </div>
           )}
-          {atual && teste && (
+          {atual && testeAtivo && (
             <div className="lanc-cartao">
-              <div className="aval-cab"><div className="lanc-secao" style={{ margin: 0 }}>{(TESTES_CAMERA.find((t) => t.id === teste) || {}).rotulo}</div>
-                <button type="button" className="pill-btn" onClick={() => setTeste(null)}>{bateria ? "Pular teste" : "Trocar teste"}</button></div>
-              <TesteCamera key={atual.id + teste} teste={teste} onResultado={guardar} />
+              <div className="aval-cab"><div className="lanc-secao" style={{ margin: 0 }}>{passoAtual ? nomePassoCamera(passoAtual) : (TESTES_CAMERA.find((t) => t.id === teste) || {}).rotulo}</div>
+                {!rot && <button type="button" className="pill-btn" onClick={() => setTeste(null)}>{bateria ? "Pular teste" : "Trocar teste"}</button>}</div>
+              <TesteCamera key={atual.id + testeAtivo + (passoAtual ? passo : "")} teste={testeAtivo} opcaoFixa={passoAtual ? passoAtual.opcao : undefined} ladoFixo={passoAtual ? passoAtual.lado : undefined} historico={historicoAtual} onResultado={guardar} />
               {salvando && <p className="muted">Salvando...</p>}
             </div>
           )}
@@ -22902,7 +24027,7 @@ function regiaoDaMedidaCamera(m) {
   const k = m.chave;
   if (/^joelho|valgo|flex_joelho/.test(k)) return { regiao: "Joelho", lado };
   if (/^ombros|ombro/.test(k)) return { regiao: "Ombro", lado };
-  if (/^pelve|flex_quadril/.test(k)) return { regiao: "Quadril/Virilha", lado };
+  if (/^pelve|flex_quadril|thomas_coxa/.test(k)) return { regiao: "Quadril/Virilha", lado };
   if (/^cabeca/.test(k)) return { regiao: "Pescoço/Cervical", lado: null };
   if (/^tronco/.test(k)) return { regiao: "Lombar/Coluna", lado: null };
   if (/^dorsiflexao/.test(k)) return { regiao: "Tornozelo", lado };
@@ -22918,6 +24043,200 @@ function ultimasPorTesteCamera(lista) {
 
 function AvatarAtletaCam({ atleta, tamanho }) {
   return <span className="cam-avatar" style={{ width: tamanho, height: tamanho, fontSize: Math.round(tamanho * 0.34) }}>{atleta && atleta.foto ? <img loading="lazy" decoding="async" src={atleta.foto} alt="" /> : iniciaisNome(nomeExibicao(atleta) || "?")}</span>;
+}
+
+/* ---- Exercícios de casa: a Fisio monta o plano, o atleta abre o link (sem login) e a câmera conta as repetições ---- */
+const COL_CASA_PLANOS = "ct_casa_planos";
+const COL_CASA_SESSOES = "ct_casa_sessoes";
+const EXERCICIOS_CASA = [
+  { id: "agachamento", rotulo: "Agachamento", contador: { ponto: "quadril", sentido: "desce", ida: 0.3, volta: 0.1 }, padrao: [3, 12] },
+  { id: "sls_d", rotulo: "Agachamento unipodal direito", contador: { ponto: "quadril", sentido: "desce", ida: 0.18, volta: 0.08 }, padrao: [3, 8] },
+  { id: "sls_e", rotulo: "Agachamento unipodal esquerdo", contador: { ponto: "quadril", sentido: "desce", ida: 0.18, volta: 0.08 }, padrao: [3, 8] },
+  { id: "afundo_d", rotulo: "Afundo, perna direita à frente", contador: { ponto: "quadril", sentido: "desce", ida: 0.25, volta: 0.1 }, padrao: [3, 10] },
+  { id: "afundo_e", rotulo: "Afundo, perna esquerda à frente", contador: { ponto: "quadril", sentido: "desce", ida: 0.25, volta: 0.1 }, padrao: [3, 10] },
+  { id: "ponte", rotulo: "Ponte de glúteo", contador: { ponto: "quadril", sentido: "sobe", ida: 0.25, volta: 0.1 }, padrao: [3, 15] },
+  { id: "panturrilha", rotulo: "Elevação de panturrilha", contador: { ponto: "calcanhar", sentido: "sobe", ida: 0.07, volta: 0.03 }, padrao: [3, 15] },
+];
+const exercicioCasa = (id) => EXERCICIOS_CASA.find((e) => e.id === id) || { id, rotulo: id, contador: null, padrao: [3, 10] };
+const urlCasa = (token) => location.origin + location.pathname + "?casa=" + token;
+function PainelCasaAtleta({ atleta, pode, usuario }) {
+  const { useState, useEffect } = React;
+  const [planos, setPlanos] = useState(null);
+  const [sessoes, setSessoes] = useState([]);
+  const [form, setForm] = useState(null); // { [id]: { on, series, reps } , obs }
+  const [msg, setMsg] = useState(null);
+  const [salvando, setSalvando] = useState(false);
+  async function carregar() {
+    try {
+      const [p, s] = await Promise.all([
+        db.collection(COL_CASA_PLANOS).where("atletaId", "==", atleta.id).get(),
+        db.collection(COL_CASA_SESSOES).where("atletaId", "==", atleta.id).get(),
+      ]);
+      setPlanos(p.docs.map((d) => ({ token: d.id, ...d.data() })).sort((a, b) => ((b.criado_em && b.criado_em.seconds) || 0) - ((a.criado_em && a.criado_em.seconds) || 0)));
+      setSessoes(s.docs.map((d) => ({ id: d.id, ...d.data() })));
+    } catch (e) { setPlanos([]); }
+  }
+  useEffect(() => { carregar(); }, [atleta.id]);
+  const ativo = (planos || []).find((p) => p.ativo);
+  function novo() {
+    const f = { obs: "" }; EXERCICIOS_CASA.forEach((e) => { const ex = ativo && (ativo.exercicios || []).find((x) => x.id === e.id); f[e.id] = { on: !!ex, series: ex ? ex.series : e.padrao[0], reps: ex ? ex.reps : e.padrao[1] }; });
+    if (ativo && ativo.obs) f.obs = ativo.obs; setForm(f); setMsg(null);
+  }
+  async function criar() {
+    const ex = EXERCICIOS_CASA.filter((e) => form[e.id].on).map((e) => ({ id: e.id, series: Math.max(1, Math.min(20, parseInt(form[e.id].series, 10) || 1)), reps: Math.max(1, Math.min(100, parseInt(form[e.id].reps, 10) || 1)) }));
+    if (!ex.length) { setMsg("Escolha pelo menos um exercício."); return; }
+    setSalvando(true);
+    try {
+      for (const p of (planos || []).filter((x) => x.ativo)) await db.collection(COL_CASA_PLANOS).doc(p.token).update({ ativo: false });
+      const token = gerarTokenCheckin();
+      await db.collection(COL_CASA_PLANOS).doc(token).set({ atletaId: atleta.id, nome: (nomeExibicao(atleta) || "").split(" ")[0], exercicios: ex, ids: ex.map((x) => x.id), obs: (form.obs || "").trim().slice(0, 300), ativo: true, criado_por: uidAtual(), criado_por_nome: nomeUsuario(usuario), criado_em: firebase.firestore.FieldValue.serverTimestamp() });
+      setForm(null); await carregar();
+    } catch (e) { setMsg("Não consegui criar o plano: " + e.message); }
+    setSalvando(false);
+  }
+  async function desativar(p) {
+    if (!(await confirmarApp("Desativar o link de exercícios de casa? O atleta não consegue mais registrar por ele."))) return;
+    try { await db.collection(COL_CASA_PLANOS).doc(p.token).update({ ativo: false }); await carregar(); } catch (e) { avisoApp("Não consegui desativar: " + e.message); }
+  }
+  // adesão: últimos 14 dias
+  const hoje = hojeISO(); const dias = Array.from({ length: 14 }, (_, i) => isoMaisDias(hoje, i - 13));
+  const doPlano = ativo ? sessoes.filter((x) => x.token === ativo.token) : [];
+  const diasFeitos = new Set(doPlano.map((x) => x.data));
+  const nFeitos = dias.filter((d) => diasFeitos.has(d)).length;
+  const porEx = (id) => doPlano.filter((x) => x.exercicio === id && dias.includes(x.data)).reduce((a, x) => ({ series: a.series + (x.series || 0), reps: a.reps + (x.reps || 0) }), { series: 0, reps: 0 });
+  const texto = ativo ? "Olá, " + (ativo.nome || "") + "! Seus exercícios de casa da Fisioterapia do EC Meia Noite SAF. Abra o link, deixe o celular apoiado e a câmera conta as repetições: " + urlCasa(ativo.token) : "";
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Exercícios de casa</h3>{pode && !form && <button type="button" className="pill-btn" onClick={novo}>{ativo ? "Trocar exercícios" : "Montar plano"}</button>}</div>
+      <div className="cam-casa">
+        {planos === null ? <p className="muted">Carregando...</p> : form ? (
+          <div className="cam-casa-form">
+            {EXERCICIOS_CASA.map((e) => (
+              <label key={e.id} className={"cam-meta-linha cam-casa-linha" + (form[e.id].on ? " on" : "")}>
+                <input type="checkbox" checked={form[e.id].on} onChange={(ev) => setForm((f) => ({ ...f, [e.id]: { ...f[e.id], on: ev.target.checked } }))} />
+                <span>{e.rotulo}</span>
+                <input type="number" min="1" max="20" aria-label={"Séries de " + e.rotulo} value={form[e.id].series} onChange={(ev) => setForm((f) => ({ ...f, [e.id]: { ...f[e.id], series: ev.target.value, on: true } }))} /><small>séries de</small>
+                <input type="number" min="1" max="100" aria-label={"Repetições de " + e.rotulo} value={form[e.id].reps} onChange={(ev) => setForm((f) => ({ ...f, [e.id]: { ...f[e.id], reps: ev.target.value, on: true } }))} />
+              </label>
+            ))}
+            <div className="field"><label>Orientação para o atleta (opcional)</label><textarea rows={2} maxLength={300} value={form.obs} onChange={(ev) => setForm((f) => ({ ...f, obs: ev.target.value }))} placeholder="Ex.: fazer em dias alternados, parar se doer" /></div>
+            {msg && <div className="form-erro">{msg}</div>}
+            <div className="form-acoes"><button type="button" className="pill-btn" onClick={() => setForm(null)}>Cancelar</button><button type="button" className="pill-btn primary" disabled={salvando} onClick={criar}>{salvando ? "Criando..." : ativo ? "Criar link novo" : "Criar link"}</button></div>
+            {ativo && <p className="muted" style={{ fontSize: 12 }}>O link antigo é desativado e o atleta passa a usar o novo.</p>}
+          </div>
+        ) : !ativo ? <div className="empty-state">Sem exercícios de casa.{pode ? " Monte um plano e mande o link: o atleta abre no celular, sem login, e a câmera conta as repetições." : ""}</div> : (
+          <React.Fragment>
+            <div className="cam-casa-lista">{(ativo.exercicios || []).map((x) => { const t = porEx(x.id); return <div key={x.id} className="cam-casa-ex"><b>{exercicioCasa(x.id).rotulo}</b><span>{x.series} × {x.reps}</span><small>14 dias: {t.series} {t.series === 1 ? "série" : "séries"}, {t.reps} {t.reps === 1 ? "repetição" : "repetições"}</small></div>; })}</div>
+            <div className="cam-casa-adesao">
+              <div className="cam-casa-dias" aria-label={"Fez em " + nFeitos + " dos últimos 14 dias"}>{dias.map((d) => <i key={d} className={diasFeitos.has(d) ? "on" : ""} title={formatarData(d)} />)}</div>
+              <span><b>{nFeitos}</b> de 14 dias com exercício</span>
+            </div>
+            {ativo.obs && <p className="cam-casa-obs">{ativo.obs}</p>}
+            {pode && (
+              <div className="cam-casa-link">
+                <input readOnly value={urlCasa(ativo.token)} aria-label="Link dos exercícios de casa" onFocus={(e) => e.target.select()} />
+                <button type="button" className="pill-btn" onClick={() => copiarTexto(urlCasa(ativo.token)).then(() => setMsg("Link copiado.")).catch(() => setMsg("Não consegui copiar."))}>Copiar</button>
+                <a className="pill-btn" href={"https://wa.me/?text=" + encodeURIComponent(texto)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <button type="button" className="pill-btn" onClick={() => desativar(ativo)}>Desativar</button>
+              </div>
+            )}
+            {msg && <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>{msg}</p>}
+          </React.Fragment>
+        )}
+      </div>
+    </div>
+  );
+}
+function chaveCasaLocal(token, data, ex) { return "meuct:casa:" + token + ":" + data + ":" + ex; }
+function CasaPublica({ token }) {
+  const { useState, useEffect, useRef } = React;
+  const hoje = hojeISO();
+  const [plano, setPlano] = useState(undefined);
+  const [ex, setEx] = useState(null); // exercício aberto
+  const [series, setSeries] = useState(0);
+  const [repsTotal, setRepsTotal] = useState(0);
+  const [usouCamera, setUsouCamera] = useState(false);
+  const [estado, setEstado] = useState(null); // null | "salvando" | "ok" | "erro"
+  const [feitoHoje, setFeitoHoje] = useState({});
+  const inicioSerie = useRef(0), inicio = useRef(0), seriesRef = useRef(0);
+  useEffect(() => {
+    db.collection(COL_CASA_PLANOS).doc(token).get().then((s) => { const d = s.exists ? s.data() : null; setPlano(d && d.ativo ? d : null); }).catch(() => setPlano(null));
+  }, []);
+  useEffect(() => {
+    if (!plano) return; const f = {};
+    (plano.exercicios || []).forEach((x) => { try { f[x.id] = parseInt(localStorage.getItem(chaveCasaLocal(token, hoje, x.id) + ":series") || "0", 10) || 0; } catch (e) { f[x.id] = 0; } });
+    setFeitoHoje(f);
+  }, [plano]);
+  const alvo = ex ? (plano.exercicios || []).find((x) => x.id === ex) : null;
+  function abrir(id) { setEx(id); setSeries(0); seriesRef.current = 0; setRepsTotal(0); setUsouCamera(false); setEstado(null); inicioSerie.current = 0; inicio.current = Date.now(); }
+  function serieFeita(reps) {
+    const n = seriesRef.current + 1; seriesRef.current = n; setSeries(n); setRepsTotal((r) => r + reps);
+    if (n >= alvo.series) falar("Exercício concluído. Muito bem!", { chave: "fim" + ex, urgente: true });
+    else falar("Série " + numeroFalado(n) + " completa. Descanse e continue.", { chave: "serie" + n, urgente: true });
+  }
+  function aoRep(n) {
+    setUsouCamera(true);
+    if (!alvo || seriesRef.current >= alvo.series) return;
+    if (n - inicioSerie.current >= alvo.reps) { inicioSerie.current = n; serieFeita(alvo.reps); }
+  }
+  async function salvar() {
+    if (!alvo || (!series && !repsTotal)) { setEx(null); return; }
+    setEstado("salvando");
+    const base = { token, atletaId: plano.atletaId, data: hoje, exercicio: ex, series, reps: repsTotal, duracao_s: Math.min(3600, Math.round((Date.now() - inicio.current) / 1000)), camera: usouCamera };
+    let ok = false;
+    for (let tent = 0; tent < 4 && !ok; tent++) {
+      let n = 1; try { n = (parseInt(localStorage.getItem(chaveCasaLocal(token, hoje, ex) + ":sessao") || "0", 10) || 0) + 1 + tent; } catch (e) { n = 1 + tent; }
+      if (n > 20) break;
+      try {
+        await db.collection(COL_CASA_SESSOES).doc(token + "_" + hoje + "_" + ex + "_" + n).set({ ...base, sessao: n, criado_em: firebase.firestore.FieldValue.serverTimestamp() });
+        ok = true; try { localStorage.setItem(chaveCasaLocal(token, hoje, ex) + ":sessao", String(n)); localStorage.setItem(chaveCasaLocal(token, hoje, ex) + ":series", String((feitoHoje[ex] || 0) + series)); } catch (e) { /* sem storage */ }
+      } catch (e) { if (!(e && (e.code === "permission-denied" || /permission/i.test(e.message || "")))) break; }
+    }
+    if (ok) { setFeitoHoje((f) => ({ ...f, [ex]: (f[ex] || 0) + series })); setEstado("ok"); } else setEstado("erro");
+  }
+  const def = ex ? exercicioCasa(ex) : null;
+  return (
+    <div className="checkin-pagina">
+      <div className="checkin-caixa">
+        <div className="checkin-topo">
+          <img src={ESCUDO_MEIA_NOITE} className="checkin-escudo" alt="Escudo do EC Meia Noite SAF" />
+          <div className="checkin-eyebrow">EC Meia Noite SAF · Fisioterapia</div>
+          <h1>Exercícios <span>de casa</span></h1>
+          {plano && <div className="checkin-ola">Olá, <b>{plano.nome}</b>! · {dataPorExtenso(hoje)}</div>}
+        </div>
+        {plano === undefined && <div className="checkin-card"><div className="checkin-msg">Carregando...</div></div>}
+        {plano === null && <div className="checkin-card"><div className="checkin-msg"><b>Link inválido ou desativado.</b><br />Peça um link novo para a Fisioterapia.</div></div>}
+        {plano && !ex && (
+          <div className="checkin-card">
+            <div className="checkin-titulo">Seu treino de hoje</div>
+            <div className="checkin-sub">Toque no exercício, apoie o celular no chão ou numa cadeira e a câmera conta as repetições em voz alta.</div>
+            {plano.obs && <div className="casa-obs">{plano.obs}</div>}
+            <div className="casa-lista">
+              {(plano.exercicios || []).map((x) => { const f = feitoHoje[x.id] || 0; return (
+                <button key={x.id} type="button" className={"casa-ex" + (f >= x.series ? " feito" : "")} onClick={() => abrir(x.id)}>
+                  <span><b>{exercicioCasa(x.id).rotulo}</b><small>{x.series} séries de {x.reps}</small></span>
+                  <em>{f >= x.series ? "Feito hoje" : f ? f + " de " + x.series + " séries" : "Fazer"}</em>
+                </button>); })}
+            </div>
+          </div>
+        )}
+        {plano && ex && (
+          <div className="checkin-card casa-exec">
+            <button type="button" className="casa-voltar" onClick={() => (series || repsTotal) && estado !== "ok" ? salvar() : setEx(null)}>‹ Voltar</button>
+            <div className="checkin-titulo">{def.rotulo}</div>
+            <div className="casa-progresso"><b>Série {Math.min(series + 1, alvo.series)} de {alvo.series}</b><span>{alvo.reps} repetições cada · {series} {series === 1 ? "série feita" : "séries feitas"}</span></div>
+            <div className="casa-boneco"><BonecoExercicio teste="casa" opcao={ex} /></div>
+            {estado !== "ok" && series < alvo.series && def.contador && <PalcoCamera key={ex} modo="contar" contador={def.contador} onRep={aoRep} frontalInicial semArquivo rotuloAbrir="Abrir câmera e contar" ajuda="Apoie o celular e fique de corpo inteiro na tela" falaInicio={"Câmera pronta. " + alvo.reps + " repetições por série. Pode começar."} mostrarReps={(n) => [Math.min(alvo.reps, Math.max(0, n - inicioSerie.current)), "série " + Math.min(seriesRef.current + 1, alvo.series) + " de " + alvo.series]} />}
+            {estado !== "ok" && series < alvo.series && <button type="button" className="checkin-botao secundario" onClick={() => serieFeita(alvo.reps)}>Fiz uma série sem a câmera</button>}
+            {estado !== "ok" && (series > 0 || repsTotal > 0) && <button type="button" className="checkin-botao" disabled={estado === "salvando"} onClick={salvar}>{estado === "salvando" ? "Enviando..." : series >= alvo.series ? "Enviar para a Fisio" : "Parar e enviar o que fiz"}</button>}
+            {estado === "ok" && <div className="checkin-ok"><div className="checkin-check">✓</div><b>Enviado para a Fisioterapia</b><p>{series} {series === 1 ? "série" : "séries"}, {repsTotal} repetições.</p><button type="button" className="checkin-botao secundario" onClick={() => setEx(null)}>Voltar aos exercícios</button></div>}
+            {estado === "erro" && <div className="checkin-erro">Não deu pra enviar agora. Confira a internet e tente de novo.</div>}
+          </div>
+        )}
+        <div className="checkin-rodape">A imagem da câmera fica só no seu celular. Vai para a Fisioterapia apenas quantas séries e repetições você fez.</div>
+      </div>
+    </div>
+  );
 }
 
 function FichaCameraAtleta({ atleta, lista, pode, onAvaliar, onVoltar, usuario, registrosAtleta, onSalvar, rotuloVoltar }) {
@@ -22957,6 +24276,7 @@ function FichaCameraAtleta({ atleta, lista, pode, onAvaliar, onVoltar, usuario, 
         <div className="cam-ficha-acoes">
           {pode && <button type="button" className="pill-btn primary" onClick={onAvaliar}><Icone nome="camera" />Nova avaliação</button>}
           {lista.length > 0 && <button type="button" className="pill-btn" onClick={() => pdfAvaliacaoCamera(atleta, lista, usuario, registrosAtleta).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />PDF</button>}
+          {lista.length > 0 && <button type="button" className="pill-btn" onClick={() => pdfRetornoCamera(atleta, lista, usuario).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />Retorno ao jogo</button>}
         </div>
       </div>
       {lista.length === 0 ? <div className="panel"><div className="empty-state">{nomeExibicao(atleta)} ainda não tem avaliação por câmera.{pode ? " Toque em \"Nova avaliação\"." : ""}</div></div> : (
@@ -23021,6 +24341,7 @@ function FichaCameraAtleta({ atleta, lista, pode, onAvaliar, onVoltar, usuario, 
           </div>
         </React.Fragment>
       )}
+      <PainelCasaAtleta atleta={atleta} pode={pode} usuario={usuario} />
     </div>
   );
 }
@@ -23076,7 +24397,7 @@ function PainelCameraAtleta({ atleta, registros, usuario, onRecarregar }) {
           </div>
         </div>
       )}
-      {folha && <FolhaAvaliacaoCamera atletas={[atleta]} atletaInicial={atleta} usuario={usuario} onFechar={() => setFolha(false)} onSalvo={salvar} />}
+      {folha && <FolhaAvaliacaoCamera atletas={[atleta]} atletaInicial={atleta} usuario={usuario} registros={{ [atleta.id]: regs }} onFechar={() => setFolha(false)} onSalvo={salvar} />}
     </div>
   );
 }
@@ -23087,6 +24408,9 @@ function PainelCameraFisio({ usuario, atletas, registros, onSalvar }) {
   const [busca, setBusca] = useState("");
   const [cat, setCat] = useState("");
   const [filtro, setFiltro] = useState("Todos");
+  const [visao, setVisao] = useState("Atletas");
+  const [comCasa, setComCasa] = useState(() => new Set());
+  React.useEffect(() => { db.collection(COL_CASA_PLANOS).where("ativo", "==", true).get().then((s) => setComCasa(new Set(s.docs.map((d) => d.data().atletaId)))).catch(() => {}); }, []);
   const vm = useVerMais(18);
   const pode = podeLancar("fisioterapia");
   const ativos = (atletas || []).filter((a) => !a.inativo);
@@ -23100,7 +24424,7 @@ function PainelCameraFisio({ usuario, atletas, registros, onSalvar }) {
     .filter((x) => filtro === "Todos" || (filtro === "Sem avaliação" ? !x.l.length : filtro === "Com atenção" ? ultimasPorTesteCamera(x.l).some((r) => (r.camera.alertas || []).length) : x.l.length))
     .sort((x, y) => (y.l[0] ? y.l[0].data : "").localeCompare(x.l[0] ? x.l[0].data : "") || ordemNomeAtleta(x.a, y.a));
   const atletaAberto = aberto && porId.get(aberto);
-  const folhaEl = folha && <FolhaAvaliacaoCamera atletas={atletas} atletaInicial={folha.atleta} bateria={!!folha.bateria} usuario={usuario} onFechar={() => setFolha(null)} onSalvo={(id, reg) => onSalvar(id, reg)} />;
+  const folhaEl = folha && <FolhaAvaliacaoCamera atletas={atletas} atletaInicial={folha.atleta} bateria={!!folha.bateria} roteiroInicial={folha.roteiro} catInicial={folha.cat} registros={registros} usuario={usuario} onFechar={() => setFolha(null)} onSalvo={(id, reg) => onSalvar(id, reg)} />;
   if (atletaAberto) return <React.Fragment><FichaCameraAtleta atleta={atletaAberto} lista={avalDe(atletaAberto.id)} registrosAtleta={registros[atletaAberto.id] || []} onSalvar={onSalvar} pode={pode} usuario={usuario} onAvaliar={() => setFolha({ atleta: atletaAberto })} onVoltar={() => setAberto(null)} />{folhaEl}</React.Fragment>;
   return (
     <React.Fragment>
@@ -23110,9 +24434,18 @@ function PainelCameraFisio({ usuario, atletas, registros, onSalvar }) {
           <div><b>{todas.filter((r) => diasEntreIso(r.data, hoje) <= 30).length}</b><span>nos últimos 30 dias</span></div>
           <div><b>{ativos.filter((a) => !avalDe(a.id).length).length}</b><span>atletas sem avaliação</span></div>
         </div>
-        {pode && <button type="button" className="pill-btn primary" onClick={() => setFolha({ bateria: true })}><Icone nome="camera" />Bateria da categoria</button>}
+        <div className="cam-topo-acoes">
+          <TabSelect opcoes={["Atletas", "Triagem"]} valor={visao} onChange={setVisao} tamanho="sm" />
+          {pode && visao === "Atletas" && <button type="button" className="pill-btn primary" onClick={() => setFolha({ bateria: true })}><Icone nome="camera" />Bateria da categoria</button>}
+        </div>
       </div>
-      <div className="panel">
+      {visao === "Triagem" && (
+        <React.Fragment>
+          <div className="cam-triagem-cat"><TabSelect opcoes={["Todas", ...CATEGORIAS_TIME.map((c) => c.label)]} valor={cat ? labelCategoria(cat) : "Todas"} onChange={(v) => setCat(v === "Todas" ? "" : normalizarCategoria(v))} tamanho="sm" /></div>
+          <TriagemCameraCategoria atletas={atletas} registros={registros} cat={cat} pode={pode} usuario={usuario} onAvaliar={(a) => setFolha({ atleta: a, roteiro: "triagem" })} onBateria={() => setFolha({ bateria: true, roteiro: "triagem", cat })} />
+        </React.Fragment>
+      )}
+      {visao === "Atletas" && <div className="panel">
         <div className="cam-busca">
           <div className="cam-busca-campo"><Icone nome="m_buscar" /><input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Procurar atleta" aria-label="Procurar atleta" /></div>
           <TabSelect opcoes={["Todas", ...CATEGORIAS_TIME.map((c) => c.label)]} valor={cat ? labelCategoria(cat) : "Todas"} onChange={(v) => setCat(v === "Todas" ? "" : normalizarCategoria(v))} tamanho="sm" />
@@ -23127,7 +24460,7 @@ function PainelCameraFisio({ usuario, atletas, registros, onSalvar }) {
                   <button type="button" className="cam-atleta-info" onClick={() => setAberto(a.id)} title="Abrir a ficha">
                     <AvatarAtletaCam atleta={a} tamanho={52} />
                     <span><b>{nomeExibicao(a)}</b><small>{[rotuloCategoriasAtleta(a), SIGLA_POSICAO[a.posicao] || a.posicao].filter(Boolean).join(" · ")}</small>
-                      <small className="cam-atleta-ultima">{l.length ? "Última avaliação: " + formatarData(l[0].data) : "Sem avaliação"}{at ? <i className="cam-atleta-at"> · atenção</i> : null}{(() => { const st = statusMetasCamera(registros[a.id]); return st ? <i className="cam-atleta-metas"> · metas {st.cumpridas}/{st.total}</i> : null; })()}</small></span>
+                      <small className="cam-atleta-ultima">{l.length ? "Última avaliação: " + formatarData(l[0].data) : "Sem avaliação"}{comCasa.has(a.id) ? " · exercícios de casa" : ""}{at ? <i className="cam-atleta-at"> · atenção</i> : null}{(() => { const st = statusMetasCamera(registros[a.id]); return st ? <i className="cam-atleta-metas"> · metas {st.cumpridas}/{st.total}</i> : null; })()}</small></span>
                   </button>
                   <div className="cam-atleta-botoes">
                     {pode && <button type="button" className="pill-btn primary" onClick={() => setFolha({ atleta: a })}>Avaliar</button>}
@@ -23139,7 +24472,7 @@ function PainelCameraFisio({ usuario, atletas, registros, onSalvar }) {
           </div>
         )}
         {vm.botao(lista.length, "atletas")}
-      </div>
+      </div>}
       {folhaEl}
     </React.Fragment>
   );
@@ -24017,7 +25350,10 @@ function calcularLembretes(dados, usuario, eventos, hoje) {
 
 /* ---------- Pedidos de navegação entre telas (abrir atleta, abrir convocação) ---------- */
 let atletaPendenteGlobal = null;
+/** Visão restrita só da Rouparia (ou outro módulo sem ficha de atleta): o nome aparece, mas a ficha não abre. */
+function podeAbrirFichaAtleta(u) { return !visaoRestrita(u) || (u.modulos || []).some((m) => m !== "rouparia" && PAGINAS_DO_MODULO[m]); }
 function pedirAberturaAtleta(id) {
+  if (!podeAbrirFichaAtleta(usuarioLogadoGlobal)) return true;
   atletaPendenteGlobal = id;
   window.dispatchEvent(new CustomEvent("ct:abrir-atleta", { detail: id }));
   const consumido = atletaPendenteGlobal === null;
@@ -24239,7 +25575,7 @@ function paginasDaBusca(usuario) {
   const lista = [
     { id: "admin", label: "Painel geral" }, { id: "agenda", label: "Agenda geral" }, { id: "minha_agenda", label: "Minha agenda" }, { id: "aniversariantes", label: "Aniversariantes" }, { id: "encaminhamentos", label: "Encaminhamentos" }, { id: "atas", label: "Atas de reunião" }, { id: "documentos", label: "Documentos" },
     { id: "treinador", label: "Campograma" }, { id: "avaliacao", label: "Atletas em avaliação" }, { id: "liberacao", label: "Liberação de atletas" }, { id: "captacao", label: "Captação" }, { id: "agenda_campo", label: "Agenda da Comissão técnica" }, { id: "qts", label: "QTS semanal das categorias" },
-    { id: "treinos", label: "Treinos" }, { id: "goleiros", label: "Goleiros" }, { id: "preparacao", label: "Preparação Física" },
+    { id: "treinos", label: "Treinos" }, { id: "goleiros", label: "Goleiros" }, { id: "preparacao", label: "Preparação Física" }, { id: "avaliacao_fisica", label: "Avaliação física" },
     { id: "monitoramento", label: "Monitoramento" }, { id: "desempenho", label: "Desempenho" }, { id: "jogos", label: "Jogos" }, { id: "rouparia", label: "Rouparia" },
     { id: "agenda_saude", label: "Agenda de Saúde e performance" }, { id: "palestras_saude", label: "Palestras e lista de presença" }, { id: "cadastro_atletas", label: "Cadastro de atletas" },
     { id: "fisioterapia", label: "Fisioterapia" }, { id: "medicina", label: "Medicina" }, { id: "nutricao", label: "Nutrição" },
@@ -24249,7 +25585,7 @@ function paginasDaBusca(usuario) {
   if (temAcessoRelatorios(usuario)) lista.push({ id: "relatorios", label: "Relatórios" });
   if (usuarioEhEquipe(usuario)) lista.push({ id: "conversas", label: "Conversas" });
   lista.push({ id: "atualizacoes", label: "Atualizações" }, { id: "avisos", label: "Avisos" }, { id: "usuarios", label: "Usuários" });
-  return lista;
+  return lista.filter((p) => paginaPermitida(usuario, p.id));
 }
 
 function BuscaRapida({ usuario, aberta, onFechar, onNavigate }) {
@@ -24272,7 +25608,7 @@ function BuscaRapida({ usuario, aberta, onFechar, onNavigate }) {
   const termos = normalizarBusca(q).split(/\s+/).filter(Boolean);
   const casa = (texto) => termos.every((t) => normalizarBusca(texto).includes(t));
   const paginas = paginasDaBusca(usuario).filter((p) => !termos.length || casa(p.label));
-  const encontrados = (atletas || [])
+  const encontrados = (visaoRestrita(usuario) ? [] : atletas || [])
     .filter((a) => !termos.length || casa([a.nome, a.apelido, a.categoria, a.posicao].filter(Boolean).join(" ")))
     .slice(0, termos.length ? 12 : 6);
   const itens = [
@@ -28567,6 +29903,10 @@ function acoesRapidas(usuario) {
   if (mods.some((m) => ["treinador", "psicologia", "diretoria"].includes(m)) || usuario.role === "admin") l.push({ id: "checkin", label: "Check-in do dia", icone: "monitoramento" });
   if (temPermissao(usuario, "fisioterapia")) l.push({ id: "camera", label: "Avaliação por câmera", icone: "camera" });
   if (usuarioEhEquipe(usuario)) { l.push({ id: "restricao", label: "Nova restrição", icone: "fisioterapia" }); l.push({ id: "encaminhar", label: "Encaminhar", icone: "encaminhar" }); }
+  if (visaoRestrita(usuario)) {
+    const pagina = { pse: "monitoramento", presenca: "treinos", checkin: "monitoramento", camera: "fisioterapia", encaminhar: "encaminhamentos", restricao: "fisioterapia" };
+    return l.filter((x) => paginaPermitida(usuario, pagina[x.id]));
+  }
   return l;
 }
 function executarAcaoRapida(id, usuario, ir, abrirRestricao) {
@@ -40425,9 +41765,9 @@ function AppLogado({ usuario }) {
       /* Notificação do celular: ?abrir=agenda | minha_agenda | avisos | conversas | jogos */
       const abrir = u.searchParams.get("abrir");
       if (abrir) { u.searchParams.delete("abrir"); history.replaceState(null, "", u.pathname + u.search + u.hash); if (abrir === "conversas") { conversaPendenteGlobal = u.searchParams.get("c") || null; u.searchParams.delete("c"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
-        if (["agenda", "minha_agenda", "avisos", "conversas", "jogos"].includes(abrir)) return abrir; }
+        if (["agenda", "minha_agenda", "avisos", "conversas", "jogos"].includes(abrir) && paginaPermitida(usuario, abrir)) return abrir; }
     } catch (e) {}
-    return "admin";
+    return visaoRestrita(usuario) ? paginaInicialRestrito(usuario) : "admin";
   });
   const [catCampo, setCatCampo] = useState(() => { try { const c = localStorage.getItem("meuct:catCampo"); if (IDS_CATEGORIAS.includes(c)) return c; } catch (e) {} return "sub15"; });
   const [avisosNovos, setAvisosNovos] = useState(0);
@@ -40506,6 +41846,7 @@ function AppLogado({ usuario }) {
     goleiros: <PainelTreinador usuario={usuario} aba="Goleiros" />,
     qts: <PainelTreinador usuario={usuario} aba="QTS" />,
     preparacao: <ViewPreparacaoFisica usuario={usuario} />,
+    avaliacao_fisica: usuarioEhEquipe(usuario) ? <PaginaAvaliacaoFisica usuario={usuario} /> : null,
     usuarios: <PainelUsuarios usuarioAtual={usuario} />,
     relatorios: <CentralRelatorios usuario={usuario} />,
     agenda: <ViewAgenda usuario={usuario} onNavigate={navegar} />,
@@ -40533,7 +41874,8 @@ function AppLogado({ usuario }) {
   };
 
   // Toda a equipe abre todas as áreas; o que cada um pode lançar/editar é decidido dentro de cada tela.
-  const podeVerPagina = ["atualizacoes", "avisos", "usuarios"].includes(pagina) ? true
+  const podeVerPagina = !paginaPermitida(usuario, pagina) ? false
+    : ["atualizacoes", "avisos", "usuarios"].includes(pagina) ? true
     : pagina === "relatorios" ? temAcessoRelatorios(usuario)
     : usuarioEhEquipe(usuario);
   const ALIAS_PAGINA = { diretoria: "admin", agenda_dm: "agenda_saude", agenda_social: "agenda_saude", elenco: "cadastro_atletas" };
@@ -40640,6 +41982,8 @@ function Raiz() {
   const params = new URLSearchParams(location.search);
   const token = params.get("c");
   if (token) return <CheckinPublico token={token.trim()} />;
+  const casa = params.get("casa");
+  if (casa) return <CasaPublica token={casa.trim()} />;
   if (params.get("mode") === "resetPassword" && params.get("oobCode")) return <TelaNovaSenha codigo={params.get("oobCode")} />;
   if (params.get("mode") === "verifyEmail" && params.get("oobCode")) return <TelaEmailVerificado codigo={params.get("oobCode")} />;
   return <App />;
