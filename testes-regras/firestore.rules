@@ -554,6 +554,20 @@ match /ct_captacao_privado/{id} {
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
 
+    // Biblioteca de atividades de goleiros criadas pela comissão, e metas de cada goleiro (id = id do atleta).
+    match /ct_biblioteca_goleiro/{id} {
+      allow read: if ctTemAcesso('treinador') || ctTemAcesso('preparacao');
+      allow create, update: if ctTemAcesso('treinador')
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 80
+        && ctAutoriaMantida();
+      allow delete: if ctPodeApagar() || (ctTemAcesso('treinador') && ctEhAutor());
+    }
+    match /ct_metas_goleiro/{goleiroId} {
+      allow read: if ctTemAcesso('treinador') || ctTemAcesso('preparacao') || ctEhEquipeAmpla();
+      allow create, update: if ctTemAcesso('treinador') && request.resource.data.metas is map && request.resource.data.atualizado_por == request.auth.uid;
+      allow delete: if ctPodeApagar();
+    }
+
     // Treinos de goleiros (ficha com nota de execução)
     match /ct_treinos_goleiro/{id} {
       allow read: if ctTemAcesso('treinador');
