@@ -205,6 +205,13 @@ input,select,textarea{font-family:inherit;}
 .cruz-dois .cruz-grafico{height:240px;}
 .cruz-tags{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 12px;}
 @media (max-width: 800px){ .cruz-filtros-grade, .cruz-eixos, .cruz-dois{grid-template-columns:1fr;} .cruz-grafico{height:260px;} }
+.lanc-alta{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-soft);}
+.lanc-alta-form{display:flex; flex-direction:column; gap:8px;}
+.lanc-alta-form label{font-size:13px; color:var(--ink); font-weight:600;}
+.lanc-alta-form input{width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:13.5px;}
+.lanc-alta-botoes{display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;}
+.lanc-alta-feita{margin-top:12px; display:flex; align-items:center; gap:8px; padding:9px 12px; border-radius:10px; background:#ECFDF3; color:#067647; font-size:13px; font-weight:600;}
+.lanc-alta-feita svg{width:16px; height:16px; flex:0 0 auto;}
 .lanc-apagar{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-soft); display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
 .lanc-apagar .confirmar-inline{display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; color:var(--vermelho);}
 .remover-usuario{display:block; margin-top:4px; font-size:12px;}
@@ -5317,7 +5324,7 @@ const CAMPOS_TEXTO_CLINICO = ["nota", "motivo", "medicamento", "condicao", "quei
 /* Psicologia no MeuCT: só o acompanhamento (data, sinal, quem lançou e uma frase para a equipe).
    O conteúdo clínico (instrumentos, escores, faixas, relatos) fica no MeuPsi e não é gravado aqui.
    Base: Código de Ética do Psicólogo (art. 6º e 9º) e LGPD (minimização de dados sensíveis). */
-const PSI_CAMPOS_PUBLICOS = ["data", "sinal", "avaliador", "horario", "ref_registro", "autor_uid", "criado_em", "nota", "versao_sigilo"];
+const PSI_CAMPOS_PUBLICOS = ["data", "sinal", "avaliador", "horario", "ref_registro", "autor_uid", "criado_em", "nota", "versao_sigilo", "alta_em", "alta_por", "alta"];
 const TIPO_PUBLICO_PSI = "Acompanhamento psicológico";
 /** Deixa um registro da Psicologia só com os campos permitidos (os antigos perdem o texto livre). */
 function limparRegistroPsi(r) {
@@ -5451,14 +5458,22 @@ function resumoMotivo(r) {
  * - um vermelho em qualquer área deixa o atleta vermelho; dois amarelos de áreas diferentes também.
  * Devolve também os motivos (área, cor, texto e data) para aparecer no perfil e nas listas.
  */
+/** Lançamento que já recebeu alta (ou evolução ligada a um lançamento com alta, anterior à alta) não pesa mais na bandeira. */
+function idsComAlta(regs) { const m = {}; (regs || []).forEach((x) => { if (x && x.alta_em && x.id) m[x.id] = x.alta_em; }); return m; }
+function contaParaBandeira(x, altas) {
+  if (!x || x.alta_em) return false;
+  if (x.ref_registro && altas && altas[x.ref_registro] && (x.data || "") <= altas[x.ref_registro] && x.sinal !== "verde") return false;
+  return true;
+}
 function calcularSemaforo(atletaId, dados) {
   const hoje = hojeISO();
   const limite = isoMaisDias(hoje, -VALIDADE_BANDEIRA_DIAS);
   const sinais = [];
   AREAS_BANDEIRA.forEach(({ area, campo, label }) => {
     const regs = ((dados && dados[campo]) || {})[atletaId] || [];
+    const altas = idsComAlta(regs);
     const r = regs.find((x) => x.data && x.data <= hoje && x.sinal && x.sinal !== "neutro");
-    if (!r || r.data < limite) return;
+    if (!r || r.data < limite || !contaParaBandeira(r, altas)) return;
     if (r.sinal === "vermelho" || r.sinal === "amarelo") sinais.push({ area, label, nivel: r.sinal, motivo: textoClinicoRestrito(area) ? (r.tipo || "Lançamento") + " (conteúdo restrito à área)" : resumoMotivo(r), data: r.data, registroId: r.id });
   });
   const social = (((dados && dados.socialData) || {})[atletaId] || [])[0];
@@ -9943,8 +9958,8 @@ function BlocoSetor({ dados, usuario, eventos, ir, onOpenAtleta }) {
   const limite = isoMaisDias(hoje, -VALIDADE_BANDEIRA_DIAS);
   const tem = (m) => temPermissao(usuario, m);
   const atl = dados.atletas.filter((a) => !a.inativo);
-  const alertasDaArea = (campo) => { const area = campo === "psiData" ? "psi" : "nutricao"; return atl.map((a) => ({ a, r: (regsDe(area, campo)[a.id] || []).find((x) => x.data && x.data <= hoje && x.sinal && x.sinal !== "neutro") }))
-    .filter((x) => x.r && x.r.data >= limite && (x.r.sinal === "amarelo" || x.r.sinal === "vermelho"))
+  const alertasDaArea = (campo) => { const area = campo === "psiData" ? "psi" : "nutricao"; return atl.map((a) => ({ a, r: (regsDe(area, campo)[a.id] || []).find((x) => x.data && x.data <= hoje && x.sinal && x.sinal !== "neutro"), altas: idsComAlta(regsDe(area, campo)[a.id]) }))
+    .filter((x) => x.r && x.r.data >= limite && (x.r.sinal === "amarelo" || x.r.sinal === "vermelho") && contaParaBandeira(x.r, x.altas))
     .map((x) => ({ titulo: nomeExibicao(x.a), detalhe: [x.r.tipo, formatarData(x.r.data)].filter(Boolean).join(" · "), sinal: x.r.sinal, onClick: () => detPorCampo[campo].abrir(x.a.id, x.r) })); };
   // Medicina: acha o lançamento que gerou cada pendência
   const regMedico = (regs, m) => {
@@ -11954,7 +11969,7 @@ function MedicinaAtleta({ dados, atletaId }) {
               <td>{formatarData(r.data)}</td>
               <td><EtiquetaTipo area="medicina" r={r} /></td>
               <td className="muted">{textoClinicoRestrito("medicina") ? "Restrito" : semTravessao(r.nota)}</td>
-              <td><span className={"badge " + (r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
+              <td><span className={"badge " + (r.alta_em ? "verde" : r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.alta_em ? "Alta" : r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
             </tr>
           )} />
         </tbody>
@@ -17230,7 +17245,7 @@ function ViewFisioterapia({ usuario }) {
                           <td><EtiquetaTipo area="fisio" r={r} extra={r.regiao ? capitalizarRegiao(rotuloLocalLesao(r.regiao, r.lado)) : ""} /></td>
                           <td className="muted">{semTravessao(r.nota)}</td>
                           <td className="muted">{r.avaliador || "—"}</td>
-                          <td><span className={"badge " + (r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
+                          <td><span className={"badge " + (r.alta_em ? "verde" : r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.alta_em ? "Alta" : r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
                         </tr>
                       )} />}
                     {Object.keys(registros).length === 0 && <tr><td colSpan="6" className="empty-state">Nenhum registro lançado ainda.</td></tr>}
@@ -17465,7 +17480,7 @@ function ViewMedicina() {
                           <td>{formatarData(r.data)}</td>
                           <td><EtiquetaTipo area="medicina" r={r} /></td>
                           <td className="muted">{textoClinicoRestrito("medicina") ? "Restrito" : semTravessao(r.nota)}</td>
-                          <td><span className={"badge " + (r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
+                          <td><span className={"badge " + (r.alta_em ? "verde" : r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.alta_em ? "Alta" : r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
                         </tr>
                       )} />}
                     {Object.keys(registros).length === 0 && <tr><td colSpan="5" className="empty-state">Nenhum registro lançado ainda.</td></tr>}
@@ -17664,7 +17679,7 @@ function ViewDesempenho({ usuario, categoria }) {
                         <td>{formatarData(r.data)}</td>
                         <td>{semTravessao(r.tipo)}</td>
                         <td className="muted">{semTravessao(r.nota)}</td>
-                        <td><span className={"badge " + (r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
+                        <td><span className={"badge " + (r.alta_em ? "verde" : r.sinal === "neutro" ? "neutro" : r.sinal)}>{r.alta_em ? "Alta" : r.sinal === "verde" ? "Liberado" : r.sinal === "amarelo" ? "Atenção" : r.sinal === "vermelho" ? "Fora" : "Informativo"}</span></td>
                       </tr>
                     ))}
                   {Object.keys(registros).length === 0 && <tr><td colSpan="5" className="empty-state">Nenhum registro lançado ainda.</td></tr>}
@@ -25836,8 +25851,9 @@ function calcularDisponibilidade(atletaId, dados) {
   // Bandeiras dos setores: vermelha deixa Fora; amarela deixa em Atenção (vale pelo prazo da bandeira)
   const limite = isoMaisDias(hojeISO(), -VALIDADE_BANDEIRA_DIAS);
   AREAS_BANDEIRA.forEach(({ area, campo, label }) => {
-    const r = (((dados && dados[campo]) || {})[atletaId] || []).find((x) => x.data && x.data <= hojeISO() && x.sinal && x.sinal !== "neutro");
-    if (!r || r.data < limite) return;
+    const regsA = ((dados && dados[campo]) || {})[atletaId] || [];
+    const r = regsA.find((x) => x.data && x.data <= hojeISO() && x.sinal && x.sinal !== "neutro");
+    if (!r || r.data < limite || !contaParaBandeira(r, idsComAlta(regsA))) return;
     const quem = "Bandeira " + (r.sinal === "vermelho" ? "vermelha" : "amarela") + " de " + label + " (" + formatarData(r.data) + ")";
     if (r.sinal === "vermelho") fora.push(quem); else if (r.sinal === "amarelo") restricao.push(quem);
   });
@@ -27945,8 +27961,10 @@ function alertaMultiSetor(atletaId, dados) {
   const lim = isoMaisDias(hojeISO(), -DIAS_ALERTA);
   const areas = {};
   AREAS_BANDEIRA.forEach(({ area, campo, label }) => {
-    (((dados && dados[campo]) || {})[atletaId] || []).forEach((r) => {
-      if (r.data && r.data >= lim && r.data <= hojeISO() && (r.sinal === "amarelo" || r.sinal === "vermelho")) {
+    const regsA = ((dados && dados[campo]) || {})[atletaId] || [];
+    const altas = idsComAlta(regsA);
+    regsA.forEach((r) => {
+      if (r.data && r.data >= lim && r.data <= hojeISO() && (r.sinal === "amarelo" || r.sinal === "vermelho") && contaParaBandeira(r, altas)) {
         if (!areas[area] || r.sinal === "vermelho") areas[area] = { area, label, nivel: r.sinal };
       }
     });
@@ -27990,7 +28008,7 @@ async function verificarAlertaAposRegistro(atletaId, area, dados) {
     for (const chave of ["psi", "fisio", "medicina", "nutricao", "performance", "social"]) {
       if (!SUBCOLS[chave]) continue;
       const s = await db.collection(COL_ATLETAS).doc(atletaId).collection(SUBCOLS[chave]).where("data", ">=", lim).get().catch(() => null);
-      if (s && s.docs.some((d) => { const x = d.data(); return x.sinal === "amarelo" || x.sinal === "vermelho" || x.statusPublico === "atencao"; })) areas.add(chave);
+      if (s && s.docs.some((d) => { const x = d.data(); return !x.alta_em && (x.sinal === "amarelo" || x.sinal === "vermelho" || x.statusPublico === "atencao"); })) areas.add(chave);
     }
     if (areas.size < 2) return;
     const chaveDoc = atletaId + "_" + segundaDaSemana(hojeISO());
@@ -30825,7 +30843,7 @@ const LIMITE_LANCAMENTOS = 3;
    ===================================================================== */
 const NOME_AREA_LANCAMENTO = { psi: "Psicologia", fisio: "Fisioterapia", fisiologia: "Fisiologia", medicina: "Medicina", social: "Serviço Social", performance: "Desempenho", nutricao: "Nutrição" };
 const MODULO_AREA_LANCAMENTO = { psi: "psicologia", fisio: "fisioterapia", fisiologia: "fisiologia", medicina: "medicina", social: "social", performance: "desempenho", nutricao: "nutricao" };
-const CAMPOS_OCULTOS_LANCAMENTO = new Set(["id", "tem_texto", "criado_em", "atualizado_em", "ref_registro", "ref_tipo", "tipo", "data", "nota", "sinal", "avaliador", "horario", "evento", "autor_uid", "criado_por", "criado_por_nome"]);
+const CAMPOS_OCULTOS_LANCAMENTO = new Set(["alta_em", "alta_por", "alta", "id", "tem_texto", "criado_em", "atualizado_em", "ref_registro", "ref_tipo", "tipo", "data", "nota", "sinal", "avaliador", "horario", "evento", "autor_uid", "criado_por", "criado_por_nome"]);
 const ROTULOS_CAMPO_LANCAMENTO = {
   regiao: "Região", lado: "Lado", regiao_id: "", gravidade: "Gravidade", fase_rtp: "Fase de retorno", mecanismo: "Mecanismo", tipo_lesao: "Tipo de lesão",
   instrumento: "Instrumento", instrumento_id: "", valores: "Respostas", total: "Total", faixa: "Faixa", motivo: "Motivo", medicamento: "Medicamento",
@@ -30870,7 +30888,7 @@ async function apagarLancamento(atletaId, area, registro, ligados) {
   registrarAuditoria && registrarAuditoria("apagou lançamento", NOME_AREA_LANCAMENTO[area] || area, (registro.tipo || "") + " " + (registro.data || ""));
 }
 
-function DetalheLancamento({ area, atletaId, registroId, registroInicial, registros, atletas, usuario, onSalvar, onFechar, onTrocar, onApagado }) {
+function DetalheLancamento({ area, atletaId, registroId, registroInicial, registros, atletas, usuario, onSalvar, onFechar, onTrocar, onApagado, onRecarregar }) {
   const { useState } = React;
   const regs = (registros && registros[atletaId]) || [];
   const atual = regs.find((x) => x.id === registroId) || registroInicial;
@@ -30880,7 +30898,7 @@ function DetalheLancamento({ area, atletaId, registroId, registroInicial, regist
   const podeLancar = !!onSalvar && temPermissao(u, MODULO_AREA_LANCAMENTO[area] || area);
   const [texto, setTexto] = useState("");
   const [data, setData] = useState(hojeISO());
-  const [sinal, setSinal] = useState(raiz && raiz.sinal ? raiz.sinal : "neutro");
+  const [sinal, setSinal] = useState(raiz && raiz.alta_em ? "verde" : raiz && raiz.sinal ? raiz.sinal : "neutro");
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState(null);
   const [confirmando, setConfirmando] = useState(false);
@@ -30896,7 +30914,30 @@ function DetalheLancamento({ area, atletaId, registroId, registroInicial, regist
   const historico = regs.filter((x) => x.id !== raiz.id && x.tipo !== "Acompanhamento" && !idsEpisodio.has(x.id));
   const textoRestrito = textoClinicoRestrito(area);
   const campos = textoRestrito ? [] : Object.entries(raiz).filter(([k, v]) => !CAMPOS_OCULTOS_LANCAMENTO.has(k) && rotuloCampoLancamento(k) && valorCampoLancamento(k, v) !== null);
-  const sinalAtual = acompanhamentos.length ? acompanhamentos[acompanhamentos.length - 1].sinal : (episodio ? linhaFases[linhaFases.length - 1].sinal : raiz.sinal);
+  const sinalAtual = raiz.alta_em ? "verde" : acompanhamentos.length ? acompanhamentos[acompanhamentos.length - 1].sinal : (episodio ? linhaFases[linhaFases.length - 1].sinal : raiz.sinal);
+  const podeDarAlta = temPermissao(u, MODULO_AREA_LANCAMENTO[area] || area) && (!!onSalvar || !!onRecarregar) && !ehLesao && !raiz.alta_em && !!SUBCOLS[area] && !!raiz.id && (sinalAtual === "vermelho" || sinalAtual === "amarelo");
+  const [altaAberta, setAltaAberta] = useState(false);
+  const [textoAlta, setTextoAlta] = useState("");
+  async function darAlta() {
+    setSalvando(true); setErro(null);
+    try {
+      const hoje = hojeISO();
+      const quem = u ? (u.nome || u.email || "") : "";
+      await db.collection(COL_ATLETAS).doc(atletaId).collection(SUBCOLS[area]).doc(raiz.id).update({
+        alta_em: hoje, alta_por: quem,
+        ...(raiz.tipo === "Afastamento clínico" && !raiz.data_alta ? { data_alta: hoje } : {}),
+      });
+      const reg = {
+        tipo: "Acompanhamento", ref_registro: raiz.id, ref_tipo: raiz.tipo || "", data: hoje, alta: true,
+        nota: ("Alta" + (textoAlta.trim() ? ": " + textoAlta.trim() : "")).slice(0, area === "psi" ? 200 : 3000), sinal: "verde", avaliador: quem,
+        ...(area === "psi" ? { versao_sigilo: 2 } : {}),
+      };
+      if (onSalvar) await onSalvar(atletaId, reg);
+      else { await adicionarRegistro(atletaId, area, reg); limparCacheLeitura(); if (onRecarregar) await onRecarregar(); }
+      setAltaAberta(false); setTextoAlta(""); setSinal("verde");
+    } catch (e) { setErro("Não consegui dar alta: " + e.message); }
+    finally { setSalvando(false); }
+  }
 
   const ligados = regs.filter((x) => x.tipo === "Acompanhamento" && x.ref_registro === raiz.id);
   const ehAutor = !!raiz.autor_uid && raiz.autor_uid === uidAtual() && ligados.every((x) => x.autor_uid === raiz.autor_uid);
@@ -30930,7 +30971,7 @@ function DetalheLancamento({ area, atletaId, registroId, registroInicial, regist
             <b>{nomeExibicao(atleta) || "Atleta"}</b>
             <span>{[NOME_AREA_LANCAMENTO[area] || area, atleta.categoria, SIGLA_POSICAO[atleta.posicao] || atleta.posicao].filter(Boolean).join(" · ")}</span>
           </div>
-          <span className={"badge " + (sinalAtual || "neutro")}>{labelSinalLancamento(sinalAtual)}</span>
+          <span className={"badge " + (sinalAtual || "neutro")}>{raiz.alta_em ? "Alta" : labelSinalLancamento(sinalAtual)}</span>
           <button type="button" className="lanc-fechar" onClick={onFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
         </div>
         <div className="lanc-corpo">
@@ -30942,6 +30983,24 @@ function DetalheLancamento({ area, atletaId, registroId, registroInicial, regist
               <dl className="lanc-campos">
                 {campos.map(([k, v]) => <React.Fragment key={k}><dt>{rotuloCampoLancamento(k)}</dt><dd>{valorCampoLancamento(k, v)}</dd></React.Fragment>)}
               </dl>
+            )}
+            {raiz.alta_em && <div className="lanc-alta-feita"><Icone nome="m_check" /> Alta em {formatarData(raiz.alta_em)}{raiz.alta_por ? " por " + raiz.alta_por : ""}. Não pesa mais na bandeira do atleta.</div>}
+            {podeDarAlta && (
+              <div className="lanc-alta">
+                {!altaAberta ? (
+                  <button type="button" className="pill-btn primary" onClick={() => setAltaAberta(true)}>Dar alta</button>
+                ) : (
+                  <div className="lanc-alta-form">
+                    <label>Dar alta deste lançamento hoje ({formatarData(hojeISO())}). O atleta deixa de ficar {sinalAtual === "vermelho" ? "vermelho" : "amarelo"} por ele.</label>
+                    <input type="text" value={textoAlta} onChange={(e) => setTextoAlta(e.target.value)} placeholder={area === "psi" ? "Frase para a equipe (opcional, sem conteúdo clínico)" : "Observação da alta (opcional)"} maxLength={area === "psi" ? 190 : 300} />
+                    <div className="lanc-alta-botoes">
+                      <button type="button" className="pill-btn" onClick={() => setAltaAberta(false)} disabled={salvando}>Cancelar</button>
+                      <button type="button" className="pill-btn primary" onClick={darAlta} disabled={salvando}>{salvando ? "Salvando..." : "Confirmar alta"}</button>
+                    </div>
+                  </div>
+                )}
+                {erro && altaAberta && <p className="lanc-erro">{erro}</p>}
+              </div>
             )}
             {podeApagarEste && (
               <div className="lanc-apagar">
@@ -30989,7 +31048,7 @@ function DetalheLancamento({ area, atletaId, registroId, registroInicial, regist
               {acompanhamentos.map((x) => (
                 <li key={x.id} className={"sinal-" + (x.sinal || "neutro")}>
                   <span className="quando">{formatarData(x.data)}</span>
-                  <b>Evolução · {labelSinalLancamento(x.sinal)}</b>
+                  <b>{x.alta ? "Alta" : "Evolução · " + labelSinalLancamento(x.sinal)}</b>
                   <p>{textoRestrito ? "Evolução registrada (conteúdo restrito)." : semTravessao(x.nota)}</p>
                   {x.avaliador && <small>{x.avaliador}</small>}
                 </li>
@@ -31017,7 +31076,7 @@ function DetalheLancamento({ area, atletaId, registroId, registroInicial, regist
                   <button key={x.id || i} type="button" className={"lanc-hist-item" + vmHist.classe(i, historico.length)} onClick={() => onTrocar(x.id)}>
                     <span className="quando">{formatarData(x.data)}</span>
                     <span className="oque"><b>{semTravessao(x.tipo || "Registro")}{x.regiao ? " · " + rotuloLocalLesao(x.regiao, x.lado) : ""}</b><small>{textoRestrito ? "" : semTravessao(x.nota || "")}</small></span>
-                    <span className={"badge " + (x.sinal || "neutro")}>{labelSinalLancamento(x.sinal)}</span>
+                    <span className={"badge " + (x.alta_em ? "verde" : x.sinal || "neutro")}>{x.alta_em ? "Alta" : labelSinalLancamento(x.sinal)}</span>
                   </button>
                 ))}
                 {vmHist.botao(historico.length, "lançamentos")}
@@ -31031,13 +31090,14 @@ function DetalheLancamento({ area, atletaId, registroId, registroInicial, regist
 }
 
 /** Liga o detalhe a uma tela de área: devolve abrir(atletaId, registro) e o elemento a renderizar. */
-function useDetalheLancamento({ area, registros, atletas, usuario, onSalvar, onApagado }) {
+function useDetalheLancamento({ area, registros, atletas, usuario, onSalvar, onApagado, onRecarregar }) {
   const [aberto, setAberto] = React.useState(null); // { atletaId, registroId, registro }
   useVoltar(aberto, () => setAberto(null));
   const abrir = React.useCallback((atletaId, r) => setAberto({ atletaId, registroId: r && r.id, registro: r }), []);
   const elemento = aberto ? (
     <DetalheLancamento area={area} atletaId={aberto.atletaId} registroId={aberto.registroId} registroInicial={aberto.registro}
       registros={registros} atletas={atletas} usuario={usuario} onSalvar={onSalvar}
+      onRecarregar={onRecarregar || (onApagado ? () => { limparCacheLeitura(); return onApagado(); } : null)}
       onApagado={onApagado ? () => { setAberto(null); limparCacheLeitura(); onApagado(); } : null}
       onFechar={() => setAberto(null)} onTrocar={(id) => setAberto((x) => ({ ...x, registroId: id, registro: null }))} />
   ) : null;
