@@ -237,6 +237,28 @@ input,select,textarea{font-family:inherit;}
 .gk-tela-cheia{position:fixed; inset:0; z-index:2000; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--bg, #EEF1F5); padding:16px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));}
 .gk-tela-cheia > *{max-width:1100px; margin-left:auto; margin-right:auto;}
 body.gk-scout-aberto{overflow:hidden;}
+.cal-fpf{margin-bottom:18px;}
+.cal-fpf-filtro{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--ink); cursor:pointer;}
+.cal-fpf-corpo{padding:0 16px 14px; overflow-x:auto;}
+.cal-fpf-grade{min-width:900px; display:flex; flex-direction:column; gap:4px;}
+.cal-fpf-cab, .cal-fpf-linha{display:grid; grid-template-columns:200px 1fr 160px; gap:10px; align-items:center;}
+.cal-fpf-cab{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding:6px 0; border-bottom:1px solid var(--line-soft);}
+.cal-fpf-meses{display:grid; grid-template-columns:repeat(12, 1fr); text-align:center;}
+.cal-fpf-meses.trilho{position:relative; height:30px; background:#F8FAFC; border-radius:8px;}
+.cal-fpf-meses.trilho > span{border-left:1px solid #E7ECF2;}
+.cal-fpf-meses.trilho > span:first-child{border-left:none;}
+.cal-fpf-nome{font-size:13px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.cal-fpf-cons{font-size:12.5px; color:var(--muted); font-weight:600;}
+.cal-fpf-linha{padding:3px 0;}
+.cal-fpf-linha.mn .cal-fpf-nome{color:#0B1F3A;}
+.cal-fpf-linha.mn .cal-fpf-meses.trilho{background:#ECFDF3; box-shadow:inset 0 0 0 1.5px #1E7446;}
+.cal-fpf-tag{font-style:normal; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px; background:#1E7446; color:#fff;}
+.cal-fpf-barra{position:absolute; top:5px; height:20px; border-radius:999px; background:var(--cor); display:flex; align-items:center; justify-content:space-between; padding:0 7px; box-shadow:0 1px 3px rgba(0,0,0,.18); color:#fff;}
+.cal-fpf-barra small{font-size:10px; font-weight:800; line-height:1; text-shadow:0 1px 1px rgba(0,0,0,.3);}
+.cal-fpf-curta{white-space:nowrap; overflow:visible;}
+.cal-fpf-hoje{position:absolute; top:-3px; bottom:-3px; width:2px; background:#0B1F3A; border-radius:2px; z-index:1; opacity:.7;}
+.cal-fpf-nota{margin:10px 0 0; font-size:12px;}
+@media (max-width:600px){.cal-fpf-grade{min-width:760px;} .cal-fpf-cab, .cal-fpf-linha{grid-template-columns:120px 1fr 120px; gap:8px;} .cal-fpf-nome{position:sticky; left:0; z-index:2; background:#fff; font-size:12px; padding-right:4px;} .cal-fpf-cons{font-size:11.5px;}}
 .lib-bloco{margin-top:14px; padding-top:14px; border-top:1px solid var(--line-soft);}
 .lib-bloco h4{margin:0 0 10px; font-size:14px; font-weight:800; color:var(--ink);}
 .lib-bloco-topo{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
@@ -34887,6 +34909,77 @@ function ClassificacaoCampeonato({ campeonato, linhaMN, pode, onMudou }) {
   );
 }
 
+/* ---------- Calendário anual da Federação Paulista (competições masculinas) ----------
+   Fonte: calendário de competições masculinas divulgado pela FPF (datas de previsão, sujeitas a alteração).
+   Para um ano novo, acrescente a lista dele aqui. "mn": o Meia Noite disputa. */
+const CALENDARIO_FPF = {
+  2027: [
+    { nome: "Copinha", inicio: "2027-01-02", fim: "2027-01-25", conselho: "", mn: true, cor: "#F59E0B" },
+    { nome: "Paulistão", inicio: "2027-01-10", fim: "2027-03-07", conselho: "09 a 13 de novembro", cor: "#E11D48" },
+    { nome: "Paulistão A2", inicio: "2027-01-17", fim: "2027-05-12", conselho: "26 a 30 de outubro", cor: "#2563EB" },
+    { nome: "Paulistão A3", inicio: "2027-01-24", fim: "2027-05-02", conselho: "26 a 30 de outubro", cor: "#EA580C" },
+    { nome: "Paulistão A4", inicio: "2027-02-14", fim: "2027-05-23", conselho: "05 a 09 de outubro", cor: "#65A30D" },
+    { nome: "Paulista Sub-23 · 2ª divisão", inicio: "2027-04-18", fim: "2027-08-15", conselho: "10 a 12 de fevereiro", cor: "#D97706" },
+    { nome: "Copa Paulista", inicio: "2027-07-18", fim: "2027-10-17", conselho: "10 a 15 de maio", cor: "#4F46E5" },
+    { nome: "Paulista Sub-11 / Sub-12", inicio: "2027-03-27", fim: "2027-12-11", conselho: "01 a 04 de fevereiro", cor: "#DB2777" },
+    { nome: "Paulista Sub-13 / Sub-14", inicio: "2027-04-04", fim: "2027-12-05", conselho: "15 a 19 de fevereiro", mn: true, cor: "#CA8A04" },
+    { nome: "Paulista Sub-15 / Sub-17", inicio: "2027-04-24", fim: "2027-12-04", conselho: "08 a 12 de março", mn: true, cor: "#0EA5E9" },
+    { nome: "Paulista Sub-20 Série A", inicio: "2027-05-28", fim: "2027-11-27", conselho: "05 a 09 de abril", cor: "#DC2626" },
+    { nome: "Paulista Sub-20 Série B", inicio: "2027-06-04", fim: "2027-10-16", conselho: "19 a 23 de abril", cor: "#1D4ED8" },
+    { nome: "Amador do Estado", inicio: "2027-09-26", fim: "2027-12-05", conselho: "09 a 13 de agosto", cor: "#1E40AF" },
+    { nome: "Paulista Sub-09 / Sub-10", inicio: "2027-09-18", fim: "2027-12-04", conselho: "02 a 06 de agosto", cor: "#3B82F6" },
+    { nome: "Copa CCF", inicio: "2027-09-11", fim: "2027-11-21", conselho: "26 a 30 de julho", cor: "#F97316" },
+  ],
+};
+function CalendarioFPF() {
+  const { useState } = React;
+  const anos = Object.keys(CALENDARIO_FPF).sort();
+  const anoHoje = hojeISO().slice(0, 4);
+  const [ano, setAno] = useState(anos.includes(anoHoje) ? anoHoje : anos.find((a) => a > anoHoje) || anos[anos.length - 1]);
+  const [soMN, setSoMN] = useState(false);
+  const [aberto, setAberto] = useState(true);
+  const lista = (CALENDARIO_FPF[ano] || []).filter((c) => !soMN || c.mn);
+  const diaDoAno = (iso) => { const d = new Date(iso + "T12:00:00"), i = new Date(ano + "-01-01T12:00:00"); return Math.round((d - i) / 86400000); };
+  const total = diaDoAno(ano + "-12-31") + 1;
+  const pct = (iso) => Math.max(0, Math.min(100, (diaDoAno(iso) / total) * 100));
+  const hoje = hojeISO();
+  const linhaHoje = hoje.slice(0, 4) === ano ? pct(hoje) : null;
+  const dm = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
+  const situacao = (c) => (hoje < c.inicio ? "Começa em " + formatarData(c.inicio) : hoje > c.fim ? "Encerrado" : "Em andamento");
+  return (
+    <div className="panel cal-fpf">
+      <div className="panel-head">
+        <h3>Calendário FPF {ano}</h3>
+        <div className="lib-acoes">
+          {anos.length > 1 && <select aria-label="Ano" value={ano} onChange={(e) => setAno(e.target.value)}>{anos.map((a) => <option key={a}>{a}</option>)}</select>}
+          <label className="cal-fpf-filtro"><input type="checkbox" checked={soMN} onChange={(e) => setSoMN(e.target.checked)} /> Só as do Meia Noite</label>
+          <button type="button" className="pill-btn" onClick={() => setAberto(!aberto)} aria-expanded={aberto}>{aberto ? "Recolher" : "Mostrar"}</button>
+        </div>
+      </div>
+      {aberto && (
+        <div className="cal-fpf-corpo">
+          <div className="cal-fpf-grade">
+            <div className="cal-fpf-cab"><span className="cal-fpf-nome">Competição</span><div className="cal-fpf-meses">{MESES.map((m) => <span key={m}>{m.slice(0, 3)}</span>)}</div><span className="cal-fpf-cons">Conselho técnico</span></div>
+            {lista.map((c) => (
+              <div key={c.nome} className={"cal-fpf-linha" + (c.mn ? " mn" : "")}>
+                <span className="cal-fpf-nome">{c.nome}{c.mn && <i className="cal-fpf-tag">Meia Noite</i>}</span>
+                <div className="cal-fpf-meses trilho">
+                  {MESES.map((m) => <span key={m} />)}
+                  {linhaHoje !== null && <b className="cal-fpf-hoje" style={{ left: linhaHoje + "%" }} aria-hidden="true" />}
+                  <div className="cal-fpf-barra" style={{ left: pct(c.inicio) + "%", width: Math.max(pct(c.fim) - pct(c.inicio) < 10 ? 10 : 2.5, pct(c.fim) - pct(c.inicio)) + "%", "--cor": c.cor }} title={c.nome + ": " + formatarData(c.inicio) + " a " + formatarData(c.fim) + " · " + situacao(c)}>
+                    {pct(c.fim) - pct(c.inicio) < 10 ? <small className="cal-fpf-curta">{c.inicio.slice(5, 7) === c.fim.slice(5, 7) ? c.inicio.slice(8, 10) + "-" + dm(c.fim) : dm(c.inicio) + "-" + dm(c.fim)}</small> : <React.Fragment><small>{dm(c.inicio)}</small><small>{dm(c.fim)}</small></React.Fragment>}
+                  </div>
+                </div>
+                <span className="cal-fpf-cons">{c.conselho || "-"}</span>
+              </div>
+            ))}
+          </div>
+          <p className="muted cal-fpf-nota">Calendário de competições masculinas da Federação Paulista de Futebol. As datas são uma previsão da FPF e podem mudar. {linhaHoje !== null ? "A linha vertical marca hoje." : ""}</p>
+        </div>
+      )}
+    </div>
+  );
+}
 function PainelCampeonatos({ usuario, eventos, atletas, onMudouJogos, onAbrirJogo, abrirId, onFechou }) {
   const { useState } = React;
   const [lista, recarregar] = useCampeonatos();
@@ -34921,6 +35014,7 @@ function PainelCampeonatos({ usuario, eventos, atletas, onMudouJogos, onAbrirJog
   };
   return (
     <React.Fragment>
+      {!novo && <CalendarioFPF />}
       {novo && <FormCampeonato usuario={usuario} onCancelar={() => setNovo(false)} onSalvo={(id) => { setNovo(false); mudou(); setAbertoId(id); }} />}
       {!novo && pode && <div className="camp-acoes"><button type="button" className="pill-btn primary" onClick={() => setNovo(true)}>+ Novo campeonato</button><span className="muted">Cadastre o campeonato, inscreva os atletas e depois os jogos. A convocação dos jogos mostra só os inscritos.</span></div>}
       {lista.length === 0 ? <div className="panel"><div className="empty-state">Nenhum campeonato cadastrado.</div></div> : (
