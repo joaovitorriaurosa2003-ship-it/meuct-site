@@ -31622,10 +31622,10 @@ function EscudoTime({ nome }) {
 }
 
 /** Relação de convocados em PDF, no mesmo padrão visual dos relatórios. */
-/** Ordem numérica pela camisa do jogo; quem está sem número vai para o fim, por nome. */
+/** Ordem numérica pela camisa; quem está sem número vai para o fim, na ordem em que já estava. */
 function ordenarPorNumero(lista, numeroDe) {
   const n = (a) => { const v = parseInt(numeroDe ? numeroDe(a) : a.numero, 10); return Number.isFinite(v) ? v : 9999; };
-  return [...(lista || [])].sort((a, b) => n(a) - n(b) || String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR"));
+  return [...(lista || [])].sort((a, b) => n(a) - n(b));
 }
 async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroDe) {
   try {
@@ -34053,7 +34053,7 @@ function ordenarClassificacao(linhas) {
 
 async function baixarPdfInscritos(c, atletas, usuario) {
   const porId = {}; atletas.forEach((a) => { porId[a.id] = a; });
-  const lista = ordenarPorPosicao((c.inscritos || []).map((id) => porId[id]).filter(Boolean));
+  const lista = ordenarPorNumero(ordenarPorPosicao((c.inscritos || []).map((id) => porId[id]).filter(Boolean)), (a) => (c.camisas || {})[a.id] || a.camisa);
   const comPriv = podeVerDadosPessoais(usuario);
   const priv = comPriv ? await carregarPrivadosAtletas() : {};
   const gol = lista.filter((a) => posicaoBase(a.posicao) === "Goleiro").length;
@@ -34209,7 +34209,7 @@ function DetalheCampeonato({ campeonato, eventos, atletas, usuario, onVoltar, on
   const hoje = hojeISO();
   const disputados = jogos.filter((e) => e.data < hoje || placarEvento(e));
   const proximos = jogos.filter((e) => !disputados.includes(e));
-  const inscritos = ordenarPorPosicao((c.inscritos || []).map((id) => porId[id]).filter(Boolean));
+  const inscritos = ordenarPorNumero(ordenarPorPosicao((c.inscritos || []).map((id) => porId[id]).filter(Boolean)), (a) => (c.camisas || {})[a.id] || a.camisa);
   const cartoes = situacaoCartoes(c, jogos, porId);
   const placares = jogos.map(placarEvento).filter(Boolean);
   const v = placares.filter((p) => p.nos > p.eles).length, em = placares.filter((p) => p.nos === p.eles).length, d = placares.filter((p) => p.nos < p.eles).length;
