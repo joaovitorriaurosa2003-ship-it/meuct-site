@@ -205,6 +205,38 @@ input,select,textarea{font-family:inherit;}
 .cruz-dois .cruz-grafico{height:240px;}
 .cruz-tags{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 12px;}
 @media (max-width: 800px){ .cruz-filtros-grade, .cruz-eixos, .cruz-dois{grid-template-columns:1fr;} .cruz-grafico{height:260px;} }
+.gk-hero{position:relative; overflow:hidden; margin:0 0 18px; padding:20px 22px; border-radius:18px; color:#fff; background:linear-gradient(135deg, #0B1F3A 0%, #12422A 55%, #1E7446 100%); box-shadow:var(--shadow-lift, 0 12px 30px rgba(14,26,49,.22));}
+.gk-hero::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; border:28px solid rgba(255,255,255,.05); pointer-events:none;}
+.gk-hero-topo{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-bottom:14px;}
+.gk-hero-titulo{font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.78);}
+.gk-hero-hoje{font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.14);}
+.gk-hero-botoes{display:flex; gap:12px; flex-wrap:wrap; position:relative; z-index:1;}
+.gk-hero-iniciar{flex:2 1 300px; display:flex; align-items:center; gap:16px; min-height:84px; padding:16px 22px; border:none; border-radius:16px; cursor:pointer; text-align:left; font:inherit; background:#fff; color:#0B1F3A; box-shadow:0 10px 24px rgba(0,0,0,.22); transition:transform .12s ease, box-shadow .12s ease;}
+.gk-hero-iniciar:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 14px 30px rgba(0,0,0,.28);}
+.gk-hero-iniciar:active:not(:disabled){transform:translateY(1px);}
+.gk-hero-play{flex:0 0 auto; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:#1E7446; color:#fff;}
+.gk-hero-play svg{margin-left:3px;}
+.gk-hero-txt{display:flex; flex-direction:column; gap:3px; min-width:0;}
+.gk-hero-txt b{font-size:21px; line-height:1.15; font-weight:800;}
+.gk-hero-txt small{font-size:13px; color:#475467; font-weight:600;}
+.gk-hero-treino{flex:1 1 180px; display:flex; flex-direction:column; justify-content:center; gap:3px; min-height:84px; padding:14px 20px; border-radius:16px; cursor:pointer; text-align:left; font:inherit; color:#fff; background:rgba(255,255,255,.1); border:1.5px solid rgba(255,255,255,.35); transition:background .12s ease;}
+.gk-hero-treino:hover:not(:disabled){background:rgba(255,255,255,.18);}
+.gk-hero-treino b{font-size:16px; font-weight:800;}
+.gk-hero-treino small{font-size:12.5px; color:rgba(255,255,255,.75); font-weight:600;}
+.gk-hero-iniciar:disabled, .gk-hero-treino:disabled{opacity:.5; cursor:not-allowed;}
+.gk-hero-iniciar:focus-visible, .gk-hero-treino:focus-visible, .gk-hero-retomar:focus-visible, .gk-hero-outro:focus-visible{outline:3px solid #A6F4C5; outline-offset:2px;}
+.gk-hero-outro{margin-top:10px; background:none; border:none; padding:2px 0; color:rgba(255,255,255,.85); font:inherit; font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; position:relative; z-index:1;}
+.gk-hero-aviso{margin:10px 0 0; font-size:13px; color:rgba(255,255,255,.8);}
+.gk-hero-andamento{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.15); position:relative; z-index:1;}
+.gk-hero-andamento > span{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-right:4px;}
+.gk-hero-retomar{display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:none; cursor:pointer; font:inherit; font-size:13px; font-weight:700; background:#FEF0C7; color:#7A2E0E;}
+.gk-hero-retomar::before{content:""; width:8px; height:8px; border-radius:50%; background:#D92D20; animation:gkPisca 1.2s ease-in-out infinite;}
+@keyframes gkPisca{50%{opacity:.25;}}
+@media (prefers-reduced-motion: reduce){.gk-hero-retomar::before{animation:none;} .gk-hero-iniciar{transition:none;}}
+@media (max-width:600px){.gk-hero{padding:16px; border-radius:16px;} .gk-hero-iniciar{min-height:76px; padding:14px 16px;} .gk-hero-txt b{font-size:19px;} .gk-hero-play{width:46px; height:46px;} .gk-hero-treino{min-height:60px;}}
+.gk-tela-cheia{position:fixed; inset:0; z-index:2000; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--bg, #EEF1F5); padding:16px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));}
+.gk-tela-cheia > *{max-width:1100px; margin-left:auto; margin-right:auto;}
+body.gk-scout-aberto{overflow:hidden;}
 .lanc-alta{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-soft);}
 .lanc-alta-form{display:flex; flex-direction:column; gap:8px;}
 .lanc-alta-form label{font-size:13px; color:var(--ink); font-weight:600;}
@@ -14696,7 +14728,22 @@ function TreinosGoleiro({ usuario, goleiros, categoria, pedido, onMudou }) {
   );
 }
 
-function PainelGoleiros({ usuario, atletas, categoria, onMudou }) {
+/** Pedido de scout vindo de fora da aba (atalho da página do jogo). */
+let PEDIDO_SCOUT_GOL = null;
+function abrirScoutGoleiroDoJogo(evento) {
+  PEDIDO_SCOUT_GOL = { tipo: "jogo", evento, n: Date.now() };
+  if (VOLTAR.irParaPagina) VOLTAR.irParaPagina("goleiros");
+}
+/** Scout em tela cheia: sem menu do lado, bom para usar no celular à beira do campo. */
+function TelaCheiaScout({ children }) {
+  React.useEffect(() => {
+    document.body.classList.add("gk-scout-aberto");
+    window.scrollTo(0, 0);
+    return () => document.body.classList.remove("gk-scout-aberto");
+  }, []);
+  return <div className="gk-tela-cheia" role="dialog" aria-modal="true" aria-label="Scout de goleiro">{children}</div>;
+}
+function PainelGoleiros({ usuario, atletas, categoria, onMudou, pedidoScout }) {
   const { useState, useEffect } = React;
   const ehAdmin = usuario.role === "admin";
   const goleiros = goleirosDoElenco(atletas);
@@ -14720,14 +14767,27 @@ function PainelGoleiros({ usuario, atletas, categoria, onMudou }) {
       .catch((e) => { if (/permission/i.test(e.message)) setSemRegra(true); setScouts([]); });
   }
   useEffect(() => { carregar(); }, []);
+  function iniciarDoJogo(ev) {
+    const doJogo = goleirosDoJogo(ev, atletas);
+    const opcoes = [...doJogo, ...goleiros.filter((g) => !doJogo.some((x) => x.id === g.id))];
+    const g = doJogo.find((x) => x.id === filtro) || doJogo[0];
+    setEscolhaGol({ titulo: "Meia Noite x " + (ev.adversario || "adversário") + ": quais goleiros?", opcoes, evento: ev, tipo: "jogo", inicial: g ? [g.id] : [] });
+  }
+  useEffect(() => {
+    if (!pedidoScout || scouts === null) return;
+    if (pedidoScout.tipo === "jogo" && pedidoScout.evento) iniciarDoJogo(pedidoScout.evento);
+    else if (pedidoScout.tipo === "jogo") setEscolhendoJogo(true);
+    else if (pedidoScout.tipo === "treino") setEscolhaGol({ titulo: "Scout de treino: quais goleiros?", opcoes: goleiros, tipo: "treino", inicial: goleiros.map((g) => g.id) });
+    else if (pedidoScout.tipo === "retomar") { const s = scouts.find((x) => x.id === pedidoScout.id); if (s) setEditando(s); }
+  }, [pedidoScout && pedidoScout.n, scouts === null]);
   if (scouts === null) return <SkeletonPanel />;
 
   if (editando) {
-    return <EditorScoutGoleiro inicial={editando} goleiros={goleiros} usuario={usuario}
-      onFechar={(salvo, novoId) => { const id = editando.id || novoId; setEditando(null); if (salvo) carregar().then(() => { if (id) setAberto(id); }); }} />;
+    return <TelaCheiaScout><EditorScoutGoleiro inicial={editando} goleiros={goleiros} usuario={usuario}
+      onFechar={(salvo, novoId) => { const id = editando.id || novoId; setEditando(null); if (salvo) carregar().then(() => { if (id) setAberto(id); }); }} /></TelaCheiaScout>;
   }
   if (varios) {
-    return <ScoutVariosGoleiros iniciais={varios} goleiros={goleiros} usuario={usuario} onFechar={(salvo, id) => { setVarios(null); carregar().then(() => { if (id) setAberto(id); }); }} />;
+    return <TelaCheiaScout><ScoutVariosGoleiros iniciais={varios} goleiros={goleiros} usuario={usuario} onFechar={(salvo, id) => { setVarios(null); carregar().then(() => { if (id) setAberto(id); }); }} /></TelaCheiaScout>;
   }
   if (escolhaGol) {
     return <EscolhaGoleirosScout titulo={escolhaGol.titulo} goleiros={escolhaGol.opcoes} inicial={escolhaGol.inicial} onCancelar={() => setEscolhaGol(null)}
@@ -14745,13 +14805,7 @@ function PainelGoleiros({ usuario, atletas, categoria, onMudou }) {
   if (escolhendoJogo) {
     return <EscolhaJogoScout scouts={scouts} onCancelar={() => setEscolhendoJogo(false)}
       onAvulso={() => { setEscolhendoJogo(false); setEscolhaGol({ titulo: "Scout de jogo avulso: quais goleiros?", opcoes: goleiros, tipo: "jogo", inicial: [filtro !== "todos" ? filtro : (goleiros[0] || {}).id].filter(Boolean) }); }}
-      onEscolher={(ev) => {
-        const doJogo = goleirosDoJogo(ev, atletas);
-        const opcoes = [...doJogo, ...goleiros.filter((g) => !doJogo.some((x) => x.id === g.id))];
-        const g = doJogo.find((x) => x.id === filtro) || doJogo[0];
-        setEscolhendoJogo(false);
-        setEscolhaGol({ titulo: "Meia Noite x " + (ev.adversario || "adversário") + ": quais goleiros?", opcoes, evento: ev, tipo: "jogo", inicial: g ? [g.id] : [] });
-      }} />;
+      onEscolher={(ev) => { setEscolhendoJogo(false); iniciarDoJogo(ev); }} />;
   }
   const atual = aberto && scouts.find((x) => x.id === aberto);
   async function pdf(s) { try { await carregarBiblioteca("pdf"); baixarScoutGoleiroPdf(s, usuario); } catch (e) { avisoApp("Não consegui gerar o PDF: " + e.message); } }
@@ -14780,10 +14834,6 @@ function PainelGoleiros({ usuario, atletas, categoria, onMudou }) {
           <button type="button" className={"chip-filtro" + (filtro === "todos" ? " on" : "")} onClick={() => setFiltro("todos")}>Todos</button>
           {goleiros.map((g) => <button key={g.id} type="button" className={"chip-filtro" + (filtro === g.id ? " on" : "")} onClick={() => setFiltro(g.id)}>{nomeExibicao(g)}</button>)}
         </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {podeLancar("treinador") && <button className="pill-btn" onClick={() => setEscolhaGol({ titulo: "Scout de treino: quais goleiros?", opcoes: goleiros, tipo: "treino", inicial: goleiros.map((g) => g.id) })} disabled={!goleiros.length}>+ Scout de treino</button>}
-          {podeLancar("treinador") && <button className="pill-btn primary" onClick={() => setEscolhendoJogo(true)} disabled={!goleiros.length}>+ Scout de jogo (ao vivo)</button>}
-        </div>
       </div>
       {!goleiros.length && <div className="empty-state">Nenhum atleta com a posição Goleiro no elenco. Defina a posição no cadastro do atleta.</div>}
       {visiveis.length > 0 && (
@@ -14795,7 +14845,7 @@ function PainelGoleiros({ usuario, atletas, categoria, onMudou }) {
         </div>
       )}
       {filtro !== "todos" && <EvolucaoGoleiro scouts={visiveis} />}
-      {visiveis.length === 0 && goleiros.length > 0 && <div className="empty-state">Nenhum scout de jogo registrado ainda. Use "+ Scout de jogo (ao vivo)".</div>}
+      {visiveis.length === 0 && goleiros.length > 0 && <div className="empty-state">Nenhum scout de jogo registrado ainda. Use "Iniciar scout de jogo" no topo da aba.</div>}
       <div className="goleiro-lista">
         {visiveis.map((s, i) => {
           const r = resumoScoutGoleiro(s);
@@ -15267,8 +15317,12 @@ function GoleirosAbas({ usuario, atletas, categoria }) {
   const [dados, setDados] = useState(null);
   const [pedido, setPedido] = useState(null);
   const [novoGol, setNovoGol] = useState(false);
+  const [pedidoScout, setPedidoScout] = useState(() => { const p = PEDIDO_SCOUT_GOL; PEDIDO_SCOUT_GOL = null; return p; });
   const pode = podeTreinoGoleiro(usuario);
+  const podeScout = podeLancar("treinador");
   const goleiros = goleirosDoElenco(atletas);
+  useEffect(() => { if (pedidoScout) setAba("Jogos"); }, []);
+  function pedirScout(p) { setPedidoScout({ ...p, n: Date.now() }); setAba("Jogos"); }
   async function carregar() {
     const seguro = (p, vazio) => p.catch(() => vazio);
     const [treinos, scouts, eventos, metasSnap] = await Promise.all([
@@ -15288,8 +15342,38 @@ function GoleirosAbas({ usuario, atletas, categoria }) {
   const presencas = doMes.flatMap((t) => Object.values(t.presenca || {}));
   const semAval = treinos.filter((t) => realizadoTreinoGol(t) && mediaNotasTreino(t) === null).length;
   const jogosMes = dados.scouts.filter((s) => s.tipo === "jogo" && (s.data || "").slice(0, 7) === mes && (!categoria || goleiros.some((g) => g.id === s.goleiro_id)));
+  const emAndamento = dados.scouts.filter((s) => (s.ao_vivo || s.evento_id) && !s.finalizado && (s.data || "") >= isoMaisDias(h, -1) && (s.data || "") <= h && goleiros.some((g) => g.id === s.goleiro_id));
+  const jogoHoje = dados.jogos.filter((e) => e.data === h).sort((a, b) => String(a.hora || "").localeCompare(String(b.hora || "")))[0];
   return (
     <React.Fragment>
+      {podeScout && (
+        <section className="gk-hero" aria-label="Scout de goleiros">
+          <div className="gk-hero-topo"><span className="gk-hero-titulo">Scout de goleiros</span>
+            {jogoHoje && <span className="gk-hero-hoje">Jogo hoje{jogoHoje.hora ? " às " + jogoHoje.hora : ""}: Meia Noite x {jogoHoje.adversario || "adversário"}</span>}</div>
+          <div className="gk-hero-botoes">
+            <button type="button" className="gk-hero-iniciar" disabled={!goleiros.length}
+              onClick={() => pedirScout(jogoHoje ? { tipo: "jogo", evento: jogoHoje } : { tipo: "jogo" })}>
+              <span className="gk-hero-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+              <span className="gk-hero-txt"><b>Iniciar scout de jogo</b><small>{jogoHoje ? "x " + (jogoHoje.adversario || "adversário") + ", ao vivo" : "ao vivo, com relógio"}</small></span>
+            </button>
+            <button type="button" className="gk-hero-treino" disabled={!goleiros.length} onClick={() => pedirScout({ tipo: "treino" })}>
+              <b>Scout de treino</b><small>vários goleiros</small>
+            </button>
+          </div>
+          {jogoHoje && <button type="button" className="gk-hero-outro" onClick={() => pedirScout({ tipo: "jogo" })}>Escolher outro jogo</button>}
+          {!goleiros.length && <p className="gk-hero-aviso">Cadastre um goleiro para começar.</p>}
+          {emAndamento.length > 0 && (
+            <div className="gk-hero-andamento">
+              <span>Em andamento</span>
+              {emAndamento.map((s) => (
+                <button key={s.id} type="button" className="gk-hero-retomar" onClick={() => pedirScout({ tipo: "retomar", id: s.id })}>
+                  {s.goleiro_nome}{s.tipo === "jogo" && s.adversario ? " x " + s.adversario : s.tipo === "treino" ? " (treino)" : ""} <span aria-hidden="true">›</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
       <div className="kpi-row gk-kpis">
         <div className="kpi-card"><div className="label">Treinos de goleiros no mês</div><div className="value">{doMes.length}</div></div>
         <div className="kpi-card acento-verde"><div className="label">Minutos treinados no mês</div><div className="value verde">{minMes}</div></div>
@@ -15303,7 +15387,7 @@ function GoleirosAbas({ usuario, atletas, categoria }) {
       {aba === "Semana" && <SemanaGoleiros treinos={treinos} jogos={dados.jogos} goleiros={goleiros} pode={pode} onAbrir={(id) => { setPedido({ tipo: "abrir", id, n: Date.now() }); setAba("Sessões"); }} onNovo={(d) => { setPedido({ tipo: "novo", data: d, n: Date.now() }); setAba("Sessões"); }} />}
       {aba === "Biblioteca" && <BibliotecaGoleiros usuario={usuario} pode={pode} onMudou={carregar} />}
       {aba === "Análise" && <AnaliseGoleiros treinos={treinos} goleiros={goleiros} usuario={usuario} scouts={dados.scouts} metas={dados.metas} />}
-      {aba === "Jogos" && <PainelGoleiros usuario={usuario} atletas={atletas} categoria={categoria} onMudou={carregar} />}
+      {aba === "Jogos" && <PainelGoleiros usuario={usuario} atletas={atletas} categoria={categoria} onMudou={carregar} pedidoScout={pedidoScout} />}
       {aba === "Metas" && <MetasGoleiros goleiros={goleiros} treinos={treinos} scouts={dados.scouts} metas={dados.metas} usuario={usuario} pode={pode} onMudou={carregar} />}
       {novoGol && <FolhaNovoGoleiro categoria={categoria} onFechar={() => setNovoGol(false)} onSalvo={() => setNovoGol(false)} />}
     </React.Fragment>
@@ -33222,7 +33306,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
   const [vagaSel, setVagaSel] = useState(null);
   const [imprimindo, setImprimindo] = useState(false);
   const mudou = () => { setAlterado(true); setMensagem(null); };
-  const [secao, setSecao] = useState(secaoInicial || (evento.data < hojeISO() ? "pos" : "pre"));
+  const [secao, setSecao] = useState((secaoInicial && secaoInicial !== "goleiro" ? secaoInicial : null) || (evento.data < hojeISO() ? "pos" : "pre"));
   const [editandoInfo, setEditandoInfo] = useState(false);
   const [membros, recarregarMembros] = useComissao();
   const pjSalvo = evento.pos_jogo || null;
@@ -33475,8 +33559,8 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
         <div className="tab-select abas" role="tablist">
           <button type="button" role="tab" aria-selected={secao === "pre"} className={"tab-select-item" + (secao === "pre" ? " active" : "")} onClick={() => setSecao("pre")}>Pré-jogo</button>
           <button type="button" role="tab" aria-selected={secao === "pos"} className={"tab-select-item" + (secao === "pos" ? " active" : "")} onClick={() => setSecao("pos")}>Pós-jogo</button>
-          {temPermissao(usuario, "treinador") && <button type="button" role="tab" aria-selected={secao === "goleiro"} className={"tab-select-item" + (secao === "goleiro" ? " active" : "")} onClick={() => setSecao("goleiro")}>Goleiro ao vivo</button>}
         </div>
+        {temPermissao(usuario, "treinador") && <button type="button" className="pill-btn" onClick={() => abrirScoutGoleiroDoJogo(eventoAtual())}><Icone nome="goleiros" />Scout do goleiro</button>}
         {secao !== "goleiro" && <span className={"badge " + (pjSalvo ? "verde" : "amarelo")}>{pjSalvo ? "Pós-jogo preenchido" : "Pós-jogo pendente"}</span>}
         {secao !== "goleiro" && podeEditarJogo && <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>}
       </div>
