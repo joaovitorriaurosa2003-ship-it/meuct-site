@@ -237,6 +237,29 @@ input,select,textarea{font-family:inherit;}
 .gk-tela-cheia{position:fixed; inset:0; z-index:2000; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--bg, #EEF1F5); padding:16px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));}
 .gk-tela-cheia > *{max-width:1100px; margin-left:auto; margin-right:auto;}
 body.gk-scout-aberto{overflow:hidden;}
+.lib-bloco{margin-top:14px; padding-top:14px; border-top:1px solid var(--line-soft);}
+.lib-bloco h4{margin:0 0 10px; font-size:14px; font-weight:800; color:var(--ink);}
+.lib-bloco-topo{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.lib-bloco-topo h4{margin:0;}
+.lib-dossie{display:flex; flex-direction:column; gap:10px;}
+.lib-dossie-periodo{font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;}
+.lib-comp{width:100%; max-width:560px; border-collapse:collapse; font-size:13px;}
+.lib-comp th, .lib-comp td{padding:6px 10px; border-bottom:1px solid var(--line-soft); text-align:left;}
+.lib-comp thead th{font-size:11.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.04em;}
+.lib-comp tbody th{font-weight:600; color:var(--muted);}
+.lib-comp td{font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;}
+.lib-dossie-areas{display:flex; flex-wrap:wrap; gap:6px 8px;}
+.lib-dossie-areas > span{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:10px; background:#fff; border:1px solid var(--line-soft); font-size:12.5px; color:var(--muted);}
+.lib-dossie-areas b{color:var(--ink);}
+.lib-dossie-lanc{display:flex; flex-direction:column; border:1px solid var(--line-soft); border-radius:12px; overflow:hidden; background:#fff;}
+.lib-lanc{display:grid; grid-template-columns:92px 120px 1fr auto; gap:8px; align-items:center; padding:7px 12px; font-size:12.5px; border-bottom:1px solid var(--line-soft);}
+.lib-lanc:last-child{border-bottom:none;}
+.lib-lanc-data{font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;}
+.lib-lanc-area{color:var(--muted); font-weight:600;}
+.lib-rend{margin:6px 0; padding:8px 10px; border-left:3px solid var(--line); background:#F8FAFC; border-radius:0 8px 8px 0;}
+.lib-rend p{margin:2px 0; font-size:13px;}
+.lib-rend-num{color:var(--muted); font-weight:600;}
+@media (max-width:600px){.lib-lanc{grid-template-columns:78px 1fr auto;} .lib-lanc > span:nth-child(3){display:none;}}
 .lanc-alta{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-soft);}
 .lanc-alta-form{display:flex; flex-direction:column; gap:8px;}
 .lanc-alta-form label{font-size:13px; color:var(--ink); font-weight:600;}
@@ -21011,7 +21034,7 @@ function r2QuadrosQuartos(ctx, quadros, porLinha) {
     ctx.y += h + gap;
   }
 }
-async function baixarPdfGestao({ departamento, titulo, subtitulo, faixaInfo, kpis, secoes, notas, arquivo, usuario, extra }) {
+async function baixarPdfGestao({ departamento, titulo, subtitulo, faixaInfo, kpis, secoes, notas, arquivo, usuario, extra, direto }) {
   await carregarBiblioteca("pdf");
   const doc = novoDocPdf();
   const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
@@ -21032,6 +21055,14 @@ async function baixarPdfGestao({ departamento, titulo, subtitulo, faixaInfo, kpi
     if (t.legenda) { r2LegendaStatus(ctx, t.legenda); return; }
     if (t.mapa) { if (t.mapa.length) pdfMapaCorpo(ctx, t.mapa, t.titulo, 120); else { r2Secao(ctx, t.titulo, { reservar: 12 }); r2Paragrafo(ctx, t.vazio || "Nenhuma lesão ativa para mostrar no mapa."); } return; }
     if (t.soTitulo) { r2Secao(ctx, t.titulo, { reservar: 40 }); return; }
+    if (t.imagem) {
+      const larg = Math.min(ctx.x1 - ctx.x0, t.imagem.larguraMm || 150), alt = larg * t.imagem.h / t.imagem.w;
+      r2Secao(ctx, t.titulo, { reservar: alt + 8 });
+      if (t.nota) r2Paragrafo(ctx, t.nota);
+      pdfGarantirEspaco(ctx, alt + 2);
+      doc.addImage(t.imagem.dataUrl, "PNG", ctx.x0 + ((ctx.x1 - ctx.x0) - larg) / 2, ctx.y, larg, alt);
+      ctx.y += alt + 4; return;
+    }
     if (t.quadros) {
       if (t.subtitulo) { pdfGarantirEspaco(ctx, 32); r2Texto(doc, 8.6, "bold", R2.verde); doc.text(textoPdf(t.subtitulo).toLocaleUpperCase("pt-BR"), ctx.x0, ctx.y + 3, { charSpace: 0.3 }); ctx.y += 6.5; }
       else r2Secao(ctx, t.titulo, { reservar: 30 });
@@ -21058,7 +21089,7 @@ async function baixarPdfGestao({ departamento, titulo, subtitulo, faixaInfo, kpi
   r2Assinatura(ctx, rel);
   const total = doc.getNumberOfPages();
   for (let pg = 1; pg <= total; pg++) { doc.setPage(pg); if (pg > 1) r2CabecalhoContinuacao(ctx, rel); r2Rodape(ctx, rel, pg, total); }
-  doc.save(`${arquivo}_${dataArquivo(hojeISO())}.pdf`);
+  doc.save(`${arquivo}_${dataArquivo(hojeISO())}.pdf`, direto ? { direto: true } : undefined);
 }
 const ordemNomeAtleta = (a, b) => nomeExibicao(a).localeCompare(nomeExibicao(b), "pt-BR");
 const ordemCatNome = (a, b) => String(normalizarCategoria(a.categoria) || "").localeCompare(String(normalizarCategoria(b.categoria) || "")) || ordemNomeAtleta(a, b);
@@ -21391,6 +21422,125 @@ function podeIndicarLiberacao(u) { return !!u && (u.role === "admin" || ["treina
 function podeConfirmarLiberacao(u) { return !!u && u.role === "admin" && !u.simulando; }
 async function carregarLiberacoes() { const s = await db.collection(COL_LIBERACOES).get(); return s.docs.map((d) => ({ id: d.id, ...d.data() })); }
 function dataLiberacao(l) { return l.data_saida || l.decidido_dia || l.indicado_dia || ""; }
+const AREAS_DOSSIE = [["psi", "Psicologia"], ["fisio", "Fisioterapia"], ["medicina", "Medicina"], ["nutricao", "Nutrição"], ["fisiologia", "Fisiologia"], ["performance", "Desempenho"], ["social", "Serviço social"]];
+/** Junta tudo o que foi lançado do atleta desde que entrou no clube (todas as áreas, jogos, treinos, testes e avaliações). */
+async function dossieLiberacao(atleta, atletas) {
+  const id = atleta.id;
+  const pega = (p) => p.catch(() => null);
+  const [regsAreas, evSnap, testesSnap, fisSnap, constructos, ckSnap] = await Promise.all([
+    Promise.all(AREAS_DOSSIE.map(([area]) => pega(db.collection(COL_ATLETAS).doc(id).collection(SUBCOLS[area]).get()
+      .then((s) => s.docs.map((d) => { const r = { id: d.id, ...d.data() }; return area === "psi" ? limparRegistroPsi(r) : r; }))))),
+    pega(db.collection(COL_EVENTOS).get()),
+    pega(db.collection(COL_TESTES).get()),
+    pega(db.collection(COL_AVAL_FISICA).where("atletaId", "==", id).get()),
+    pega(carregarAvaliacoesEntrada(id)),
+    pega(db.collection(COL_CHECKINS).where("atletaId", "==", id).get()),
+  ]);
+  const hoje = hojeISO();
+  const inicio = atleta.data_chegada || "";
+  const noPeriodo = (d) => !!d && d <= hoje && (!inicio || d >= inicio);
+  const areas = AREAS_DOSSIE.map(([area, label], i) => {
+    const regs = regsAreas[i] === null ? null : regsAreas[i].filter((r) => noPeriodo(r.data)).sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+    return { area, label, regs, semAcesso: regsAreas[i] === null,
+      alertas: regs ? (() => { const ultVerde = regs.filter((r) => r.sinal === "verde" || r.alta_em).reduce((m, r) => ((r.data || "") > m ? r.data : m), ""); return regs.filter((r) => (r.sinal === "vermelho" || r.sinal === "amarelo") && !r.alta_em && (r.data || "") > ultVerde).length; })() : 0 };
+  });
+  const eventos = evSnap ? evSnap.docs.map((d) => ({ id: d.id, ...d.data() })) : [];
+  const porId = {}; (atletas || []).forEach((a) => { porId[a.id] = a; }); porId[id] = atleta;
+  const jogos = eventos.filter((e) => e.tipo === "jogo" && e.data && e.data <= hoje && (!inicio || e.data >= inicio));
+  const resumos = jogos.map((e) => resumoJogo(e, porId));
+  const somas = somarJogosPorAtleta(resumos);
+  const vazio = { convocado: 0, titular: 0, jogou: 0, minutos: 0, gols: 0, assist: 0, ca: 0, cv: 0, comPos: 0 };
+  const meu = { ...vazio, ...(somas.find((s) => s.atleta && s.atleta.id === id) || {}) }; delete meu.atleta;
+  const base = posicaoBase(atleta.posicao);
+  const pares = somas.filter((s) => s.atleta && s.atleta.id !== id && !s.atleta.inativo && posicaoBase(s.atleta.posicao) === base && atletaNaCategoria(s.atleta, atleta.categoria));
+  const med = (k) => pares.length ? pares.reduce((t, s) => t + (s[k] || 0), 0) / pares.length : null;
+  const comparacao = { posicao: base || "-", n: pares.length, convocado: med("convocado"), titular: med("titular"), jogou: med("jogou"), minutos: med("minutos"), gols: med("gols"), assist: med("assist") };
+  const ranking = pares.length && (meu.minutos || pares.some((s) => s.minutos)) ? [...pares.map((s) => s.minutos), meu.minutos].sort((a, b) => b - a).indexOf(meu.minutos) + 1 : null;
+  const treinos = eventos.filter((e) => e.tipo === "treino" && noPeriodo(e.data) && e.plano_treino && e.plano_treino.relatorio && e.plano_treino.relatorio.presenca && e.plano_treino.relatorio.presenca[id]);
+  const presenca = {}; treinos.forEach((e) => { const v = e.plano_treino.relatorio.presenca[id]; presenca[v] = (presenca[v] || 0) + 1; });
+  const testes = testesSnap ? testesSnap.docs.map((d) => d.data()).filter((b) => b.resultados && b.resultados[id] !== undefined && noPeriodo(b.data)).sort((a, b) => (b.data || "").localeCompare(a.data || "")) : [];
+  const fisica = fisSnap ? fisSnap.docs.map((d) => d.data()).sort((a, b) => (b.data || "").localeCompare(a.data || "")) : [];
+  const fisioTudo = regsAreas[AREAS_DOSSIE.findIndex((x) => x[0] === "fisio")] || [];
+  const lesoes = calcularEpisodiosLesao(fisioTudo).sort((a, b) => (b.dataInicio || "").localeCompare(a.dataInicio || ""));
+  const checkins = ckSnap ? ckSnap.docs.map((x) => x.data()).filter((c) => noPeriodo(c.data)) : null;
+  return { inicio, areas, lesoes, checkins, jogos: resumos.filter((r) => r.jogadores.some((j) => j.id === id)), meu, comparacao, ranking, treinos: treinos.length, presenca, testes, fisica, constructos: constructos || [] };
+}
+function resumoDossie(d) {
+  return { inicio: d.inicio || "", numeros: d.meu, comparacao: d.comparacao, ranking_minutos: d.ranking,
+    treinos: d.treinos, presenca: d.presenca, areas: Object.fromEntries(d.areas.map((a) => [a.area, a.regs ? a.regs.length : -1])) };
+}
+const fmtMed = (v) => (v === null || v === undefined ? "-" : (Math.round(v * 10) / 10).toString().replace(".", ","));
+/** PDF da liberação: rendimento técnico, números de jogo, comparação com a posição e todos os lançamentos do atleta. */
+async function pdfDossieLiberacao(l, atleta, atletas, usuario) {
+  const d = await dossieLiberacao(atleta, atletas);
+  const m = d.meu, c = d.comparacao, rend = l.rendimento || {};
+  const pres = d.presenca || {}; const presentes = pres.presente || 0;
+  const pctPres = d.treinos ? Math.round((presentes * 100) / d.treinos) + "%" : "-";
+  const linhaArea = (a) => [a.label, a.semAcesso ? "sem acesso" : String(a.regs.length), a.regs && a.regs[0] ? formatarData(a.regs[0].data) : "-", a.semAcesso ? "-" : String(a.alertas)];
+  const textoReg = (a, r) => {
+    if (a.area === "medicina" && textoClinicoRestrito("medicina")) return "";
+    return String(r.nota || r.detalhe || r.descricao || "").replace(/\s+/g, " ").slice(0, 220);
+  };
+  const lanc = []; d.areas.forEach((a) => (a.regs || []).forEach((r) => lanc.push([formatarData(r.data), a.label, r.tipo || "-", r.alta_em ? "Alta" : labelSinalLancamento(r.sinal), textoReg(a, r)])));
+  lanc.sort((x, y) => y[0].split("/").reverse().join("").localeCompare(x[0].split("/").reverse().join("")));
+  const jogosBody = d.jogos.map((r) => { const j = r.jogadores.find((x) => x.id === atleta.id); const p = placarEvento(r.evento);
+    return [formatarData(r.evento.data), "x " + (r.evento.adversario || "-"), p ? p.nos + " x " + p.eles : "-", j.titular ? "Titular" : "Reserva", r.preenchido ? String(j.minutos || 0) : "-", r.preenchido ? String(j.gols || 0) : "-", r.preenchido ? String(j.assist || 0) : "-"]; });
+  const consBody = (d.constructos || []).map((x) => [formatarData(x.data), x.constructo || "-", x.autor_nome || "-", fmtMedia(x.media), String(x.parecer || "").slice(0, 160)]);
+  const periodo = (d.inicio ? "desde " + formatarData(d.inicio) : "desde o primeiro registro") + " até " + formatarData(hojeISO());
+  // Avaliação física: boneco das dobras (última avaliação comparada com a anterior e com a média do grupo no mesmo dia).
+  const ultF = d.fisica[0], antF = d.fisica[1];
+  let boneco = null;
+  if (ultF && ultF.dobras) {
+    let medias = null;
+    try {
+      const mesmoDia = (await db.collection(COL_AVAL_FISICA).where("data", "==", ultF.data).get()).docs.map((x) => x.data()).filter((x) => !ultF.categoria || x.categoria === ultF.categoria);
+      if (mesmoDia.length > 1) { medias = {}; DOBRAS_FAULKNER.forEach((db_) => { const v = mesmoDia.map((x) => numBr(x.dobras && x.dobras[db_.id])).filter((v) => v !== null); medias[db_.id] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }); }
+    } catch (e) { medias = null; }
+    try { const r = await renderizarSvgFora(<BonecoDobras dobras={ultF.dobras} anteriores={antF && antF.dobras} medias={medias} />, 900); try { if (r.svg) boneco = await svgParaPng(r.svg, 1400); } finally { r.limpar(); } } catch (e) { boneco = null; }
+  }
+  const corG = (v) => { const n = numBr(String(v).replace("%", "")); return n === null ? "neutro" : ({ verde: "verde", amarelo: "amarelo", vermelho: "vermelho" }[corGordura(n)] || "neutro"); };
+  const fisicaBody = d.fisica.map((f) => [formatarData(f.data), fmtBr(f.peso), fmtBr(f.altura, 2), ...DOBRAS_FAULKNER.map((x) => fmtBr(f.dobras && f.dobras[x.id])), fmtBr(f.soma), f.gordura != null ? fmtBr(f.gordura, 2) + "%" : "-", fmtBr(f.massa_gorda, 2), fmtBr(f.massa_magra, 2), fmtBr(f.imc, 2)]);
+  const lesoesBody = (d.lesoes || []).map((ep) => [ep.local || "-", formatarData(ep.dataInicio), ep.gravidade || "-", ep.ativo ? (((FASES_RTP.find((f) => f.id === ep.faseAtual) || {}).label) || ep.faseAtual) : "Liberado", ep.reincidente ? "Sim" : "Não"]);
+  const ck = d.checkins || [];
+  const bem = ck.filter((c) => c.tipo === "bemestar"), pse = ck.filter((c) => c.tipo === "pse");
+  const medCk = (lst, k) => { const v = lst.map((c) => Number(c[k])).filter((n) => !isNaN(n)); return v.length ? fmtBr(v.reduce((a, b) => a + b, 0) / v.length, 1) : "-"; };
+  await baixarPdfGestao({
+    departamento: "Comissão técnica", titulo: "DOSSIÊ DE LIBERAÇÃO", subtitulo: (nomeExibicao(atleta) || l.atleta_nome) + " · " + periodo, usuario, arquivo: "Dossie_liberacao_" + fatiaArquivo(atleta.apelido || atleta.nome || "atleta"),
+    faixaInfo: [["Atleta", atleta.nome || l.atleta_nome || "-"], ["Categoria", rotuloCategoriasAtleta(atleta) || l.categoria || "-"], ["Posição", atleta.posicao || "-"], ["Nascimento", atleta.data_nascimento ? formatarData(atleta.data_nascimento) : "-"],
+      ["No clube desde", atleta.data_chegada ? formatarData(atleta.data_chegada) : "-"], ["Situação", (STATUS_LIBERACAO[l.status] || [null, l.status])[1]]],
+    kpis: [
+      { label: "Jogos", valor: String(m.jogou), sub: m.convocado + " convocações", cor: "navy" },
+      { label: "Minutos", valor: String(m.minutos), sub: c.n ? "média da posição " + fmtMed(c.minutos) : "", cor: "navy" },
+      { label: "Gols / assist.", valor: m.gols + " / " + m.assist, cor: "navy" },
+      { label: "Presença em treino", valor: pctPres, sub: d.treinos + " treinos com chamada", cor: "navy" },
+      { label: "% de gordura", valor: ultF && ultF.gordura != null ? fmtBr(ultF.gordura, 1) + "%" : "-", sub: ultF ? "em " + formatarData(ultF.data) : "sem avaliação física", cor: ultF && ultF.gordura != null ? ({ verde: "verde", amarelo: "amarelo", vermelho: "vermelho" }[corGordura(ultF.gordura)] || "navy") : "navy" },
+      { label: "Lesões registradas", valor: String((d.lesoes || []).length), sub: (d.lesoes || []).filter((x) => x.ativo).length + " ativa(s)", cor: (d.lesoes || []).some((x) => x.ativo) ? "vermelho" : "verde" },
+      { label: "Alertas em aberto", valor: String(d.areas.reduce((t, a) => t + a.alertas, 0)), sub: "vermelho ou amarelo", cor: d.areas.some((a) => a.alertas) ? "amarelo" : "verde" },
+    ],
+    secoes: [
+      { titulo: "Ficha do atleta", head: ["Nome", "Apelido", "Nascimento", "Altura", "Peso", "Pé", "Camisa"], body: [[atleta.nome || "-", atleta.apelido || "-", atleta.data_nascimento ? formatarData(atleta.data_nascimento) : "-", atleta.altura ? fmtBr(atleta.altura, 2) + " m" : "-", atleta.peso ? fmtBr(atleta.peso) + " kg" : "-", atleta.pe || atleta.perna || "-", atleta.camisa ? String(atleta.camisa) : "-"]] },
+      { titulo: "Motivo e explicação de quem indicou", head: ["Motivo", "Indicado por", "Em", "Explicação"], body: [[l.motivo || "-", l.indicado_por_nome || "-", formatarData(l.indicado_dia), l.obs || "-"]] },
+      { titulo: "Rendimento técnico: parecer do treinador", head: ["Pontos fortes", "Pontos a melhorar", "Parecer"], body: [[rend.fortes || "-", rend.melhorar || "-", rend.parecer || "-"]] },
+      { titulo: "Números de jogo x média da posição (" + (c.posicao || "-") + ")",
+        head: ["", "Convocações", "Titular", "Jogou", "Minutos", "Gols", "Assist.", "Cartões"],
+        body: [["Atleta", String(m.convocado), String(m.titular), String(m.jogou), String(m.minutos), String(m.gols), String(m.assist), m.ca + " A / " + m.cv + " V"],
+          ["Média da posição", fmtMed(c.convocado), fmtMed(c.titular), fmtMed(c.jogou), fmtMed(c.minutos), fmtMed(c.gols), fmtMed(c.assist), "-"]] ,
+        nota: "Média de " + c.n + " atleta" + (c.n === 1 ? "" : "s") + " da mesma posição e categoria." + (d.ranking ? " Em minutos jogados, o atleta é o " + d.ranking + "º de " + (c.n + 1) + "." : "") },
+      { titulo: "Jogos do atleta", head: ["Data", "Adversário", "Placar", "Entrou como", "Min", "Gols", "Assist."], body: jogosBody, vazio: "Nenhum jogo no período." },
+      { titulo: "Presença em treino", head: ["Presente", "Ausente", "Poupado", "Lesionado", "Treinos com chamada"], body: [[String(pres.presente || 0), String(pres.ausente || 0), String(pres.poupado || 0), String(pres.lesionado || 0), String(d.treinos)]] },
+      { titulo: "Lançamentos por área", head: ["Área", "Lançamentos", "Último", "Alertas em aberto"], body: d.areas.map(linhaArea) },
+      { titulo: "Mapa de lesões (todas as lesões registradas)", mapa: marcasAgrupadasMapa(d.lesoes || []), vazio: "Nenhuma lesão registrada." },
+      { titulo: "Histórico de lesões", head: ["Região", "Início", "Gravidade", "Situação", "Reincidente"], body: lesoesBody, vazio: "Nenhuma lesão registrada." },
+      boneco ? { titulo: "Avaliação física: dobras cutâneas em " + formatarData(ultF.data), imagem: { ...boneco, larguraMm: 150 }, nota: "Pontos das 4 dobras do protocolo de Faulkner (marcados em vermelho no corpo), com o valor de cada uma e a diferença para a avaliação anterior. A cor compara com a média do grupo avaliado no mesmo dia." } : null,
+      { titulo: "Composição corporal (protocolo de Faulkner)", head: ["Data", "Peso", "Alt.", "Tric.", "Subesc.", "Supra.", "Abd.", "Soma", "% Gord.", "MG", "MM", "IMC"], body: fisicaBody, pills: { 8: corG }, vazio: "Nenhuma avaliação física." },
+      { titulo: "Check-in diário", head: ["Respostas de bem-estar", "Sono", "Cansaço", "Dor", "Estresse", "Humor", "Respostas de PSE", "PSE média"], body: d.checkins === null ? [] : [[String(bem.length), medCk(bem, "sono"), medCk(bem, "cansaco"), medCk(bem, "dor"), medCk(bem, "estresse"), medCk(bem, "humor"), String(pse.length), medCk(pse, "pse")]], vazio: d.checkins === null ? "Sem acesso aos check-ins." : "Nenhum check-in no período." },
+      { titulo: "Avaliação por constructos", head: ["Data", "Constructo", "Avaliador", "Média", "Parecer"], body: consBody, vazio: "Nenhuma avaliação por constructos." },
+      { titulo: "Testes físicos", head: ["Data", "Teste", "Resultado"], body: d.testes.map((b) => [formatarData(b.data), b.teste_nome || "-", String(b.resultados[atleta.id]).replace(".", ",") + " " + (b.unidade || "")]), vazio: "Nenhum teste físico." },
+      { titulo: "Todos os lançamentos (" + lanc.length + ")", head: ["Data", "Área", "Tipo", "Sinal", "Resumo"], body: lanc, vazio: "Nenhum lançamento no período." },
+    ],
+    notas: ["Período: " + periodo + ".", "Conteúdo clínico restrito não entra neste documento.", "Documento interno de apoio à decisão de liberação."],
+  });
+}
 
 function ViewLiberacao({ usuario, atletas, onMudou }) {
   const { useState, useEffect } = React;
@@ -21401,6 +21551,8 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
   const [form, setForm] = useState(null);
   const [decisao, setDecisao] = useState(null);
   const [salvando, setSalvando] = useState(false);
+  const [puxado, setPuxado] = useState(null);
+  const [gerandoPdf, setGerandoPdf] = useState(null);
   const vmHist = useVerMais(10);
   const podeIndicar = podeIndicarLiberacao(usuario), podeConfirmar = podeConfirmarLiberacao(usuario);
   function carregar() {
@@ -21428,9 +21580,11 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
       await db.collection(COL_LIBERACOES).add({
         atleta_id: a.id, atleta_nome: String(a.nome || "").slice(0, 120), atleta_apelido: String(a.apelido || "").slice(0, 60), categoria: a.categoria || "", posicao: a.posicao || "",
         status: "indicado", motivo: form.motivo, obs: String(form.obs || "").slice(0, 1500), data_prevista: form.data_prevista || "",
+        rendimento: { fortes: String(form.fortes || "").slice(0, 1500), melhorar: String(form.melhorar || "").slice(0, 1500), parecer: String(form.parecer || "").slice(0, 1500) },
+        ...(puxado && puxado.atleta_id === a.id && puxado.dados ? { dossie: resumoDossie(puxado.dados), dossie_dia: hojeISO() } : {}),
         indicado_por_uid: usuario.id, indicado_por_nome: nomeUsuario(usuario), indicado_dia: hojeISO(), indicado_em: firebase.firestore.FieldValue.serverTimestamp(),
       });
-      setForm(null); setMsg({ t: nomeExibicao(a) + " foi indicado para liberação. O admin confirma por aqui." }); carregar();
+      setForm(null); setPuxado(null); setMsg({ t: nomeExibicao(a) + " foi indicado para liberação. O admin confirma por aqui." }); carregar();
     } catch (e) { falhou(e); }
     setSalvando(false);
   }
@@ -21467,6 +21621,20 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
       await lote.commit(); avisarAtletaMudou(); if (onMudou) onMudou(); carregar();
     } catch (e) { falhou(e); }
   }
+  async function puxarLancamentos() {
+    const a = porId.get(form.atleta_id);
+    if (!a) { setMsg({ erro: true, t: "Escolha o atleta primeiro." }); return; }
+    setPuxado({ atleta_id: a.id, carregando: true });
+    try { setPuxado({ atleta_id: a.id, dados: await dossieLiberacao(a, [...(atletas || []), ...inativos]) }); }
+    catch (e) { setPuxado({ atleta_id: a.id, erro: e.message }); }
+  }
+  async function dossiePdf(l) {
+    const a = porId.get(l.atleta_id) || { id: l.atleta_id, nome: l.atleta_nome, apelido: l.atleta_apelido, categoria: l.categoria, posicao: l.posicao };
+    setGerandoPdf(l.id);
+    try { await pdfDossieLiberacao(l, a, [...(atletas || []), ...inativos], usuario); }
+    catch (e) { setMsg({ erro: true, t: "Não consegui gerar o dossiê: " + e.message }); }
+    setGerandoPdf(null);
+  }
   async function pdf() {
     try { await pdfLiberacoes(lista || [], [...(atletas || []), ...inativos], usuario, ano + "-01-01", hojeISO(), ""); }
     catch (e) { setMsg({ erro: true, t: "Não consegui gerar o PDF: " + e.message }); }
@@ -21501,7 +21669,7 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
           <h3>Aguardando confirmação ({aguardando.length})</h3>
           <div className="lib-acoes">
             <button type="button" className="pill-btn" onClick={pdf}><Icone nome="pdf" />PDF</button>
-            {podeIndicar && !form && <button type="button" className="pill-btn primary" onClick={() => setForm({ atleta_id: "", motivo: "", obs: "", data_prevista: "" })}>+ Indicar atleta</button>}
+            {podeIndicar && !form && <button type="button" className="pill-btn primary" onClick={() => { setPuxado(null); setForm({ atleta_id: "", motivo: "", obs: "", data_prevista: "", fortes: "", melhorar: "", parecer: "" }); }}>+ Indicar atleta</button>}
           </div>
         </div>
         {form && (
@@ -21511,6 +21679,23 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
               <div className="field"><label>Motivo</label><select value={form.motivo} onChange={(e) => setForm({ ...form, motivo: e.target.value })}><option value="">Escolha</option>{MOTIVOS_LIBERACAO.map((m) => <option key={m}>{m}</option>)}</select></div>
               <div className="field"><label>Saída prevista (opcional)</label><input type="date" value={form.data_prevista} onChange={(e) => setForm({ ...form, data_prevista: e.target.value })} /></div>
               <div className="field full"><label>Explique para quem vai confirmar</label><textarea rows={3} value={form.obs} onChange={(e) => setForm({ ...form, obs: e.target.value })} placeholder="O que foi observado, conversas com o atleta e a família, o que a comissão decidiu..." /></div>
+            </div>
+            <div className="lib-bloco">
+              <h4>Rendimento técnico</h4>
+              <div className="form-grid">
+                <div className="field"><label>Pontos fortes</label><textarea rows={3} value={form.fortes || ""} onChange={(e) => setForm({ ...form, fortes: e.target.value })} placeholder="O que o atleta faz bem em campo" /></div>
+                <div className="field"><label>Pontos a melhorar</label><textarea rows={3} value={form.melhorar || ""} onChange={(e) => setForm({ ...form, melhorar: e.target.value })} placeholder="Onde ficou abaixo do esperado" /></div>
+                <div className="field full"><label>Parecer do treinador</label><textarea rows={3} value={form.parecer || ""} onChange={(e) => setForm({ ...form, parecer: e.target.value })} placeholder="Conclusão técnica sobre a permanência do atleta" /></div>
+              </div>
+            </div>
+            <div className="lib-bloco">
+              <div className="lib-bloco-topo">
+                <h4>Lançamentos do atleta</h4>
+                <button type="button" className="pill-btn" onClick={puxarLancamentos} disabled={!form.atleta_id || (puxado && puxado.carregando)}>{puxado && puxado.carregando && puxado.atleta_id === form.atleta_id ? "Puxando..." : puxado && puxado.dados && puxado.atleta_id === form.atleta_id ? "Puxar de novo" : "Puxar todos os lançamentos"}</button>
+              </div>
+              {!(puxado && puxado.atleta_id === form.atleta_id) && <p className="muted">Busca, desde que o atleta entrou no clube, os números de jogo, a comparação com a posição, a presença em treino e os lançamentos de todas as áreas. Tudo entra no dossiê em PDF da liberação.</p>}
+              {puxado && puxado.atleta_id === form.atleta_id && puxado.erro && <div className="form-erro">Não consegui puxar: {puxado.erro}</div>}
+              {puxado && puxado.atleta_id === form.atleta_id && puxado.dados && <ResumoDossieLib d={puxado.dados} />}
             </div>
             <div className="lib-acoes" style={{ justifyContent: "flex-end" }}>
               <button type="button" className="pill-btn" onClick={() => setForm(null)}>Cancelar</button>
@@ -21528,6 +21713,7 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
                 <small>{quem(l)}</small>
                 <span className="lib-motivo"><i className="badge amarelo">{l.motivo}</i>{l.data_prevista ? " saída prevista " + formatarData(l.data_prevista) : ""}</span>
                 {l.obs && <p>{l.obs}</p>}
+                <RendimentoLib l={l} />
                 <small>Indicado por {l.indicado_por_uid === usuario.id ? "você" : l.indicado_por_nome} em {formatarData(l.indicado_dia)}</small>
                 {caixaDecisao(l)}
               </div>
@@ -21536,6 +21722,7 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
                   {podeConfirmar && <button type="button" className="pill-btn perigo" onClick={() => setDecisao({ id: l.id, tipo: "liberar", data: l.data_prevista || hojeISO(), obs: "" })}>Confirmar liberação</button>}
                   {podeConfirmar && <button type="button" className="pill-btn" onClick={() => setDecisao({ id: l.id, tipo: "manter", data: "", obs: "" })}>Manter no elenco</button>}
                   {(podeConfirmar || (podeIndicar && l.indicado_por_uid === usuario.id)) && <button type="button" className="pill-btn" onClick={() => cancelar(l)}>Cancelar indicação</button>}
+                  <button type="button" className="pill-btn" onClick={() => dossiePdf(l)} disabled={gerandoPdf === l.id}><Icone nome="pdf" />{gerandoPdf === l.id ? "Gerando..." : "Dossiê em PDF"}</button>
                 </div>
               )}
             </div>
@@ -21557,7 +21744,10 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
                   <small>{l.status === "liberado" ? "Saída em " + formatarData(l.data_saida) + (l.decidido_por_nome ? " · confirmado por " + l.decidido_por_nome : "") : (l.decidido_por_nome ? rot + " por " + l.decidido_por_nome + " em " + formatarData(l.decidido_dia) : "")}{l.reativado_dia ? " · reativado em " + formatarData(l.reativado_dia) : ""}</small>
                   {l.decisao_obs && <p>{l.decisao_obs}</p>}
                 </div>
-                {podeConfirmar && l.status === "liberado" && <div className="lib-acoes lib-botoes"><button type="button" className="pill-btn" onClick={() => reativar(l)}>Reativar</button></div>}
+                <div className="lib-acoes lib-botoes">
+                  <button type="button" className="pill-btn" onClick={() => dossiePdf(l)} disabled={gerandoPdf === l.id}><Icone nome="pdf" />{gerandoPdf === l.id ? "Gerando..." : "Dossiê"}</button>
+                  {podeConfirmar && l.status === "liberado" && <button type="button" className="pill-btn" onClick={() => reativar(l)}>Reativar</button>}
+                </div>
               </div>
             ); })}
           </div>
@@ -21568,6 +21758,61 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
   );
 }
 
+function RendimentoLib({ l }) {
+  const r = l.rendimento || {}, d = l.dossie;
+  if (!r.fortes && !r.melhorar && !r.parecer && !d) return null;
+  return (
+    <div className="lib-rend">
+      {r.fortes && <p><b>Pontos fortes:</b> {r.fortes}</p>}
+      {r.melhorar && <p><b>A melhorar:</b> {r.melhorar}</p>}
+      {r.parecer && <p><b>Parecer do treinador:</b> {r.parecer}</p>}
+      {d && d.numeros && <p className="lib-rend-num">{d.numeros.jogou} jogos · {d.numeros.minutos} min · {d.numeros.gols} gols · {d.numeros.assist} assist.{d.comparacao && d.comparacao.n ? " · média da posição " + fmtMed(d.comparacao.minutos) + " min" : ""}{d.ranking_minutos ? " · " + d.ranking_minutos + "º em minutos na posição" : ""}</p>}
+    </div>
+  );
+}
+function ResumoDossieLib({ d }) {
+  const m = d.meu, c = d.comparacao, pres = d.presenca || {};
+  const vm = useVerMais(6);
+  const lanc = []; d.areas.forEach((a) => (a.regs || []).forEach((r) => lanc.push({ a, r })));
+  lanc.sort((x, y) => (y.r.data || "").localeCompare(x.r.data || ""));
+  const linha = (rot, v, med) => <tr><th>{rot}</th><td>{v}</td><td>{med}</td></tr>;
+  return (
+    <div className="lib-dossie">
+      <div className="lib-dossie-periodo">{d.inicio ? "Desde " + formatarData(d.inicio) : "Desde o primeiro registro"} até hoje</div>
+      <table className="lib-comp">
+        <thead><tr><th></th><th>Atleta</th><th>Média da posição{c.n ? " (" + c.n + ")" : ""}</th></tr></thead>
+        <tbody>
+          {linha("Convocações", m.convocado, fmtMed(c.convocado))}
+          {linha("Titular", m.titular, fmtMed(c.titular))}
+          {linha("Jogos com minutos", m.jogou, fmtMed(c.jogou))}
+          {linha("Minutos", m.minutos, fmtMed(c.minutos))}
+          {linha("Gols", m.gols, fmtMed(c.gols))}
+          {linha("Assistências", m.assist, fmtMed(c.assist))}
+          {linha("Cartões", m.ca + " amarelo" + (m.ca === 1 ? "" : "s") + (m.cv ? ", " + m.cv + " vermelho" + (m.cv === 1 ? "" : "s") : ""), "-")}
+        </tbody>
+      </table>
+      {d.ranking ? <p className="muted">Em minutos, é o {d.ranking}º de {c.n + 1} na posição ({c.posicao}) da categoria.</p> : <p className="muted">{c.n ? "Ninguém da posição tem minutos registrados no período." : "Sem outro atleta da mesma posição na categoria para comparar."}</p>}
+      <div className="lib-dossie-areas">
+        <span><b>{d.treinos}</b> treinos com chamada · {pres.presente || 0} presente{(pres.presente || 0) === 1 ? "" : "s"}{pres.ausente ? " · " + pres.ausente + " ausente" + (pres.ausente === 1 ? "" : "s") : ""}</span>
+        {d.areas.map((a) => <span key={a.area}>{a.label}: <b>{a.semAcesso ? "sem acesso" : a.regs.length}</b>{a.alertas ? <i className="badge amarelo">{a.alertas} em aberto</i> : null}</span>)}
+        <span>Testes físicos: <b>{d.testes.length}</b></span>
+        <span>Avaliação física: <b>{d.fisica.length}</b></span>
+        <span>Constructos: <b>{d.constructos.length}</b></span>
+      </div>
+      {lanc.length > 0 && (
+        <div className="lib-dossie-lanc">
+          {lanc.map(({ a, r }, i) => (
+            <div key={a.area + (r.id || i)} className={"lib-lanc" + vm.classe(i, lanc.length)}>
+              <span className="lib-lanc-data">{formatarData(r.data)}</span><span className="lib-lanc-area">{a.label}</span><span>{r.tipo || "-"}</span>
+              <i className={"badge " + (r.alta_em ? "verde" : r.sinal && r.sinal !== "neutro" ? r.sinal : "neutro")}>{r.alta_em ? "Alta" : labelSinalLancamento(r.sinal)}</i>
+            </div>
+          ))}
+          {vm.botao(lanc.length, "lançamentos")}
+        </div>
+      )}
+    </div>
+  );
+}
 function PaginaLiberacao({ usuario }) {
   const { useState, useEffect } = React;
   const [atletas, setAtletas] = useState(null);
@@ -33227,6 +33472,96 @@ function PainelJogosAtleta({ atleta, dados }) {
   );
 }
 
+/** Desenha um componente React fora da tela e devolve o <svg> dele (para virar imagem no PDF). */
+async function renderizarSvgFora(elemento, larguraPx) {
+  const caixa = document.createElement("div");
+  caixa.style.cssText = "position:fixed;left:-10000px;top:0;width:" + (larguraPx || 800) + "px;pointer-events:none;opacity:1;";
+  document.body.appendChild(caixa);
+  const raiz = ReactDOM.createRoot(caixa);
+  if (ReactDOM.flushSync) ReactDOM.flushSync(() => raiz.render(elemento)); else raiz.render(elemento);
+  await new Promise((r) => setTimeout(r, 80));
+  return { svg: caixa.querySelector("svg"), limpar: () => { try { raiz.unmount(); } catch (e) {} caixa.remove(); } };
+}
+/** SVG da tela vira PNG, levando junto as cores que vêm do CSS. */
+async function svgParaPng(svgEl, larguraPx) {
+  const clone = svgEl.cloneNode(true);
+  const orig = [svgEl, ...svgEl.querySelectorAll("*")], copia = [clone, ...clone.querySelectorAll("*")];
+  const props = ["fill", "stroke", "stroke-width", "stroke-dasharray", "opacity", "fill-opacity", "stroke-opacity", "font-size", "font-weight", "font-family", "text-anchor", "dominant-baseline", "display", "visibility"];
+  orig.forEach((el, i) => { const cs = getComputedStyle(el); const alvo = copia[i]; if (!alvo || !alvo.setAttribute) return; alvo.removeAttribute("class"); props.forEach((p) => { const v = cs.getPropertyValue(p); if (v) alvo.style.setProperty(p, v); }); alvo.style.removeProperty("animation"); alvo.style.removeProperty("transition"); });
+  const vb = (svgEl.getAttribute("viewBox") || "0 0 400 400").split(/[\s,]+/).map(Number);
+  const W = larguraPx || 1200, H = Math.round(W * vb[3] / vb[2]);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg"); clone.setAttribute("width", W); clone.setAttribute("height", H);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml;charset=utf-8" }));
+  try {
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("Não consegui desenhar a figura.")); i.src = url; });
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const c2 = cv.getContext("2d"); c2.fillStyle = "#fff"; c2.fillRect(0, 0, W, H); c2.drawImage(img, 0, 0, W, H);
+    return { dataUrl: cv.toDataURL("image/png"), w: W, h: H };
+  } finally { URL.revokeObjectURL(url); }
+}
+/* ---------- Relatório de minutagem ---------- */
+const POS_ORDEM_MIN = ["Goleiro", "Lateral", "Zagueiro", "Volante", "Meia", "Extremo", "Atacante"];
+/** Minutagem por atleta no recorte: % dos minutos possíveis, titular/entrou/não jogou e jogo a jogo. */
+function calcularMinutagem(resumos, { atletaId, limiteBaixo = 30, limiteAlto = 85 } = {}) {
+  const comPos = resumos.filter((r) => r.preenchido);
+  const somas = somarJogosPorAtleta(resumos).filter((s) => s.atleta && (!atletaId || s.atleta.id === atletaId));
+  const linhas = somas.map((s) => {
+    const a = s.atleta;
+    const possiveis = comPos.filter((r) => !r.evento.categoria || r.evento.categoria === "ambas" || atletaNaCategoria(a, r.evento.categoria)).reduce((t, r) => t + r.duracao, 0);
+    const pct = possiveis ? Math.round((s.minutos * 100) / possiveis) : null;
+    let entrou = 0, naoJogou = 0;
+    const porJogo = {};
+    resumos.forEach((r) => { const j = r.jogadores.find((x) => x.id === a.id); if (!j) return;
+      porJogo[r.evento.id] = { titular: j.titular, min: r.preenchido ? j.minutos || 0 : null };
+      if (r.preenchido) { if (!j.titular && j.minutos > 0) entrou++; if (!(j.minutos > 0)) naoJogou++; } });
+    const situacao = pct === null ? "Sem pós-jogo" : pct < limiteBaixo ? "Pouca minutagem" : pct >= limiteAlto ? "Muita minutagem" : "Regular";
+    const pos = posicaoBase(a.posicao) || "Sem posição";
+    return { ...s, possiveis, pct, entrou, naoJogou, porJogo, situacao, pos };
+  });
+  const ordemPos = (p) => { const i = POS_ORDEM_MIN.findIndex((x) => p.startsWith(x)); return i < 0 ? 99 : i; };
+  linhas.sort((x, y) => ordemPos(x.pos) - ordemPos(y.pos) || x.pos.localeCompare(y.pos) || y.minutos - x.minutos || nomeExibicao(x.atleta).localeCompare(nomeExibicao(y.atleta), "pt-BR"));
+  return { linhas, comPos: comPos.length, disputados: comPos.reduce((t, r) => t + r.duracao, 0) };
+}
+async function baixarMinutagemPdf(jogos, porId, usuario, filtros) {
+  const ord = jogos.slice().sort((a, b) => (a.data + (a.hora || "")).localeCompare(b.data + (b.hora || "")));
+  const resumos = ord.map((e) => resumoJogo(e, porId));
+  const lim = Number(filtros.limiteBaixo) || 30, limA = Number(filtros.limiteAlto) || 85;
+  const m = calcularMinutagem(resumos, { atletaId: filtros.atletaId, limiteBaixo: lim, limiteAlto: limA });
+  const L = m.linhas;
+  const pctTxt = (p) => (p === null ? "-" : p + "%");
+  const corSit = (v) => (v === "Pouca minutagem" ? "vermelho" : v === "Muita minutagem" ? "amarelo" : v === "Regular" ? "verde" : "neutro");
+  const linhaAtleta = (x) => [nomeExibicao(x.atleta), SIGLA_POSICAO[x.atleta.posicao] || x.atleta.posicao || "-", String(x.convocado), String(x.titular), String(x.entrou), String(x.naoJogou), String(x.minutos), pctTxt(x.pct), x.jogou ? String(Math.round(x.minutos / x.jogou)) : "-", x.situacao];
+  const head = ["Atleta", "Pos.", "Conv.", "Titular", "Entrou", "Não jogou", "Min", "% possíveis", "Min/jogo", "Situação"];
+  const grupos = []; L.forEach((x) => { const g = grupos.find((y) => y.pos === x.pos); if (g) g.itens.push(x); else grupos.push({ pos: x.pos, itens: [x] }); });
+  const baixos = L.filter((x) => x.situacao === "Pouca minutagem"), altos = L.filter((x) => x.situacao === "Muita minutagem");
+  const blocos = []; for (let i = 0; i < resumos.length; i += 9) blocos.push(resumos.slice(i, i + 9));
+  const secoesJogo = blocos.map((bl, bi) => ({
+    titulo: "Jogo a jogo" + (blocos.length > 1 ? " (" + (bi + 1) + " de " + blocos.length + ")" : ""),
+    nota: bi === 0 ? "Minutos em cada jogo. T = titular, R = reserva; \"-\" = convocado sem pós-jogo; vazio = não convocado." : "",
+    head: ["Atleta", ...bl.map((r) => r.evento.data.slice(8, 10) + "/" + r.evento.data.slice(5, 7) + " " + String(r.evento.adversario || "").slice(0, 9))],
+    body: L.map((x) => [nomeExibicao(x.atleta), ...bl.map((r) => { const j = x.porJogo[r.evento.id]; if (!j) return " "; return j.min === null ? (j.titular ? "T -" : "R -") : (j.titular ? "T " : "R ") + j.min; })]),
+  }));
+  const partes = [filtros.categoriaRot, filtros.campeonatoRot, filtros.periodoRot, filtros.atletaRot].filter(Boolean);
+  await baixarPdfGestao({
+    departamento: "Comissão Técnica", titulo: "RELATÓRIO DE MINUTAGEM", subtitulo: partes.join(" · ") || "Todos os jogos", usuario, arquivo: "Minutagem" + (filtros.atletaRot ? "_" + fatiaArquivo(filtros.atletaRot) : ""), direto: true,
+    faixaInfo: [["Categoria", filtros.categoriaRot || "Todas"], ["Campeonato", filtros.campeonatoRot || "Todos"], ["Período", filtros.periodoRot || "Todos os jogos"], ["Atleta", filtros.atletaRot || "Elenco"]],
+    kpis: [
+      { label: "Jogos", valor: String(resumos.length), sub: m.comPos + " com pós-jogo", cor: "navy" },
+      { label: "Minutos disputados", valor: String(m.disputados), sub: "soma dos jogos com pós-jogo", cor: "navy" },
+      { label: "Atletas usados", valor: String(L.filter((x) => x.minutos > 0).length), sub: "de " + L.length + " convocados", cor: "navy" },
+      { label: "Pouca minutagem", valor: String(baixos.length), sub: "abaixo de " + lim + "%", cor: baixos.length ? "vermelho" : "verde" },
+      { label: "Muita minutagem", valor: String(altos.length), sub: lim + "% a " + limA + "% é regular", cor: altos.length ? "amarelo" : "verde" },
+    ],
+    secoes: [
+      ...grupos.map((g) => ({ titulo: g.pos + " (" + g.itens.length + ")", head, body: g.itens.map(linhaAtleta), pills: { 9: corSit } })),
+      { titulo: "Alerta: pouca minutagem (abaixo de " + lim + "% dos minutos possíveis)", head: ["Atleta", "Pos.", "Min", "% possíveis", "Conv.", "Não jogou"], body: baixos.map((x) => [nomeExibicao(x.atleta), SIGLA_POSICAO[x.atleta.posicao] || "-", String(x.minutos), pctTxt(x.pct), String(x.convocado), String(x.naoJogou)]), vazio: "Ninguém abaixo do limite." },
+      { titulo: "Alerta: muita minutagem (" + limA + "% ou mais)", head: ["Atleta", "Pos.", "Min", "% possíveis", "Titular", "Jogos"], body: altos.map((x) => [nomeExibicao(x.atleta), SIGLA_POSICAO[x.atleta.posicao] || "-", String(x.minutos), pctTxt(x.pct), String(x.titular), String(x.jogou)]), vazio: "Ninguém acima do limite." },
+      { novaPagina: true },
+      ...secoesJogo,
+    ],
+    notas: ["Minutos possíveis: soma da duração dos jogos com pós-jogo preenchido da categoria do atleta no recorte.", "Jogos sem pós-jogo preenchido aparecem na convocação, mas não entram nos minutos."],
+  });
+}
 /** Minutagem do elenco na tela de Desempenho, com filtros e PDF. */
 function PainelMinutagem({ atletas, usuario, categoria, ranking, campeonatoId, rotuloExtra, filtroDeFora }) {
   const { useState, useEffect } = React;
@@ -33235,27 +33570,49 @@ function PainelMinutagem({ atletas, usuario, categoria, ranking, campeonatoId, r
   const [cat, setCat] = useState(categoria || "");
   const [de, setDe] = useState("");
   const [ate, setAte] = useState("");
-  useEffect(() => { carregarEventos().then(setEventos).catch(() => setEventos([])); }, []);
+  const [campSel, setCampSel] = useState("");
+  const [atletaSel, setAtletaSel] = useState("");
+  const [limite, setLimite] = useState(30);
+  const [camps, setCamps] = useState([]);
+  const [gerando, setGerando] = useState(false);
+  useEffect(() => { carregarEventos().then(setEventos).catch(() => setEventos([])); if (!campeonatoId) carregarCampeonatos().then(setCamps).catch(() => setCamps([])); }, []);
   const vm = useVerMais(12);
   if (!eventos) return <div className="panel"><div className="seg-linha" style={{ padding: 20 }}>Carregando jogos...</div></div>;
   const porId = {};
   atletas.forEach((a) => { porId[a.id] = a; });
   const hoje = hojeISO();
-  const jogos = eventos.filter((e) => e.tipo === "jogo" && e.data <= hoje && e.convocacao && (!cat || e.categoria === cat || e.categoria === "ambas") && (!campeonatoId || (campeonatoId === "sem" ? !e.campeonato_id : e.campeonato_id === campeonatoId)) && (!de || e.data >= de) && (!ate || e.data <= ate));
+  const jogos = eventos.filter((e) => e.tipo === "jogo" && e.data <= hoje && e.convocacao && (!cat || e.categoria === cat || e.categoria === "ambas") && (!campeonatoId || (campeonatoId === "sem" ? !e.campeonato_id : e.campeonato_id === campeonatoId)) && (!campSel || (campSel === "sem" ? !e.campeonato_id : e.campeonato_id === campSel)) && (!de || e.data >= de) && (!ate || e.data <= ate));
   const resumos = jogos.map((e) => resumoJogo(e, porId));
-  const somas = somarJogosPorAtleta(resumos).filter((s) => !cat || atletaNaCategoria(s.atleta, cat));
+  const somasTodas = somarJogosPorAtleta(resumos).filter((s) => !cat || atletaNaCategoria(s.atleta, cat));
+  const somas = somasTodas.filter((s) => !atletaSel || s.atleta.id === atletaSel);
+  async function relatorio() {
+    setGerando(true);
+    try {
+      const c = camps.find((x) => x.id === campSel);
+      const a = atletaSel ? porId[atletaSel] : null;
+      await baixarMinutagemPdf(jogos, porId, usuario, {
+        atletaId: atletaSel, limiteBaixo: limite, limiteAlto: 85,
+        categoriaRot: cat ? labelCategoriaEvento(cat) : "", campeonatoRot: rotuloExtra || (campSel === "sem" ? "Sem campeonato" : c ? c.nome : ""),
+        periodoRot: de || ate ? (de ? formatarData(de) : "início") + " a " + (ate ? formatarData(ate) : "hoje") : "", atletaRot: a ? nomeExibicao(a) : "",
+      });
+    } catch (e) { avisoApp("Não consegui gerar o relatório: " + e.message); }
+    setGerando(false);
+  }
   if (ranking) somas.sort((a, b) => b.minutos - a.minutos || b.jogou - a.jogou || nomeExibicao(a.atleta).localeCompare(nomeExibicao(b.atleta), "pt-BR"));
   const comPos = resumos.filter((r) => r.preenchido).length;
   return (
     <div className="panel">
       <div className="panel-head">
         <h3>{ranking ? "Ranking de minutos jogados" : "Minutagem nos jogos"}</h3>
-        <button type="button" className="pill-btn" disabled={!jogos.length} onClick={() => baixarRelatorioJogosPdf(jogos, porId, usuario, "Minutagem" + (cat ? " · " + labelCategoriaEvento(cat) : "") + (rotuloExtra ? " · " + rotuloExtra : ""))}><Icone nome="pdf" />Baixar PDF</button>
+        <div className="lib-acoes"><button type="button" className="pill-btn" disabled={!jogos.length} onClick={() => baixarRelatorioJogosPdf(jogos, porId, usuario, "Minutagem" + (cat ? " · " + labelCategoriaEvento(cat) : "") + (rotuloExtra ? " · " + rotuloExtra : ""))}><Icone nome="pdf" />Baixar PDF</button><button type="button" className="pill-btn primary" disabled={!jogos.length || gerando} onClick={relatorio}><Icone nome="pdf" />{gerando ? "Gerando..." : "Relatório de minutagem"}</button></div>
       </div>
       <div className="jogos-filtros">
         {!filtroDeFora && <div className="field"><label htmlFor="min-cat">Categoria</label><select id="min-cat" value={cat} onChange={(e) => setCat(e.target.value)}><option value="">Todas</option>{CATEGORIAS_TIME.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></div>}
         <div className="field"><label htmlFor="min-de">De</label><input id="min-de" type="date" value={de} onChange={(e) => setDe(e.target.value)} /></div>
         <div className="field"><label htmlFor="min-ate">Até</label><input id="min-ate" type="date" value={ate} onChange={(e) => setAte(e.target.value)} /></div>
+        {!campeonatoId && <div className="field"><label htmlFor="min-camp">Campeonato</label><select id="min-camp" value={campSel} onChange={(e) => setCampSel(e.target.value)}><option value="">Todos</option><option value="sem">Sem campeonato (amistosos)</option>{camps.filter((c) => !cat || c.categoria === cat).map((c) => <option key={c.id} value={c.id}>{c.nome}{c.categoria ? " · " + labelCategoriaEvento(c.categoria) : ""}</option>)}</select></div>}
+        <div className="field"><label htmlFor="min-atl">Atleta</label><select id="min-atl" value={atletaSel} onChange={(e) => setAtletaSel(e.target.value)}><option value="">Elenco todo</option>{somasTodas.map((s) => s.atleta).sort(ordemNomeAtleta).map((a) => <option key={a.id} value={a.id}>{nomeExibicao(a)}</option>)}</select></div>
+        <div className="field"><label htmlFor="min-lim">Alerta abaixo de (%)</label><input id="min-lim" type="number" min="5" max="80" step="5" value={limite} onChange={(e) => setLimite(e.target.value)} /></div>
       </div>
       <div className="seg-linha" style={{ padding: "0 20px 10px" }}>{jogos.length} jogo{jogos.length === 1 ? "" : "s"} com convocação; {comPos} com pós-jogo preenchido (só esses entram nos minutos). Os jogos são preenchidos em Campo, Jogos.</div>
       <div className="panel-body">
