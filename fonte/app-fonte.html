@@ -31622,6 +31622,11 @@ function EscudoTime({ nome }) {
 }
 
 /** Relação de convocados em PDF, no mesmo padrão visual dos relatórios. */
+/** Ordem numérica pela camisa do jogo; quem está sem número vai para o fim, por nome. */
+function ordenarPorNumero(lista, numeroDe) {
+  const n = (a) => { const v = parseInt(numeroDe ? numeroDe(a) : a.numero, 10); return Number.isFinite(v) ? v : 9999; };
+  return [...(lista || [])].sort((a, b) => n(a) - n(b) || String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR"));
+}
 async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroDe) {
   try {
     await carregarBiblioteca("pdf");
@@ -31670,8 +31675,8 @@ async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroD
     });
     ctx.y = doc.lastAutoTable.finalY + 5;
   };
-  tabela("Titulares", numeroDe ? titulares : ordenarPorPosicao(titulares));
-  tabela("Reservas", numeroDe ? reservas : ordenarPorPosicao(reservas));
+  tabela("Titulares", numeroDe ? ordenarPorNumero(titulares, numeroDe) : ordenarPorPosicao(titulares));
+  tabela("Reservas", numeroDe ? ordenarPorNumero(reservas, numeroDe) : ordenarPorPosicao(reservas));
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++) {
     doc.setPage(p);
@@ -32054,7 +32059,7 @@ function FolhaSumula({ evento, formacao, escalacao, porId, reservas, numeroDe, c
       <rect x={30} y={700} width={1340} height={32} rx={7} fill={NAVY} />
       <text x={700} y={722} textAnchor="middle" fontSize={17} fontWeight="700" fill="#FFFFFF">Suplentes</text>
       {reservas.length === 0 && <text x={700} y={830} textAnchor="middle" fontSize={16} fill={CINZA}>Nenhum suplente na lista.</text>}
-      {reservas.map((a, i) => {
+      {ordenarPorNumero(reservas, numeroDe).map((a, i) => {
         const lin = Math.floor(i / porLinha);
         const naLinha = Math.min(porLinha, reservas.length - lin * porLinha);
         const x = 700 + (i % porLinha - (naLinha - 1) / 2) * celula;
