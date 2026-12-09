@@ -31678,7 +31678,7 @@ async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroD
     if (p > 1) pdfCabecalhoContinuacao(ctx, rel);
     pdfRodape(ctx, rel, p, total);
   }
-  doc.save(`Convocacao_${fatiaArquivo(tituloEvento(evento))}_${dataArquivo(evento.data)}.pdf`);
+  doc.save(`Convocacao_${fatiaArquivo(tituloEvento(evento))}_${dataArquivo(evento.data)}.pdf`, { direto: true });
 }
 
 /* ---------- Escalação: formações, numeração e súmula do jogo ---------- */
@@ -31934,6 +31934,37 @@ function CampoEscalacao({ formacao, escalacao, porId, banco, numeroDe, capitao, 
 
 /** Folha do jogo (A4 deitado): campo com os titulares, suplentes, comissão e dados da partida. */
 const FUNCOES_ARBITRAGEM = ["Árbitro", "Assistente 1", "Assistente 2", "Quarto árbitro"];
+/** Baixa a súmula (o mesmo desenho da impressão) como PDF em A4 deitado. */
+async function baixarSumulaPdf(svgEl, evento) {
+  if (!svgEl) { avisoApp("Não consegui montar a súmula."); return; }
+  try { await carregarBiblioteca("pdf"); } catch (e) { avisoApp(e.message); return; }
+  const LARG = 2800, ALT = 1980;
+  const clone = svgEl.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", LARG); clone.setAttribute("height", ALT);
+  const paraDataUrl = (blob) => new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = erro; r.readAsDataURL(blob); });
+  await Promise.all([...clone.querySelectorAll("image")].map(async (im) => {
+    const href = im.getAttribute("href") || im.getAttributeNS("http://www.w3.org/1999/xlink", "href") || "";
+    if (!href || href.startsWith("data:")) return;
+    try { const r = await fetch(href, { mode: "cors" }); if (!r.ok) throw new Error(); im.setAttribute("href", await paraDataUrl(await r.blob())); }
+    catch (e) { im.remove(); }
+  }));
+  const xml = new XMLSerializer().serializeToString(clone);
+  const url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml;charset=utf-8" }));
+  try {
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("Não consegui desenhar a súmula.")); i.src = url; });
+    const cv = document.createElement("canvas"); cv.width = LARG; cv.height = ALT;
+    const c2 = cv.getContext("2d"); c2.fillStyle = "#fff"; c2.fillRect(0, 0, LARG, ALT); c2.drawImage(img, 0, 0, LARG, ALT);
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), m = 7;
+    let w = W - 2 * m, h = w * ALT / LARG;
+    if (h > H - 2 * m) { h = H - 2 * m; w = h * LARG / ALT; }
+    doc.addImage(cv.toDataURL("image/jpeg", 0.93), "JPEG", (W - w) / 2, (H - h) / 2, w, h);
+    doc.save(`Sumula_${fatiaArquivo(tituloEvento(evento))}_${dataArquivo(evento.data)}.pdf`, { direto: true });
+  } catch (e) { avisoApp(e.message || "Não consegui gerar o PDF da súmula."); }
+  finally { URL.revokeObjectURL(url); }
+}
 function FolhaSumula({ evento, formacao, escalacao, porId, reservas, numeroDe, capitao, comissao, arbitragem, fase, prefixo }) {
   const NAVY = "#0E1B33", OURO = "#E8B93E", CINZA = "#4A5568";
   const g = { cx: 816, yTopo: 44, yBase: 636, meiaBase: 414, meiaTopo: 322 };
@@ -33326,6 +33357,10 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
 
   useEffect(() => {
     if (!imprimindo) return;
+    if (imprimindo === "pdf") {
+      const t = setTimeout(() => { baixarSumulaPdf(document.querySelector(".sumula-impressao svg"), eventoAtual()).finally(() => setImprimindo(false)); }, 150);
+      return () => clearTimeout(t);
+    }
     const fim = () => { document.body.classList.remove("imprimindo-sumula"); setImprimindo(false); };
     document.body.classList.add("imprimindo-sumula");
     window.addEventListener("afterprint", fim, { once: true });
@@ -33532,7 +33567,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
           <button type="button" className="pill-btn" onClick={onVoltar}><Icone nome="voltar" />Voltar</button>
           {podeEditarJogo && <button type="button" className="pill-btn" onClick={() => setEditandoInfo((v) => !v)}>{editandoInfo ? "Fechar edição" : "Editar dados do jogo"}</button>}
           {podeEditarJogo && <BotaoExcluirEvento evento={evento} rotulo="jogo" onExcluido={() => { onSalvo && onSalvo(); onVoltar && onVoltar(); }} />}
-          <button type="button" className="pill-btn" onClick={() => setImprimindo(true)} disabled={titulares.length === 0} title={titulares.length ? "Imprimir a súmula com a escalação" : "Marque os titulares no Pré-jogo para gerar a súmula"}><Icone nome="pdf" />Súmula</button>
+          <button type="button" className="pill-btn" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo} title={titulares.length ? "Baixar a súmula com a escalação em PDF" : "Marque os titulares no Pré-jogo para gerar a súmula"}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Súmula"}</button>
           <button type="button" className="pill-btn" onClick={() => baixarRelatorioJogoPdf(eventoAtual(), porId, usuario)}><Icone nome="pdf" />Relatório do jogo</button>
         </div>
       </div>
@@ -33594,7 +33629,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
         <div className="conv-acoes">
           <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>
           <button type="button" className="pill-btn" onClick={() => baixarConvocacaoPdf(eventoAtual(), titularesOrdenados, reservasOrdenadas, usuario, numeroDe)} disabled={titulares.length + reservas.length === 0}><Icone nome="pdf" />Lista em PDF</button>
-          <button type="button" className="pill-btn" onClick={() => setImprimindo(true)} disabled={titulares.length === 0}><Icone nome="pdf" />Súmula</button>
+          <button type="button" className="pill-btn" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Súmula"}</button>
           <button type="button" className="pill-btn" onClick={limpar} disabled={titulares.length + reservas.length === 0}>Limpar</button>
         </div>
       </div>
@@ -33623,7 +33658,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
           </div>
           {semVaga.length > 0 && <div className="access-note" style={{ margin: 0, borderLeftColor: "var(--st-warn)" }}><span><b>Fora do campo:</b> {semVaga.map(nomeExibicao).join(", ")}. Há mais de 11 titulares marcados.</span></div>}
           {numerosRepetidos.length > 0 && <div className="access-note" style={{ margin: 0, borderLeftColor: "var(--st-warn)" }}><span><b>Número repetido:</b> {numerosRepetidos.join(", ")}.</span></div>}
-          <button type="button" className="pill-btn primary" onClick={() => setImprimindo(true)} disabled={titulares.length === 0}><Icone nome="pdf" />Imprimir súmula</button>
+          <button type="button" className="pill-btn primary" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Baixar súmula em PDF"}</button>
           <div className="seg-linha" style={{ padding: 0 }}>Na janela de impressão, escolha "Salvar como PDF" e a orientação paisagem.</div>
         </div>
       </div>
@@ -40345,6 +40380,7 @@ function instrumentarDocPdf(doc) {
   const salvarOrig = doc.save;
   doc.save = function (nome, opcoes) {
     if (opcoes && opcoes.returnPromise) return salvarOrig.call(doc, nome, opcoes);
+    if (opcoes && opcoes.direto) return salvarOrig.call(doc, nome); // baixa na hora, sem a janela de assinar
     perguntarAssinaturaPdf(nome).then((esc) => {
       if (!esc) return; // fechou a janela: não baixa
       if (esc.ass) { try { carimbarAssinaturaPdf(doc, esc.ass); } catch (e) { /* sem carimbo, segue mesmo assim */ } }
