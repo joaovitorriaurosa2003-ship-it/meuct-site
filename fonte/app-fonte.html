@@ -19384,7 +19384,8 @@ async function fotoCircularParaPdf(url) {
   try {
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const t = setTimeout(() => ctrl && ctrl.abort(), 7000);
-    const resp = await fetch(url, ctrl ? { signal: ctrl.signal, mode: "cors" } : { mode: "cors" });
+    // cache "reload": a cópia guardada pelo navegador pode ser de antes da liberação (CORS) e falhar.
+    const resp = await fetch(url, ctrl ? { signal: ctrl.signal, mode: "cors", cache: "reload" } : { mode: "cors", cache: "reload" });
     clearTimeout(t);
     if (!resp.ok) return null;
     const blob = await resp.blob();
@@ -32218,7 +32219,7 @@ async function baixarSumulaPdf(svgEl, evento) {
   await Promise.all([...clone.querySelectorAll("image")].map(async (im) => {
     const href = im.getAttribute("href") || im.getAttributeNS("http://www.w3.org/1999/xlink", "href") || "";
     if (!href || href.startsWith("data:")) return;
-    try { const r = await fetch(href, { mode: "cors" }); if (!r.ok) throw new Error(); im.setAttribute("href", await paraDataUrl(await r.blob())); }
+    try { const r = await fetch(href, { mode: "cors", cache: "reload" }); if (!r.ok) throw new Error(); im.setAttribute("href", await paraDataUrl(await r.blob())); }
     catch (e) {
       // Sem acesso à foto: no lugar dela ficam as iniciais, como nos atletas sem foto.
       const ini = im.getAttribute("data-iniciais");
