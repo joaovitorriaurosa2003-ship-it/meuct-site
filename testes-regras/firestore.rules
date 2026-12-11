@@ -449,6 +449,11 @@ match /ct_captacao_privado/{id} {
       allow read, create, update: if ctTemAcesso('social');
       allow delete: if ctTemAcesso('social') || ctPodeApagar();
     }
+    // CPF e nascimento da comissão técnica (mesma restrição dos dados privados dos atletas).
+    match /ct_comissao_privado/{id} {
+      allow read, create, update: if ctTemAcesso('social');
+      allow delete: if ctTemAcesso('social') || ctPodeApagar();
+    }
 
     // ---------- Texto clínico (só a própria área, a Diretoria e o admin leem) ----------
     match /ct_texto_clinico_psi/{id} {
