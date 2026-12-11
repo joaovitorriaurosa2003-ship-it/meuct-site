@@ -31926,18 +31926,23 @@ async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroD
   pdfCabecalho(ctx, rel);
   pdfConfronto(ctx, evento, await escudoParaPdf((timeDoNome(evento.adversario) || {}).escudo));
   pdfTabelaInfo(ctx, rel);
+  // CPF só para quem pode ver dados pessoais (Serviço Social, Diretoria e admin).
+  const comPriv = podeVerDadosPessoais(usuario);
+  let priv = {};
+  if (comPriv) { try { priv = await carregarPrivadosAtletas(); } catch (e) { priv = {}; } }
+  const cpfDe = (a) => { const v = String((priv[a.id] && priv[a.id].cpf) || "").trim(); if (!v) return "-"; const d = v.replace(/\D/g, ""); return d.length === 11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4") : v; };
   const tabela = (titulo, lista) => {
     pdfSecao(ctx, titulo, { reservar: 18 });
     doc.autoTable({
       startY: ctx.y,
       margin: pdfMargensTabela(ctx),
-      head: [["Nº", "Atleta", "Posição", "Nascimento", "Registro FPF"]],
-      body: lista.length ? lista.map((a, i) => [String((numeroDe && numeroDe(a)) || i + 1), textoPdf(a.nome), textoPdf(a.posicao || "-"), textoPdf(a.data_nascimento ? formatarData(a.data_nascimento) : "-"), textoPdf(a.registro_fpf || "-")]) : [[{ content: "Ninguém nesta lista.", colSpan: 5, styles: { halign: "center", textColor: PDF_COR.cinza, fontStyle: "italic" } }]],
+      head: [["Nº", "Atleta", "Posição", "Nascimento", ...(comPriv ? ["CPF"] : []), "Registro FPF"]],
+      body: lista.length ? lista.map((a, i) => [String((numeroDe && numeroDe(a)) || i + 1), textoPdf(a.nome), textoPdf(a.posicao || "-"), textoPdf(a.data_nascimento ? formatarData(a.data_nascimento) : "-"), ...(comPriv ? [cpfDe(a)] : []), textoPdf(a.registro_fpf || "-")]) : [[{ content: "Ninguém nesta lista.", colSpan: comPriv ? 6 : 5, styles: { halign: "center", textColor: PDF_COR.cinza, fontStyle: "italic" } }]],
       theme: "plain",
       styles: { font: "helvetica", fontSize: 8.4, textColor: R2.texto, lineColor: R2.linha, lineWidth: { bottom: 0.2 }, cellPadding: { top: 1.3, bottom: 1.3, left: 1.8, right: 1.8 }, valign: "middle" },
       headStyles: { fillColor: R2.verde, textColor: R2.branco, fontStyle: "bold" },
       alternateRowStyles: { fillColor: R2.zebra },
-      columnStyles: { 0: { cellWidth: 12, halign: "center" }, 2: { cellWidth: 34 }, 3: { cellWidth: 26, halign: "center" }, 4: { cellWidth: 28, halign: "center" } },
+      columnStyles: comPriv ? { 0: { cellWidth: 12, halign: "center" }, 2: { cellWidth: 30 }, 3: { cellWidth: 24, halign: "center" }, 4: { cellWidth: 30, halign: "center" }, 5: { cellWidth: 26, halign: "center" } } : { 0: { cellWidth: 12, halign: "center" }, 2: { cellWidth: 34 }, 3: { cellWidth: 26, halign: "center" }, 4: { cellWidth: 28, halign: "center" } },
       rowPageBreak: "avoid",
       showHead: "everyPage",
     });
