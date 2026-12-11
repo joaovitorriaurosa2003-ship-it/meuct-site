@@ -31895,7 +31895,7 @@ function ordenarPorNumero(lista, numeroDe) {
   const n = (a) => { const v = parseInt(numeroDe ? numeroDe(a) : a.numero, 10); return Number.isFinite(v) ? v : 9999; };
   return [...(lista || [])].sort((a, b) => n(a) - n(b));
 }
-async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroDe) {
+async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroDe, comissao) {
   try {
     await carregarBiblioteca("pdf");
   } catch (e) {
@@ -31950,6 +31950,23 @@ async function baixarConvocacaoPdf(evento, titulares, reservas, usuario, numeroD
   };
   tabela("Titulares", numeroDe ? ordenarPorNumero(titulares, numeroDe) : ordenarPorPosicao(titulares));
   tabela("Reservas", numeroDe ? ordenarPorNumero(reservas, numeroDe) : ordenarPorPosicao(reservas));
+  const com = (comissao || (evento.convocacao && evento.convocacao.comissao) || []).filter((c) => c && c.nome);
+  if (com.length) {
+    const pc = comPriv ? await carregarPrivadosComissao() : {};
+    const dc = (c) => pc[idPrivComissao(c.id)] || {};
+    pdfSecao(ctx, "Comissão técnica", { reservar: 18 });
+    doc.autoTable({
+      startY: ctx.y, margin: pdfMargensTabela(ctx),
+      head: [["Nome", "Função", ...(comPriv ? ["Nascimento", "CPF"] : [])]],
+      body: com.map((c) => [textoPdf(c.nome), textoPdf(c.funcao || "-"), ...(comPriv ? [dc(c).data_nascimento ? formatarData(dc(c).data_nascimento) : "-", formatarCpfTexto(dc(c).cpf)] : [])]),
+      styles: { font: "helvetica", fontSize: 8.4, textColor: R2.texto, lineColor: R2.linha, lineWidth: { bottom: 0.2 }, cellPadding: { top: 1.3, bottom: 1.3, left: 1.8, right: 1.8 }, valign: "middle" },
+      headStyles: { fillColor: R2.verde, textColor: R2.branco, fontStyle: "bold" },
+      alternateRowStyles: { fillColor: R2.zebra },
+      columnStyles: comPriv ? { 2: { cellWidth: 28, halign: "center" }, 3: { cellWidth: 32, halign: "center" } } : {},
+      rowPageBreak: "avoid",
+    });
+    ctx.y = doc.lastAutoTable.finalY + 5;
+  }
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++) {
     doc.setPage(p);
@@ -32397,6 +32414,31 @@ async function salvarMembroComissao(m) {
   return ref.id;
 }
 async function excluirMembroComissao(id) { await db.collection(COL_COMISSAO).doc(id).delete(); }
+/** CPF e nascimento da comissão ficam numa coleção à parte (só Serviço Social, Diretoria e admin leem e gravam). */
+const COL_COMISSAO_PRIVADO = "ct_comissao_privado";
+const idPrivComissao = (id) => String(id || "").replace(/[:/]/g, "_");
+async function carregarPrivadosComissao() {
+  if (!podeVerDadosPessoais()) return {};
+  try { const s = await db.collection(COL_COMISSAO_PRIVADO).get(); const m = {}; s.docs.forEach((d) => { m[d.id] = d.data(); }); return m; } catch (e) { return {}; }
+}
+async function salvarPrivadoComissao(m, dados) {
+  await db.collection(COL_COMISSAO_PRIVADO).doc(idPrivComissao(m.id)).set({
+    nome: (m.nome || "").slice(0, 80), cpf: String(dados.cpf || "").trim().slice(0, 20), data_nascimento: dados.data_nascimento || "",
+    atualizado_por: (auth.currentUser && auth.currentUser.uid) || null, atualizado_em: firebase.firestore.FieldValue.serverTimestamp(),
+  }, { merge: true });
+}
+const formatarCpfTexto = (v) => { const t = String(v || "").trim(); if (!t) return "-"; const d = t.replace(/\D/g, ""); return d.length === 11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4") : t; };
+/** PDF da comissão: nome, função, CPF e nascimento (lista inteira ou só a do jogo). */
+async function baixarComissaoPdf(lista, usuario, subtitulo) {
+  const priv = await carregarPrivadosComissao();
+  const p = (m) => priv[idPrivComissao(m.id)] || {};
+  const ord = [...lista].sort((a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR"));
+  await baixarPdfGestao({
+    departamento: "Comissão Técnica", titulo: "COMISSÃO TÉCNICA", subtitulo: subtitulo || "Nome, função, CPF e data de nascimento", usuario, arquivo: "Comissao_tecnica", direto: true,
+    secoes: [{ titulo: "Comissão técnica (" + ord.length + ")", head: ["Nome", "Função", "CPF", "Nascimento"], body: ord.map((m) => [m.nome || "-", m.funcao || "-", formatarCpfTexto(p(m).cpf), p(m).data_nascimento ? formatarData(p(m).data_nascimento) : "-"]), vazio: "Ninguém na comissão." }],
+    notas: ["Documento com CPF: uso restrito a inscrições e credenciamento."],
+  });
+}
 /** Foto pequena (160 px) guardada dentro do próprio cadastro, para a súmula não depender de download. */
 async function fotoComissaoDataUrl(arquivo) {
   const blob = await reduzirFoto(arquivo, 160, 0.78);
@@ -32411,6 +32453,22 @@ function PainelComissao({ membros, onMudou }) {
   const [ocupado, setOcupado] = useState(false);
   const [excluindo, setExcluindo] = useState(null);
   const vm = useVerMais(12);
+  const comPriv = podeVerDadosPessoais();
+  const [priv, setPriv] = useState({});
+  const [dadosEd, setDadosEd] = useState(null); // { m, cpf, data_nascimento }
+  const [exportando, setExportando] = useState(false);
+  React.useEffect(() => { if (comPriv) carregarPrivadosComissao().then(setPriv); }, [membros]);
+  async function salvarDados(e) {
+    e.preventDefault(); setOcupado(true);
+    try { await salvarPrivadoComissao(dadosEd.m, dadosEd); setPriv(await carregarPrivadosComissao()); setMsg({ tipo: "ok", texto: "CPF e nascimento salvos: " + dadosEd.m.nome + "." }); setDadosEd(null); }
+    catch (err) { setMsg({ tipo: "erro", texto: "Não consegui salvar: " + err.message }); }
+    setOcupado(false);
+  }
+  async function exportar() {
+    setExportando(true);
+    try { await baixarComissaoPdf(membros || [], usuarioLogadoGlobal); } catch (err) { setMsg({ tipo: "erro", texto: "Não consegui exportar: " + err.message }); }
+    setExportando(false);
+  }
   async function salvar(e) {
     e.preventDefault();
     if (!(form.nome || "").trim()) { setMsg({ tipo: "erro", texto: "Informe o nome." }); return; }
@@ -32429,7 +32487,21 @@ function PainelComissao({ membros, onMudou }) {
     <div className="panel">
       <div className="panel-head"><h3>Comissão técnica</h3><span className="muted" style={{ fontSize: 12 }}>{membros ? membros.length : ""}</span></div>
       <div className="seg-linha" style={{ paddingTop: 14 }}>Os usuários cadastrados no MeuCT já aparecem aqui e podem ser marcados em cada jogo (nome, função e foto vêm do perfil, na aba Usuários). Cadastre abaixo só quem acompanha os jogos sem ter login, como roupeiro ou massagista.</div>
-      <div className="times-acoes"><button type="button" className="pill-btn primary" onClick={() => { setForm({ nome: "", funcao: "" }); setMsg(null); }}>+ Pessoa sem login</button></div>
+      <div className="times-acoes"><button type="button" className="pill-btn primary" onClick={() => { setForm({ nome: "", funcao: "" }); setMsg(null); }}>+ Pessoa sem login</button>
+        {comPriv && <button type="button" className="pill-btn" onClick={exportar} disabled={exportando || !(membros && membros.length)}><Icone nome="pdf" />{exportando ? "Gerando..." : "Exportar (nome, CPF e nascimento)"}</button>}</div>
+      {dadosEd && (
+        <form className="form-panel" onSubmit={salvarDados}>
+          <div className="seg-linha" style={{ padding: "0 0 10px" }}><b>{dadosEd.m.nome}</b> · dados restritos (só Serviço Social, Diretoria e admin veem)</div>
+          <div className="form-grid">
+            <div className="field"><label htmlFor="com-cpf">CPF</label><input id="com-cpf" type="text" inputMode="numeric" value={dadosEd.cpf} maxLength={20} onChange={(e) => setDadosEd((d) => ({ ...d, cpf: e.target.value }))} placeholder="000.000.000-00" /></div>
+            <div className="field"><label htmlFor="com-nasc">Data de nascimento</label><input id="com-nasc" type="date" value={dadosEd.data_nascimento} onChange={(e) => setDadosEd((d) => ({ ...d, data_nascimento: e.target.value }))} /></div>
+          </div>
+          <div className="form-actions">
+            <button type="submit" className="pill-btn primary" disabled={ocupado}>{ocupado ? "Salvando..." : "Salvar"}</button>
+            <button type="button" className="pill-btn" onClick={() => setDadosEd(null)} disabled={ocupado}>Cancelar</button>
+          </div>
+        </form>
+      )}
       {msg && <div className="access-note" style={{ margin: "0 20px 12px", borderLeftColor: msg.tipo === "ok" ? "var(--st-good)" : "var(--st-crit)" }}><span>{msg.texto}</span></div>}
       {form && (
         <form className="form-panel" onSubmit={salvar}>
@@ -32458,13 +32530,14 @@ function PainelComissao({ membros, onMudou }) {
       <div className="panel-body">
         {!membros ? <div className="seg-linha">Carregando...</div> : membros.length === 0 ? <div className="empty-state" style={{ padding: "26px 16px" }}>Ninguém cadastrado ainda.</div> : (
           <table>
-            <thead><tr><th>Nome</th><th>Função</th><th>Contato</th><th></th></tr></thead>
+            <thead><tr><th>Nome</th><th>Função</th><th>Contato</th>{comPriv && <th>CPF · nascimento</th>}<th></th></tr></thead>
             <tbody>
               {membros.map((m, i) => (
                 <tr key={m.id} className={vm.classe(i, membros.length).trim()}>
                   <td><span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}><span className="jersey-badge" style={{ width: 30, height: 30, margin: 0, fontSize: 11, borderRadius: 8 }}>{m.foto ? <img loading="lazy" className="jersey-foto" src={m.foto} alt="" /> : iniciaisAtleta({ nome: m.nome })}</span><b>{m.nome}</b></span></td>
                   <td className="muted">{m.funcao || "-"}</td>
                   <td className="muted">{[m.registro, m.telefone].filter(Boolean).join(" · ") || "-"}</td>
+                  {comPriv && (() => { const pv = priv[idPrivComissao(m.id)] || {}; return <td className="muted">{pv.cpf || pv.data_nascimento ? formatarCpfTexto(pv.cpf) + (pv.data_nascimento ? " · " + formatarData(pv.data_nascimento) : "") : "-"}{" "}<button type="button" className="link-btn" onClick={() => { setDadosEd({ m, cpf: pv.cpf || "", data_nascimento: pv.data_nascimento || "" }); setMsg(null); }}>{pv.cpf || pv.data_nascimento ? "Editar" : "Preencher"}</button></td>; })()}
                   <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                     {m.origem === "usuario" ? <span className="badge verde" title="Edite nome, função e foto no perfil, na aba Usuários">Usuário do MeuCT</span> : excluindo === m.id ? (
                       <React.Fragment>
@@ -34028,7 +34101,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
         <div className={"conv-contador" + (comAlerta.some((a) => a.disp.status === "fora") ? " alerta" : comAlerta.length ? " pendente" : " ok")}><b>{comAlerta.length}</b><span>com restrição ou fora</span></div>
         <div className="conv-acoes">
           <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>
-          <button type="button" className="pill-btn" onClick={() => baixarConvocacaoPdf(eventoAtual(), titularesOrdenados, reservasOrdenadas, usuario, numeroDe)} disabled={titulares.length + reservas.length === 0}><Icone nome="pdf" />Lista em PDF</button>
+          <button type="button" className="pill-btn" onClick={() => baixarConvocacaoPdf(eventoAtual(), titularesOrdenados, reservasOrdenadas, usuario, numeroDe, comissao)} disabled={titulares.length + reservas.length === 0}><Icone nome="pdf" />Lista em PDF</button>
           <button type="button" className="pill-btn" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Súmula"}</button>
           <button type="button" className="pill-btn" onClick={limpar} disabled={titulares.length + reservas.length === 0}>Limpar</button>
         </div>
