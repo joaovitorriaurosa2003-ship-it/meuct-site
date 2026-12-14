@@ -536,6 +536,17 @@ match /ct_captacao_privado/{id} {
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
 
+    // Ao vivo: aviso de mudança por área (quem gravou e quando). A equipe lê; cada um só grava o próprio aviso.
+    match /ct_sinais/{chave} {
+      allow read: if ctEhEquipe();
+      allow create, update: if ctEhEquipe() && chave.size() <= 60
+        && request.resource.data.keys().hasOnly(['em', 'por', 'nome'])
+        && request.resource.data.por == request.auth.uid
+        && request.resource.data.em == request.time
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 60;
+      allow delete: if ctEhAdmin();
+    }
+
     // Pesagem pré e pós-jogo (um documento por jogo e atleta): Preparação física, Nutrição, Fisiologia e Comissão técnica lançam.
     match /ct_pesagens/{id} {
       allow read: if ctEhEquipeAmpla() || ctTemAlgum(['preparacao', 'nutricao', 'fisiologia', 'treinador', 'medicina', 'fisioterapia']);
