@@ -5242,8 +5242,10 @@ function useAoVivo(recarregar) {
   ref.current = recarregar;
   React.useEffect(() => {
     AOVIVO.ativos++;
-    let t = null;
-    const ouvir = () => { clearTimeout(t); t = setTimeout(() => { try { const r = ref.current && ref.current(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* nada */ } }, 250); };
+    let t = null, ultima = 0;
+    const rodar = () => { ultima = Date.now(); t = null; try { const r = ref.current && ref.current(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* nada */ } };
+    // No máximo uma recarga a cada 4 s (jogo ao vivo e scout gravam a cada toque).
+    const ouvir = () => { if (t) return; const espera = Math.max(250, 4000 - (Date.now() - ultima)); t = setTimeout(rodar, espera); };
     window.addEventListener("meuct:ao-vivo", ouvir);
     return () => { AOVIVO.ativos--; clearTimeout(t); window.removeEventListener("meuct:ao-vivo", ouvir); };
   }, []);
@@ -9495,6 +9497,7 @@ function ViewCaptacao({ usuario, onNavigate }) {
     } catch (e) { setSinc({ tipo: "erro", texto: "Não consegui ler a planilha do Forms (" + e.message + "). Dá para importar o CSV baixado da planilha." }); }
   }
   useEffect(() => { carregar().then((l) => { if (l) sincronizar(l); }); }, []);
+  useAoVivo(() => carregar());
   useEffect(() => { try { localStorage.setItem("meuct:captacao:aba", aba); } catch (e) { /* nada */ } }, [aba]);
   if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
   if (!lista) return <div className="page"><Carregando /></div>;
@@ -16453,6 +16456,7 @@ function ViewNutricao({ usuario }) {
     setAtletas(a); setRegistros(r);
   }
   useEffect(() => { carregar().catch((e) => setErro(e.message)); }, []);
+  useAoVivo(() => carregar());
   async function adicionar(atletaId, registro) {
     await adicionarRegistro(atletaId, "nutricao", registro);
     await carregar();
@@ -16749,6 +16753,7 @@ function ViewPsicologia() {
     setAtletas(listaAtletas); setRegistros(dadosArea); setFisioRegistros(dadosFisio);
   }
   useEffect(() => { carregar().catch(e => setErro(e.message)); }, []);
+  useAoVivo(() => carregar());
   async function adicionar(atletaId, registro, emLote) {
     await adicionarRegistro(atletaId, "psi", registro);
     if (emLote) { limparCacheLeitura(); await carregar(); setFormAberto(false); setToast("Acompanhamento salvo"); setTimeout(() => setToast(null), 3200); }
@@ -17440,6 +17445,7 @@ function ViewFisioterapia({ usuario }) {
   }
 
   useEffect(() => { carregar().catch(e => setErro(e.message)); }, []);
+  useAoVivo(() => carregar());
 
   async function adicionar(atletaId, registro) {
     await adicionarRegistro(atletaId, "fisio", registro);
@@ -17615,6 +17621,7 @@ function ViewMedicina() {
   }
 
   useEffect(() => { carregar().catch(e => setErro(e.message)); }, []);
+  useAoVivo(() => carregar());
 
   async function adicionar(atletaId, registro) {
     await adicionarRegistro(atletaId, "medicina", registro);
@@ -17850,6 +17857,7 @@ function ViewSocial({ abaInicial }) {
   }
 
   useEffect(() => { carregar().catch(e => setErro(e.message)); }, []);
+  useAoVivo(() => carregar());
   function recarregarAtletas() { return carregarAtletas().then(setAtletas).catch(() => {}); }
 
   async function adicionar(atletaIdOuLista, registro) {
@@ -17946,6 +17954,7 @@ function ViewDesempenho({ usuario, categoria }) {
   }
 
   useEffect(() => { carregar().catch(e => setErro(e.message)); }, []);
+  useAoVivo(() => carregar());
 
   async function adicionar(atletaId, registro) {
     await adicionarRegistro(atletaId, "performance", registro);
@@ -18343,6 +18352,7 @@ function PainelAcessosUsuarios({ usuarioAtual }) {
   }
 
   useEffect(() => { carregar().catch((e) => setErro(e.message)); }, []);
+  useAoVivo(() => carregar());
 
   async function alternarModulo(usr, moduloId) {
     const atual = usr.modulos || [];
@@ -28994,6 +29004,7 @@ function ViewEncaminhamentos({ usuario }) {
     catch (e) { setErro(/permission/i.test(e.message) ? "Os encaminhamentos ainda não estão liberados no banco. O admin precisa publicar as regras novas." : e.message); setRecebidos([]); setEnviados([]); }
   }
   useEffect(() => { carregar(); if (encaminhamentoNovoPendente) { encaminhamentoNovoPendente = null; abrirEncaminhar({}); } }, []);
+  useAoVivo(() => carregar());
   useEncaminhamentosAtualizam(carregar);
   if (!recebidos || !enviados) return <div className="page"><Carregando /></div>;
   const base = aba === "Recebidos" ? recebidos : enviados;
@@ -30865,6 +30876,7 @@ function PainelViagens({ atletas, usuario }) {
   const pode = usuario && (usuario.role === "admin" || ["social", "diretoria", "treinador"].some((m) => (usuario.modulos || []).includes(m)));
   function carregar() { db.collection(COL_VIAGENS).get().then((s) => setViagens(s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((v) => v.tipo !== "fim_semana").sort((a, b) => (b.data_ida || "").localeCompare(a.data_ida || "")))).catch((e) => { setViagens([]); setErro(/permission/i.test(e.message) ? "As viagens ainda não estão liberadas no banco. O admin precisa publicar as regras novas." : e.message); }); }
   useEffect(() => { carregar(); carregarEventos().then(setEventos).catch(() => {}); }, []);
+  useAoVivo(() => carregar());
   if (!viagens) return <div className="panel"><div className="inicio-vazio">Carregando viagens...</div></div>;
   const hoje = hojeISO();
   const proximas = viagens.filter((v) => (v.data_volta || v.data_ida || "") >= hoje).reverse();
@@ -31319,6 +31331,7 @@ function ViewAtas({ usuario }) {
       .catch((e) => { setAtas([]); setErro(/permission/i.test(e.message) ? "As atas ainda não estão liberadas no banco. O admin precisa publicar as regras novas." : e.message); });
   }
   useEffect(() => { carregar(); carregarDestinatarios(usuario).then(setEquipe).catch(() => {}); }, []);
+  useAoVivo(() => carregar());
   if (!atas) return <div className="page"><Carregando /></div>;
   const meus = setoresDaAta(usuario);
   const setoresComAta = SETORES_EQUIPE.filter((s) => meus.includes(s.id));
@@ -41400,6 +41413,7 @@ function ViewDocumentos({ usuario }) {
       .catch((e) => { setDados({ recebidos: [], enviados: [] }); setErro(/permission|index/i.test(e.message) ? "regra" : e.message); });
   }
   useEffect(() => { carregar(); minhaAssinatura().then(setAss); }, []);
+  useAoVivo(() => carregar());
   async function baixar(d) {
     setOcupado(d.id + "b"); setMsg(null);
     try {
@@ -41816,6 +41830,7 @@ function PresencaAssinadaAta({ ata, usuario }) {
   const [erro, setErro] = useState(null);
   const recarregar = () => carregarPerfis().then(setPerfis).catch(() => setPerfis([]));
   useEffect(() => { recarregar(); minhaAssinatura().then(setAss); }, []);
+  useAoVivo(() => recarregar());
   if (!perfis) return null;
   const assinaram = assinantesDaAta(ata, perfis);
   const jaAssinei = assinaram.some((p) => p.id === usuario.id);
@@ -41898,6 +41913,7 @@ function PainelEquipe({ usuarioAtual }) {
     }
   }
   useEffect(() => { carregar().catch(() => setPerfis([])); }, []);
+  useAoVivo(() => carregar());
   if (!perfis) return <SkeletonPanel />;
 
   const porId = {};
@@ -43797,13 +43813,9 @@ function AppLogado({ usuario }) {
   }, []);
   const [aoVivoNomes, setAoVivoNomes] = useState("");
   useEffect(() => {
-    function mudou(e) {
-      if (AOVIVO.ativos > 0) return; // a tela aberta recarrega sozinha
-      const nomes = (e.detail && e.detail.nomes) || [];
-      const ocupado = document.querySelector('[aria-modal="true"], .gk-tela-cheia, .pf-gaveta-fundo') || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) || DIGITACAO.desde > telaAbertaEm.current;
-      if (!ocupado) { const y = window.scrollY; setRevisaoDados((n) => n + 1); setTimeout(() => window.scrollTo(0, y), 60); }
-      else { setAoVivoNomes(nomes.join(", ") || "Alguém da equipe"); setDadosNovos(true); }
-    }
+    // Telas sem recarga própria não são redesenhadas inteiras (isso fazia a tela piscar): o cache já foi limpo,
+    // então ao abrir de novo vêm os dados novos.
+    function mudou() { /* nada */ }
     window.addEventListener("meuct:ao-vivo", mudou);
     return () => window.removeEventListener("meuct:ao-vivo", mudou);
   }, []);
