@@ -5210,6 +5210,76 @@ function chavesAfetadas(caminho) {
   return [];
 }
 
+/* ---------- Ao vivo: sinal de mudança ----------
+   Toda gravação deixa um aviso pequeno em ct_sinais/{área} (quem gravou e quando). Cada aparelho escuta só essa
+   coleção: quando chega um aviso de outra pessoa, limpa o cache e as telas abertas recarregam sozinhas. */
+const COL_SINAIS = "ct_sinais";
+const SINAIS_IGNORADOS = new Set([COL_SINAIS, "ct_auditoria", "ct_push_tokens", "ct_diretorio", "ct_conversas", "mensagens", "ct_avisos", "ct_avisos_agendados", "ct_qts_pessoal", "ct_agenda_pessoal"]);
+const SINAIS = { pendentes: new Set(), timer: null, meus: new Map() };
+function chaveSinal(caminho) {
+  if (!caminho) return "geral";
+  const p = caminho.split("/");
+  const col = p.length >= 3 && p[0] === COL_ATLETAS ? p[2] : p[0];
+  return SINAIS_IGNORADOS.has(col) ? null : col;
+}
+function emitirSinal(caminho) {
+  const chave = chaveSinal(caminho);
+  if (!chave || !usuarioLogadoGlobal || !usuarioLogadoGlobal.id || usuarioLogadoGlobal.simulando) return;
+  SINAIS.pendentes.add(chave);
+  if (SINAIS.timer) return;
+  SINAIS.timer = setTimeout(() => {
+    const lista = Array.from(SINAIS.pendentes); SINAIS.pendentes.clear(); SINAIS.timer = null;
+    lista.forEach((k) => {
+      SINAIS.meus.set(k, Date.now());
+      db.collection(COL_SINAIS).doc(k).set({ em: firebase.firestore.FieldValue.serverTimestamp(), por: usuarioLogadoGlobal.id, nome: String(usuarioLogadoGlobal.nome || usuarioLogadoGlobal.email || "").slice(0, 60) }).catch(() => {});
+    });
+  }, 700);
+}
+/** Telas que recarregam sozinhas quando chega um aviso de mudança. */
+const AOVIVO = { ativos: 0 };
+function useAoVivo(recarregar) {
+  const ref = React.useRef(recarregar);
+  ref.current = recarregar;
+  React.useEffect(() => {
+    AOVIVO.ativos++;
+    let t = null;
+    const ouvir = () => { clearTimeout(t); t = setTimeout(() => { try { const r = ref.current && ref.current(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* nada */ } }, 250); };
+    window.addEventListener("meuct:ao-vivo", ouvir);
+    return () => { AOVIVO.ativos--; clearTimeout(t); window.removeEventListener("meuct:ao-vivo", ouvir); };
+  }, []);
+}
+/** Escuta ct_sinais e avisa as telas. Fica no app inteiro enquanto a pessoa está logada. */
+function SinaisAoVivo({ usuario }) {
+  React.useEffect(() => {
+    if (!usuario || !usuario.id) return undefined;
+    let primeira = true, timer = null;
+    const chegaram = new Map();
+    const parar = db.collection(COL_SINAIS).onSnapshot((snap) => {
+      if (primeira) { primeira = false; return; }
+      snap.docChanges().forEach((ch) => {
+        if (ch.type === "removed" || ch.doc.metadata.hasPendingWrites) return;
+        const d = ch.doc.data() || {};
+        const meu = SINAIS.meus.get(ch.doc.id);
+        if (d.por === usuario.id && meu && Date.now() - meu < 15000) return; // gravado por esta mesma tela
+        chegaram.set(ch.doc.id, d.nome || "");
+      });
+      if (!chegaram.size) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const chaves = Array.from(chegaram.keys()), nomes = Array.from(new Set(Array.from(chegaram.values()).filter(Boolean)));
+        chegaram.clear();
+        limparCacheLeitura();
+        window.dispatchEvent(new CustomEvent("meuct:ao-vivo", { detail: { chaves, nomes } }));
+      }, 400);
+    }, () => {});
+    return () => { clearTimeout(timer); parar(); };
+  }, [usuario && usuario.id]);
+  return null;
+}
+/* A pessoa digitou algo que ainda não salvou? (aí a tela não é redesenhada por cima, aparece o botão) */
+const DIGITACAO = { desde: 0 };
+document.addEventListener("input", (e) => { const t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName) && t.type !== "search") DIGITACAO.desde = Date.now(); }, true);
+
 /** Devolve a leitura guardada (se ainda estiver valendo) ou busca de novo. Leituras
  *  iguais que acontecem ao mesmo tempo viram uma só. */
 const CACHE_VELHO_MAX_MS = 30 * 60 * 1000; // até 30 min: mostra o que já tem e atualiza por trás
@@ -5299,7 +5369,7 @@ function copiarDado(v) {
       const operacao = metodo === "delete" ? "excluiu" : metodo === "add" ? "criou" : metodo === "commit" ? "gravou em lote" : "gravou";
       if (r && typeof r.then === "function") {
         return r.then(
-          (v) => { limpar(); anotarGravacao(operacao, caminho || (metodo === "commit" ? "lote" : "")); return v; },
+          (v) => { limpar(); anotarGravacao(operacao, caminho || (metodo === "commit" ? "lote" : "")); DIGITACAO.desde = 0; try { emitirSinal(caminho); } catch (e2) { /* nada */ } return v; },
           (e) => { limpar(); throw e; }
         );
       }
@@ -9537,6 +9607,7 @@ function ViewAvaliacao({ usuario }) {
       .catch((e) => setErro(e.message));
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
   if (!todos || !dados) return <div className="page"><Carregando /></div>;
   if (atletaAberto) return <div className="page"><PerfilAtleta atletaId={atletaAberto} onBack={fecharAtleta} dados={dados} onRecarregar={carregar} usuario={usuario} /></div>;
@@ -9682,6 +9753,7 @@ function ViewElenco({ usuario, cadastro }) {
   }
 
   useEffect(() => { recarregar(); }, []);
+  useAoVivo(() => recarregar());
   useRecarregarQuandoAtletaMudar(recarregar); // projeção editada na gaveta do campograma
 
   if (erro) {
@@ -14831,6 +14903,7 @@ function TreinosGoleiro({ usuario, goleiros, categoria, pedido, onMudou }) {
       .catch((e) => { setTreinos([]); setErro(msgErroTreinoGol(e)); });
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   useEffect(() => {
     if (!pedido) return;
     if (pedido.tipo === "abrir") { setEditando(null); setCampo(pedido.id); }
@@ -14940,6 +15013,7 @@ function PainelGoleiros({ usuario, atletas, categoria, onMudou, pedidoScout }) {
       .catch((e) => { if (/permission/i.test(e.message)) setSemRegra(true); setScouts([]); });
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   function iniciarDoJogo(ev) {
     const doJogo = goleirosDoJogo(ev, atletas);
     const opcoes = [...doJogo, ...goleiros.filter((g) => !doJogo.some((x) => x.id === g.id))];
@@ -15507,6 +15581,7 @@ function GoleirosAbas({ usuario, atletas, categoria }) {
     setDados({ treinos, scouts, jogos: eventos.filter((e) => e.tipo === "jogo" && (!categoria || eventoDaCategoria(e, categoria))), metas: metasSnap });
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   if (!dados) return <SkeletonPanel />;
   const treinos = dados.treinos.filter((t) => treinoDoGoleiroNaCategoria(t, goleiros, categoria));
   const h = hojeISO(), mes = h.slice(0, 7);
@@ -16560,6 +16635,7 @@ function PainelTreinador({ usuario, aba, categoria }) {
   }
 
   useEffect(() => { recarregar(); }, []);
+  useAoVivo(() => recarregar());
   useRecarregarQuandoAtletaMudar(recarregar);
 
   if (erro) {
@@ -17965,6 +18041,7 @@ function ViewAdmin({ usuario, onNavigate, titulo }) {
   }
 
   useEffect(() => { recarregar(); }, []);
+  useAoVivo(() => recarregar());
   useRecarregarQuandoAtletaMudar(recarregar);
 
 
@@ -18470,6 +18547,7 @@ function PainelConvites() {
 
   function carregar() { return carregarConvites().then(setConvites).catch((e) => setMsg({ tipo: "erro", texto: e.message })); }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
 
   async function convidar(e) {
     e.preventDefault();
@@ -21739,6 +21817,7 @@ function ViewLiberacao({ usuario, atletas, onMudou }) {
     db.collection(COL_ATLETAS).where("inativo", "==", true).get().then((s) => setInativos(s.docs.map((d) => ({ id: d.id, ...d.data() })))).catch(() => {});
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(null), 5000); return () => clearTimeout(t); }, [msg]);
   const porId = new Map([...(inativos || []), ...(atletas || [])].map((a) => [a.id, a]));
   const ativos = (atletas || []).filter((a) => !a.inativo).sort(ordemNomeAtleta);
@@ -21998,6 +22077,7 @@ function PaginaLiberacao({ usuario }) {
   const [erro, setErro] = useState(null);
   const carregar = () => db.collection(COL_ATLETAS).get().then((s) => setAtletas(s.docs.map((d) => ({ id: d.id, ...d.data() })))).catch((e) => setErro(e.message));
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   return (
     <div className="page">
       <div className="page-head"><div><h1>Liberação de atletas</h1><div className="crumb">MeuCT · EC Meia Noite SAF · a comissão técnica indica e o administrador confirma</div></div></div>
@@ -22923,6 +23003,7 @@ function PaginaAvaliacaoFisica({ usuario }) {
     catch (e) { setErro(e.message); }
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
   if (!dados) return <div className="page"><Carregando /></div>;
   const { atletas, avals } = dados;
@@ -23175,6 +23256,7 @@ function PaginaRouparia({ usuario }) {
     } catch (e) { setErro(e.message); }
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
   if (!dados) return <div className="page"><Carregando /></div>;
   const { pecas, kits, mov, atletas, eventos } = dados;
@@ -27399,6 +27481,7 @@ function ViewAgenda({ usuario, onNavigate, setor, categoria }) {
       .catch((e) => setErro(e.message));
   }
   useEffect(() => { recarregar(); }, []);
+  useAoVivo(() => recarregar());
   /* Agenda dos treinadores: traz o QTS das semanas que aparecem no calendário. */
   const comQts = setorAtivo === "campo" || !setorAtivo;
   const [qtsPessoais, setQtsPessoais] = useState({});
@@ -29119,6 +29202,7 @@ function ViewQuadroDM({ usuario, onNavigate }) {
     } catch (e) { setErro(e.message); }
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   useEncaminhamentosAtualizam(() => carregar());
   useEffect(() => { const f = () => carregar(true); window.addEventListener("ct:atleta-mudou", f); return () => window.removeEventListener("ct:atleta-mudou", f); }, []);
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(null), 3500); return () => clearTimeout(t); }, [aviso]);
@@ -29628,6 +29712,7 @@ function PainelTestesFisicos({ usuario, atletas, categoria }) {
   const vm = useVerMais(8);
   function carregar() { db.collection(COL_TESTES).get().then((s) => setBaterias(s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.data || "").localeCompare(a.data || "")))).catch((e) => { setBaterias([]); setErro(/permission/i.test(e.message) ? "Os testes físicos ainda não estão liberados no banco. O admin precisa publicar as regras novas." : e.message); }); }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   if (!baterias) return <div className="panel"><div className="inicio-vazio">Carregando testes...</div></div>;
   const ativos = (atletas || []).filter((a) => !a.inativo);
   const pode = podeLancarTestes(usuario);
@@ -30370,6 +30455,7 @@ function PainelFimDeSemana({ atletas, usuario, onMudou }) {
     }).catch((e) => { setLista([]); setErro(/permission/i.test(e.message) ? "O fim de semana ainda não está liberado no banco para o seu acesso." : e.message); });
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   if (!lista) return <div className="panel"><div className="inicio-vazio">Carregando...</div></div>;
   const sel = lista.find((v) => v.id === selId) || null;
   const novo = () => {
@@ -33589,13 +33675,16 @@ async function baixarRelatorioTreinadoresPdf(jogosEscolhidos, atletasTodos, usua
     ctx.y = doc.lastAutoTable.finalY + 4;
   };
 
+  // Nome completo, nascimento e posição por extenso em todas as tabelas deste relatório.
+  const nomeCompletoRel = (a) => String(a.nome || nomeExibicao(a)).trim();
+  const nascRel = (a) => (a.data_nascimento ? formatarData(a.data_nascimento) : "-");
   // 1. resumo por atleta
   r2Secao(ctx, "Resumo por atleta (menos relacionados primeiro)", { reservar: 20 });
   if (!linhas.length) r2Paragrafo(ctx, "Nenhum atleta nos jogos escolhidos.");
-  else tabela(["Atleta", "Cat.", "Pos.", "Jogos", "Relac.", "%", "Tit.", "Fora", "Min", "G", "A", "Cart.", "Treinos", "Último relac."],
-    linhas.map(({ a, s, treinos: tr }) => [textoPdf(nomeExibicao(a)), textoPdf(rotuloCategoriasAtleta(a) || "-"), textoPdf(SIGLA_POSICAO[a.posicao] || "-"), String(s.jogos), String(s.rel),
-      Math.round((s.rel / s.jogos) * 100) + "%", String(s.tit), String(s.fora), String(s.min), String(s.g), String(s.as), s.ca || s.cv ? s.ca + "A" + (s.cv ? " " + s.cv + "V" : "") : "-", tr, s.ultimo ? formatarData(s.ultimo) : "nunca"]), {
-    columnStyles: { 0: { cellWidth: 34, fontStyle: "bold", textColor: R2.navy }, 1: { cellWidth: 14 }, 2: { cellWidth: 10 }, 3: { halign: "center" }, 4: { halign: "center" }, 5: { halign: "center" }, 6: { halign: "center" }, 7: { halign: "center" }, 8: { halign: "center" }, 9: { halign: "center" }, 10: { halign: "center" }, 11: { halign: "center" }, 12: { halign: "center" }, 13: { cellWidth: 18, halign: "center" } },
+  else tabela(["Atleta", "Nascimento", "Posição", "Jogos", "Relac.", "%", "Titular", "Fora", "Minutos"],
+    linhas.map(({ a, s }) => [textoPdf(nomeCompletoRel(a)), nascRel(a), textoPdf(a.posicao || "-"), String(s.jogos), String(s.rel),
+      Math.round((s.rel / s.jogos) * 100) + "%", String(s.tit), String(s.fora), String(s.min)]), {
+    columnStyles: { 0: { cellWidth: 52, fontStyle: "bold", textColor: R2.navy }, 1: { cellWidth: 19, halign: "center" }, 2: { cellWidth: 26 }, 3: { halign: "center" }, 4: { halign: "center" }, 5: { halign: "center" }, 6: { halign: "center" }, 7: { halign: "center" }, 8: { halign: "center" } },
     didParseCell(d) { if (d.section === "body" && d.column.index === 5) { const v = parseInt(d.cell.raw, 10); if (v < 50) { d.cell.styles.textColor = [176, 58, 46]; d.cell.styles.fontStyle = "bold"; } } },
   });
 
@@ -33607,8 +33696,8 @@ async function baixarRelatorioTreinadoresPdf(jogosEscolhidos, atletasTodos, usua
     const maxMin = daCat[0].s.min || 0;
     pdfGarantirEspaco(ctx, 14);
     r2Texto(doc, 8.6, "bold", R2.navy); doc.text(textoPdf(labelCategoria(cid)), ctx.x0, ctx.y + 3.4); ctx.y += 5;
-    tabela(["#", "Atleta", "Pos.", "Jogos", "Relac.", "Titular", "Minutos", "% do líder"], daCat.map(({ a, s }, i) => [String(i + 1), textoPdf(nomeExibicao(a)), textoPdf(SIGLA_POSICAO[a.posicao] || "-"), String(s.jogos), String(s.rel), String(s.tit), String(s.min), maxMin ? Math.round((s.min / maxMin) * 100) + "%" : "-"]), {
-      columnStyles: { 0: { cellWidth: 8 }, 1: { cellWidth: 46, fontStyle: "bold", textColor: R2.navy }, 6: { fontStyle: "bold" } },
+    tabela(["#", "Atleta", "Nascimento", "Posição", "Jogos", "Titular", "Minutos", "% do líder"], daCat.map(({ a, s }, i) => [String(i + 1), textoPdf(nomeCompletoRel(a)), nascRel(a), textoPdf(a.posicao || "-"), String(s.jogos), String(s.tit), String(s.min), maxMin ? Math.round((s.min / maxMin) * 100) + "%" : "-"]), {
+      columnStyles: { 0: { cellWidth: 8 }, 1: { cellWidth: 52, fontStyle: "bold", textColor: R2.navy }, 2: { cellWidth: 19, halign: "center" }, 3: { cellWidth: 26 }, 4: { halign: "center" }, 5: { halign: "center" }, 6: { fontStyle: "bold", halign: "center" }, 7: { halign: "center" } },
     });
   });
 
@@ -33618,7 +33707,7 @@ async function baixarRelatorioTreinadoresPdf(jogosEscolhidos, atletasTodos, usua
   if (Object.keys(motivosTot).length) {
     r2Secao(ctx, "Motivos das não relações", { reservar: 16 });
     tabela(["Motivo", "Vezes", "Atletas"], Object.entries(motivosTot).sort((a, b) => b[1] - a[1]).map(([m, n]) => [textoPdf(m), String(n),
-      textoPdf(linhas.filter(({ s }) => s.motivos[m]).map(({ a, s }) => nomeExibicao(a) + (s.motivos[m] > 1 ? " (" + s.motivos[m] + ")" : "")).join(", "))]), {
+      textoPdf(linhas.filter(({ s }) => s.motivos[m]).map(({ a, s }) => nomeCompletoRel(a) + (s.motivos[m] > 1 ? " (" + s.motivos[m] + ")" : "")).join(", "))]), {
       columnStyles: { 0: { cellWidth: 34, fontStyle: "bold", textColor: R2.navy }, 1: { cellWidth: 14, halign: "center" } },
     });
   }
@@ -33634,9 +33723,9 @@ async function baixarRelatorioTreinadoresPdf(jogosEscolhidos, atletasTodos, usua
     doc.text(textoPdf([labelCategoriaEvento(e.categoria), e.competicao, r.size + " relacionados", fora.length + " fora"].filter(Boolean).join(" · ")), ctx.x1, ctx.y + 3.6, { align: "right" });
     ctx.y += 5.5;
     if (!fora.length) { r2Texto(doc, 7.8, "normal", R2.texto); doc.text("Todo o elenco foi relacionado.", ctx.x0, ctx.y + 3); ctx.y += 7; return; }
-    tabela(["Atleta", "Pos.", "Motivo", "Disponibilidade na data"], fora.map((f) => [textoPdf(nomeExibicao(f.a)), textoPdf(SIGLA_POSICAO[f.a.posicao] || "-"), textoPdf(f.motivo || "Sem motivo"), textoPdf(f.disp.length ? f.disp.join(" · ") : "Liberado")]), {
-      columnStyles: { 0: { cellWidth: 42, fontStyle: "bold", textColor: R2.navy }, 1: { cellWidth: 12 }, 2: { cellWidth: 32 } },
-      didParseCell(d) { if (d.section === "body" && d.column.index === 3 && d.cell.raw !== "Liberado") d.cell.styles.textColor = [176, 58, 46]; if (d.section === "body" && d.column.index === 2 && d.cell.raw === "Sem motivo") d.cell.styles.textColor = R2.muted; },
+    tabela(["Atleta", "Nascimento", "Posição", "Motivo", "Disponibilidade na data"], fora.map((f) => [textoPdf(nomeCompletoRel(f.a)), nascRel(f.a), textoPdf(f.a.posicao || "-"), textoPdf(f.motivo || "Sem motivo"), textoPdf(f.disp.length ? f.disp.join(" · ") : "Liberado")]), {
+      columnStyles: { 0: { cellWidth: 50, fontStyle: "bold", textColor: R2.navy }, 1: { cellWidth: 19, halign: "center" }, 2: { cellWidth: 26 }, 3: { cellWidth: 30 } },
+      didParseCell(d) { if (d.section === "body" && d.column.index === 4 && d.cell.raw !== "Liberado") d.cell.styles.textColor = [176, 58, 46]; if (d.section === "body" && d.column.index === 3 && d.cell.raw === "Sem motivo") d.cell.styles.textColor = R2.muted; },
     });
   });
 
@@ -33950,6 +34039,27 @@ function PesagemJogo({ evento, atletas, usuario, convocadosIds }) {
   const [erro, setErro] = useState(null);
   const [gerando, setGerando] = useState(false);
   const salvos = React.useRef({});
+  /* Ao vivo: peso lançado em outro aparelho aparece aqui na hora (sem passar por cima do que está sendo digitado). */
+  useEffect(() => {
+    let primeira = true;
+    const parar = db.collection(COL_PESAGENS).where("evento_id", "==", evento.id).onSnapshot((snap) => {
+      if (primeira) { primeira = false; return; }
+      const mudados = snap.docChanges().filter((ch) => ch.type !== "removed" && !ch.doc.metadata.hasPendingWrites).map((ch) => ch.doc.data());
+      if (!mudados.length) return;
+      setPesos((m) => {
+        const n = { ...m };
+        mudados.forEach((x) => {
+          const id = x.atletaId; const v = { pre: x.pre === null || x.pre === undefined ? "" : String(x.pre).replace(".", ","), pos: x.pos === null || x.pos === undefined ? "" : String(x.pos).replace(".", ",") };
+          const atual = m[id] || { pre: "", pos: "" }, salvo = salvos.current[id] || { pre: "", pos: "" };
+          const focado = document.activeElement && (document.activeElement.getAttribute("aria-label") || "").endsWith(" de " + (porIdRef.current[id] ? nomeExibicao(porIdRef.current[id]) : "?"));
+          if (focado || atual.pre !== salvo.pre || atual.pos !== salvo.pos) return; // aqui tem coisa não salva
+          n[id] = v; salvos.current[id] = { ...v };
+        });
+        return n;
+      });
+    }, () => {});
+    return parar;
+  }, [evento.id]);
   useEffect(() => {
     let vivo = true;
     carregarPesagensJogo(evento.id).then((l) => {
@@ -33960,6 +34070,7 @@ function PesagemJogo({ evento, atletas, usuario, convocadosIds }) {
     return () => { vivo = false; };
   }, [evento.id]);
   const porId = {}; atletas.forEach((a) => { porId[a.id] = a; });
+  const porIdRef = React.useRef(porId); porIdRef.current = porId;
   const lista = convocadosIds.map((id) => porId[id]).filter(Boolean).sort((a, b) => nomeExibicao(a).localeCompare(nomeExibicao(b), "pt-BR"));
   const linhas = lista.map((a) => ({ a, c: calcPesagem(pesos[a.id]) }));
   function mudar(id, campo, v) { setPesos((m) => ({ ...m, [id]: { ...(m[id] || { pre: "", pos: "" }), [campo]: v.replace(/[^0-9,.]/g, "").slice(0, 6) } })); }
@@ -34440,6 +34551,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
     try {
       const campos = { convocacao: montarConvocacao(), placar_nos: placarNum(placarEd.nos), placar_eles: placarNum(placarEd.eles) };
       if (posTocado || pjSalvo) campos.pos_jogo = montarPosJogo();
+      meusSalvos.current.add(campos.convocacao.atualizado_em_iso);
       await atualizarCamposEvento(evento.id, campos);
       /* Número trocado na convocação de jogo de campeonato fica guardado no campeonato para os próximos jogos. */
       if (campeonato && campeonato.id) {
@@ -34468,6 +34580,41 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
   function limpar() { setSelecao({}); setAlterado(true); setMensagem(null); }
   // Pós-jogo ao vivo: cada toque salva sozinho (logo depois de o estado atualizar).
   useEffect(() => { if (autoTick && podeVerJogos(usuario)) salvar(); }, [autoTick]);
+  /* Ao vivo: quando outra pessoa salva este jogo, aplica aqui na hora (convocação, pós-jogo, placar).
+     Se aqui houver algo ainda não salvo, não passa por cima: mostra a faixa para atualizar. */
+  const meusSalvos = React.useRef(new Set());
+  const estadoVivo = React.useRef({}); estadoVivo.current = { alterado, salvando };
+  const [jogoMudouFora, setJogoMudouFora] = useState(null);
+  function aplicarJogoRemoto(x) {
+    const c = x.convocacao || {};
+    const sel = {}; (c.titulares || []).forEach((id) => { sel[id] = "titular"; }); (c.reservas || []).forEach((id) => { sel[id] = "reserva"; });
+    setSelecao(sel);
+    setFormacaoId(c.formacao || FORMACAO_PADRAO); setEscalacaoBase(c.escalacao || {}); setNumeros(c.numeros || {});
+    setCapitao(c.capitao || ""); if (Array.isArray(c.comissao)) setComissao(c.comissao);
+    setArbitragem(FUNCOES_ARBITRAGEM.map((f) => ({ funcao: f, nome: (Array.isArray(c.arbitragem) && (c.arbitragem.find((y) => y.funcao === f) || {}).nome) || "" })));
+    setFase(c.fase || x.fase_campeonato || ""); setMotivosFora({ ...(c.nao_relacionados || {}) });
+    const pj = x.pos_jogo || null;
+    if (pj) {
+      setPos({ duracao: Number(pj.duracao) || duracaoPadrao(evento), atletas: { ...(pj.atletas || {}) }, substituicoes: pj.substituicoes || [], observacoes: pj.observacoes || "",
+        gols_contra: Number(pj.gols_contra) || 0, relogio: pj.relogio || { fase: "pre", ajuste: 0 }, lances: pj.lances || [] });
+      setPosTocado(true);
+    }
+    setPlacarEd({ nos: x.placar_nos ?? "", eles: x.placar_eles ?? "" });
+    setAlterado(false); setJogoMudouFora(null);
+  }
+  useEffect(() => {
+    let primeira = true;
+    const parar = db.collection(COL_EVENTOS).doc(evento.id).onSnapshot((d) => {
+      if (!d.exists || d.metadata.hasPendingWrites) return;
+      if (primeira) { primeira = false; return; }
+      const x = d.data() || {};
+      const iso = (x.convocacao || {}).atualizado_em_iso;
+      if (iso && meusSalvos.current.has(iso)) return; // é o que esta tela acabou de salvar
+      if (estadoVivo.current.alterado || estadoVivo.current.salvando) { setJogoMudouFora({ x, por: (x.convocacao || {}).atualizado_por || "Alguém da equipe" }); return; }
+      aplicarJogoRemoto(x);
+    }, () => {});
+    return parar;
+  }, [evento.id]);
   async function avisarLesao(atletaId, minuto) {
     try {
       const s = await db.collection(COL_DIRETORIO).get();
@@ -34539,6 +34686,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
         {secao !== "goleiro" && secao !== "pesagem" && podeEditarJogo && <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>}
       </div>
       {secao === "pesagem" && <PesagemJogo evento={eventoAtual()} atletas={atletas} usuario={usuario} convocadosIds={[...titulares, ...reservas].map((a) => a.id)} />}
+      {jogoMudouFora && <div className="access-note" style={{ borderLeftColor: "var(--st-warn)" }}><span><b>{jogoMudouFora.por}</b> acabou de salvar este jogo em outro aparelho, e aqui há alteração ainda não salva.</span><button type="button" className="pill-btn" onClick={() => aplicarJogoRemoto(jogoMudouFora.x)}>Trazer a versão dele</button><button type="button" className="link-btn" onClick={() => setJogoMudouFora(null)}>Manter a minha</button></div>}
       {!podeEditarJogo && secao !== "pesagem" && <div className="access-note so-leitura-aviso"><span><b>Somente leitura.</b> Só a Comissão técnica (treinadores) e o Desempenho alteram o jogo.</span></div>}
       <fieldset className="so-leitura" disabled={!podeEditarJogo}>
       {secao === "goleiro" && <ScoutGoleiroDoJogo evento={evento} atletas={atletas} usuario={usuario} relogioJogo={pos.relogio} durJogo={Number(pos.duracao) || duracaoPadrao(evento)}
@@ -34895,6 +35043,7 @@ function useCampeonatos() {
   const [lista, setLista] = useState(null);
   const recarregar = () => carregarCampeonatos().then(setLista).catch(() => setLista([]));
   useEffect(() => { recarregar(); }, []);
+  useAoVivo(() => recarregar());
   return [lista, recarregar];
 }
 async function salvarCampeonato(dados, usuario) {
@@ -35609,6 +35758,7 @@ function ViewJogos({ usuario, onNavigate }) {
       .catch((e) => setErro(e.message));
   }
   useEffect(() => { recarregar(); }, []);
+  useAoVivo(() => recarregar());
 
   if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
   if (!eventos || !dados) return <div className="page"><Carregando /></div>;
@@ -36331,6 +36481,7 @@ function ViewMonitoramento({ usuario, categoria: categoriaFixa }) {
       .catch((e) => setErro(e.message));
   }
   useEffect(() => { recarregar(); }, []);
+  useAoVivo(() => recarregar());
 
   if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
   if (!dados || !eventos || !checkins) return <div className="page"><Carregando /></div>;
@@ -39841,6 +39992,7 @@ function PainelTreinos({ usuario, atletas, area, categoria, dados }) {
     return carregarEventos().then((l) => { setJogos(l.filter((e) => e.tipo === "jogo")); setEventos(l.filter((e) => e.tipo === "treino" && (fisico ? e.area === "fisico" : e.area !== "fisico"))); }).catch((e) => setErro(e.message));
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
 
   if (editando) {
     const evEd = editando.id || editando.plano_treino ? editando : null;
@@ -43389,6 +43541,7 @@ function ViewPalestras({ usuario, origem }) {
     return Promise.all([carregarEventos(), carregarAtletas()]).then(([ev, at]) => { setEventos(ev.filter((e) => e.tipo === "palestra")); setAtletas(at.filter((a) => !a.inativo)); }).catch((e) => setErro(e.message));
   }
   useEffect(() => { carregar(); }, []);
+  useAoVivo(() => carregar());
   if (erro) return <div className="page"><ErroCarregamento mensagem={erro} /></div>;
   if (!eventos) return <div className="page"><SkeletonPanel /></div>;
   const anosDisponiveis = [...new Set(atletas.map(anoNascAtleta).filter((y) => /^\d{4}$/.test(y)))].sort().reverse();
@@ -43642,6 +43795,18 @@ function AppLogado({ usuario }) {
     window.addEventListener("meuct-dados-novos", chegou);
     return () => window.removeEventListener("meuct-dados-novos", chegou);
   }, []);
+  const [aoVivoNomes, setAoVivoNomes] = useState("");
+  useEffect(() => {
+    function mudou(e) {
+      if (AOVIVO.ativos > 0) return; // a tela aberta recarrega sozinha
+      const nomes = (e.detail && e.detail.nomes) || [];
+      const ocupado = document.querySelector('[aria-modal="true"], .gk-tela-cheia, .pf-gaveta-fundo') || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) || DIGITACAO.desde > telaAbertaEm.current;
+      if (!ocupado) { const y = window.scrollY; setRevisaoDados((n) => n + 1); setTimeout(() => window.scrollTo(0, y), 60); }
+      else { setAoVivoNomes(nomes.join(", ") || "Alguém da equipe"); setDadosNovos(true); }
+    }
+    window.addEventListener("meuct:ao-vivo", mudou);
+    return () => window.removeEventListener("meuct:ao-vivo", mudou);
+  }, []);
 
   useEffect(() => {
     function atalho(e) {
@@ -43725,9 +43890,10 @@ function AppLogado({ usuario }) {
         <Topbar pagina={pagina} categoria={catCampo} usuario={usuario} naoLidas={naoLidas} avisosNovos={avisosNovos} conversasNovas={conversasNovas} onNavigate={navegar} onAbrirMenu={abrirMenu} onAbrirBusca={abrirBusca} />
         <React.Fragment key={"dados-" + revisaoDados}>{conteudoPagina}</React.Fragment>
         {dadosNovos && (
-          <div className="aviso-versao aviso-dados" role="status"><span>Chegaram dados mais novos.</span><button type="button" onClick={() => { setDadosNovos(false); setRevisaoDados((n) => n + 1); }}>Atualizar tela</button></div>
+          <div className="aviso-versao aviso-dados" role="status"><span>{aoVivoNomes ? aoVivoNomes + " atualizou dados desta tela." : "Chegaram dados mais novos."}</span><button type="button" onClick={() => { setDadosNovos(false); setAoVivoNomes(""); DIGITACAO.desde = 0; setRevisaoDados((n) => n + 1); }}>Atualizar tela</button></div>
         )}
         <GavetaAtletaGlobal usuario={usuario} />
+        {usuarioEhEquipe(usuario) && <SinaisAoVivo usuario={usuario} />}
         <DialogoAppRaiz />
         <MenuContextoRaiz />
         <SeletorDataHoraRaiz />
