@@ -4246,6 +4246,9 @@ tr.linha-qr td{background:var(--surface-2);}
 .mm-min{text-align:right; font-variant-numeric:tabular-nums; color:#475569; font-weight:700;}
 @media (max-width: 720px){ .mm-escala, .mm-linha{grid-template-columns:96px 1fr 32px; gap:6px;} .aovivo-tl{margin:0 10px 12px;} }
 .scout-relogio{border-top:1px solid var(--line-soft);}
+.aovivo-tempo.pausado b{color:var(--muted); animation:relogioPisca 1.2s steps(2,start) infinite;}
+@keyframes relogioPisca{to{visibility:hidden;}}
+.pill-btn.relogio-pausa{min-width:132px; font-weight:700;}
 .scout-emcampo{padding:8px 20px; font-size:12.5px; font-weight:600; color:#334155; border-bottom:1px solid var(--line-soft);}
 .scout-troca{display:flex; flex-direction:column; gap:8px; padding:10px 20px; background:#F8FAFC; border-left:3px solid #0F172A; font-size:13px;}
 .scout-troca-lista{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
@@ -13479,6 +13482,7 @@ const FUNDAMENTOS_GOLEIRO = [
   { id: "defesa_pe", label: "Defesa em pé", grupo: "defesa" },
   { id: "defesa_queda", label: "Defesa com queda", grupo: "defesa" },
   { id: "entrada_completa", label: "Entrada completa", grupo: "defesa" },
+  { id: "defesa_1x1", label: "Defesa de 1x1", grupo: "defesa" },
   { id: "saida_escanteio_falta", label: "Saída de gol (escanteio/falta)", grupo: "saida" },
   { id: "saida_cruzamento", label: "Saída de gol (cruzamento)", grupo: "saida" },
   { id: "cobertura", label: "Cobertura curta/longa", grupo: "saida" },
@@ -13693,10 +13697,10 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
   const usaRelogioJogo = !!(relogioJogo && relogioJogo.fase && relogioJogo.fase !== "pre");
   const rel = usaRelogioJogo ? relogioJogo : relogioComp ? relogioComp.rel : (s.relogio || { fase: "pre", ajuste: 0 });
   useEffect(() => {
-    if (rel.fase !== "1t" && rel.fase !== "2t") return undefined;
+    if (!relogioRodando(rel)) return undefined;
     const t = setInterval(() => setAgora(Date.now()), 1000);
     return () => clearInterval(t);
-  }, [rel.fase]);
+  }, [rel.fase, !!rel.pausa]);
   useEffect(() => { if (rel.fase === "2t") setTempo(2); else if (rel.fase === "1t") setTempo(1); }, [rel.fase]);
   useEffect(() => { if (relogioComp && JSON.stringify(relogioComp.rel) !== JSON.stringify(s.relogio || null)) setS((x) => ({ ...x, relogio: relogioComp.rel, duracao: x.duracao || dur })); }, [relogioComp && JSON.stringify(relogioComp.rel)]);
   const minuto = minutoDoRelogio(rel, dur, Date.now());
@@ -13759,7 +13763,7 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
     if (silencioso !== true) silencioso = false;
     if (!s.goleiro_id) { setErro("Escolha o goleiro."); return; }
     let novo = s;
-    if (!usaRelogioJogo && rel.fase && rel.fase !== "fim" && rel.fase !== "pre") novo = comRelogio(novo, { fase: "fim" });
+    if (!usaRelogioJogo && rel.fase && rel.fase !== "fim" && rel.fase !== "pre") novo = comRelogio(novo, { fase: "fim", pausa: null });
     novo = { ...novo, finalizado: true, finalizado_em: new Date().toISOString() };
     setS(novo); setSalvando(true); setErro(null);
     try {
@@ -13825,11 +13829,14 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
       )}
       {autoSrv && (
         <div className="aovivo-relogio scout-relogio">
-          <div className="aovivo-tempo"><b>{relogioTexto(rel, dur, Date.now())}</b><small>{FASE_RELOGIO[rel.fase || "pre"]} · minuto {minuto}'{usaRelogioJogo ? " · relógio do pós-jogo" : ""}</small></div>
+          <div className={"aovivo-tempo" + (rel.pausa ? " pausado" : "")}><b>{relogioTexto(rel, dur, Date.now())}</b><small>{FASE_RELOGIO[rel.fase || "pre"]}{rel.pausa ? " · tempo pausado" : ""} · minuto {minuto}'{usaRelogioJogo ? " · relógio do pós-jogo" : ""}</small></div>
           <div className="aovivo-botoes">
-            {!usaRelogioJogo && (rel.fase === "pre" || !rel.fase) && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "1t", t1: Date.now() })}>Iniciar 1º tempo</button>}
-            {!usaRelogioJogo && rel.fase === "1t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "int" })}>Intervalo</button>}
-            {!usaRelogioJogo && rel.fase === "int" && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "2t", t2: Date.now() })}>Iniciar 2º tempo</button>}
+            {!usaRelogioJogo && (rel.fase === "pre" || !rel.fase) && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "1t", t1: Date.now(), pausa: null, pausado: 0 })}>Iniciar 1º tempo</button>}
+            {!usaRelogioJogo && rel.fase === "1t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "int", pausa: null, pausado: 0 })}>Intervalo</button>}
+            {!usaRelogioJogo && rel.fase === "int" && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "2t", t2: Date.now(), pausa: null, pausado: 0 })}>Iniciar 2º tempo</button>}
+            {!usaRelogioJogo && (rel.fase === "1t" || rel.fase === "2t") && (rel.pausa
+              ? <button type="button" className="pill-btn primary relogio-pausa" onClick={() => setRelogio(soltarRelogio(rel))}>Soltar tempo</button>
+              : <button type="button" className="pill-btn relogio-pausa" onClick={() => setRelogio(pausarRelogio())}>Pausar tempo</button>)}
             {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) - 1 })} aria-label="Menos um minuto">-1'</button>}
             {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) + 1 })} aria-label="Mais um minuto">+1'</button>}
             <button type="button" className="pill-btn perigo" disabled={salvando} onClick={onEncerrarTodos || encerrar}>{onEncerrarTodos ? "Encerrar scout de todos" : "Encerrar scout"}</button>
@@ -14248,7 +14255,7 @@ const BIBLIOTECA_GOLEIRO = [
 ];
 /* Treinos antigos (nota por exercício): o fundamento vira o conteúdo de técnica equivalente. */
 const CONTEUDO_DO_FUNDAMENTO_GOL = {
-  defesa_pe: "Empunhadura e encaixe", defesa_queda: "Queda média", entrada_completa: "1x1 (bloqueio e abafa)",
+  defesa_pe: "Empunhadura e encaixe", defesa_queda: "Queda média", entrada_completa: "1x1 (bloqueio e abafa)", defesa_1x1: "1x1 (bloqueio e abafa)",
   saida_escanteio_falta: "Saída em cruzamento (soco e encaixe)", saida_cruzamento: "Saída em cruzamento (soco e encaixe)",
   cobertura: "Leitura e cobertura de bola nas costas", reposicao_maos: "Reposição com as mãos", reposicao_pes: "Reposição com os pés",
   passe_recuado: "Domínio e passe", passe_curto_longo: "Domínio e passe", tiro_meta: "Tiro de meta",
@@ -32756,13 +32763,22 @@ const LANCES_AO_VIVO = [
   { id: "ca", label: "Cartão amarelo", campo: "ca", cor: "#EAB308" },
   { id: "cv", label: "Cartão vermelho", campo: "cv", cor: "#DC2626" },
 ];
+/** Tempo corrido no tempo atual, descontando as pausas (pausa = quando parou; pausado = ms já parados neste tempo). */
+function corridoNoTempo(rel, inicio, agora) {
+  const fim = rel.pausa ? rel.pausa : agora;
+  return Math.max(0, fim - inicio - (Number(rel.pausado) || 0));
+}
+function relogioRodando(rel) { return !!(rel && (rel.fase === "1t" || rel.fase === "2t") && !rel.pausa); }
+/** Botões "Pausar tempo" / "Soltar tempo": devolvem o que muda no relógio. */
+function pausarRelogio() { return { pausa: Date.now() }; }
+function soltarRelogio(rel) { return { pausa: null, pausado: (Number(rel.pausado) || 0) + Math.max(0, Date.now() - (rel.pausa || Date.now())) }; }
 function minutoDoRelogio(rel, dur, agora) {
   if (!rel || !rel.fase || rel.fase === "pre") return 0 + (rel && rel.ajuste ? rel.ajuste : 0);
   const meio = Math.round(dur / 2);
   let m = 0;
-  if (rel.fase === "1t") m = Math.floor((agora - rel.t1) / 60000);
+  if (rel.fase === "1t") m = Math.floor(corridoNoTempo(rel, rel.t1, agora) / 60000);
   else if (rel.fase === "int") m = meio;
-  else if (rel.fase === "2t") m = meio + Math.floor((agora - rel.t2) / 60000);
+  else if (rel.fase === "2t") m = meio + Math.floor(corridoNoTempo(rel, rel.t2, agora) / 60000);
   else if (rel.fase === "fim") m = dur;
   return Math.max(0, m + (rel.ajuste || 0));
 }
@@ -32770,9 +32786,9 @@ function relogioTexto(rel, dur, agora) {
   if (!rel || rel.fase === "pre" || !rel.fase) return "00:00";
   const meio = Math.round(dur / 2) * 60000;
   let ms = 0;
-  if (rel.fase === "1t") ms = agora - rel.t1;
+  if (rel.fase === "1t") ms = corridoNoTempo(rel, rel.t1, agora);
   else if (rel.fase === "int") ms = meio;
-  else if (rel.fase === "2t") ms = meio + (agora - rel.t2);
+  else if (rel.fase === "2t") ms = meio + corridoNoTempo(rel, rel.t2, agora);
   else ms = dur * 60000;
   ms = Math.max(0, ms + (rel.ajuste || 0) * 60000);
   const s = Math.floor(ms / 1000);
@@ -32797,10 +32813,10 @@ function AoVivoPosJogo({ jogadores, pos, setPos, setPlacar, porId, dur, onMudou,
   const [trocando, setTrocando] = useState(null); // quem sai, esperando quem entra
   const rel = pos.relogio || { fase: "pre", ajuste: 0 };
   useEffect(() => {
-    if (rel.fase !== "1t" && rel.fase !== "2t") return;
+    if (!relogioRodando(rel)) return;
     const t = setInterval(() => setAgora(Date.now()), 1000);
     return () => clearInterval(t);
-  }, [rel.fase]);
+  }, [rel.fase, !!rel.pausa]);
   const minuto = minutoDoRelogio(rel, dur, agora);
   const titularDe = (id) => { const x = jogadores.find((y) => y.id === id); return !!(x && x.titular); };
   const reg = (p, id) => (p.atletas[id] || registroInicialPos(titularDe(id), dur));
@@ -32884,12 +32900,15 @@ function AoVivoPosJogo({ jogadores, pos, setPos, setPlacar, porId, dur, onMudou,
     <div className="panel aovivo">
       <div className="panel-head"><h3>Jogo ao vivo</h3><span className="aovivo-salva">Salva sozinho a cada toque</span></div>
       <div className="aovivo-relogio">
-        <div className="aovivo-tempo"><b>{relogioTexto(rel, dur, agora)}</b><small>{FASE_RELOGIO[rel.fase || "pre"]} · minuto {minuto}'</small></div>
+        <div className={"aovivo-tempo" + (rel.pausa ? " pausado" : "")}><b>{relogioTexto(rel, dur, agora)}</b><small>{FASE_RELOGIO[rel.fase || "pre"]}{rel.pausa ? " · tempo pausado" : ""} · minuto {minuto}'</small></div>
         <div className="aovivo-botoes">
-          {(rel.fase === "pre" || !rel.fase) && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "1t", t1: Date.now() })}>Iniciar 1º tempo</button>}
-          {rel.fase === "1t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "int" })}>Intervalo</button>}
-          {rel.fase === "int" && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "2t", t2: Date.now() })}>Iniciar 2º tempo</button>}
-          {rel.fase === "2t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "fim" })}>Encerrar jogo</button>}
+          {(rel.fase === "pre" || !rel.fase) && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "1t", t1: Date.now(), pausa: null, pausado: 0 })}>Iniciar 1º tempo</button>}
+          {rel.fase === "1t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "int", pausa: null, pausado: 0 })}>Intervalo</button>}
+          {rel.fase === "int" && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "2t", t2: Date.now(), pausa: null, pausado: 0 })}>Iniciar 2º tempo</button>}
+          {(rel.fase === "1t" || rel.fase === "2t") && (rel.pausa
+            ? <button type="button" className="pill-btn primary relogio-pausa" onClick={() => setRelogio(soltarRelogio(rel))}>Soltar tempo</button>
+            : <button type="button" className="pill-btn relogio-pausa" onClick={() => setRelogio(pausarRelogio())}>Pausar tempo</button>)}
+          {rel.fase === "2t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "fim", pausa: null })}>Encerrar jogo</button>}
           <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) - 1 })} aria-label="Menos um minuto">-1'</button>
           <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) + 1 })} aria-label="Mais um minuto">+1'</button>
           {rel.fase && rel.fase !== "pre" && <button type="button" className="pill-btn" onClick={() => aplicar((p) => p, { tipo: "gol_adv" })}><IconeLance tipo="gol_adv" /> Gol do adversário</button>}
