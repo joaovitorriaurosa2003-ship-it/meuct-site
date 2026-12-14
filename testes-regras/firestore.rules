@@ -536,6 +536,18 @@ match /ct_captacao_privado/{id} {
       allow delete: if ctPodeApagar() || ctEhAutor();
     }
 
+    // Pesagem pré e pós-jogo (um documento por jogo e atleta): Preparação física, Nutrição, Fisiologia e Comissão técnica lançam.
+    match /ct_pesagens/{id} {
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['preparacao', 'nutricao', 'fisiologia', 'treinador', 'medicina', 'fisioterapia']);
+      allow create, update: if (ctTemAcesso('preparacao') || ctTemAcesso('nutricao') || ctTemAcesso('fisiologia') || ctTemAcesso('treinador'))
+        && request.resource.data.evento_id is string && request.resource.data.atletaId is string
+        && id == request.resource.data.evento_id + '_' + request.resource.data.atletaId
+        && request.resource.data.atualizado_por == request.auth.uid
+        && (request.resource.data.pre == null || (request.resource.data.pre is number && request.resource.data.pre >= 20 && request.resource.data.pre <= 200))
+        && (request.resource.data.pos == null || (request.resource.data.pos is number && request.resource.data.pos >= 20 && request.resource.data.pos <= 200));
+      allow delete: if ctPodeApagar();
+    }
+
     match /ct_testes_fisicos/{id} {
       allow read: if ctEhEquipeAmpla() || ctTemAlgum(['preparacao', 'treinador']);
       allow create, update: if (ctTemAcesso('preparacao'))
