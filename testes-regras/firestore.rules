@@ -449,9 +449,10 @@ match /ct_captacao_privado/{id} {
       allow read, create, update: if ctTemAcesso('social');
       allow delete: if ctTemAcesso('social') || ctPodeApagar();
     }
-    // CPF e nascimento da comissão técnica (mesma restrição dos dados privados dos atletas).
+    // CPF e nascimento da comissão técnica e da equipe (mesma restrição dos dados privados dos atletas).
+    // Cada usuário do MeuCT também lê e grava o próprio (documento u_ + o próprio uid).
     match /ct_comissao_privado/{id} {
-      allow read, create, update: if ctTemAcesso('social');
+      allow read, create, update: if ctTemAcesso('social') || (ctEhEquipe() && id == 'u_' + request.auth.uid);
       allow delete: if ctTemAcesso('social') || ctPodeApagar();
     }
 
