@@ -2734,6 +2734,7 @@ tr.linha-clicavel td:first-child{text-decoration:underline; text-decoration-colo
 .treino-cat{font-style:normal; font-size:11.5px; font-weight:800; background:#0E1A31; color:#F6D47A; border-radius:6px; padding:1px 7px;}
 .treino-autor{font-size:12px; color:var(--muted);} .treino-autor b{color:var(--ink-2); font-weight:700;}
 /* Pesagem pré e pós-jogo */
+.equipe-cartao .sem-cpf{font-size:11px; font-weight:700; color:#B7791F; background:#FFF7E6; border-radius:999px; padding:2px 8px;}
 .pesagem-kpis{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; padding:14px 20px;}
 .pesagem-kpis > div{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; background:#fff;}
 .pesagem-kpis b{font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink);}
@@ -32703,13 +32704,14 @@ async function salvarPrivadoComissao(m, dados) {
 }
 const formatarCpfTexto = (v) => { const t = String(v || "").trim(); if (!t) return "-"; const d = t.replace(/\D/g, ""); return d.length === 11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4") : t; };
 /** PDF da comissão: nome, função, CPF e nascimento (lista inteira ou só a do jogo). */
-async function baixarComissaoPdf(lista, usuario, subtitulo) {
+async function baixarComissaoPdf(lista, usuario, subtitulo, opc) {
+  const o = opc || {};
   const priv = await carregarPrivadosComissao();
   const p = (m) => priv[idPrivComissao(m.id)] || {};
   const ord = [...lista].sort((a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR"));
   await baixarPdfGestao({
-    departamento: "Comissão Técnica", titulo: "COMISSÃO TÉCNICA", subtitulo: subtitulo || "Nome, função, CPF e data de nascimento", usuario, arquivo: "Comissao_tecnica", direto: true,
-    secoes: [{ titulo: "Comissão técnica (" + ord.length + ")", head: ["Nome", "Função", "CPF", "Nascimento"], body: ord.map((m) => [m.nome || "-", m.funcao || "-", formatarCpfTexto(p(m).cpf), p(m).data_nascimento ? formatarData(p(m).data_nascimento) : "-"]), vazio: "Ninguém na comissão." }],
+    departamento: o.departamento || "Comissão Técnica", titulo: o.titulo || "COMISSÃO TÉCNICA", subtitulo: subtitulo || "Nome, função, CPF e data de nascimento", usuario, arquivo: o.arquivo || "Comissao_tecnica", direto: true,
+    secoes: [{ titulo: (o.secao || "Comissão técnica") + " (" + ord.length + ")", head: ["Nome", "Função", "CPF", "Nascimento"], body: ord.map((m) => [m.nome || "-", m.funcao || "-", formatarCpfTexto(p(m).cpf), p(m).data_nascimento ? formatarData(p(m).data_nascimento) : "-"]), vazio: "Ninguém na comissão." }],
     notas: ["Documento com CPF: uso restrito a inscrições e credenciamento."],
   });
 }
@@ -40903,12 +40905,39 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
   }));
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState(null);
+  /* CPF e nascimento (para inscrições e a Lista do jogo): ficam em ct_comissao_privado, nunca no perfil público.
+     A própria pessoa preenche o seu; Serviço Social, Diretoria e admin preenchem o de todos. */
+  const ehProprio = uid === (usuarioLogadoGlobal && usuarioLogadoGlobal.id);
+  const podePriv = ehProprio || podeVerDadosPessoais();
+  // Serviço Social e Diretoria mexem só no CPF e no nascimento dos outros; o resto do perfil é da própria pessoa (ou do admin).
+  const podePerfil = ehProprio || (usuarioLogadoGlobal && usuarioLogadoGlobal.role === "admin");
+  const [priv, setPriv] = useState({ cpf: "", data_nascimento: "" });
+  const privIni = React.useRef({ cpf: "", data_nascimento: "" });
+  React.useEffect(() => {
+    if (!podePriv) return;
+    db.collection(COL_COMISSAO_PRIVADO).doc(idPrivComissao("u:" + uid)).get().then((d) => {
+      const x = d.exists ? d.data() : {}; const v = { cpf: x.cpf || "", data_nascimento: x.data_nascimento || "" };
+      privIni.current = v; setPriv(v);
+    }).catch(() => {});
+  }, [uid]);
   const set = (c) => (e) => setP((x) => ({ ...x, [c]: e.target.value }));
   const setItem = (lista, i, c, v) => setP((x) => ({ ...x, [lista]: x[lista].map((it, j) => (j === i ? { ...it, [c]: v } : it)) }));
   const addItem = (lista, vazio) => setP((x) => ({ ...x, [lista]: [...x[lista], vazio] }));
   const remItem = (lista, i) => setP((x) => ({ ...x, [lista]: x[lista].filter((_, j) => j !== i) }));
 
+  async function salvarSoPriv() {
+    const cpfDig = String(priv.cpf || "").replace(/\D/g, "");
+    if (priv.cpf && cpfDig.length !== 11) { setErro("O CPF precisa ter 11 números."); return; }
+    setSalvando(true); setErro(null);
+    try {
+      await salvarPrivadoComissao({ id: "u:" + uid, nome: p.nome || p.email || "" }, { cpf: cpfDig ? formatarCpfTexto(cpfDig) : "", data_nascimento: priv.data_nascimento });
+      limparCacheLeitura();
+      onSalvo({ ...inicial, id: uid });
+    } catch (e) { setErro("Não consegui salvar: " + e.message); }
+    setSalvando(false);
+  }
   async function salvar() {
+    if (!podePerfil) return salvarSoPriv();
     if (!(p.nome || "").trim()) { setErro("Informe o nome."); return; }
     setSalvando(true); setErro(null);
     try {
@@ -40920,13 +40949,35 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
         experiencias: p.experiencias.map((x) => ({ local: limpar(x.local), funcao: limpar(x.funcao), inicio: limpar(x.inicio), fim: limpar(x.fim) })).filter((x) => x.local || x.funcao).slice(0, 30),
         formacoes: p.formacoes.map((x) => ({ tipo: x.tipo || "Curso", curso: limpar(x.curso), instituicao: limpar(x.instituicao), ano: limpar(x.ano) })).filter((x) => x.curso || x.instituicao).slice(0, 40),
       };
+      const cpfDig = String(priv.cpf || "").replace(/\D/g, "");
+      if (podePriv && priv.cpf && cpfDig.length !== 11) { setErro("O CPF precisa ter 11 números."); setSalvando(false); return; }
+      if (podePriv && priv.data_nascimento && !dados.aniversario) dados.aniversario = priv.data_nascimento.slice(8, 10) + "/" + priv.data_nascimento.slice(5, 7);
       await salvarPerfilEquipe(uid, dados);
+      if (podePriv && (priv.cpf !== privIni.current.cpf || priv.data_nascimento !== privIni.current.data_nascimento)) {
+        await salvarPrivadoComissao({ id: "u:" + uid, nome: dados.nome }, { cpf: cpfDig ? formatarCpfTexto(cpfDig) : "", data_nascimento: priv.data_nascimento });
+        limparCacheLeitura();
+      }
       onSalvo({ id: uid, ...dados });
     } catch (e) {
       setErro(/permission/i.test(e.message) ? "O banco ainda não aceita perfis. O administrador precisa publicar a regra de ct_perfis no Firebase (aparece no topo desta tela para ele)." : "Não consegui salvar: " + e.message);
     } finally { setSalvando(false); }
   }
 
+  if (!podePerfil) return (
+    <div className="panel">
+      <div className="panel-head"><h3>CPF e nascimento de {p.nome || p.email || "-"}</h3><button className="pill-btn" onClick={onCancelar}>Cancelar</button></div>
+      <div className="form-panel" style={{ borderTop: "none" }}>
+        <div className="seg-linha" style={{ padding: "0 0 8px" }}>Saem na Lista em PDF do jogo e na lista da equipe. Só a pessoa, o Serviço Social, a Diretoria e o administrador veem.</div>
+        <div className="form-grid">
+          <div className="field"><label>CPF</label><input type="text" inputMode="numeric" maxLength={14} value={priv.cpf} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, cpf: v })); }} placeholder="000.000.000-00" /></div>
+          <div className="field"><label>Data de nascimento</label><input type="date" value={priv.data_nascimento} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, data_nascimento: v })); }} /></div>
+          <div className="field"></div>
+        </div>
+        {erro && <div className="access-note"><span>{erro}</span></div>}
+        <div className="form-acoes"><button className="pill-btn primary" onClick={salvarSoPriv} disabled={salvando}>{salvando ? "Salvando..." : "Salvar"}</button></div>
+      </div>
+    </div>
+  );
   return (
     <div className="panel">
       <div className="panel-head"><h3>Editar perfil</h3><button className="pill-btn" onClick={onCancelar}>Cancelar</button></div>
@@ -40959,6 +41010,17 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
           <div className="field"><label>Aniversário (dia e mês)</label><input type="text" inputMode="numeric" maxLength={5} value={p.aniversario || ""} onChange={set("aniversario")} placeholder="dd/mm" /></div>
           <div className="field"></div>
         </div>
+        {podePriv && (
+          <React.Fragment>
+            <div className="perfil-editor-secao">Dados para inscrição</div>
+            <div className="seg-linha" style={{ padding: "0 0 8px" }}>Saem na Lista em PDF do jogo e na lista da equipe. Só você, o Serviço Social, a Diretoria e o administrador veem.</div>
+            <div className="form-grid">
+              <div className="field"><label>CPF</label><input type="text" inputMode="numeric" maxLength={14} value={priv.cpf} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, cpf: v })); }} placeholder="000.000.000-00" /></div>
+              <div className="field"><label>Data de nascimento</label><input type="date" value={priv.data_nascimento} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, data_nascimento: v })); }} /></div>
+              <div className="field"></div>
+            </div>
+          </React.Fragment>
+        )}
         <div className="field"><label>Sobre</label><textarea rows="3" value={p.sobre} onChange={set("sobre")} placeholder="Resumo da atuação, especialidades, forma de trabalho" /></div>
 
         <div className="perfil-editor-secao">Por onde passou</div>
@@ -41902,14 +41964,21 @@ function PainelEquipe({ usuarioAtual }) {
   useVoltar(editando, () => setEditando(null));
   const [buscaEq, setBuscaEq] = useState("");
   const [depto, setDepto] = useState("Todos");
+  const verPriv = podeVerDadosPessoais();
+  const [privados, setPrivados] = useState(null);
+  const [exportando, setExportando] = useState(false);
 
   async function carregar() {
     let lista = [];
+    if (verPriv) carregarPrivadosComissao().then(setPrivados).catch(() => setPrivados({}));
     try { lista = await carregarPerfis(); setSemRegra(false); }
     catch (e) { if (/permission/i.test(e.message)) setSemRegra(true); else throw e; }
     setPerfis(lista);
     if (ehAdmin) {
       try { const snap = await db.collection(COL_USUARIOS).get(); setContas(snap.docs.map((d) => ({ id: d.id, ...d.data() }))); } catch (e) { setContas([]); }
+    } else if (verPriv) {
+      // Serviço Social e Diretoria precisam ver todo mundo (inclusive quem ainda não preencheu o perfil) para lançar o CPF.
+      try { const l = await carregarDestinatarios(usuarioAtual); setContas(l.map((u) => ({ id: u.id, nome: u.nome || "", email: u.email || "", modulos: u.modulos || [] }))); } catch (e) { setContas([]); }
     }
   }
   useEffect(() => { carregar().catch(() => setPerfis([])); }, []);
@@ -41921,7 +41990,7 @@ function PainelEquipe({ usuarioAtual }) {
   contas.forEach((c) => { if (!porId[c.id]) porId[c.id] = { id: c.id, nome: c.nome || "", email: c.email, vazio: true }; });
   if (!porId[usuarioAtual.id]) porId[usuarioAtual.id] = { id: usuarioAtual.id, nome: usuarioAtual.nome || "", email: usuarioAtual.email, vazio: true };
   const todos = Object.values(porId).sort((a, b) => (a.nome || a.email || "").localeCompare(b.nome || b.email || "", "pt-BR"));
-  const podeEditar = (id) => ehAdmin || id === usuarioAtual.id;
+  const podeEditar = (id) => ehAdmin || id === usuarioAtual.id || verPriv;
 
   if (editando) {
     const ini = porId[editando] || { id: editando };
@@ -41935,6 +42004,17 @@ function PainelEquipe({ usuarioAtual }) {
 
   const deptos = ["Todos", ...DEPARTAMENTOS_EQUIPE.filter((d) => todos.some((p) => p.departamento === d))];
   const visiveis = todos.filter((p) => (depto === "Todos" || p.departamento === depto) && usuarioPassaBusca(p, buscaEq));
+  const privEquipe = (p) => (privados || {})[idPrivComissao("u:" + p.id)] || {};
+  const comCpf = todos.filter((p) => privEquipe(p).cpf).length;
+  async function exportarEquipe() {
+    setExportando(true);
+    try {
+      const contaDe = {}; contas.forEach((c) => { contaDe[c.id] = c; });
+      const lista = todos.map((p) => ({ id: "u:" + p.id, nome: p.nome || p.email || "-", funcao: p.profissao || funcaoPorModulos((contaDe[p.id] || {}).modulos) || p.departamento || "" }));
+      await baixarComissaoPdf(lista, usuarioAtual, "Equipe do MeuCT · nome, função, CPF e data de nascimento", { titulo: "EQUIPE", secao: "Equipe", arquivo: "Equipe_MeuCT", departamento: "Gestão" });
+    } catch (e) { avisoApp("Não consegui gerar o PDF: " + e.message); }
+    setExportando(false);
+  }
   return (
     <React.Fragment>
       {semRegra && (
@@ -41950,8 +42030,12 @@ function PainelEquipe({ usuarioAtual }) {
         <div className="equipe-filtros">
           {deptos.map((d) => <button key={d} type="button" className={"chip-filtro" + (depto === d ? " on" : "")} onClick={() => setDepto(d)}>{d}</button>)}
         </div>
-        <button className="pill-btn primary" onClick={() => setEditando(usuarioAtual.id)}>Editar meu perfil</button>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {verPriv && <button type="button" className="pill-btn" disabled={exportando} onClick={exportarEquipe} title={comCpf + " de " + todos.length + " com CPF preenchido"}><Icone nome="pdf" />{exportando ? "Gerando..." : "Exportar equipe (nome, CPF e nascimento)"}</button>}
+          <button className="pill-btn primary" onClick={() => setEditando(usuarioAtual.id)}>Editar meu perfil</button>
+        </div>
       </div>
+      {verPriv && privados && <div className="seg-linha" style={{ padding: "0 0 10px" }}>{comCpf} de {todos.length} pessoas com CPF e nascimento preenchidos. Para preencher, abra o perfil da pessoa e toque em Editar (ou peça para cada um preencher em Editar meu perfil).</div>}
       <div className="equipe-grade">
         {visiveis.map((p) => (
           <button key={p.id} type="button" className={"equipe-cartao" + (p.vazio ? " vazio" : "")} onClick={() => (p.vazio ? (podeEditar(p.id) ? setEditando(p.id) : null) : setAberto(p.id))}>
@@ -41960,6 +42044,7 @@ function PainelEquipe({ usuarioAtual }) {
             <span className="profissao">{p.vazio ? "Perfil não preenchido" : (p.profissao || "Profissão não informada")}</span>
             {p.departamento && <span className="depto">{p.departamento}</span>}
             {p.id === usuarioAtual.id && <span className="voce">Você</span>}
+            {verPriv && privados && !privEquipe(p).cpf && <span className="sem-cpf">Sem CPF</span>}
           </button>
         ))}
       </div>
@@ -42056,7 +42141,7 @@ async function carregarDestinatarios(usuario) {
   };
   const leituras = [
     db.collection(COL_PERFIS).get().then((s) => s.docs.forEach((d) => { const x = d.data(); juntar(d.id, { nome: x.nome, email: x.email, departamento: x.departamento, profissao: x.profissao, foto: x.foto, aniversario: x.aniversario }); })),
-    db.collection(COL_DIRETORIO).get().then((s) => s.docs.forEach((d) => { const x = d.data(); juntar(d.id, { nome: x.nome, email: x.email }); })),
+    db.collection(COL_DIRETORIO).get().then((s) => s.docs.forEach((d) => { const x = d.data(); juntar(d.id, { nome: x.nome, email: x.email, modulos: Array.isArray(x.modulos) && x.modulos.length ? x.modulos : null }); })),
   ];
   if (usuario.role === "admin") {
     leituras.push(db.collection(COL_USUARIOS).get().then((s) => s.docs.forEach((d) => {
