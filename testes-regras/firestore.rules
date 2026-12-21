@@ -748,9 +748,23 @@ match /ct_captacao_privado/{id} {
     // Toda a equipe lê; só o administrador grava.
     match /ct_config/{id} {
       allow read: if ctEhEquipe();
-      allow create, update: if ctEhAdmin() && id == 'app'
-        && request.resource.data.atualizado_por == request.auth.uid;
+      allow create, update: if (ctEhAdmin() && id == 'app'
+        && request.resource.data.atualizado_por == request.auth.uid)
+        || (ctTemAcesso('fisioterapia') && id == 'bolsa_massagem'
+          && request.resource.data.itens is list && request.resource.data.itens.size() > 0 && request.resource.data.itens.size() <= 40
+          && request.resource.data.atualizado_por == request.auth.uid);
       allow delete: if ctEhAdmin();
+    }
+
+    // Bolsa de massagem: checklist de cada jogo (id = jogo). Fisioterapia, Medicina e Comissão técnica marcam.
+    match /ct_bolsa_jogo/{id} {
+      allow read: if ctEhEquipeAmpla() || ctTemAlgum(['fisioterapia', 'medicina', 'treinador', 'desempenho', 'preparacao']);
+      allow create, update: if ctTemAlgum(['fisioterapia', 'medicina', 'treinador', 'desempenho', 'preparacao'])
+        && request.resource.data.evento_id == id
+        && request.resource.data.atualizado_por == request.auth.uid
+        && request.resource.data.marcados is map && request.resource.data.marcados.size() <= 60
+        && (!('itens' in request.resource.data) || (request.resource.data.itens is list && request.resource.data.itens.size() <= 40));
+      allow delete: if ctPodeApagar();
     }
 
     // Quartos e camas dos alojamentos (um documento só, "quartos"). A equipe lê; o Serviço Social e o admin editam.
