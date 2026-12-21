@@ -156,6 +156,75 @@ function planejarJogos({ hoje, hhmm, eventos, campeonatos, atletasPorId, comissa
     });
 }
 
+/* ---------- Bolsa de massagem: lembrete na vespera e algumas horas antes do jogo, enquanto faltar item ---------- */
+const BOLSA_ITENS_PADRAO = [
+  ["esparadrapo", "Esparadrapo"], ["kinesio", "Kinesio tapping"], ["coban", "Coban"], ["ataduras", "Ataduras"], ["gaze", "Gaze"],
+  ["fita_crepe", "Fita crepe"], ["tesoura", "Tesoura"], ["saco_gelo", "Saco plástico para gelo"], ["filme_pvc", "Filme pvc"],
+  ["remedios", "Remédios"], ["algodao", "Algodão"], ["luvas", "Luvas"], ["creme_liberacao", "Creme de liberação"], ["rolo_liberacao", "Rolo de liberação"],
+].map(([id, label]) => ({ id, label }));
+const BOLSA_VESPERA_PADRAO = "18:00";
+const BOLSA_HORAS_ANTES_PADRAO = 3;
+const BOLSA_SEM_HORA = "08:00"; // jogo sem horario: o lembrete do dia sai as 8h
+
+/** Configuracao valida (lista e horarios), com o padrao no que faltar. */
+function configBolsa(cfg) {
+  const c = cfg || {};
+  const itens = Array.isArray(c.itens) ? c.itens.filter((x) => x && typeof x.id === "string" && String(x.label || "").trim()).slice(0, 40) : [];
+  const horas = Number(c.horas_antes);
+  return {
+    itens: itens.length ? itens.map((x) => ({ id: x.id, label: String(x.label).trim() })) : BOLSA_ITENS_PADRAO,
+    vespera: typeof c.vespera_hora === "string" && HORA_RE.test(c.vespera_hora) ? c.vespera_hora : BOLSA_VESPERA_PADRAO,
+    horasAntes: Number.isInteger(horas) && horas >= 1 && horas <= 8 ? horas : BOLSA_HORAS_ANTES_PADRAO,
+  };
+}
+
+/** Itens que ainda faltam no jogo (bolsa = doc de ct_bolsa_jogo, pode nao existir). */
+function faltandoBolsa(itens, bolsa) {
+  const m = (bolsa && bolsa.marcados) || {};
+  return itens.filter((x) => !m[x.id]);
+}
+
+/**
+ * Lembretes da bolsa que vencem agora. jogos: eventos de hoje e amanha; bolsas: { eventoId: doc };
+ * uids: quem recebe (Fisioterapia, Medicina e comissao tecnica). Bolsa completa nao gera lembrete.
+ */
+function planejarBolsa({ hoje, hhmm, jogos, bolsas, config, uids, janela }) {
+  const lim = janela === undefined ? JANELA_LEMBRETE_MIN : janela;
+  const agoraMin = minutos(hhmm);
+  const cfg = configBolsa(config);
+  if (!uids || !uids.length) return [];
+  const saida = [];
+  (jogos || []).filter((e) => e.tipo === "jogo" && e.data && !e.cancelado).forEach((e) => {
+    const n = diasEntre(hoje, e.data);
+    let chave, quando;
+    if (n === 1) {
+      const h = minutos(cfg.vespera);
+      if (agoraMin < h || agoraMin - h > lim) return;
+      chave = `b-${e.id}_v_${e.data}`; quando = "Amanhã tem jogo";
+    } else if (n === 0) {
+      const temHora = typeof e.hora === "string" && HORA_RE.test(e.hora);
+      const inicio = temHora ? minutos(e.hora) : null;
+      const h = temHora ? Math.max(0, inicio - cfg.horasAntes * 60) : minutos(BOLSA_SEM_HORA);
+      if (agoraMin < h || agoraMin - h > lim || (temHora && agoraMin >= inicio)) return;
+      chave = `b-${e.id}_a_${e.data}`; quando = temHora ? "Jogo às " + e.hora : "Hoje tem jogo";
+    } else return;
+    const falta = faltandoBolsa(cfg.itens, (bolsas || {})[e.id]);
+    if (!falta.length) return;
+    const nomes = falta.map((x) => x.label);
+    const lista = falta.length === cfg.itens.length ? "Nada conferido ainda (" + cfg.itens.length + " itens)." : "Faltam " + falta.length + " de " + cfg.itens.length + ": " + nomes.join(", ") + ".";
+    saida.push({
+      chave, horasCobertas: [chave], uids: Array.from(new Set(uids)),
+      titulo: corta("Bolsa de massagem · " + quando, 110),
+      corpo: corta([tituloEvento(e), labelCategoria(e.categoria)].filter(Boolean).join(" · ") + ". " + lista, 230),
+      tag: "bolsa-" + e.id, abrir: "jogos", jogo: e.id, aba: "bolsa",
+    });
+  });
+  return saida;
+}
+
+/** Quem recebe o lembrete da bolsa: Fisioterapia, Medicina e comissao tecnica (treinador, desempenho, preparacao fisica). */
+function recebeBolsa(u) { return !!u && Array.isArray(u.modulos) && u.modulos.some((m) => ["fisioterapia", "medicina", "treinador", "desempenho", "preparacao"].includes(m)); }
+
 /** Quem recebe o lembrete dos jogos: admin e comissao tecnica (treinador, desempenho, preparacao fisica). */
 function ehComissao(u) { return !!u && (u.role === "admin" || (Array.isArray(u.modulos) && u.modulos.some((m) => ["treinador", "desempenho", "preparacao"].includes(m)))); }
 
@@ -181,4 +250,4 @@ function mensagemDoAviso(a) {
 /** Quem conta como equipe (mesma regra do app: administrador ou com algum modulo). */
 function ehEquipe(u) { return !!u && (u.role === "admin" || (Array.isArray(u.modulos) && u.modulos.length > 0)); }
 
-module.exports = { agoraBrasil, planejarLembretes, planejarJogos, pendenciasJogo, ehComissao, avisoPendente, mensagemDoAviso, ehEquipe, lembreteAtivoEm, horasValidas, minutos, diasEntre };
+module.exports = { agoraBrasil, planejarLembretes, planejarJogos, planejarBolsa, configBolsa, faltandoBolsa, recebeBolsa, BOLSA_ITENS_PADRAO, pendenciasJogo, ehComissao, avisoPendente, mensagemDoAviso, ehEquipe, lembreteAtivoEm, horasValidas, minutos, diasEntre };

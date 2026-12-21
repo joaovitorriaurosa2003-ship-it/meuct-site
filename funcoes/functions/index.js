@@ -2,7 +2,7 @@
 // avisoNaHora: aviso da equipe vira notificação na hora.
 // mensagemNaHora: mensagem das Conversas vira notificação na hora.
 // lembretesAgendados: a cada 15 min (6h às 23h45): lembretes da agenda, Minha agenda,
-// lembrete diário dos jogos às 8h e reserva para algum aviso que tenha ficado sem notificação.
+// lembrete diário dos jogos às 8h, bolsa de massagem (véspera e horas antes) e reserva para algum aviso que tenha ficado sem notificação.
 const functions = require("firebase-functions/v1");
 const admin = require("firebase-admin");
 const { FieldValue } = require("firebase-admin/firestore");
@@ -142,11 +142,11 @@ async function enviarPara(uids, msg) {
     const r = await admin.messaging().sendEachForMulticast({
       tokens: lote,
       notification: { title: msg.titulo, body: msg.corpo },
-      data: { abrir: msg.abrir, tag: msg.tag },
+      data: { abrir: msg.abrir, tag: msg.tag, ...(msg.jogo ? { jogo: msg.jogo, aba: msg.aba || "" } : {}) },
       webpush: {
         headers: { Urgency: "high", TTL: "21600" },
         notification: { icon: APP_URL + "icon-192.png", badge: APP_URL + "favicon-32.png", tag: msg.tag },
-        fcmOptions: { link: APP_URL + "index.html?abrir=" + encodeURIComponent(msg.abrir) },
+        fcmOptions: { link: APP_URL + "index.html?abrir=" + encodeURIComponent(msg.abrir) + (msg.jogo ? "&jogo=" + encodeURIComponent(msg.jogo) + "&aba=" + encodeURIComponent(msg.aba || "") : "") },
       },
     });
     ok += r.successCount;
@@ -180,6 +180,16 @@ async function rodadaLembretes(agora) {
       plano.push(...L.planejarJogos({ hoje, hhmm, eventos: todos, campeonatos, atletasPorId: Object.fromEntries(atletas.map((a) => [a.id, a])), comissao: usuarios.filter(L.ehComissao).map((u) => u.id) }));
     }
   }
+  // Bolsa de massagem: jogos de hoje e amanhã com item faltando (véspera e algumas horas antes)
+  try {
+    const amanha = new Date(Date.parse(hoje + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
+    const jogosB = (await db.collection("ct_eventos").where("data", ">=", hoje).where("data", "<=", amanha).get().then(docs)).filter((e) => e.tipo === "jogo");
+    if (jogosB.length) {
+      const [cfg, ...bolsasDocs] = await Promise.all([db.collection("ct_config").doc("bolsa_massagem").get(), ...jogosB.map((j) => db.collection("ct_bolsa_jogo").doc(j.id).get())]);
+      const bolsas = Object.fromEntries(bolsasDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
+      plano.push(...L.planejarBolsa({ hoje, hhmm, jogos: jogosB, bolsas, config: cfg.exists ? cfg.data() : null, uids: usuarios.filter(L.recebeBolsa).map((u) => u.id) }));
+    }
+  } catch (e) { functions.logger.error("Bolsa de massagem falhou", { erro: String((e && e.message) || e) }); }
   let n = 0, falhas = 0;
   // Cada lembrete é independente: se um falhar, registra o erro e segue para os outros
   // (antes, um erro parava a rodada inteira e o mesmo lembrete travava as rodadas seguintes).
