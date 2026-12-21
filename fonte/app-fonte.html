@@ -2735,6 +2735,23 @@ tr.linha-clicavel td:first-child{text-decoration:underline; text-decoration-colo
 .treino-autor{font-size:12px; color:var(--muted);} .treino-autor b{color:var(--ink-2); font-weight:700;}
 /* Pesagem pré e pós-jogo */
 .equipe-cartao .sem-cpf{font-size:11px; font-weight:700; color:#B7791F; background:#FFF7E6; border-radius:999px; padding:2px 8px;}
+.bolsa-progresso{height:8px; margin:14px 20px 10px; border-radius:99px; background:var(--line-soft); overflow:hidden;}
+.bolsa-progresso span{display:block; height:100%; background:var(--pitch-700); border-radius:99px; transition:width .25s;}
+.bolsa-lista{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; padding:4px 20px 16px;}
+.bolsa-item{display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; font:inherit; text-align:left; cursor:pointer; min-height:54px;}
+.bolsa-item:hover:not(:disabled){border-color:var(--ink);} .bolsa-item:disabled{cursor:default;}
+.bolsa-item.ok{border-color:var(--ink); background:#F6F7F6;}
+.bolsa-caixa{flex:0 0 24px; width:24px; height:24px; border:2px solid var(--ink); border-radius:7px; display:grid; place-items:center; color:#fff; background:#fff;}
+.bolsa-item.ok .bolsa-caixa{background:var(--ink);} .bolsa-caixa svg{width:16px; height:16px;}
+.bolsa-texto{display:flex; flex-direction:column; min-width:0;} .bolsa-texto b{font-size:15px; color:var(--ink);} .bolsa-texto small{font-size:12px; color:var(--muted);}
+.bolsa-rodape{padding:0 20px 18px;}
+.bolsa-editor{padding:4px 20px 18px; display:flex; flex-direction:column; gap:8px;}
+.bolsa-editor-cab{display:flex; flex-direction:column; gap:2px;} .bolsa-editor-cab small{color:var(--muted); font-size:12.5px;}
+.bolsa-editor-linha{display:flex; gap:6px; align-items:center;} .bolsa-editor-linha input{flex:1; min-width:0; border:1px solid var(--line); border-radius:9px; padding:9px 10px; font:inherit; font-size:15px;}
+.bolsa-editor .icon-btn{flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); cursor:pointer; padding:0;} .bolsa-editor .icon-btn:disabled{opacity:.35; cursor:default;} .bolsa-editor .icon-btn .ico{width:18px; height:18px;}
+.bolsa-editor .gira-90{transform:rotate(90deg);}
+.bolsa-editor-horas{display:flex; flex-wrap:wrap; gap:10px 20px; padding:8px 0; font-size:14px;} .bolsa-editor-horas input,.bolsa-editor-horas select{border:1px solid var(--line); border-radius:8px; padding:6px 8px; font:inherit;}
+.bolsa-editor-acoes{display:flex; justify-content:flex-end; gap:10px; align-items:center;}
 .pesagem-kpis{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; padding:14px 20px;}
 .pesagem-kpis > div{border:1px solid var(--line-soft); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; background:#fff;}
 .pesagem-kpis b{font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink);}
@@ -6521,8 +6538,8 @@ function ocultoNosPerfis(u, chave, id) {
 const PAGINAS_COMUNS_RESTRITO = ["agenda", "minha_agenda", "aniversariantes", "conversas", "avisos", "atualizacoes", "usuarios", "configuracoes"];
 const PAGINAS_DO_MODULO = {
   psicologia: ["psicologia", "palestras_saude", "agenda_saude", "encaminhamentos"],
-  fisioterapia: ["fisioterapia", "quadro_dm", "agenda_saude", "encaminhamentos"],
-  medicina: ["medicina", "quadro_dm", "agenda_saude", "encaminhamentos"],
+  fisioterapia: ["fisioterapia", "quadro_dm", "agenda_saude", "encaminhamentos", "jogos"],
+  medicina: ["medicina", "quadro_dm", "agenda_saude", "encaminhamentos", "jogos"],
   nutricao: ["nutricao", "avaliacao_fisica", "agenda_saude", "encaminhamentos"],
   social: ["social", "cadastro_atletas", "social_documentos", "social_viagens", "social_quartos", "social_fds", "agenda_saude", "encaminhamentos"],
   desempenho: ["desempenho", "jogos", "agenda_campo", "encaminhamentos"],
@@ -26617,6 +26634,7 @@ function pedirAberturaAtleta(id) {
   return consumido;
 }
 let convocacaoPendente = null;
+let secaoJogoPendente = null; // aba do jogo pedida pela notificação (ex.: "bolsa")
 
 /* ---------- Campo: montagem das linhas (usada pelo elenco, convocação e Central do Jogo) ---------- */
 /* Cada linha tem três faixas (esquerda, centro e direita) para cada atleta ficar do lado em que joga.
@@ -34162,6 +34180,129 @@ function PainelPesagemAtleta({ atleta }) {
   );
 }
 
+/* =====================================================================
+   Bolsa de massagem: checklist por jogo em ct_bolsa_jogo (id = jogo). A lista de itens fica em ct_config/bolsa_massagem
+   (Fisioterapia e admin editam). O robô dos lembretes avisa na véspera e algumas horas antes enquanto faltar item.
+   ===================================================================== */
+const COL_BOLSA = "ct_bolsa_jogo";
+const BOLSA_ITENS_PADRAO = [
+  ["esparadrapo", "Esparadrapo"], ["kinesio", "Kinesio tapping"], ["coban", "Coban"], ["ataduras", "Ataduras"], ["gaze", "Gaze"],
+  ["fita_crepe", "Fita crepe"], ["tesoura", "Tesoura"], ["saco_gelo", "Saco plástico para gelo"], ["filme_pvc", "Filme pvc"],
+  ["remedios", "Remédios"], ["algodao", "Algodão"], ["luvas", "Luvas"], ["creme_liberacao", "Creme de liberação"], ["rolo_liberacao", "Rolo de liberação"],
+].map(([id, label]) => ({ id, label }));
+const MODULOS_BOLSA = ["fisioterapia", "medicina", "treinador", "desempenho", "preparacao", "diretoria"];
+function podeMarcarBolsa(u) { return !!u && !u.simulando && (u.role === "admin" || MODULOS_BOLSA.some((m) => (u.modulos || []).includes(m))); }
+function podeEditarListaBolsa(u) { return !!u && !u.simulando && (u.role === "admin" || ["fisioterapia", "diretoria"].some((m) => (u.modulos || []).includes(m))); }
+function configBolsa(c) {
+  c = c || {};
+  const itens = Array.isArray(c.itens) ? c.itens.filter((x) => x && x.id && String(x.label || "").trim()) : [];
+  const h = Number(c.horas_antes);
+  return { itens: itens.length ? itens : BOLSA_ITENS_PADRAO, vespera: /^\d\d:\d\d$/.test(c.vespera_hora || "") ? c.vespera_hora : "18:00", horasAntes: Number.isInteger(h) && h >= 1 && h <= 8 ? h : 3 };
+}
+function horaBolsa(ms) { if (!ms) return ""; const d = new Date(ms); return (d.toDateString() === new Date().toDateString() ? "" : formatarData(d.toISOString().slice(0, 10)).slice(0, 5) + " ") + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+
+/** Editor da lista de itens e dos horários do lembrete (Fisioterapia e admin). */
+function EditorListaBolsa({ cfg, usuario, onFechar }) {
+  const { useState } = React;
+  const [itens, setItens] = useState(() => cfg.itens.map((x) => ({ ...x })));
+  const [vespera, setVespera] = useState(cfg.vespera);
+  const [horas, setHoras] = useState(cfg.horasAntes);
+  const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState(null);
+  const mover = (i, d) => setItens((l) => { const n = l.slice(); const j = i + d; if (j < 0 || j >= n.length) return l; [n[i], n[j]] = [n[j], n[i]]; return n; });
+  async function salvar() {
+    const limpos = itens.map((x) => ({ id: x.id, label: String(x.label || "").trim().slice(0, 60) })).filter((x) => x.label);
+    if (!limpos.length) { setErro("Deixe pelo menos um item na lista."); return; }
+    if (limpos.length > 40) { setErro("A lista aceita até 40 itens."); return; }
+    setSalvando(true); setErro(null);
+    try {
+      await db.collection("ct_config").doc("bolsa_massagem").set({ itens: limpos, vespera_hora: vespera || "18:00", horas_antes: Number(horas) || 3, atualizado_por: usuario.id, atualizado_por_nome: usuario.nome || usuario.email || "", atualizado_em: firebase.firestore.FieldValue.serverTimestamp() });
+      onFechar();
+    } catch (e) { setErro("Não salvou: " + e.message); setSalvando(false); }
+  }
+  return (
+    <div className="bolsa-editor">
+      <div className="bolsa-editor-cab"><b>Itens da bolsa</b><small>Vale para todos os jogos que ainda vão acontecer. Os jogos que já passaram guardam a lista daquele dia.</small></div>
+      {itens.map((x, i) => (
+        <div key={x.id} className="bolsa-editor-linha">
+          <input type="text" value={x.label} maxLength={60} aria-label={"Item " + (i + 1)} onChange={(e) => { const v = e.target.value; setItens((l) => l.map((y, k) => (k === i ? { ...y, label: v } : y))); }} />
+          <button type="button" className="icon-btn" aria-label="Subir" disabled={i === 0} onClick={() => mover(i, -1)}><Icone nome="voltar" className="gira-90" /></button>
+          <button type="button" className="icon-btn" aria-label="Descer" disabled={i === itens.length - 1} onClick={() => mover(i, 1)}><Icone nome="seta" className="gira-90" /></button>
+          <button type="button" className="icon-btn" aria-label={"Tirar " + (x.label || "item")} onClick={() => setItens((l) => l.filter((_, k) => k !== i))}><Icone nome="fechar" /></button>
+        </div>
+      ))}
+      <button type="button" className="link-btn" disabled={itens.length >= 40} onClick={() => setItens((l) => [...l, { id: "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), label: "" }])}>+ Adicionar item</button>
+      <div className="bolsa-editor-horas">
+        <label>Lembrete na véspera às <input type="time" value={vespera} onChange={(e) => setVespera(e.target.value)} /></label>
+        <label>No dia, <select value={horas} onChange={(e) => setHoras(Number(e.target.value))}>{[1, 2, 3, 4, 5, 6].map((h) => <option key={h} value={h}>{h}</option>)}</select> {Number(horas) === 1 ? "hora" : "horas"} antes do jogo</label>
+      </div>
+      {erro && <div className="access-note"><span>{erro}</span></div>}
+      <div className="bolsa-editor-acoes"><button type="button" className="link-btn" onClick={onFechar}>Cancelar</button><button type="button" className="pill-btn primary" disabled={salvando} onClick={salvar}>{salvando ? "Salvando..." : "Salvar lista"}</button></div>
+    </div>
+  );
+}
+
+/** Aba Bolsa do jogo: checklist da bolsa de massagem, ao vivo entre os aparelhos. */
+function BolsaJogo({ evento, usuario }) {
+  const { useState, useEffect } = React;
+  const [cfgDoc, setCfgDoc] = useState(undefined);
+  const [bolsa, setBolsa] = useState(undefined);
+  const [erro, setErro] = useState(null);
+  const [editando, setEditando] = useState(false);
+  const [gravando, setGravando] = useState({});
+  useEffect(() => db.collection("ct_config").doc("bolsa_massagem").onSnapshot((d) => setCfgDoc(d.exists ? d.data() : null), () => setCfgDoc(null)), []);
+  useEffect(() => db.collection(COL_BOLSA).doc(evento.id).onSnapshot((d) => setBolsa(d.exists ? d.data() : null), (e) => { setErro("Não consegui carregar a bolsa: " + e.message); setBolsa(null); }), [evento.id]);
+  if (cfgDoc === undefined || bolsa === undefined) return <div className="panel"><div className="seg-linha" style={{ padding: 20 }}>Carregando a bolsa...</div></div>;
+  const cfg = configBolsa(cfgDoc);
+  const passou = evento.data < hojeISO();
+  const itens = passou && bolsa && Array.isArray(bolsa.itens) && bolsa.itens.length ? bolsa.itens : cfg.itens;
+  const marcados = (bolsa && bolsa.marcados) || {};
+  const ok = itens.filter((x) => marcados[x.id]).length;
+  const completo = itens.length > 0 && ok === itens.length;
+  const pode = podeMarcarBolsa(usuario);
+  async function alternar(item) {
+    if (!pode || gravando[item.id]) return;
+    const marcar = !marcados[item.id];
+    setGravando((g) => ({ ...g, [item.id]: true }));
+    try {
+      const FV = firebase.firestore.FieldValue;
+      await db.collection(COL_BOLSA).doc(evento.id).set({
+        evento_id: evento.id, data: evento.data || "", hora: evento.hora || "", categoria: evento.categoria || "", adversario: evento.adversario || "",
+        ...(passou ? {} : { itens: cfg.itens.map((x) => ({ id: x.id, label: x.label })) }),
+        marcados: { [item.id]: marcar ? { por: usuario.id, nome: usuario.nome || usuario.email || "", em: Date.now() } : FV.delete() },
+        atualizado_por: usuario.id, atualizado_por_nome: usuario.nome || usuario.email || "", atualizado_em: FV.serverTimestamp(),
+      }, { merge: true });
+    } catch (e) { avisoApp("Não salvou: " + e.message); }
+    setGravando((g) => { const n = { ...g }; delete n[item.id]; return n; });
+  }
+  const hh = (cfg.horasAntes === 1 ? "1 hora" : cfg.horasAntes + " horas");
+  return (
+    <div className="panel bolsa">
+      <div className="panel-head"><h3>Bolsa de massagem</h3><span className={"badge " + (completo ? "verde" : ok ? "amarelo" : "")}>{completo ? "Bolsa completa" : ok + " de " + itens.length + " conferidos"}</span></div>
+      {erro && <div className="access-note" style={{ margin: "12px 20px" }}><span>{erro}</span></div>}
+      <div className="bolsa-progresso" role="progressbar" aria-valuemin={0} aria-valuemax={itens.length} aria-valuenow={ok} aria-label="Itens conferidos"><span style={{ width: (itens.length ? (ok * 100) / itens.length : 0) + "%" }} /></div>
+      <div className="seg-linha" style={{ padding: "0 20px 10px" }}>
+        {pode ? "Toque no item para marcar como conferido. " : "Só a Fisioterapia, a Medicina e a Comissão técnica marcam a bolsa. "}
+        Enquanto faltar item, Fisioterapia, Medicina e Comissão técnica recebem lembrete no celular na véspera às {cfg.vespera.replace(":00", "h")} e {hh} antes do jogo.
+      </div>
+      {editando ? <EditorListaBolsa cfg={cfg} usuario={usuario} onFechar={() => setEditando(false)} /> : (
+        <div className="bolsa-lista">
+          {itens.map((x) => {
+            const m = marcados[x.id];
+            return (
+              <button type="button" key={x.id} className={"bolsa-item" + (m ? " ok" : "")} disabled={!pode} aria-pressed={!!m} onClick={() => alternar(x)}>
+                <span className="bolsa-caixa" aria-hidden="true">{m && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}</span>
+                <span className="bolsa-texto"><b>{x.label}</b>{m ? <small>{[String(m.nome || "").split(" ")[0], horaBolsa(m.em)].filter(Boolean).join(" · ")}</small> : gravando[x.id] ? <small>Salvando...</small> : null}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {!editando && podeEditarListaBolsa(usuario) && !passou && <div className="bolsa-rodape"><button type="button" className="pill-btn" onClick={() => setEditando(true)}>Editar itens e horários</button></div>}
+    </div>
+  );
+}
+
 /* ---------- Relatório de convocados e minutagem ----------
    Para cada atleta da categoria: em quantos jogos podia ir, convocado (titular ou reserva), fora (com o motivo
    marcado no jogo), minutos e % dos minutos possíveis; por posição, com alertas e a grade jogo a jogo. */
@@ -34695,14 +34836,16 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
           <button type="button" role="tab" aria-selected={secao === "pre"} className={"tab-select-item" + (secao === "pre" ? " active" : "")} onClick={() => setSecao("pre")}>Pré-jogo</button>
           <button type="button" role="tab" aria-selected={secao === "pos"} className={"tab-select-item" + (secao === "pos" ? " active" : "")} onClick={() => setSecao("pos")}>Pós-jogo</button>
           <button type="button" role="tab" aria-selected={secao === "pesagem"} className={"tab-select-item" + (secao === "pesagem" ? " active" : "")} onClick={() => setSecao("pesagem")}>Pesagem</button>
+          <button type="button" role="tab" aria-selected={secao === "bolsa"} className={"tab-select-item" + (secao === "bolsa" ? " active" : "")} onClick={() => setSecao("bolsa")}>Bolsa</button>
         </div>
         {temPermissao(usuario, "treinador") && <button type="button" className="pill-btn" onClick={() => abrirScoutGoleiroDoJogo(eventoAtual())}><Icone nome="goleiros" />Scout do goleiro</button>}
-        {secao !== "goleiro" && secao !== "pesagem" && <span className={"badge " + (pjSalvo ? "verde" : "amarelo")}>{pjSalvo ? "Pós-jogo preenchido" : "Pós-jogo pendente"}</span>}
-        {secao !== "goleiro" && secao !== "pesagem" && podeEditarJogo && <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>}
+        {secao !== "goleiro" && secao !== "pesagem" && secao !== "bolsa" && <span className={"badge " + (pjSalvo ? "verde" : "amarelo")}>{pjSalvo ? "Pós-jogo preenchido" : "Pós-jogo pendente"}</span>}
+        {secao !== "goleiro" && secao !== "pesagem" && secao !== "bolsa" && podeEditarJogo && <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>}
       </div>
       {secao === "pesagem" && <PesagemJogo evento={eventoAtual()} atletas={atletas} usuario={usuario} convocadosIds={[...titulares, ...reservas].map((a) => a.id)} />}
+      {secao === "bolsa" && <BolsaJogo evento={eventoAtual()} usuario={usuario} />}
       {jogoMudouFora && <div className="access-note" style={{ borderLeftColor: "var(--st-warn)" }}><span><b>{jogoMudouFora.por}</b> acabou de salvar este jogo em outro aparelho, e aqui há alteração ainda não salva.</span><button type="button" className="pill-btn" onClick={() => aplicarJogoRemoto(jogoMudouFora.x)}>Trazer a versão dele</button><button type="button" className="link-btn" onClick={() => setJogoMudouFora(null)}>Manter a minha</button></div>}
-      {!podeEditarJogo && secao !== "pesagem" && <div className="access-note so-leitura-aviso"><span><b>Somente leitura.</b> Só a Comissão técnica (treinadores) e o Desempenho alteram o jogo.</span></div>}
+      {!podeEditarJogo && secao !== "pesagem" && secao !== "bolsa" && <div className="access-note so-leitura-aviso"><span><b>Somente leitura.</b> Só a Comissão técnica (treinadores) e o Desempenho alteram o jogo.</span></div>}
       <fieldset className="so-leitura" disabled={!podeEditarJogo}>
       {secao === "goleiro" && <ScoutGoleiroDoJogo evento={evento} atletas={atletas} usuario={usuario} relogioJogo={pos.relogio} durJogo={Number(pos.duracao) || duracaoPadrao(evento)}
         onTrocaJogo={podeEditarJogo ? (sai, entra, min, t) => {
@@ -35763,7 +35906,7 @@ function ViewJogos({ usuario, onNavigate }) {
   const [times, recarregarTimes] = useTimes();
   const [membrosCom, recarregarCom] = useComissao();
   const vmCsv = useVerMais(5);
-  const [secaoAbrir, setSecaoAbrir] = useState(null);
+  const [secaoAbrir, setSecaoAbrir] = useState(() => { const p = secaoJogoPendente; secaoJogoPendente = null; return p; });
   const [campeonatos, recarregarCampeonatos] = useCampeonatos();
   const [voltarCamp, setVoltarCamp] = useState(null);
 
@@ -43849,7 +43992,8 @@ function AppLogado({ usuario }) {
       if (u.searchParams.get("aviso")) { u.searchParams.delete("aviso"); history.replaceState(null, "", u.pathname + u.search + u.hash); return "avisos"; }
       /* Notificação do celular: ?abrir=agenda | minha_agenda | avisos | conversas | jogos */
       const abrir = u.searchParams.get("abrir");
-      if (abrir) { u.searchParams.delete("abrir"); history.replaceState(null, "", u.pathname + u.search + u.hash); if (abrir === "conversas") { conversaPendenteGlobal = u.searchParams.get("c") || null; u.searchParams.delete("c"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+      if (abrir) { u.searchParams.delete("abrir"); history.replaceState(null, "", u.pathname + u.search + u.hash); if (abrir === "jogos" && u.searchParams.get("jogo")) { convocacaoPendente = u.searchParams.get("jogo"); secaoJogoPendente = u.searchParams.get("aba") || null; u.searchParams.delete("jogo"); u.searchParams.delete("aba"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+        if (abrir === "conversas") { conversaPendenteGlobal = u.searchParams.get("c") || null; u.searchParams.delete("c"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
         if (["agenda", "minha_agenda", "avisos", "conversas", "jogos"].includes(abrir) && paginaPermitida(usuario, abrir)) return abrir; }
     } catch (e) {}
     return visaoRestrita(usuario) ? paginaInicialRestrito(usuario) : "admin";
