@@ -878,6 +878,7 @@ fieldset.so-leitura:disabled .pill-btn.primary, fieldset.so-leitura:disabled .pi
 }
 .admin-badge .label{font-size:12px; font-weight:600; color:var(--mn-text-2); line-height:1.3; min-width:0;}
 .admin-badge .label b{display:block; color:#fff; font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.sidebar-instalar-msg{padding:8px 12px; font-size:12.5px; color:var(--mn-text-2); line-height:1.4;}
 .sidebar-sair{
   width:100%; margin-top:8px; padding:9px; border-radius:10px; border:1px solid var(--mn-line-2);
   background:transparent; color:var(--mn-text-2); font-size:12.5px; font-weight:700; cursor:pointer;
@@ -4320,6 +4321,11 @@ tr.linha-qr td{background:var(--surface-2);}
 .scout-troca{display:flex; flex-direction:column; gap:8px; padding:10px 20px; background:#F8FAFC; border-left:3px solid #0F172A; font-size:13px;}
 .scout-troca-lista{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
 .scout-troca-lista .pill-btn{display:inline-flex; align-items:center; gap:6px;}
+.scout-troca-lista{flex-direction:column; align-items:stretch;} .scout-troca-grupo{display:flex; flex-direction:column; gap:6px;} .scout-troca-grupo > small{font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);} .scout-troca-grupo > div{display:flex; flex-wrap:wrap; gap:8px;}
+.scout-jogo-topo{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;} .scout-jogo-topo h2{margin:0; font-size:18px; flex:1; min-width:0;}
+.scout-inicio{padding:6px 20px 20px; display:flex; flex-direction:column; gap:14px;} .scout-inicio-grupo{display:flex; flex-direction:column; gap:8px;} .scout-inicio-grupo > small{font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+.scout-inicio-opcao{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:#fff; font:inherit; font-size:16px; text-align:left; cursor:pointer; min-height:56px;} .scout-inicio-opcao:hover{border-color:var(--ink);} .scout-inicio-opcao b{color:var(--ink);} .scout-inicio-opcao small{color:var(--muted); font-size:12.5px;}
+.jogo-scout-gol{display:inline-flex; align-items:center; gap:8px; font-weight:800;}
 .scout-tl{border:1px solid #E2E8F0; border-radius:10px; padding:10px 12px; background:#fff; max-height:420px; overflow:auto;}
 .camp-num-barra{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 16px 10px; font-size:12.5px;}
 .camp-num-cel{width:64px;}
@@ -6815,6 +6821,10 @@ function HubBar({ current, categoria, onNavigate, usuario, onSair, naoLidas, avi
           {usuarioEhEquipe(usuario) && renderAba({ id: "encaminhamentos", label: "Encaminhamentos", icone: "encaminhar" })}
           {usuarioEhEquipe(usuario) && renderAba({ id: "atas", label: "Atas de reunião", icone: "atas" })}
           {usuarioEhEquipe(usuario) && renderAba({ id: "documentos", label: "Documentos", icone: "atas" })}
+          {!appJaInstalado() && <React.Fragment>
+            <div className="sidebar-secao">App</div>
+            <div className="sidebar-instalar" onClick={() => setMenuAberto(false)}><BotaoInstalarApp className="sidebar-tab" classeMsg="sidebar-instalar-msg" rotulo="Instalar o app" /></div>
+          </React.Fragment>}
         </nav>
 
         <div className="sidebar-foot">
@@ -13900,7 +13910,7 @@ function useAutoSalvarScout(s, ativo, usuario, aoGravar) {
 }
 
 function autoSrvDe(s) { return !!s.evento_id || s.tipo === "jogo" || !!s.ao_vivo; }
-function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, relogioJogo, durJogo, onTrocar, reservas, relogioComp, onEncerrarTodos, travarGoleiro, sinalEncerrar, onEncerrado }) {
+function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, relogioJogo, durJogo, onTrocar, reservas, convocadosIds, onRelogioJogo, relogioComp, onEncerrarTodos, travarGoleiro, sinalEncerrar, onEncerrado }) {
   const { useState, useEffect } = React;
   const [s, setS] = useState(() => JSON.parse(JSON.stringify(inicial)));
   const [tempo, setTempo] = useState(() => { const r = (inicial.relogio || relogioJogo || {}); return r.fase === "2t" || r.fase === "fim" ? 2 : 1; });
@@ -13908,8 +13918,10 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
   const [escolhendoTroca, setEscolhendoTroca] = useState(false);
   /* Relógio: se o jogo já está com o cronômetro do pós-jogo rodando, usa ele; senão, o do próprio scout. */
   const dur = Number(s.duracao) || Number(durJogo) || 80;
-  const usaRelogioJogo = !!(relogioJogo && relogioJogo.fase && relogioJogo.fase !== "pre");
-  const rel = usaRelogioJogo ? relogioJogo : relogioComp ? relogioComp.rel : (s.relogio || { fase: "pre", ajuste: 0 });
+  /* Dentro da página do jogo (onRelogioJogo): um relógio só, o do jogo; iniciar, pausar e soltar aqui mexe nele. */
+  const usaRelogioJogo = !!onRelogioJogo || !!(relogioJogo && relogioJogo.fase && relogioJogo.fase !== "pre");
+  const mexeRelogio = !usaRelogioJogo || !!onRelogioJogo;
+  const rel = usaRelogioJogo ? (relogioJogo || { fase: "pre", ajuste: 0 }) : relogioComp ? relogioComp.rel : (s.relogio || { fase: "pre", ajuste: 0 });
   useEffect(() => {
     if (!relogioRodando(rel)) return undefined;
     const t = setInterval(() => setAgora(Date.now()), 1000);
@@ -13968,6 +13980,7 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
     return txt ? { ...y, lances: [...(y.lances || []), { tipo: "relogio", txt, min: minutoDoRelogio(relNovo, dur, Date.now()), t: novo.fase === "2t" || novo.fase === "fim" ? 2 : 1, em: new Date().toISOString() }] } : y;
   }
   function setRelogio(novo) {
+    if (onRelogioJogo) { onRelogioJogo(novo); setS((x) => comRelogio(x, novo)); setAgora(Date.now()); return; }
     if (relogioComp) { relogioComp.set(novo); setS((x) => comRelogio(x, novo)); setAgora(Date.now()); return; }
     setS((x) => comRelogio(x, novo));
     setAgora(Date.now());
@@ -14043,16 +14056,16 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
       )}
       {autoSrv && (
         <div className="aovivo-relogio scout-relogio">
-          <div className={"aovivo-tempo" + (rel.pausa ? " pausado" : "")}><b>{relogioTexto(rel, dur, Date.now())}</b><small>{FASE_RELOGIO[rel.fase || "pre"]}{rel.pausa ? " · tempo pausado" : ""} · minuto {minuto}'{usaRelogioJogo ? " · relógio do pós-jogo" : ""}</small></div>
+          <div className={"aovivo-tempo" + (rel.pausa ? " pausado" : "")}><b>{relogioTexto(rel, dur, Date.now())}</b><small>{FASE_RELOGIO[rel.fase || "pre"]}{rel.pausa ? " · tempo pausado" : ""} · minuto {minuto}'{usaRelogioJogo ? " · relógio do jogo" : ""}</small></div>
           <div className="aovivo-botoes">
-            {!usaRelogioJogo && (rel.fase === "pre" || !rel.fase) && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "1t", t1: Date.now(), pausa: null, pausado: 0 })}>Iniciar 1º tempo</button>}
-            {!usaRelogioJogo && rel.fase === "1t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "int", pausa: null, pausado: 0 })}>Intervalo</button>}
-            {!usaRelogioJogo && rel.fase === "int" && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "2t", t2: Date.now(), pausa: null, pausado: 0 })}>Iniciar 2º tempo</button>}
-            {!usaRelogioJogo && (rel.fase === "1t" || rel.fase === "2t") && (rel.pausa
+            {mexeRelogio && (rel.fase === "pre" || !rel.fase) && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "1t", t1: Date.now(), pausa: null, pausado: 0 })}>Iniciar 1º tempo</button>}
+            {mexeRelogio && rel.fase === "1t" && <button type="button" className="pill-btn" onClick={() => setRelogio({ fase: "int", pausa: null, pausado: 0 })}>Intervalo</button>}
+            {mexeRelogio && rel.fase === "int" && <button type="button" className="pill-btn primary" onClick={() => setRelogio({ fase: "2t", t2: Date.now(), pausa: null, pausado: 0 })}>Iniciar 2º tempo</button>}
+            {mexeRelogio && (rel.fase === "1t" || rel.fase === "2t") && (rel.pausa
               ? <button type="button" className="pill-btn primary relogio-pausa" onClick={() => setRelogio(soltarRelogio(rel))}>Soltar tempo</button>
               : <button type="button" className="pill-btn relogio-pausa" onClick={() => setRelogio(pausarRelogio())}>Pausar tempo</button>)}
-            {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) - 1 })} aria-label="Menos um minuto">-1'</button>}
-            {!usaRelogioJogo && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) + 1 })} aria-label="Mais um minuto">+1'</button>}
+            {mexeRelogio && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) - 1 })} aria-label="Menos um minuto">-1'</button>}
+            {mexeRelogio && <button type="button" className="pill-btn" onClick={() => setRelogio({ ajuste: (rel.ajuste || 0) + 1 })} aria-label="Mais um minuto">+1'</button>}
             <button type="button" className="pill-btn perigo" disabled={salvando} onClick={onEncerrarTodos || encerrar}>{onEncerrarTodos ? "Encerrar scout de todos" : "Encerrar scout"}</button>
             {aoVivo && onTrocar && (reservas || []).length > 0 && (s.saida_min === null || s.saida_min === undefined) && <button type="button" className="pill-btn" onClick={() => setEscolhendoTroca((v) => !v)}><IconeLance tipo="troca" /> Trocar goleiro</button>}
           </div>
@@ -14063,7 +14076,9 @@ function EditorScoutGoleiro({ inicial, goleiros, usuario, onFechar, embutido, re
         <div className="scout-troca">
           <span>Sai <b>{s.goleiro_nome}</b> aos <b>{minuto}'</b>. Quem entra?</span>
           <div className="scout-troca-lista">
-            {(reservas || []).map((g) => <button key={g.id} type="button" className="pill-btn" onClick={() => confirmarTroca(g.id)}><IconeLance tipo="entra" /> {nomeExibicao(g)}</button>)}
+            {[["Convocados", (reservas || []).filter((g) => !convocadosIds || convocadosIds.includes(g.id))], ["Outros goleiros da categoria", convocadosIds ? (reservas || []).filter((g) => !convocadosIds.includes(g.id)) : []]].filter(([, l]) => l.length).map(([tit, l]) => (
+              <div key={tit} className="scout-troca-grupo">{convocadosIds && <small>{tit}</small>}<div>{l.map((g) => <button key={g.id} type="button" className="pill-btn" onClick={() => confirmarTroca(g.id)}><IconeLance tipo="entra" /> {nomeExibicao(g)}</button>)}</div></div>
+            ))}
             <button type="button" className="link-btn" onClick={() => setEscolhendoTroca(false)}>Cancelar</button>
           </div>
         </div>
@@ -14367,12 +14382,26 @@ function EscolhaJogoScout({ scouts, onEscolher, onAvulso, onCancelar }) {
 }
 
 /** Aba "Goleiro ao vivo" da página do jogo: um scout por goleiro, salvo sozinho a cada toque. */
-function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, onTrocaJogo }) {
+/** Goleiros do jogo para o scout: primeiro os convocados (na ordem titular, reserva), depois os outros da categoria. */
+function goleirosParaScout(evento, atletas) {
+  const conv = evento.convocacao || {};
+  const todos = goleirosDoElenco(atletas);
+  const ids = [...(conv.titulares || []), ...(conv.reservas || [])];
+  const convocados = ids.map((id) => todos.find((g) => g.id === id)).filter(Boolean);
+  const cat = normalizarCategoria(evento.categoria);
+  const daCat = todos.filter((g) => !convocados.some((c) => c.id === g.id) && (!cat || cat === "ambas" || atletaNaCategoria(g, cat)));
+  const outros = daCat.length || convocados.length ? daCat : todos;
+  return { convocados, outros, todos: [...convocados, ...outros], titulares: new Set(conv.titulares || []) };
+}
+
+/** Scout do goleiro dentro da página do jogo: pergunta quem começa, usa o relógio do jogo e troca de goleiro a qualquer hora. */
+function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, onTrocaJogo, onRelogioJogo, onVoltar }) {
   const { useState, useEffect } = React;
-  const goleiros = goleirosDoJogo(evento, atletas);
+  const lista = goleirosParaScout(evento, atletas);
+  const goleiros = lista.todos;
   const [scouts, setScouts] = useState(null);
   const [erro, setErro] = useState(null);
-  const [gid, setGid] = useState(goleiros[0] ? goleiros[0].id : "");
+  const [gid, setGid] = useState("");
   const [versao, setVersao] = useState(0);
   const [reabertos, setReabertos] = useState({});
   const escolhido = React.useRef(false);
@@ -14380,19 +14409,22 @@ function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, on
     db.collection(COL_GOLEIROS).where("evento_id", "==", evento.id).get()
       .then((snap) => {
         const l = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        /* Abre no goleiro que está em campo agora (entrou numa troca e ainda não saiu). */
-        if (!escolhido.current) { const emCampo = l.filter((x) => x.entrada_min !== null && x.entrada_min !== undefined && (x.saida_min === null || x.saida_min === undefined)).pop(); if (emCampo) setGid(emCampo.goleiro_id); }
+        /* Já tem scout: abre no goleiro que está em campo agora (o último que entrou e não saiu). */
+        if (!escolhido.current && l.length) {
+          const emCampo = l.filter((x) => x.saida_min === null || x.saida_min === undefined).sort((x, y) => (Number(x.entrada_min) || 0) - (Number(y.entrada_min) || 0)).pop();
+          setGid((emCampo || l[l.length - 1]).goleiro_id); escolhido.current = true;
+        }
         setScouts(l);
       })
       .catch((e) => { setErro(msgErroScout(e)); setScouts([]); });
   }, [evento.id, versao]);
-  /** Troca de goleiro: o reserva ganha (ou atualiza) o scout dele com o minuto de entrada e o mesmo relógio. */
+  /** Troca de goleiro: o que entra ganha (ou atualiza) o scout dele com o minuto de entrada e o mesmo relógio. */
   async function trocar(para, info) {
     try {
       const ex = (scouts || []).find((x) => x.goleiro_id === para.id);
       const extra = { entrada_min: info.min, saida_min: null, relogio: info.relogio, duracao: info.duracao };
       if (ex) {
-        await db.collection(COL_GOLEIROS).doc(ex.id).set({ ...extra, lances: [...(ex.lances || []), info.lance].slice(-800) }, { merge: true });
+        await db.collection(COL_GOLEIROS).doc(ex.id).set({ ...extra, finalizado: false, lances: [...(ex.lances || []), info.lance].slice(-800) }, { merge: true });
       } else {
         const base = { ...scoutGoleiroDoJogo(evento, para), ...extra, lances: [info.lance] };
         await db.collection(COL_GOLEIROS).add({ ...dadosScoutGoleiro(base), criado_por: usuario.id, criado_por_nome: usuario.nome || usuario.email || "", criado_em: firebase.firestore.FieldValue.serverTimestamp() });
@@ -14401,18 +14433,49 @@ function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, on
       escolhido.current = true; setScouts(null); setGid(para.id); setVersao((v) => v + 1);
     } catch (e) { setErro(msgErroScout(e)); }
   }
-  if (scouts === null) return <SkeletonPanel />;
-  if (!goleiros.length) return <div className="panel"><div className="empty-state">Nenhum goleiro no elenco. Defina a posição Goleiro no cadastro do atleta.</div></div>;
-  const g = goleiros.find((x) => x.id === gid) || goleiros[0];
+  const topo = (
+    <div className="scout-jogo-topo">
+      {onVoltar && <button type="button" className="pill-btn" onClick={onVoltar}><Icone nome="voltar" />Voltar ao jogo</button>}
+      <h2>Scout do goleiro · {tituloEvento(evento)}</h2>
+    </div>
+  );
+  if (scouts === null) return <React.Fragment>{topo}<SkeletonPanel /></React.Fragment>;
+  if (!goleiros.length) return <React.Fragment>{topo}<div className="panel"><div className="empty-state">Nenhum goleiro no elenco. Defina a posição Goleiro no cadastro do atleta.</div></div></React.Fragment>;
+  /* Primeira vez neste jogo: pergunta quem começa no gol. */
+  if (!gid) {
+    const opcao = (g) => (
+      <button key={g.id} type="button" className="scout-inicio-opcao" onClick={() => { escolhido.current = true; setGid(g.id); }}>
+        <span><b>{nomeExibicao(g)}</b>{lista.titulares.has(g.id) ? <small> · titular</small> : lista.convocados.some((c) => c.id === g.id) ? <small> · reserva</small> : null}</span>
+        <Icone nome="seta" />
+      </button>
+    );
+    return (
+      <React.Fragment>
+        {topo}
+        {erro && <div className="access-note"><span>{erro}</span></div>}
+        <div className="panel">
+          <div className="panel-head"><h3>Quem começa no gol?</h3></div>
+          <div className="scout-inicio">
+            {lista.convocados.length > 0 && <div className="scout-inicio-grupo"><small>Convocados</small>{lista.convocados.map(opcao)}</div>}
+            {lista.outros.length > 0 && <div className="scout-inicio-grupo"><small>{lista.convocados.length ? "Outros goleiros da categoria" : "Goleiros da categoria"}</small>{lista.outros.map(opcao)}</div>}
+          </div>
+        </div>
+      </React.Fragment>
+    );
+  }
+  const g = goleiros.find((x) => x.id === gid) || goleirosDoElenco(atletas).find((x) => x.id === gid) || goleiros[0];
   const existente = scouts.find((x) => x.goleiro_id === g.id);
   const finalizado = existente && existente.finalizado && !reabertos[g.id];
   async function reabrir() { try { await db.collection(COL_GOLEIROS).doc(existente.id).set({ finalizado: false, finalizado_em: null }, { merge: true }); setReabertos((r) => ({ ...r, [g.id]: true })); setScouts(null); setVersao((v) => v + 1); } catch (e) { setErro(msgErroScout(e)); } }
+  /* Abas só com quem já tem scout neste jogo (para ver o de quem saiu). */
+  const comScout = goleiros.filter((x) => x.id === g.id || scouts.some((y) => y.goleiro_id === x.id));
   return (
     <React.Fragment>
+      {topo}
       {erro && <div className="access-note" style={{ background: "var(--amarelo-bg)", borderColor: "var(--amarelo)" }}><span>{erro}</span></div>}
-      {goleiros.length > 1 && (
+      {comScout.length > 1 && (
         <div className="equipe-filtros" style={{ marginBottom: 12 }}>
-          {goleiros.map((x) => { const sx = scouts.find((y) => y.goleiro_id === x.id); const fora = sx && sx.saida_min !== null && sx.saida_min !== undefined; return <button key={x.id} type="button" className={"chip-filtro" + (x.id === g.id ? " on" : "")} onClick={() => { if (x.id === g.id) return; escolhido.current = true; setScouts(null); setGid(x.id); setVersao((v) => v + 1); }}>{nomeExibicao(x)}{sx ? (fora ? " · saiu " + sx.saida_min + "'" : " · scout") : ""}</button>; })}
+          {comScout.map((x) => { const sx = scouts.find((y) => y.goleiro_id === x.id); const fora = sx && sx.saida_min !== null && sx.saida_min !== undefined; return <button key={x.id} type="button" className={"chip-filtro" + (x.id === g.id ? " on" : "")} onClick={() => { escolhido.current = true; setGid(x.id); }}>{nomeExibicao(x)}{fora ? " · saiu aos " + sx.saida_min + "'" : sx ? " · em campo" : ""}</button>; })}
         </div>
       )}
       {finalizado ? (
@@ -14422,7 +14485,7 @@ function ScoutGoleiroDoJogo({ evento, atletas, usuario, relogioJogo, durJogo, on
         </React.Fragment>
       ) : (
         <EditorScoutGoleiro key={g.id + ":" + (existente ? existente.id : "novo")} embutido inicial={existente || scoutGoleiroDoJogo(evento, g)} goleiros={goleiros} usuario={usuario}
-          relogioJogo={relogioJogo} durJogo={durJogo} reservas={goleiros.filter((x) => x.id !== g.id)} onTrocar={trocar}
+          relogioJogo={relogioJogo} durJogo={durJogo} onRelogioJogo={onRelogioJogo} reservas={goleiros.filter((x) => x.id !== g.id)} convocadosIds={lista.convocados.map((x) => x.id)} onTrocar={trocar}
           onFechar={() => { setReabertos((r) => ({ ...r, [g.id]: false })); setScouts(null); setVersao((v) => v + 1); }} />
       )}
     </React.Fragment>
@@ -34543,6 +34606,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
   const [imprimindo, setImprimindo] = useState(false);
   const mudou = () => { setAlterado(true); setMensagem(null); };
   const [secao, setSecao] = useState((secaoInicial && secaoInicial !== "goleiro" ? secaoInicial : null) || (evento.data < hojeISO() ? "pos" : "pre"));
+  const secaoAntesScout = React.useRef(null);
   const [editandoInfo, setEditandoInfo] = useState(false);
   const [membros, recarregarMembros] = useComissao();
   const pjSalvo = evento.pos_jogo || null;
@@ -34838,7 +34902,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
           <button type="button" role="tab" aria-selected={secao === "pesagem"} className={"tab-select-item" + (secao === "pesagem" ? " active" : "")} onClick={() => setSecao("pesagem")}>Pesagem</button>
           <button type="button" role="tab" aria-selected={secao === "bolsa"} className={"tab-select-item" + (secao === "bolsa" ? " active" : "")} onClick={() => setSecao("bolsa")}>Bolsa</button>
         </div>
-        {temPermissao(usuario, "treinador") && <button type="button" className="pill-btn" onClick={() => abrirScoutGoleiroDoJogo(eventoAtual())}><Icone nome="goleiros" />Scout do goleiro</button>}
+        {temPermissao(usuario, "treinador") && <button type="button" className="pill-btn primary jogo-scout-gol" onClick={() => { secaoAntesScout.current = secao === "goleiro" ? "pos" : secao; setSecao("goleiro"); }}><Icone nome="goleiros" />Scout do goleiro</button>}
         {secao !== "goleiro" && secao !== "pesagem" && secao !== "bolsa" && <span className={"badge " + (pjSalvo ? "verde" : "amarelo")}>{pjSalvo ? "Pós-jogo preenchido" : "Pós-jogo pendente"}</span>}
         {secao !== "goleiro" && secao !== "pesagem" && secao !== "bolsa" && podeEditarJogo && <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>}
       </div>
@@ -34847,8 +34911,12 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
       {jogoMudouFora && <div className="access-note" style={{ borderLeftColor: "var(--st-warn)" }}><span><b>{jogoMudouFora.por}</b> acabou de salvar este jogo em outro aparelho, e aqui há alteração ainda não salva.</span><button type="button" className="pill-btn" onClick={() => aplicarJogoRemoto(jogoMudouFora.x)}>Trazer a versão dele</button><button type="button" className="link-btn" onClick={() => setJogoMudouFora(null)}>Manter a minha</button></div>}
       {!podeEditarJogo && secao !== "pesagem" && secao !== "bolsa" && <div className="access-note so-leitura-aviso"><span><b>Somente leitura.</b> Só a Comissão técnica (treinadores) e o Desempenho alteram o jogo.</span></div>}
       <fieldset className="so-leitura" disabled={!podeEditarJogo}>
-      {secao === "goleiro" && <ScoutGoleiroDoJogo evento={evento} atletas={atletas} usuario={usuario} relogioJogo={pos.relogio} durJogo={Number(pos.duracao) || duracaoPadrao(evento)}
+      {secao === "goleiro" && <TelaCheiaScout><ScoutGoleiroDoJogo evento={evento} atletas={atletas} usuario={usuario} relogioJogo={pos.relogio} durJogo={Number(pos.duracao) || duracaoPadrao(evento)}
+        onVoltar={() => setSecao(secaoAntesScout.current || "pos")}
+        onRelogioJogo={podeEditarJogo ? (novo) => { setPos((p) => ({ ...p, relogio: { ...(p.relogio || { fase: "pre", ajuste: 0 }), ...novo } })); mudouPos(); setAutoTick((x) => x + 1); } : null}
         onTrocaJogo={podeEditarJogo ? (sai, entra, min, t) => {
+          /* Goleiro que não estava convocado entra como reserva, para a troca valer na minutagem. */
+          setSelecao((sel) => (sel[entra] ? sel : { ...sel, [entra]: "reserva" }));
           /* A troca feita no scout de goleiro vira também a substituição do pós-jogo. */
           const durP = Number(pos.duracao) || duracaoPadrao(evento);
           const tit = (id) => { const x = jogadoresPos.find((y) => y.id === id); return !!(x && x.titular); };
@@ -34863,7 +34931,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
             };
           });
           mudouPos(); setAutoTick((x) => x + 1);
-        } : null} />}
+        } : null} /></TelaCheiaScout>}
       {secao === "pos" && mensagem && <div className="access-note" style={{ borderLeftColor: mensagem.tipo === "ok" ? "var(--st-good)" : "var(--st-crit)" }}><span>{mensagem.texto}</span></div>}
       {secao === "pos" && <EditorPosJogo jogadores={jogadoresPos} pos={pos} setPos={setPos} placar={placarEd} setPlacar={setPlacarEd} porId={porId} mudou={mudouPos} somenteLeitura={!podeEditarJogo} onAuto={() => setAutoTick((t) => t + 1)} onLesao={avisarLesao} />}
 
