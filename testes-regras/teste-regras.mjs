@@ -109,6 +109,9 @@ caso("Psicologia", "Ler CPF e contrato", "psi", "nega", (db) => getDoc(doc(db, "
 caso("Treinador", "Criar campeonato", "treinador", "permite", (db) => setDoc(doc(db, "ct_campeonatos", "c2"), { nome: "Copa", inscritos: [], criado_por: "treinador" }));
 caso("Treinador", "Ler campeonatos", "treinador", "permite", (db) => getDoc(doc(db, "ct_campeonatos", "c1")));
 caso("Fisioterapia", "Criar campeonato", "fisio", "nega", (db) => setDoc(doc(db, "ct_campeonatos", "c3"), { nome: "Copa", inscritos: [] }));
+caso("Fisioterapia", "Registrar a própria ação na auditoria", "fisio", "permite", (db) => setDoc(doc(db, "ct_auditoria", "a1"), { uid: "fisio", email: "fisio@clube.com", nome: "", acao: "entrou", alvo: "", detalhe: "", criado_em: serverTimestamp() }));
+caso("Fisioterapia", "Auditoria com e-mail de outra pessoa", "fisio", "nega", (db) => setDoc(doc(db, "ct_auditoria", "a2"), { uid: "fisio", email: "admin@c.com", nome: "", acao: "apagou atleta", alvo: "g1", detalhe: "", criado_em: serverTimestamp() }));
+caso("Fisioterapia", "Auditoria com nome de outra pessoa", "fisio", "nega", (db) => setDoc(doc(db, "ct_auditoria", "a3"), { uid: "fisio", email: "fisio@clube.com", nome: "Admin", acao: "apagou atleta", alvo: "g1", detalhe: "", criado_em: serverTimestamp() }));
 caso("Admin", "Ler auditoria", "admin", "permite", (db) => getDocs(collection(db, "ct_auditoria")));
 
 // Avisos agendados (ct_avisos_agendados)

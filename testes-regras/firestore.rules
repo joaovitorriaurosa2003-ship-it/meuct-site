@@ -47,6 +47,10 @@ service cloud.firestore {
     function ctMeuCadastro() {
       return get(/databases/$(database)/documents/ct_usuarios/$(request.auth.uid)).data;
     }
+    // O nome gravado tem de ser o do próprio cadastro (ou o e-mail do login, para quem ainda não tem nome).
+    function ctMeuNome(n) {
+      return n is string && (n == ctMeuCadastro().get('nome', '') || n == request.auth.token.email);
+    }
     // Quem criou o item pode apagar o que é seu.
     function ctEhAutor() {
       return ctEstaLogado() && (
@@ -358,6 +362,8 @@ service cloud.firestore {
       allow read: if ctEhAdmin();
       allow create: if ctEhEquipe()
         && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && (request.resource.data.nome == '' || ctMeuNome(request.resource.data.nome))
         && request.resource.data.criado_em == request.time
         && request.resource.data.keys().hasOnly(['uid', 'email', 'nome', 'acao', 'alvo', 'detalhe', 'criado_em']);
       allow update, delete: if false;
@@ -681,7 +687,7 @@ match /ct_captacao_privado/{id} {
           (request.auth.uid in resource.data.membros
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ultima', 'atualizado_em', 'lido_em', 'silenciado'])
             && (request.resource.data.get('ultima', null) == resource.data.get('ultima', null)
-                || request.resource.data.ultima.autor_uid == request.auth.uid)
+                || (request.resource.data.ultima.autor_uid == request.auth.uid && ctMeuNome(request.resource.data.ultima.autor_nome)))
             && request.resource.data.get('lido_em', {}).diff(resource.data.get('lido_em', {})).affectedKeys().hasOnly([request.auth.uid])
             && request.resource.data.get('silenciado', {}).diff(resource.data.get('silenciado', {})).affectedKeys().hasOnly([request.auth.uid]))
           // entrar no grupo do próprio setor
@@ -713,6 +719,7 @@ match /ct_captacao_privado/{id} {
           && request.auth.uid in get(/databases/$(database)/documents/ct_conversas/$(cid)).data.membros
           && request.resource.data.keys().hasOnly(['autor_uid', 'autor_nome', 'texto', 'criado_em', 'apagada', 'atletas', 'resposta'])
           && request.resource.data.autor_uid == request.auth.uid
+          && ctMeuNome(request.resource.data.autor_nome)
           && request.resource.data.criado_em == request.time
           && request.resource.data.apagada == false
           && request.resource.data.texto is string && request.resource.data.texto.size() > 0 && request.resource.data.texto.size() <= 2000

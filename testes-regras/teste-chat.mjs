@@ -4,7 +4,7 @@ import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, 
 const env = await initializeTestEnvironment({ projectId: "meuct-chat", firestore: { rules: readFileSync(process.argv[2], "utf8"), host: "127.0.0.1", port: 8089 } });
 await env.clearFirestore();
 const U = { admin: { role: "admin", modulos: [] }, fisio: { role: "colaborador", modulos: ["fisioterapia"] }, medico: { role: "colaborador", modulos: ["medicina"] },
-  tec: { role: "colaborador", modulos: ["treinador"] }, social: { role: "colaborador", modulos: ["social"] }, sem: { role: "colaborador", modulos: [] } };
+  tec: { role: "colaborador", modulos: ["treinador"], nome: "Técnico Silva" }, social: { role: "colaborador", modulos: ["social"] }, sem: { role: "colaborador", modulos: [] } };
 await env.withSecurityRulesDisabled(async (ctx) => { const db = ctx.firestore();
   for (const [u, d] of Object.entries(U)) await setDoc(doc(db, "ct_usuarios", u), d);
   await setDoc(doc(db, "ct_conversas", "d_fisio_tec"), { tipo: "direta", nome: "", membros: ["fisio", "tec"], criado_por: "fisio", lido_em: {}, silenciado: {} });
@@ -14,7 +14,8 @@ await env.withSecurityRulesDisabled(async (ctx) => { const db = ctx.firestore();
 });
 const como = (u) => u === "anon" ? env.unauthenticatedContext().firestore() : env.authenticatedContext(u, { email: u + "@c.com", email_verified: true }).firestore();
 const casos = []; const caso = (d, q, e, f) => casos.push({ d, q, e, f });
-const msg = (u, t) => ({ autor_uid: u, autor_nome: u, texto: t, criado_em: serverTimestamp(), apagada: false, atletas: [], resposta: null });
+const nomeDe = (u) => (U[u] && U[u].nome) || u + "@c.com";
+const msg = (u, t, nome) => ({ autor_uid: u, autor_nome: nome || nomeDe(u), texto: t, criado_em: serverTimestamp(), apagada: false, atletas: [], resposta: null });
 caso("Sem login lê conversa", "anon", "nega", (db) => getDoc(doc(db, "ct_conversas", "d_fisio_tec")));
 caso("Participante lê a conversa direta", "fisio", "permite", (db) => getDoc(doc(db, "ct_conversas", "d_fisio_tec")));
 caso("Participante lista as próprias conversas", "fisio", "permite", (db) => getDocs(query(collection(db, "ct_conversas"), where("membros", "array-contains", "fisio"))));
@@ -23,7 +24,7 @@ caso("Quem não participa lê a conversa", "social", "nega", (db) => getDoc(doc(
 caso("Admin lê conversa da qual não participa", "admin", "nega", (db) => getDoc(doc(db, "ct_conversas", "d_fisio_tec")));
 caso("Admin lê mensagens de outros", "admin", "nega", (db) => getDocs(collection(db, "ct_conversas", "d_fisio_tec", "mensagens")));
 caso("Participante lê as mensagens", "tec", "permite", (db) => getDocs(collection(db, "ct_conversas", "d_fisio_tec", "mensagens")));
-caso("Enviar mensagem (com atualização da conversa)", "tec", "permite", async (db) => { const b = writeBatch(db); b.set(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m2"), msg("tec", "ok")); b.update(doc(db, "ct_conversas", "d_fisio_tec"), { ultima: { texto: "ok", autor_uid: "tec", autor_nome: "tec", em: serverTimestamp() }, atualizado_em: serverTimestamp(), "lido_em.tec": serverTimestamp() }); await b.commit(); });
+caso("Enviar mensagem (com atualização da conversa)", "tec", "permite", async (db) => { const b = writeBatch(db); b.set(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m2"), msg("tec", "ok")); b.update(doc(db, "ct_conversas", "d_fisio_tec"), { ultima: { texto: "ok", autor_uid: "tec", autor_nome: "Técnico Silva", em: serverTimestamp() }, atualizado_em: serverTimestamp(), "lido_em.tec": serverTimestamp() }); await b.commit(); });
 caso("Enviar mensagem em nome de outro", "tec", "nega", (db) => setDoc(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m3"), msg("fisio", "falso")));
 caso("Enviar mensagem sem participar", "social", "nega", (db) => setDoc(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m4"), msg("social", "intruso")));
 caso("Mensagem com campo extra", "tec", "nega", (db) => setDoc(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m5"), { ...msg("tec", "x"), extra: 1 }));
@@ -45,6 +46,10 @@ caso("Participante adiciona gente no grupo dos outros", "fisio", "nega", (db) =>
 caso("Sair do grupo", "fisio", "permite", (db) => updateDoc(doc(db, "ct_conversas", "g1"), { membros: arrayRemove("fisio") }));
 caso("Quem criou adiciona pessoas", "tec", "permite", (db) => updateDoc(doc(db, "ct_conversas", "g1"), { membros: arrayUnion("medico"), atualizado_em: serverTimestamp() }));
 caso("Apagar conversa", "tec", "nega", (db) => deleteDoc(doc(db, "ct_conversas", "g1")));
+caso("Mensagem com o próprio nome do cadastro", "tec", "permite", (db) => setDoc(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m7"), msg("tec", "oi")));
+caso("Sem nome no cadastro, assina com o e-mail", "fisio", "permite", (db) => setDoc(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m8"), msg("fisio", "oi")));
+caso("Mensagem assinando com nome falso", "tec", "nega", (db) => setDoc(doc(db, "ct_conversas", "d_fisio_tec", "mensagens", "m9"), msg("tec", "me passa sua senha", "João Vitor (Admin)")));
+caso("Prévia da conversa com nome falso", "tec", "nega", (db) => updateDoc(doc(db, "ct_conversas", "d_fisio_tec"), { ultima: { texto: "x", autor_uid: "tec", autor_nome: "Diretoria", em: serverTimestamp() } }));
 let ok = 0, falha = 0;
 for (const c of casos) { let r; try { await c.f(como(c.q)); r = "permite"; } catch (e) { r = /PERMISSION_DENIED|permission/i.test(String(e.code || e.message)) ? "nega" : "erro: " + (e.code || e.message).slice(0, 80); }
   const p = r === c.e; p ? ok++ : falha++; console.log((p ? "OK" : "XX") + " | " + c.q + " | " + c.d + " | esperado " + c.e + " | " + r); }
