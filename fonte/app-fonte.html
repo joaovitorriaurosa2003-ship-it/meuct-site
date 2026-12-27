@@ -15,7 +15,7 @@ window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault()
 window.addEventListener("appinstalled", function () { window.__promptInstalacao = null; window.__appInstalado = true; window.dispatchEvent(new Event("meuct-instalacao")); });
 </script>
 <title>MeuCT · EC Meia Noite SAF</title>
-<link rel="manifest" href="./manifest.json?v=3">
+<link rel="manifest" href="./manifest.json?v=4">
 <meta name="meuct-versao" content="__VERSAO_BUILD__">
 <meta name="theme-color" content="#0A1222">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2854,8 +2854,8 @@ body.pf-gaveta-aberta{overflow:hidden;}
   .treino-acoes-fim .pill-btn{width:100%;}
 }
 
-/* ---------- Celular: app bar + barra de abas embaixo ---------- */
-@media (max-width: 860px){
+/* ---------- Celular: app bar + barra de abas embaixo (celular deitado também) ---------- */
+@media (max-width: 860px), (max-height: 520px) and (min-width: 560px) and (max-width: 1000px) and (orientation: landscape){
   .app-shell{flex-direction:column;}
   .sidebar{position:static; z-index:auto; width:0; height:0; padding:0; overflow:visible; border:none; background:none;}
   .sidebar-brand, .sidebar-foot{display:none;}
@@ -3751,7 +3751,7 @@ td.num.zero{color:var(--muted-2);}
 @media (min-width:901px){ .sumula-form-topo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:26px; align-items:start;} .sumula-form-topo > :not(.field){grid-column:1 / -1;} .sumula-form-topo > .pill-btn{justify-self:start;} .sumula-form-topo > .field:nth-child(1){grid-column:1; grid-row:1;} .sumula-form-topo > .field:nth-child(2){grid-column:2; grid-row:1 / span 2;} .sumula-form-topo > .field:nth-child(3){grid-column:1; grid-row:2;} }
 .comissao-linha{display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:center; margin-bottom:8px;}
 .comissao-linha input{min-width:0;}
-.ajfoto-fundo{position:fixed; inset:0; z-index:9000; background:rgba(8,14,26,.62); display:flex; align-items:center; justify-content:center; padding:14px; overscroll-behavior:contain;}
+.ajfoto-fundo{position:fixed; inset:0; z-index:2400; background:rgba(8,14,26,.62); display:flex; align-items:center; justify-content:center; padding:14px; overscroll-behavior:contain;}
 .ajfoto{background:#fff; color:var(--ink); border-radius:16px; padding:18px; width:min(420px, 100%); max-height:calc(100dvh - 28px); overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,.35);}
 .ajfoto.larga{width:min(860px, 100%); display:flex; flex-direction:column;}
 .ajfoto h3{margin:0 0 4px; font-size:18px;} .ajfoto p{margin:0 0 12px; font-size:13.5px; color:var(--muted);}
@@ -3764,6 +3764,10 @@ td.num.zero{color:var(--muted-2);}
 .ajfoto-carrega{position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:14px;}
 .ajfoto-zoom{display:flex; align-items:center; gap:10px; margin:14px 0;} .ajfoto-zoom input{flex:1; min-width:0; accent-color:var(--ink);} .ajfoto-zoom .pill-btn{min-width:44px; justify-content:center; font-size:18px;}
 .ajfoto-acoes{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;} .ajfoto-acoes > span{flex:1;}
+.docviagem{overflow-y:auto; min-height:0; display:flex; flex-direction:column;}
+.docviagem-linha{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:flex-end; padding:10px 0; border-bottom:1px solid var(--line-soft);}
+.docviagem-nome{flex:1 1 220px; min-width:0; display:flex; flex-direction:column;} .docviagem-nome small{color:var(--muted); font-size:12.5px;}
+.docviagem-linha label{display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); flex:1 1 140px; max-width:190px;} .docviagem-linha input{border:1px solid var(--line); border-radius:9px; padding:8px 10px; font:inherit; font-size:15px; color:var(--ink); width:100%;}
 .kitfotos{display:grid; grid-template-columns:repeat(auto-fill, minmax(132px, 1fr)); gap:12px; overflow-y:auto; min-height:0; padding:2px;}
 .kitfoto{display:flex; flex-direction:column; gap:2px; align-items:center;}
 .kitfoto-img{display:block; width:100%; padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#F3F3F3; cursor:pointer; font:inherit;} .kitfoto-img:disabled{cursor:default;} .kitfoto-img:hover:not(:disabled){border-color:var(--ink);}
@@ -4559,6 +4563,116 @@ tr.linha-qr td{background:var(--surface-2);}
   .form-grid.roupa-grid{grid-template-columns:1fr 1fr;}
 }
 
+
+/* =====================================================================
+   TELAS: celular e tablet em pé e deitado, notebook e PC
+   ===================================================================== */
+/* Abas e filtros: cada um num cartão, o ativo preenchido */
+.tab-select:not(.abas){background:none; border:none; padding:0; gap:7px; border-radius:0;}
+.tab-select:not(.abas) .tab-select-item{background:#fff; border:1px solid var(--line-soft); box-shadow:var(--shadow-sm);}
+.tab-select:not(.abas) .tab-select-item:hover{border-color:var(--line); color:var(--ink);}
+.tab-select:not(.abas) .tab-select-item.active{background:var(--pitch-700); border-color:var(--pitch-700); color:#fff; box-shadow:0 2px 6px rgba(14,23,38,0.18);}
+.panel-head .tab-select:not(.abas) .tab-select-item{background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.18); box-shadow:none; color:#fff;}
+.panel-head .tab-select:not(.abas) .tab-select-item:hover{background:rgba(255,255,255,0.22);}
+.panel-head .tab-select:not(.abas) .tab-select-item.active{background:#fff; border-color:#fff; color:var(--pitch-800);}
+
+/* Ações nas linhas de tabela sem cortar botão */
+.td-acoes > div{display:flex; gap:6px; justify-content:flex-end;}
+@media (min-width:601px) and (max-width:1500px){
+  .panel-body table:not([class]) th, .panel-body table:not([class]) td{padding-left:10px; padding-right:10px;}
+  .td-acoes .pill-btn{padding:7px 10px; font-size:12px;}
+}
+@media (min-width:601px) and (max-width:1180px){ .td-acoes > div{display:grid; grid-template-columns:auto auto; gap:5px;} .td-acoes .pill-btn{justify-content:center; padding:7px 9px; min-height:32px;} .td-acoes .pill-btn:last-child:nth-child(odd){grid-column:1 / -1;} }
+
+/* Cartões de número: linha cheia, sem cartão sozinho embaixo */
+@media (min-width:641px) and (max-width:1250px){
+  .kpi-row:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));}
+  .kpi-row:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;}
+  .kpi-row:has(> :nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px;}
+  .kpi-row:has(> :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+  .kpi-row:has(> :nth-child(5)) .kpi-card{padding-left:14px; padding-right:12px;}
+}
+@media (max-width:640px){ .kpi-row.kpis-escolhidos{grid-template-columns:repeat(2,minmax(0,1fr));} .kpi-row:not(.capt-kpis):has(> :nth-child(3)) > :last-child:nth-child(odd){grid-column:1 / -1;} }
+
+/* Barra do topo em tablet deitado e notebook pequeno */
+@media (max-width:1280px){ .topbar-busca kbd, .topbar kbd{display:none;} }
+@media (max-width:1180px){ .topbar-data{display:none;} }
+.topbar-trilha .atual{min-width:0;}
+
+/* Toque: alvos maiores */
+@media (pointer:coarse){
+  .tab-select .tab-select-item{min-height:38px;}
+  .tab-select-sm .tab-select-item{padding:8px 14px; font-size:12.5px;}
+  .link-btn{min-height:34px;}
+  .chip-filtro{min-height:38px;}
+}
+
+/* Celular deitado: a barra de baixo vira uma coluna na esquerda e sobra altura para o conteúdo */
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 1000px) and (orientation: landscape){
+  .app-shell{padding-left:66px;}
+  .mobile-tabbar{top:0; bottom:0; left:0; right:auto; width:66px; display:flex; flex-direction:column; justify-content:space-evenly; padding:6px 2px; border-top:none; border-right:1px solid rgba(255,255,255,0.08);}
+  .mobile-tabbar button{width:100%; font-size:9.5px; gap:2px; padding:3px 1px;}
+  .mobile-tabbar button .ico{width:20px; height:20px;}
+  .mobile-tabbar button.active::before{top:50%; left:-2px; width:3px; height:26px; margin-top:-13px; border-radius:0 3px 3px 0;}
+  .topbar{height:46px;}
+  .topbar-btn, .topbar-avatar{width:34px; height:34px;}
+  .topbar-crest{width:28px; height:28px;}
+  .topbar-trilha .atual{font-size:17px;}
+  .page{padding:12px 14px 26px;}
+  .page-head{margin-bottom:12px; align-items:center;}
+  .page-head h1, .page-head .crumb{display:none;}
+  .sidebar-nav{left:66px; max-height:100dvh; border-radius:18px 18px 0 0;}
+  .sidebar-nav.mobile-open{display:flex;}
+  .kpi-row{margin-bottom:14px;}
+  .kpi-card{padding:12px 14px;} .kpi-card .value{font-size:30px; margin-top:6px;}
+  .panel{margin-bottom:14px;}
+  .fab-rapido{width:46px; height:46px; bottom:12px; right:12px; font-size:25px;}
+  .fab-menu{bottom:66px; right:12px; max-height:calc(100dvh - 78px); overflow-y:auto;}
+  .chat-tela{height:calc(100dvh - 58px); min-height:0; grid-template-columns:minmax(210px,34%) 1fr;}
+  .chat-fab{bottom:12px;} .toast{bottom:12px; left:80px;}
+  .perfil-abas{top:46px;}
+  .embed-externo{height:calc(100dvh - 46px);}
+  .dm-coluna{max-height:calc(100dvh - 60px);}
+}
+/* Janelas em telas baixas: sempre cabem e rolam por dentro */
+@media (max-height:520px){
+  .caixa-selecao, .aviso-modal, .ajfoto{max-height:calc(100dvh - 16px) !important;}
+  .caixa-topo{padding-top:10px; padding-bottom:10px;}
+}
+
+/* =====================================================================
+   MOVIMENTO: passar o mouse, tocar, abrir e trocar
+   ===================================================================== */
+:root{--suave:cubic-bezier(.2,.7,.2,1); --t1:.14s; --t2:.24s;}
+:where(button, a, input, select, textarea, summary){transition:background-color var(--t1) ease, color var(--t1) ease, border-color var(--t1) ease, box-shadow var(--t2) var(--suave), opacity var(--t1) ease;}
+.pill-btn, .tab-select-item, .perfil-aba, .aba-pagina, .chip-filtro, .topbar-btn, .fab-rapido, .kpi-card, .viagem-card, .rel-gestao-card, .atalho-icone, .mobile-tabbar button, .sidebar-tab{
+  transition:background-color var(--t1) ease, color var(--t1) ease, border-color var(--t1) ease, box-shadow var(--t2) var(--suave), transform var(--t2) var(--suave), opacity var(--t1) ease;}
+.sidebar-tab .ico, .pill-btn .ico, .topbar-btn .ico{transition:transform var(--t2) var(--suave);}
+@media (hover:hover) and (pointer:fine){
+  .pill-btn:not(:disabled):hover{transform:translateY(-2px);}
+  .tab-select-item:not(.active):hover, .perfil-aba:not(.on):hover, .aba-pagina:not(.active):hover, .chip-filtro:not(.on):hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(14,23,38,0.10);}
+  .chip-filtro:not(.on):hover{border-color:var(--pitch-700); color:var(--pitch-800);}
+  .topbar-btn:hover{transform:translateY(-1px);}
+  .fab-rapido:not(.aberto):hover{transform:scale(1.07); box-shadow:0 12px 28px rgba(15,61,36,.42);}
+  .viagem-card:hover, .rel-gestao-card:hover{transform:translateY(-3px); box-shadow:0 12px 26px rgba(14,23,38,0.12); border-color:var(--line);}
+  .panel{transition:box-shadow var(--t2) var(--suave);} .panel:hover{box-shadow:0 8px 24px rgba(14,23,38,0.08);}
+  .sidebar-tab:hover .ico{transform:translateX(2px) scale(1.08);}
+  .topbar-btn:hover .ico{transform:scale(1.1);}
+  tbody tr{transition:background-color var(--t1) ease;} tbody td{transition:background-color var(--t1) ease;}
+  .jersey-foto{transition:transform var(--t2) var(--suave);} tr:hover .jersey-foto{transform:scale(1.08);}
+}
+.pill-btn:not(:disabled):active, .tab-select-item:active, .perfil-aba:active, .aba-pagina:active, .chip-filtro:active, .topbar-btn:active, .mobile-tabbar button:active{transform:scale(.96); transition-duration:.06s;}
+@keyframes mov-sobe{from{opacity:0; transform:translateY(10px);}}
+@keyframes mov-surge{from{opacity:0;}}
+@keyframes mov-abre{from{opacity:0; transform:translateY(-6px);}}
+@keyframes mov-janela{from{opacity:0; transform:translateY(12px) scale(.985);}}
+.entrando .panel, .entrando .kpi-card, .entrando .viagem-card, .entrando .jogo-card{animation:mov-sobe .3s var(--suave) backwards;}
+.entrando .kpi-row > :nth-child(2){animation-delay:.03s;} .entrando .kpi-row > :nth-child(3){animation-delay:.06s;} .entrando .kpi-row > :nth-child(4){animation-delay:.09s;} .entrando .kpi-row > :nth-child(n+5){animation-delay:.12s;}
+.sidebar-grupo-itens{animation:mov-abre .2s var(--suave);}
+.menu-backdrop-mobile, .fab-fundo, .ajfoto-fundo{animation:mov-surge .18s ease;}
+.fab-menu{animation:mov-janela .2s var(--suave); transform-origin:bottom right;}
+.ajfoto{animation:mov-janela .24s var(--suave);}
+@media (prefers-reduced-motion: reduce){ *, *::before, *::after{animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;} }
 </style>
 </head>
 <body>
@@ -5422,7 +5536,7 @@ function avisarDadosNovos(antesJson, depois) {
 }
 
 function limparCacheLeitura(chaves) {
-  if (!chaves) { cacheLeitura.clear(); cacheAparelho.apagarTudo(); return; }
+  if (!chaves) { cacheLeitura.clear(); cacheListas.clear(); cacheAparelho.apagarTudo(); return; }
   chaves.forEach((k) => {
     if (k.endsWith("*")) { const pre = k.slice(0, -1); Array.from(cacheLeitura.keys()).filter((x) => x.startsWith(pre)).forEach((x) => cacheLeitura.delete(x)); }
     else cacheLeitura.delete(k);
@@ -5474,6 +5588,34 @@ function emitirSinal(caminho) {
     });
   }, 700);
 }
+/** Limpa só o que mudou (antes, qualquer gravação de qualquer pessoa apagava tudo e as telas recomeçavam do zero). */
+function limparPorSinais(chaves) {
+  for (const k of chaves) {
+    const area = Object.keys(SUBCOLS).find((a) => SUBCOLS[a] === k);
+    const afetadas = k === "geral" ? null : area ? ["registros:" + area] : chavesAfetadas(k);
+    if (afetadas === null) { limparCacheLeitura(); return; }
+    if (afetadas.length) limparCacheLeitura(afetadas);
+    cacheListas.delete(k);
+  }
+}
+/* ---------- Listas inteiras guardadas na memória ----------
+   Ler uma coleção inteira de novo a cada visita à tela custava uma ida à internet. Enquanto a escuta de mudanças
+   está ligada, a última leitura vale por 2 minutos e some na hora quando alguém grava naquela coleção. */
+const cacheListas = new Map();
+const LISTAS_VALEM_MS = 2 * 60 * 1000;
+const SINAIS_LIGADOS = { ok: false };
+// Mudam sem deixar sinal (transação, função do servidor, presença, check-in do atleta): sempre lidas de novo.
+const LISTAS_SEMPRE_NOVAS = new Set(["ct_atas", "ct_rouparia_cfg", "ct_perfis", "ct_presenca", "ct_checkins", "ct_checkin_links", "ct_lembretes_enviados", "ct_atletas_privado", "ct_comissao_privado"]);
+/** O próprio perfil (organização do Painel): uma leitura serve para todos os blocos e para a volta ao Painel. */
+const meuPerfilLido = { uid: "", em: 0, promessa: null };
+function lerMeuPerfil(uid) {
+  if (meuPerfilLido.promessa && meuPerfilLido.uid === uid && Date.now() - meuPerfilLido.em < LISTAS_VALEM_MS) return meuPerfilLido.promessa;
+  const promessa = db.collection("ct_perfis").doc(uid).get();
+  Object.assign(meuPerfilLido, { uid, em: Date.now(), promessa });
+  promessa.catch(() => { if (meuPerfilLido.promessa === promessa) meuPerfilLido.promessa = null; });
+  return promessa;
+}
+function podeGuardarLista(caminho) { return SINAIS_LIGADOS.ok && !!caminho && !caminho.includes("/") && !SINAIS_IGNORADOS.has(caminho) && !LISTAS_SEMPRE_NOVAS.has(caminho); }
 /** Telas que recarregam sozinhas quando chega um aviso de mudança. */
 const AOVIVO = { ativos: 0 };
 function useAoVivo(recarregar) {
@@ -5496,7 +5638,7 @@ function SinaisAoVivo({ usuario }) {
     let primeira = true, timer = null;
     const chegaram = new Map();
     const parar = db.collection(COL_SINAIS).onSnapshot((snap) => {
-      if (primeira) { primeira = false; return; }
+      if (primeira) { primeira = false; SINAIS_LIGADOS.ok = true; return; }
       snap.docChanges().forEach((ch) => {
         if (ch.type === "removed" || ch.doc.metadata.hasPendingWrites) return;
         const d = ch.doc.data() || {};
@@ -5509,11 +5651,14 @@ function SinaisAoVivo({ usuario }) {
       timer = setTimeout(() => {
         const chaves = Array.from(chegaram.keys()), nomes = Array.from(new Set(Array.from(chegaram.values()).filter(Boolean)));
         chegaram.clear();
-        limparCacheLeitura();
+        limparPorSinais(chaves);
         window.dispatchEvent(new CustomEvent("meuct:ao-vivo", { detail: { chaves, nomes } }));
       }, 400);
-    }, () => {});
-    return () => { clearTimeout(timer); parar(); };
+    }, () => { SINAIS_LIGADOS.ok = false; cacheListas.clear(); });
+    // Sem internet os avisos de mudança não chegam: volta a ler tudo de novo quando a conexão voltar.
+    const caiu = () => { cacheListas.clear(); };
+    window.addEventListener("online", caiu);
+    return () => { clearTimeout(timer); SINAIS_LIGADOS.ok = false; cacheListas.clear(); window.removeEventListener("online", caiu); parar(); };
   }, [usuario && usuario.id]);
   return null;
 }
@@ -5572,6 +5717,8 @@ function preCarregarDados(usuario) {
     carregarPermitido(usuario).catch(() => {});
     carregarEventos().catch(() => {});
   }, 0);
+  // Com a primeira tela já pronta, adianta o que várias telas usam.
+  setTimeout(() => { if (!usuarioEhEquipe(usuario)) return; carregarRestricoes().catch(() => {}); carregarComissao().catch(() => {}); }, 2500);
 }
 
 /** Cópia independente de um valor guardado, para nenhuma tela alterar o dado de outra.
@@ -5591,7 +5738,7 @@ function copiarDado(v) {
 (function instalarLimpezaDoCache() {
   // Trocou a pessoa logada: nada do que foi lido antes é reaproveitado.
   auth.onAuthStateChanged((u) => {
-    cacheLeitura.clear();
+    cacheLeitura.clear(); cacheListas.clear(); meuPerfilLido.promessa = null;
     if (!u) cacheAparelho.apagarTudo(); else cacheAparelho.manterSo(u.uid);
   });
   const fs = firebase.firestore;
@@ -5603,7 +5750,7 @@ function copiarDado(v) {
       const caminhoAlvo = this && typeof this.path === "string" ? this.path : "";
       // add() grava um documento novo dentro da coleção: o caminho já é o da coleção
       const afetadas = metodo === "commit" ? null : chavesAfetadas(caminhoAlvo);
-      const limpar = () => { if (afetadas === null) limparCacheLeitura(); else if (afetadas.length) limparCacheLeitura(afetadas); };
+      const limpar = () => { if (!caminhoAlvo || caminhoAlvo.startsWith("ct_perfis")) meuPerfilLido.promessa = null; if (caminhoAlvo) cacheListas.delete(caminhoAlvo.split("/")[0]); if (afetadas === null) limparCacheLeitura(); else if (afetadas.length) limparCacheLeitura(afetadas); };
       limpar();
       const r = original.apply(this, arguments);
       const caminho = caminhoAlvo;
@@ -5630,6 +5777,19 @@ function copiarDado(v) {
     console.warn("Cache de leitura desligado: não deu para acompanhar as gravações do Firestore.");
     return;
   }
+  if (typeof protoCol.get === "function") {
+    const lerOriginal = protoCol.get;
+    protoCol.get = function (opcoes) {
+      const caminho = this && typeof this.path === "string" ? this.path : "";
+      if (opcoes || !podeGuardarLista(caminho)) return lerOriginal.apply(this, arguments);
+      const item = cacheListas.get(caminho);
+      if (item && Date.now() - item.em < LISTAS_VALEM_MS) return item.promessa;
+      const novo = { em: Date.now(), promessa: lerOriginal.apply(this, arguments) };
+      cacheListas.set(caminho, novo);
+      novo.promessa.catch(() => { if (cacheListas.get(caminho) === novo) cacheListas.delete(caminho); });
+      return novo.promessa;
+    };
+  }
   const batchOriginal = db.batch.bind(db);
   db.batch = function () {
     const lote = batchOriginal();
@@ -5649,11 +5809,12 @@ function copiarDado(v) {
 /** Atletas já carregados, por id: deixa qualquer lista de atletas abrir com foto e posição. */
 const ATLETAS_INDICE = new Map();
 async function carregarAtletas() {
-  await carregarQuartosAloj();
+  const quartos = carregarQuartosAloj();
   const lista = await lerComCache("atletas", async () => {
     const snap = await db.collection(COL_ATLETAS).orderBy("nome").get();
     return snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((a) => !a.inativo);
   });
+  await quartos;
   lista.forEach((a) => ATLETAS_INDICE.set(a.id, a));
   return copiarDado(lista);
 }
@@ -7213,6 +7374,27 @@ function escalaYLegivel(valores, extra) {
    Cada página e cada tela aberta por cima (perfil do atleta, formulário, menu, busca...)
    vira um passo no histórico. Assim o "voltar" do Android/iPhone fecha a tela de cima ou
    volta para a página anterior, em vez de sair do app. */
+/* ---------- Movimento: trocas suaves de tela e de aba ----------
+   Só quando a pessoa navega. Dado novo que chega sozinho não anima (senão a tela pisca). */
+function semMovimento() { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
+const MOVIMENTO = { timer: null };
+function surgir(el, ms) { if (el && el.animate && !semMovimento()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: "cubic-bezier(.2,.7,.2,1)" }); }
+function animarEntrada() {
+  const m = document.querySelector(".main-content");
+  if (!m || semMovimento()) return;
+  Array.from(m.children).forEach((el) => { if (!el.classList.contains("topbar")) surgir(el, 220); });
+  m.classList.add("entrando");
+  clearTimeout(MOVIMENTO.timer);
+  MOVIMENTO.timer = setTimeout(() => m.classList.remove("entrando"), 1100);
+}
+document.addEventListener("click", (e) => {
+  const aba = e.target.closest && e.target.closest(".tab-select-item, .perfil-aba, .aba-pagina");
+  if (!aba || !aba.closest(".main-content") || aba.matches(".active, .on")) return;
+  let barra = aba.parentElement;
+  while (barra && !barra.nextElementSibling && !barra.matches(".page, .main-content, [role=dialog]")) barra = barra.parentElement;
+  if (!barra || barra.matches(".page, .main-content, [role=dialog]")) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => { let el = barra.nextElementSibling, n = 0; while (el && n < 30) { if (getComputedStyle(el).position !== "fixed") surgir(el, 200); el = el.nextElementSibling; n++; } }));
+}, true);
 const VOLTAR = { abertos: [], ignorar: 0, seq: 1, irParaPagina: null, fila: [] };
 /** Enquanto um "voltar" feito pelo próprio app ainda está em andamento, novos passos esperam na fila. */
 function gravarPassoVoltar(estado, substituir) {
@@ -10563,7 +10745,7 @@ function PainelPersonalizavel({ usuario, blocos }) {
     let vivo = true;
     const padraoP = layoutPadraoDoPerfil(usuario);
     if (usuario.simulando) { setLayout(normalizarLayout(null, ids, padraoP)); return () => { vivo = false; }; }
-    db.collection(COL_PERFIS).doc(usuario.id).get().then((d) => { if (vivo) setLayout(normalizarLayout(d.exists ? d.data().layout_painel : null, ids, padraoP)); }).catch(() => { if (vivo) setLayout(normalizarLayout(null, ids, padraoP)); });
+    lerMeuPerfil(usuario.id).then((d) => { if (vivo) setLayout(normalizarLayout(d.exists ? d.data().layout_painel : null, ids, padraoP)); }).catch(() => { if (vivo) setLayout(normalizarLayout(null, ids, padraoP)); });
     return () => { vivo = false; };
   }, [usuario.id]);
   useVoltar(editando, () => { setEditando(false); setRascunho(null); });
@@ -10727,7 +10909,7 @@ function useKpisEscolhidos(usuario) {
   const [ids, setIds] = React.useState(null);
   React.useEffect(() => {
     let vivo = true;
-    db.collection(COL_PERFIS).doc(usuario.id).get().then((d) => { if (vivo) setIds((d.exists && Array.isArray(d.data().kpis_painel) && d.data().kpis_painel.length) ? d.data().kpis_painel : KPIS_PADRAO); }).catch(() => { if (vivo) setIds(KPIS_PADRAO); });
+    lerMeuPerfil(usuario.id).then((d) => { if (vivo) setIds((d.exists && Array.isArray(d.data().kpis_painel) && d.data().kpis_painel.length) ? d.data().kpis_painel : KPIS_PADRAO); }).catch(() => { if (vivo) setIds(KPIS_PADRAO); });
     return () => { vivo = false; };
   }, [usuario.id]);
   async function salvar(novos) {
@@ -11006,7 +11188,7 @@ const POSICOES = POSICOES_DETALHE.map((p) => p.nome);
    Públicos (no próprio atleta): nome, apelido, posição, nascimento, altura, peso, pé, camisa, CBF e FPF.
    Restritos (Serviço Social, Diretoria e admin): CPF, e-mail, telefone, data do BID, vigência, status do vínculo e representante. */
 const COL_ATLETAS_PRIVADO = "ct_atletas_privado";
-const CAMPOS_PRIVADOS_ATLETA = ["cpf", "email", "telefone", "data_bid", "vigencia_final", "status_vinculo", "representante", "unimed_numero", "unimed_validade"];
+const CAMPOS_PRIVADOS_ATLETA = ["cpf", "rg", "email", "telefone", "data_bid", "vigencia_final", "status_vinculo", "representante", "unimed_numero", "unimed_validade"];
 const STATUS_VINCULO = ["Amador", "Profissional", "Empréstimo", "Sem vínculo"];
 /** Tipo de vínculo com os nomes atuais (os cadastros antigos usavam "Vínculo não profissional" e "Contrato profissional"). */
 function tipoVinculo(v) {
@@ -11303,7 +11485,7 @@ async function lerRelacaoDocx(arquivo) {
   const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   const texto = (el) => Array.from(el.getElementsByTagNameNS(W, "t")).map((t) => t.textContent).join("").replace(/\s+/g, " ").trim();
   const ROTULOS = { "NOME COMPLETO": "nome", "APELIDO": "apelido", "POSIÇÃO": "posicao", "DATA NASCIMENTO": "nascimento", "ALTURA": "altura", "PESO": "peso", "DESTRO OU CANHOTO?": "pe",
-    "CPF": "cpf", "CBF": "cbf", "FPF": "fpf", "EMAIL": "email", "E-MAIL": "email", "TELEFONE": "telefone", "CAMISA": "camisa", "DATA BID": "bid", "VIGENCIA FINAL": "vigencia", "VIGÊNCIA FINAL": "vigencia", "STATUS": "status", "REPRESENTANTE": "representante" };
+    "CPF": "cpf", "RG": "rg", "CBF": "cbf", "FPF": "fpf", "EMAIL": "email", "E-MAIL": "email", "TELEFONE": "telefone", "CAMISA": "camisa", "DATA BID": "bid", "VIGENCIA FINAL": "vigencia", "VIGÊNCIA FINAL": "vigencia", "STATUS": "status", "REPRESENTANTE": "representante" };
   const chave = (t) => ROTULOS[String(t || "").toUpperCase().replace(/\s+/g, " ").trim()];
   const atletas = [];
   Array.from(dom.getElementsByTagNameNS(W, "tbl")).forEach((tbl) => {
@@ -11331,7 +11513,7 @@ async function lerRelacaoDocx(arquivo) {
       pub: { posicao: pos[0] || "", posicao_secundaria: pos[1] || "", posicao_terciaria: pos[2] || "", data_nascimento: nasc || null,
         altura: alt ? (alt > 3 ? alt / 100 : alt) : null, peso: peso || null, perna_dominante: pe,
         camisa: (r.camisa || "").trim(), registro_cbf: (r.cbf || "").trim(), registro_fpf: (r.fpf || "").trim() },
-      priv: { cpf: (r.cpf || "").trim(), email: (r.email || "").trim().toLowerCase(), telefone: (r.telefone || "").trim(), data_bid: dataBrParaIso(r.bid) || "",
+      priv: { cpf: (r.cpf || "").trim(), ...(r.rg ? { rg: r.rg.trim().slice(0, 20) } : {}), email: (r.email || "").trim().toLowerCase(), telefone: (r.telefone || "").trim(), data_bid: dataBrParaIso(r.bid) || "",
         vigencia_final: dataBrParaIso(r.vigencia) || "", status_vinculo: tipoVinculo(r.status || "").trim(),
         representante: /^n[aã]o( tem)?$/i.test((r.representante || "").trim()) ? "" : (r.representante || "").trim() },
       categoria: categoriaPorAno(nasc),
@@ -11668,6 +11850,7 @@ function FormAtleta({ atleta, onSalvar, onCancelar, emAvaliacaoPadrao }) {
           <div className="field" style={{marginBottom:10, marginTop:4}}><label style={{color:"var(--gold)", textTransform:"uppercase", fontSize:11, letterSpacing:"0.04em"}}>Documentos, contato e contrato (só Serviço Social, Diretoria e admin)</label></div>
           <div className="form-grid">
             <div className="field"><label>CPF</label><input type="text" inputMode="numeric" maxLength={14} placeholder="000.000.000-00" value={priv.cpf || ""} onChange={setP("cpf")} /></div>
+            <div className="field"><label>RG</label><input type="text" maxLength={20} placeholder="00.000.000-0" value={priv.rg || ""} onChange={setP("rg")} /></div>
             <div className="field"><label>E-mail</label><input type="email" value={priv.email || ""} onChange={setP("email")} /></div>
             <div className="field"><label>Telefone</label><input type="tel" placeholder="(16) 99999-9999" value={priv.telefone || ""} onChange={setP("telefone")} /></div>
           </div>
@@ -11956,11 +12139,11 @@ function ListaAtletas({ dados, onOpenAtleta, onRecarregar, usuario }) {
                   <td className="muted" onClick={() => onOpenAtleta(d.id)}>{d.data_nascimento ? formatarData(d.data_nascimento) : "—"}</td>
                   <td onClick={() => onOpenAtleta(d.id)} title={(d.sinais || []).map((x) => x.label + (x.motivo ? ": " + x.motivo : "")).join("\n") || "Sem alertas"}><span className={"badge " + d.risco}>{d.risco === "verde" ? "Liberado" : d.risco === "amarelo" ? "Atenção" : "Fora"}</span></td>
                   {podeGerenciar && (
-                    <td style={{display:"flex", gap:6}}>
+                    <td className="td-acoes"><div>
                       <button className="pill-btn" onClick={(e) => { e.stopPropagation(); setModo({ editando: d.id }); }}>Editar</button>
                       <button className="pill-btn" title="Esconde o atleta do elenco, das convocações e dos relatórios, sem apagar nada" onClick={(e) => { e.stopPropagation(); mudarInativo(d.id, true); }}>Inativar</button>
                       {podeApagar(usuario) && <button className="pill-btn" style={{color:"var(--vermelho)"}} onClick={(e) => { e.stopPropagation(); setModo({ excluindo: d.id }); }}>Excluir</button>}
-                    </td>
+                    </div></td>
                   )}
                 </tr>
               ))}
@@ -12358,6 +12541,7 @@ function FichaAtleta({ atleta, onEditar }) {
           <div className="ficha-label" style={{marginBottom:8, color:"var(--gold)"}}>Documentos, contato e contrato</div>
           <div className="ficha-grid" style={{padding:0}}>
             <div className="ficha-item"><div className="ficha-label">CPF</div><div className="ficha-valor">{priv.cpf || "—"}</div></div>
+            <div className="ficha-item"><div className="ficha-label">RG</div><div className="ficha-valor">{priv.rg || "—"}</div></div>
             <div className="ficha-item"><div className="ficha-label">E-mail</div><div className="ficha-valor" style={{wordBreak:"break-all"}}>{priv.email || "—"}</div></div>
             <div className="ficha-item"><div className="ficha-label">Telefone</div><div className="ficha-valor">{priv.telefone || "—"}</div></div>
             <div className="ficha-item"><div className="ficha-label">Data do BID</div><div className="ficha-valor">{priv.data_bid ? formatarData(priv.data_bid) : "—"}</div></div>
@@ -20871,8 +21055,7 @@ async function carregarBaseCruzada(desdeIso) {
   const atletas = await carregarAtletas();
   const areas = {};
   await Promise.all(Object.keys(SUBCOLS).map(async (k) => { areas[k] = await carregarTodosRegistros(k).catch(() => ({})); }));
-  const eventos = await carregarEventos().catch(() => []);
-  const checkins = await carregarCheckins(desdeIso).catch(() => []);
+  const [eventos, checkins] = await Promise.all([carregarEventos().catch(() => []), carregarCheckins(desdeIso).catch(() => [])]);
   return { atletas: atletas.filter((a) => !a.inativo), areas, eventos, checkins };
 }
 
@@ -29523,10 +29706,10 @@ function ViewQuadroDM({ usuario, onNavigate }) {
     if (limpar) limparCacheLeitura(["registros:fisio", "atletas"]);
     try {
       const hoje = hojeISO();
-      const [lista, regs] = await Promise.all([carregarAtletas(), carregarTodosRegistros("fisio")]);
       const setores = ehAdminOuDiretoria(usuario) ? SETORES_DM : SETORES_DM.filter((s) => setoresDoUsuarioEquipe(usuario).includes(s));
-      const lidos = (await Promise.all(setores.map((s) => db.collection(COL_ENCAMINHAMENTOS).where("para_setor", "==", s).get()
-        .then((q) => q.docs.map((d) => ({ id: d.id, ...d.data() }))).catch(() => [])))).flat();
+      const [lista, regs, grupos] = await Promise.all([carregarAtletas(), carregarTodosRegistros("fisio"),
+        Promise.all(setores.map((s) => db.collection(COL_ENCAMINHAMENTOS).where("para_setor", "==", s).get().then((q) => q.docs.map((d) => ({ id: d.id, ...d.data() }))).catch(() => [])))]);
+      const lidos = grupos.flat();
       setAtletas(lista); setFisio(regs); setVeEnc(setores.length > 0);
       setEncs(lidos.filter((e) => e.status !== "atendido"));
       db.collection(COL_EVENTOS).where("data", ">=", hoje).where("data", "<=", isoMaisDias(hoje, 7)).get()
@@ -31195,6 +31378,7 @@ function PainelViagens({ atletas, usuario }) {
   const [eventos, setEventos] = useState([]);
   const [editando, setEditando] = useState(null);
   const [erro, setErro] = useState(null);
+  const [docsDe, setDocsDe] = useState(null); // viagem com a tela de CPF e RG aberta
   const pode = usuario && (usuario.role === "admin" || ["social", "diretoria", "treinador"].some((m) => (usuario.modulos || []).includes(m)));
   function carregar() { db.collection(COL_VIAGENS).get().then((s) => setViagens(s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((v) => v.tipo !== "fim_semana").sort((a, b) => (b.data_ida || "").localeCompare(a.data_ida || "")))).catch((e) => { setViagens([]); setErro(/permission/i.test(e.message) ? "As viagens ainda não estão liberadas no banco. O admin precisa publicar as regras novas." : e.message); }); }
   useEffect(() => { carregar(); carregarEventos().then(setEventos).catch(() => {}); }, []);
@@ -31212,7 +31396,8 @@ function PainelViagens({ atletas, usuario }) {
         <small>{[v.destino, v.hora_saida ? "saída " + v.hora_saida + (v.local_saida ? " (" + v.local_saida + ")" : "") : "", v.transporte].filter(Boolean).join(" · ")}</small>
         <div className="viagem-numeros"><span><b>{(v.atletas || []).length}</b> atletas</span><span><b>{(v.comissao || []).filter(Boolean).length}</b> comissão</span><span className={aut < (v.atletas || []).length ? "txt-vermelho" : "txt-verde"}><b>{aut}/{(v.atletas || []).length}</b> autorizações</span><span><b>{(v.quartos || []).length}</b> quartos</span></div>
         <div className="enc-acoes">
-          <button type="button" className="pill-btn" onClick={() => baixarViagemPdf(v, atletas)}><Icone nome="pdf" />PDF da viagem</button>
+          <button type="button" className="pill-btn" onClick={() => baixarViagemPdf(v, atletas).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />PDF da viagem</button>
+          {podeVerDadosPessoais(usuario) && <button type="button" className="pill-btn" onClick={() => setDocsDe(v)}>CPF e RG</button>}
           {pode && <button type="button" className="pill-btn" onClick={() => setEditando(v)}>Editar</button>}
           {podeApagarItem(v) && <button type="button" className="link-btn perigo" onClick={() => apagar(v)}>Apagar</button>}
         </div>
@@ -31222,6 +31407,7 @@ function PainelViagens({ atletas, usuario }) {
   return (
     <React.Fragment>
       {erro && <div className="access-note" style={{ background: "var(--amarelo-bg)", borderColor: "var(--amarelo)" }}><span>{erro}</span></div>}
+      {docsDe && <DocumentosViagem v={docsDe} atletas={atletas} onFechar={() => setDocsDe(null)} />}
       {editando && <FormViagem inicial={editando} atletas={atletas} eventos={eventos} usuario={usuario} onSalvo={() => { setEditando(null); carregar(); }} onCancelar={() => setEditando(null)} />}
       <div className="panel">
         <div className="panel-head"><h3>Próximas viagens ({proximas.length})</h3>{pode && !editando && <button type="button" className="pill-btn primary" onClick={() => setEditando({ titulo: "", data_ida: hoje, data_volta: hoje, atletas: [], comissao: [], quartos: [], autorizacoes: {} })}>+ Nova viagem</button>}</div>
@@ -31232,6 +31418,7 @@ function PainelViagens({ atletas, usuario }) {
   );
 }
 function FormViagem({ inicial, atletas, eventos, usuario, onSalvo, onCancelar }) {
+  const [membrosCom] = useComissao();
   const { useState } = React;
   const [f, setF] = useState({ ...inicial, atletas: [...(inicial.atletas || [])], comissao: [...(inicial.comissao || [])], quartos: (inicial.quartos || []).map((q) => ({ ...q, atletas: [...(q.atletas || [])] })), autorizacoes: { ...(inicial.autorizacoes || {}) } });
   const [erro, setErro] = useState(null);
@@ -31300,7 +31487,7 @@ function FormViagem({ inicial, atletas, eventos, usuario, onSalvo, onCancelar })
         <div className="viagem-secao">
           <b>Comissão</b>
           <div className="chips-sugestao">{f.comissao.map((c, i) => <span key={i} className="chip-escolha ativo">{c} <button type="button" className="chip-x" onClick={() => setF((x) => ({ ...x, comissao: x.comissao.filter((_, j) => j !== i) }))} aria-label="Tirar">×</button></span>)}</div>
-          <div className="comissao-linha" style={{ gridTemplateColumns: "1fr auto" }}><input type="text" maxLength={60} value={novoCom} onChange={(e) => setNovoCom(e.target.value)} placeholder="Nome e função" /><button type="button" className="pill-btn" onClick={() => { if (novoCom.trim()) { setF((x) => ({ ...x, comissao: [...x.comissao, novoCom.trim()] })); setNovoCom(""); } }}>Adicionar</button></div>
+          <div className="comissao-linha" style={{ gridTemplateColumns: "1fr auto" }}><input type="text" maxLength={60} value={novoCom} onChange={(e) => setNovoCom(e.target.value)} placeholder="Nome (Função)" list="lista-comissao-viagem" /><datalist id="lista-comissao-viagem">{(membrosCom || []).map((m) => <option key={m.id} value={m.nome + (m.funcao ? " (" + m.funcao + ")" : "")} />)}</datalist><button type="button" className="pill-btn" onClick={() => { if (novoCom.trim()) { setF((x) => ({ ...x, comissao: [...x.comissao, novoCom.trim()] })); setNovoCom(""); } }}>Adicionar</button></div>
         </div>
         {f.atletas.length > 0 && (
           <div className="viagem-secao">
@@ -31325,10 +31512,81 @@ function FormViagem({ inicial, atletas, eventos, usuario, onSalvo, onCancelar })
     </div>
   );
 }
+/** CPF, RG e nascimento de quem vai na viagem, numa tela só. Salva cada campo ao sair dele. */
+function DocumentosViagem({ v, atletas, onFechar }) {
+  const { useState, useEffect } = React;
+  const [linhas, setLinhas] = useState(null);
+  const [soFalta, setSoFalta] = useState(false);
+  const [estado, setEstado] = useState({});
+  useVoltar(true, onFechar);
+  useEffect(() => {
+    let vivo = true;
+    Promise.all([carregarPrivadosAtletas(), carregarPrivadosComissao(), carregarComissao().catch(() => [])]).then(([pa, pc, membros]) => {
+      if (!vivo) return;
+      const la = (v.atletas || []).map((id) => atletas.find((a) => a.id === id)).filter(Boolean).sort((a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR"))
+        .map((a) => ({ chave: "a:" + a.id, tipo: "atleta", id: a.id, nome: a.nome, sub: a.data_nascimento ? "Nascimento " + formatarData(a.data_nascimento) : "Sem data de nascimento na ficha", cpf: (pa[a.id] || {}).cpf || "", rg: (pa[a.id] || {}).rg || "" }));
+      const vistos = new Set();
+      const lc = comissaoDaViagem(v, membros).filter((c) => !c.cad || (!vistos.has(c.cad.id) && vistos.add(c.cad.id))).map((c, i) => { const d = (c.cad && pc[idPrivComissao(c.cad.id)]) || {}; return { chave: "c:" + i, tipo: "comissao", m: c.cad, nome: c.nome, sub: c.funcao, cpf: d.cpf || "", rg: d.rg || "", data_nascimento: d.data_nascimento || "" }; });
+      const todas = [...la, ...lc]; todas.forEach((l) => { l.salvo = { cpf: l.cpf, rg: l.rg, data_nascimento: l.data_nascimento }; l.faltava = !l.cpf || !l.rg || (l.tipo === "comissao" && !l.data_nascimento); });
+      setLinhas(todas);
+    });
+    return () => { vivo = false; };
+  }, []);
+  const muda = (chave, campo, valor) => setLinhas((ls) => ls.map((l) => (l.chave === chave ? { ...l, [campo]: valor } : l)));
+  async function gravar(l, campo) {
+    let valor = String(l[campo] || "").trim();
+    if (valor === (l.salvo[campo] || "")) return;
+    if (campo === "cpf" && valor) { const d = valor.replace(/\D/g, ""); if (d.length !== 11) { setEstado((e) => ({ ...e, [l.chave + campo]: "O CPF precisa ter 11 números" })); return; } valor = formatarCpfTexto(d); }
+    try {
+      if (l.tipo === "atleta") await db.collection(COL_ATLETAS_PRIVADO).doc(l.id).set({ [campo]: valor, atualizado_por: uidAtual(), atualizado_em: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+      else await salvarPrivadoComissao(l.m, { [campo]: valor });
+      setLinhas((ls) => ls.map((x) => (x.chave === l.chave ? { ...x, [campo]: valor, salvo: { ...x.salvo, [campo]: valor } } : x)));
+      setEstado((e) => ({ ...e, [l.chave + campo]: "", [l.chave]: "Salvo" }));
+    } catch (e) { setEstado((x) => ({ ...x, [l.chave + campo]: "Não salvou: " + e.message })); }
+  }
+  const faltam = (linhas || []).filter((l) => !l.salvo.cpf || !l.salvo.rg || (l.tipo === "comissao" && !l.salvo.data_nascimento)).length;
+  const campo = (l, k, rotulo, extra) => <label>{rotulo}<input type="text" value={l[k]} onChange={(e) => muda(l.chave, k, e.target.value)} onBlur={() => gravar(l, k)} {...extra} /></label>;
+  return ReactDOM.createPortal(
+    <div className="ajfoto-fundo" role="dialog" aria-modal="true" aria-label="Documentos da viagem">
+      <div className="ajfoto larga">
+        <h3>Documentos da viagem</h3>
+        <p>{linhas === null ? "Carregando..." : faltam ? faltam + " de " + linhas.length + " com documento faltando. O que você preencher já fica no cadastro da pessoa." : "Todos com CPF e RG."}</p>
+        {linhas && <div className="chips-linha" style={{ marginBottom: 10 }}><button type="button" className={"chip-filtro" + (!soFalta ? " on" : "")} onClick={() => setSoFalta(false)}>Todos</button><button type="button" className={"chip-filtro" + (soFalta ? " on" : "")} onClick={() => setSoFalta(true)}>Só quem falta</button></div>}
+        <div className="docviagem">
+          {(linhas || []).filter((l) => !soFalta || l.faltava).map((l) => (
+            <div key={l.chave} className="docviagem-linha">
+              <div className="docviagem-nome"><b>{l.nome}</b><small>{[l.sub, estado[l.chave + "cpf"], estado[l.chave + "rg"], estado[l.chave + "data_nascimento"], estado[l.chave]].filter(Boolean).join(" · ")}</small></div>
+              {l.tipo === "comissao" && !l.m ? <small className="muted">Não achei no cadastro da comissão. Cadastre a pessoa em Comissão técnica para guardar os documentos.</small> : <React.Fragment>
+                {campo(l, "cpf", "CPF", { inputMode: "numeric", maxLength: 14, placeholder: "000.000.000-00" })}
+                {campo(l, "rg", "RG", { maxLength: 20, placeholder: "00.000.000-0" })}
+                {l.tipo === "comissao" && <label>Nascimento<input type="date" value={l.data_nascimento} onChange={(e) => muda(l.chave, "data_nascimento", e.target.value)} onBlur={() => gravar(l, "data_nascimento")} /></label>}
+              </React.Fragment>}
+            </div>
+          ))}
+        </div>
+        <div className="ajfoto-acoes"><span /><button type="button" className="pill-btn" onClick={onFechar}>Fechar</button><button type="button" className="pill-btn primary" disabled={!linhas} onClick={() => baixarViagemPdf(v, atletas).catch((e) => avisoApp("Não consegui gerar o PDF: " + e.message))}><Icone nome="pdf" />PDF da viagem</button></div>
+      </div>
+    </div>, document.body);
+}
+/** Quem da comissão vai na viagem, ligado ao cadastro (a viagem guarda só o texto "Nome (Função)"). */
+function comissaoDaViagem(v, membros) {
+  return (v.comissao || []).map((texto) => {
+    const m = String(texto).match(/^(.*?)\s*\(([^()]*)\)\s*$/), nome = (m ? m[1] : String(texto)).trim(), funcao = m ? m[2].trim() : "";
+    const chave = chaveTime(nome), partes = chave.split(" ").filter((x) => x.length > 2);
+    let cad = (membros || []).find((x) => chaveTime(x.nome) === chave);
+    /* Nome curto ou com sobrenome a menos: só liga quando existe uma pessoa só que combina. */
+    if (!cad && partes.length > 1) { const l = (membros || []).filter((x) => { const c = chaveTime(x.nome).split(" "); return partes.every((q) => c.includes(q)); }); if (l.length === 1) cad = l[0]; }
+    return { texto, nome: cad ? cad.nome : nome, funcao: funcao || (cad && cad.funcao) || "", cad: cad || null };
+  });
+}
 async function baixarViagemPdf(v, atletasTodos) {
+  /* CPF e RG só para quem pode ver dados pessoais (Serviço Social, Diretoria e admin). */
+  const comPriv = podeVerDadosPessoais();
+  const [priv, privCom, membros] = comPriv ? await Promise.all([carregarPrivadosAtletas(), carregarPrivadosComissao(), carregarComissao().catch(() => [])]) : [{}, {}, await carregarComissao().catch(() => [])];
+  const staff = comissaoDaViagem(v, membros).map((c) => ({ ...c, d: (c.cad && privCom[idPrivComissao(c.cad.id)]) || {} }));
   await carregarBiblioteca("pdf");
   const porId = {}; (atletasTodos || []).forEach((a) => { porId[a.id] = a; });
-  const lista = (v.atletas || []).map((id) => porId[id]).filter(Boolean).sort((a, b) => nomeExibicao(a).localeCompare(nomeExibicao(b), "pt-BR"));
+  const lista = (v.atletas || []).map((id) => porId[id]).filter(Boolean).sort((a, b) => (a.nome || nomeExibicao(a)).localeCompare(b.nome || nomeExibicao(b), "pt-BR"));
   const doc = novoDocPdf();
   const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
   const ctx = { doc, W, H, x0: PDF_LAYOUT.margemX, x1: W - PDF_LAYOUT.margemX, y: 0 };
@@ -31343,9 +31601,14 @@ async function baixarViagemPdf(v, atletasTodos) {
   r2Secao(ctx, "Logística", { reservar: 16 });
   tabela(["Item", "Informação"], [["Saída", [v.data_ida ? formatarData(v.data_ida) : "", v.hora_saida, v.local_saida].filter(Boolean).join(" · ") || "-"], ["Volta", [v.data_volta ? formatarData(v.data_volta) : "", v.hora_volta].filter(Boolean).join(" · ") || "-"], ["Transporte", v.transporte || "-"], ["Hotel", v.hotel || "-"], ["Observações", v.obs || "-"]].map((l) => l.map(textoPdf)), { columnStyles: { 0: { cellWidth: 34, fontStyle: "bold", textColor: R2.navy } } });
   r2Secao(ctx, "Atletas (" + lista.length + ")", { reservar: 20 });
-  tabela(["#", "Atleta", "Categoria", "Posição", "Nascimento", "Autorização"], lista.map((a, i) => [String(i + 1), textoPdf(nomeExibicao(a)), textoPdf(a.categoria || "-"), textoPdf(SIGLA_POSICAO[a.posicao] || a.posicao || "-"), a.data_nascimento ? formatarData(a.data_nascimento) : "-", (v.autorizacoes || {})[a.id] ? "Entregue" : "Falta"]), {
-    columnStyles: { 0: { cellWidth: 8 }, 1: { fontStyle: "bold", textColor: R2.navy } }, didParseCell(d) { if (d.section === "body" && d.column.index === 5 && d.cell.raw === "Falta") { d.cell.styles.textColor = [176, 58, 46]; d.cell.styles.fontStyle = "bold"; } } });
-  if ((v.comissao || []).length) { r2Secao(ctx, "Comissão", { reservar: 14 }); tabela(["#", "Nome e função"], v.comissao.map((c, i) => [String(i + 1), textoPdf(c)]), { columnStyles: { 0: { cellWidth: 8 } } }); }
+  const iAut = comPriv ? 5 : 4;
+  tabela(["#", "Nome completo", "Nascimento", ...(comPriv ? ["CPF", "RG"] : ["Categoria"]), "Autorização"], lista.map((a, i) => { const d = priv[a.id] || {}; return [String(i + 1), textoPdf(a.nome || nomeExibicao(a)), a.data_nascimento ? formatarData(a.data_nascimento) : "-", ...(comPriv ? [formatarCpfTexto(d.cpf), textoPdf(d.rg || "-")] : [textoPdf(a.categoria || "-")]), (v.autorizacoes || {})[a.id] ? "Entregue" : "Falta"]; }), {
+    columnStyles: { 0: { cellWidth: 8 }, 1: { fontStyle: "bold", textColor: R2.navy }, 2: { cellWidth: 22 }, ...(comPriv ? { 3: { cellWidth: 28 }, 4: { cellWidth: 28 } } : {}), [iAut]: { cellWidth: 22 } }, didParseCell(d) { if (d.section === "body" && d.column.index === iAut && d.cell.raw === "Falta") { d.cell.styles.textColor = [176, 58, 46]; d.cell.styles.fontStyle = "bold"; } } });
+  if (staff.length) {
+    r2Secao(ctx, "Comissão (" + staff.length + ")", { reservar: 14 });
+    tabela(["#", "Nome completo", "Função", ...(comPriv ? ["Nascimento", "CPF", "RG"] : [])], staff.map((c, i) => [String(i + 1), textoPdf(c.nome), textoPdf(c.funcao || "-"), ...(comPriv ? [c.d.data_nascimento ? formatarData(c.d.data_nascimento) : "-", formatarCpfTexto(c.d.cpf), textoPdf(c.d.rg || "-")] : [])]),
+      { columnStyles: { 0: { cellWidth: 8 }, 1: { fontStyle: "bold", textColor: R2.navy }, ...(comPriv ? { 2: { cellWidth: 36 }, 3: { cellWidth: 22 }, 4: { cellWidth: 28 }, 5: { cellWidth: 28 } } : {}) } });
+  }
   if ((v.quartos || []).length) { r2Secao(ctx, "Rooming list", { reservar: 30 }); r2QuadrosQuartos(ctx, v.quartos.map((q) => ({ nome: q.nome || "Quarto", sub: (q.atletas || []).length + ((q.atletas || []).length === 1 ? " atleta" : " atletas"), nomes: (q.atletas || []).map((id) => porId[id]).filter(Boolean).map((a) => ({ nome: nomeExibicao(a), extra: a.categoria || "" })) }))); }
   r2Assinatura(ctx, rel);
   const pf = doc.getNumberOfPages();
@@ -33242,7 +33505,10 @@ async function carregarPrivadosComissao() {
 }
 async function salvarPrivadoComissao(m, dados) {
   await db.collection(COL_COMISSAO_PRIVADO).doc(idPrivComissao(m.id)).set({
-    nome: (m.nome || "").slice(0, 80), cpf: String(dados.cpf || "").trim().slice(0, 20), data_nascimento: dados.data_nascimento || "",
+    nome: (m.nome || "").slice(0, 80),
+    ...(dados.cpf !== undefined ? { cpf: String(dados.cpf || "").trim().slice(0, 20) } : {}),
+    ...(dados.rg !== undefined ? { rg: String(dados.rg || "").trim().slice(0, 20) } : {}),
+    ...(dados.data_nascimento !== undefined ? { data_nascimento: dados.data_nascimento || "" } : {}),
     atualizado_por: (auth.currentUser && auth.currentUser.uid) || null, atualizado_em: firebase.firestore.FieldValue.serverTimestamp(),
   }, { merge: true });
 }
@@ -33280,7 +33546,7 @@ function PainelComissao({ membros, onMudou }) {
   React.useEffect(() => { if (comPriv) carregarPrivadosComissao().then(setPriv); }, [membros]);
   async function salvarDados(e) {
     e.preventDefault(); setOcupado(true);
-    try { await salvarPrivadoComissao(dadosEd.m, dadosEd); setPriv(await carregarPrivadosComissao()); setMsg({ tipo: "ok", texto: "CPF e nascimento salvos: " + dadosEd.m.nome + "." }); setDadosEd(null); }
+    try { await salvarPrivadoComissao(dadosEd.m, dadosEd); setPriv(await carregarPrivadosComissao()); setMsg({ tipo: "ok", texto: "Documentos salvos: " + dadosEd.m.nome + "." }); setDadosEd(null); }
     catch (err) { setMsg({ tipo: "erro", texto: "Não consegui salvar: " + err.message }); }
     setOcupado(false);
   }
@@ -33314,6 +33580,7 @@ function PainelComissao({ membros, onMudou }) {
           <div className="seg-linha" style={{ padding: "0 0 10px" }}><b>{dadosEd.m.nome}</b> · dados restritos (só Serviço Social, Diretoria e admin veem)</div>
           <div className="form-grid">
             <div className="field"><label htmlFor="com-cpf">CPF</label><input id="com-cpf" type="text" inputMode="numeric" value={dadosEd.cpf} maxLength={20} onChange={(e) => setDadosEd((d) => ({ ...d, cpf: e.target.value }))} placeholder="000.000.000-00" /></div>
+            <div className="field"><label htmlFor="com-rg">RG</label><input id="com-rg" type="text" value={dadosEd.rg} maxLength={20} onChange={(e) => setDadosEd((d) => ({ ...d, rg: e.target.value }))} placeholder="00.000.000-0" /></div>
             <div className="field"><label htmlFor="com-nasc">Data de nascimento</label><input id="com-nasc" type="date" value={dadosEd.data_nascimento} onChange={(e) => setDadosEd((d) => ({ ...d, data_nascimento: e.target.value }))} /></div>
           </div>
           <div className="form-actions">
@@ -33357,7 +33624,7 @@ function PainelComissao({ membros, onMudou }) {
                   <td><span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}><span className="jersey-badge" style={{ width: 30, height: 30, margin: 0, fontSize: 11, borderRadius: 8 }}>{m.foto ? <img loading="lazy" className="jersey-foto" src={m.foto} alt="" /> : iniciaisAtleta({ nome: m.nome })}</span><b>{m.nome}</b></span></td>
                   <td className="muted">{m.funcao || "-"}</td>
                   <td className="muted">{[m.registro, m.telefone].filter(Boolean).join(" · ") || "-"}</td>
-                  {comPriv && (() => { const pv = priv[idPrivComissao(m.id)] || {}; return <td className="muted">{pv.cpf || pv.data_nascimento ? formatarCpfTexto(pv.cpf) + (pv.data_nascimento ? " · " + formatarData(pv.data_nascimento) : "") : "-"}{" "}<button type="button" className="link-btn" onClick={() => { setDadosEd({ m, cpf: pv.cpf || "", data_nascimento: pv.data_nascimento || "" }); setMsg(null); }}>{pv.cpf || pv.data_nascimento ? "Editar" : "Preencher"}</button></td>; })()}
+                  {comPriv && (() => { const pv = priv[idPrivComissao(m.id)] || {}; return <td className="muted">{pv.cpf || pv.data_nascimento ? formatarCpfTexto(pv.cpf) + (pv.data_nascimento ? " · " + formatarData(pv.data_nascimento) : "") : "-"}{" "}<button type="button" className="link-btn" onClick={() => { setDadosEd({ m, cpf: pv.cpf || "", rg: pv.rg || "", data_nascimento: pv.data_nascimento || "" }); setMsg(null); }}>{pv.cpf || pv.data_nascimento ? "Editar" : "Preencher"}</button></td>; })()}
                   <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                     {m.origem === "usuario" ? <span className="badge verde" title="Edite nome, função e foto no perfil, na aba Usuários">Usuário do MeuCT</span> : excluindo === m.id ? (
                       <React.Fragment>
@@ -41597,12 +41864,12 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
   const podePriv = ehProprio || podeVerDadosPessoais();
   // Serviço Social e Diretoria mexem só no CPF e no nascimento dos outros; o resto do perfil é da própria pessoa (ou do admin).
   const podePerfil = ehProprio || (usuarioLogadoGlobal && usuarioLogadoGlobal.role === "admin");
-  const [priv, setPriv] = useState({ cpf: "", data_nascimento: "" });
-  const privIni = React.useRef({ cpf: "", data_nascimento: "" });
+  const [priv, setPriv] = useState({ cpf: "", rg: "", data_nascimento: "" });
+  const privIni = React.useRef({ cpf: "", rg: "", data_nascimento: "" });
   React.useEffect(() => {
     if (!podePriv) return;
     db.collection(COL_COMISSAO_PRIVADO).doc(idPrivComissao("u:" + uid)).get().then((d) => {
-      const x = d.exists ? d.data() : {}; const v = { cpf: x.cpf || "", data_nascimento: x.data_nascimento || "" };
+      const x = d.exists ? d.data() : {}; const v = { cpf: x.cpf || "", rg: x.rg || "", data_nascimento: x.data_nascimento || "" };
       privIni.current = v; setPriv(v);
     }).catch(() => {});
   }, [uid]);
@@ -41616,7 +41883,7 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
     if (priv.cpf && cpfDig.length !== 11) { setErro("O CPF precisa ter 11 números."); return; }
     setSalvando(true); setErro(null);
     try {
-      await salvarPrivadoComissao({ id: "u:" + uid, nome: p.nome || p.email || "" }, { cpf: cpfDig ? formatarCpfTexto(cpfDig) : "", data_nascimento: priv.data_nascimento });
+      await salvarPrivadoComissao({ id: "u:" + uid, nome: p.nome || p.email || "" }, { cpf: cpfDig ? formatarCpfTexto(cpfDig) : "", rg: priv.rg, data_nascimento: priv.data_nascimento });
       limparCacheLeitura();
       onSalvo({ ...inicial, id: uid });
     } catch (e) { setErro("Não consegui salvar: " + e.message); }
@@ -41639,8 +41906,8 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
       if (podePriv && priv.cpf && cpfDig.length !== 11) { setErro("O CPF precisa ter 11 números."); setSalvando(false); return; }
       if (podePriv && priv.data_nascimento && !dados.aniversario) dados.aniversario = priv.data_nascimento.slice(8, 10) + "/" + priv.data_nascimento.slice(5, 7);
       await salvarPerfilEquipe(uid, dados);
-      if (podePriv && (priv.cpf !== privIni.current.cpf || priv.data_nascimento !== privIni.current.data_nascimento)) {
-        await salvarPrivadoComissao({ id: "u:" + uid, nome: dados.nome }, { cpf: cpfDig ? formatarCpfTexto(cpfDig) : "", data_nascimento: priv.data_nascimento });
+      if (podePriv && (priv.cpf !== privIni.current.cpf || priv.rg !== privIni.current.rg || priv.data_nascimento !== privIni.current.data_nascimento)) {
+        await salvarPrivadoComissao({ id: "u:" + uid, nome: dados.nome }, { cpf: cpfDig ? formatarCpfTexto(cpfDig) : "", rg: priv.rg, data_nascimento: priv.data_nascimento });
         limparCacheLeitura();
       }
       onSalvo({ id: uid, ...dados });
@@ -41651,13 +41918,13 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
 
   if (!podePerfil) return (
     <div className="panel">
-      <div className="panel-head"><h3>CPF e nascimento de {p.nome || p.email || "-"}</h3><button className="pill-btn" onClick={onCancelar}>Cancelar</button></div>
+      <div className="panel-head"><h3>Documentos de {p.nome || p.email || "-"}</h3><button className="pill-btn" onClick={onCancelar}>Cancelar</button></div>
       <div className="form-panel" style={{ borderTop: "none" }}>
-        <div className="seg-linha" style={{ padding: "0 0 8px" }}>Saem na Lista em PDF do jogo e na lista da equipe. Só a pessoa, o Serviço Social, a Diretoria e o administrador veem.</div>
+        <div className="seg-linha" style={{ padding: "0 0 8px" }}>Saem na Lista em PDF do jogo, na lista da equipe e no PDF da viagem. Só a pessoa, o Serviço Social, a Diretoria e o administrador veem.</div>
         <div className="form-grid">
           <div className="field"><label>CPF</label><input type="text" inputMode="numeric" maxLength={14} value={priv.cpf} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, cpf: v })); }} placeholder="000.000.000-00" /></div>
           <div className="field"><label>Data de nascimento</label><input type="date" value={priv.data_nascimento} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, data_nascimento: v })); }} /></div>
-          <div className="field"></div>
+          <div className="field"><label>RG</label><input type="text" maxLength={20} value={priv.rg} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, rg: v })); }} placeholder="00.000.000-0" /></div>
         </div>
         {erro && <div className="access-note"><span>{erro}</span></div>}
         <div className="form-acoes"><button className="pill-btn primary" onClick={salvarSoPriv} disabled={salvando}>{salvando ? "Salvando..." : "Salvar"}</button></div>
@@ -41699,11 +41966,11 @@ function EditorPerfilDados({ uid, inicial, onSalvo, onCancelar }) {
         {podePriv && (
           <React.Fragment>
             <div className="perfil-editor-secao">Dados para inscrição</div>
-            <div className="seg-linha" style={{ padding: "0 0 8px" }}>Saem na Lista em PDF do jogo e na lista da equipe. Só você, o Serviço Social, a Diretoria e o administrador veem.</div>
+            <div className="seg-linha" style={{ padding: "0 0 8px" }}>Saem na Lista em PDF do jogo, na lista da equipe e no PDF da viagem. Só você, o Serviço Social, a Diretoria e o administrador veem.</div>
             <div className="form-grid">
               <div className="field"><label>CPF</label><input type="text" inputMode="numeric" maxLength={14} value={priv.cpf} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, cpf: v })); }} placeholder="000.000.000-00" /></div>
               <div className="field"><label>Data de nascimento</label><input type="date" value={priv.data_nascimento} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, data_nascimento: v })); }} /></div>
-              <div className="field"></div>
+              <div className="field"><label>RG</label><input type="text" maxLength={20} value={priv.rg} onChange={(e) => { const v = e.target.value; setPriv((x) => ({ ...x, rg: v })); }} placeholder="00.000.000-0" /></div>
             </div>
           </React.Fragment>
         )}
@@ -44662,6 +44929,7 @@ function AppLogado({ usuario }) {
   const el = paginasComponente[ALIAS_PAGINA[pagina] || pagina];
   return podeVerPagina ? (el ? (PAGINAS_POR_CATEGORIA.includes(pagina) ? React.cloneElement(el, { key: pagina + "-" + catCampo }) : el) : <ViewElenco usuario={usuario} />) : <SemPermissao />;
   }, [pagina, usuario, catCampo, versaoConfig]);
+  React.useLayoutEffect(() => animarEntrada(), [pagina]);
   const abrirMenu = React.useCallback(() => setMenuAberto(true), []);
   const abrirBusca = React.useCallback(() => setBuscaAberta(true), []);
   const fecharBusca = React.useCallback(() => setBuscaAberta(false), []);
