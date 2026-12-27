@@ -32,7 +32,7 @@ self.addEventListener("notificationclick", (event) => {
   }));
 });
 
-const CACHE_NAME = "ct-integrado-cache-v6";
+const CACHE_NAME = "ct-integrado-cache-v7";
 const APP_SHELL = [
   "./index.html",
   "./manifest.json",
@@ -76,8 +76,10 @@ self.addEventListener("fetch", (event) => {
   if (!navegacao && !doShell) return;
   const chave = navegacao ? "./index.html" : url.pathname;
 
+  const manifesto = url.pathname.endsWith("/manifest.json");
+
   const daRede = () => fetch(req, { cache: "no-cache" }).then((response) => {
-    if (response && response.ok && (navegacao || !url.search)) {
+    if (response && response.ok && (navegacao || manifesto || !url.search)) {
       const copia = response.clone();
       caches.open(CACHE_NAME).then((cache) => cache.put(chave, copia));
     }
@@ -85,7 +87,8 @@ self.addEventListener("fetch", (event) => {
   });
 
   // Pedido de versao nova (?v=) ou primeira vez: rede primeiro, copia guardada se estiver sem internet.
-  if (navegacao && url.searchParams.has("v")) {
+  // O manifest (nome, icone e se o app gira) tambem vem sempre da rede, para a mudanca chegar a quem ja instalou.
+  if (manifesto || (navegacao && url.searchParams.has("v"))) {
     event.respondWith(daRede().catch(() => caches.match(chave)));
     return;
   }
