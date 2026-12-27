@@ -3751,19 +3751,37 @@ td.num.zero{color:var(--muted-2);}
 @media (min-width:901px){ .sumula-form-topo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:26px; align-items:start;} .sumula-form-topo > :not(.field){grid-column:1 / -1;} .sumula-form-topo > .pill-btn{justify-self:start;} .sumula-form-topo > .field:nth-child(1){grid-column:1; grid-row:1;} .sumula-form-topo > .field:nth-child(2){grid-column:2; grid-row:1 / span 2;} .sumula-form-topo > .field:nth-child(3){grid-column:1; grid-row:2;} }
 .comissao-linha{display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:center; margin-bottom:8px;}
 .comissao-linha input{min-width:0;}
+.ajfoto-fundo{position:fixed; inset:0; z-index:9000; background:rgba(8,14,26,.62); display:flex; align-items:center; justify-content:center; padding:14px; overscroll-behavior:contain;}
+.ajfoto{background:#fff; color:var(--ink); border-radius:16px; padding:18px; width:min(420px, 100%); max-height:calc(100dvh - 28px); overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.ajfoto.larga{width:min(860px, 100%); display:flex; flex-direction:column;}
+.ajfoto h3{margin:0 0 4px; font-size:18px;} .ajfoto p{margin:0 0 12px; font-size:13.5px; color:var(--muted);}
+.ajfoto-quadro{position:relative; width:100%; background:#fff; border:1px solid var(--line); overflow:hidden; border-radius:10px;} .ajfoto-quadro.kit{border-radius:10px 10px 0 0; border-bottom:0;}
+.ajfoto-quadro canvas{display:block; width:100%; height:100%; touch-action:none; cursor:grab; outline-offset:-3px;} .ajfoto-quadro canvas:active{cursor:grabbing;}
+.ajfoto-meio{position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed rgba(14,27,51,.4); pointer-events:none;}
+.ajfoto-circulo{position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 999px rgba(8,14,26,.45); pointer-events:none;}
+.ajfoto-num{position:absolute; left:6px; top:2px; font-size:52px; line-height:1; color:#101010; pointer-events:none; -webkit-text-stroke:7px #fff; paint-order:stroke fill;}
+.ajfoto-nome{background:#101010; color:#fff; font-weight:700; font-size:20px; padding:9px 14px; border-radius:0 0 10px 10px;}
+.ajfoto-carrega{position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:14px;}
+.ajfoto-zoom{display:flex; align-items:center; gap:10px; margin:14px 0;} .ajfoto-zoom input{flex:1; min-width:0; accent-color:var(--ink);} .ajfoto-zoom .pill-btn{min-width:44px; justify-content:center; font-size:18px;}
+.ajfoto-acoes{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;} .ajfoto-acoes > span{flex:1;}
+.kitfotos{display:grid; grid-template-columns:repeat(auto-fill, minmax(132px, 1fr)); gap:12px; overflow-y:auto; min-height:0; padding:2px;}
+.kitfoto{display:flex; flex-direction:column; gap:2px; align-items:center;}
+.kitfoto-img{display:block; width:100%; padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#F3F3F3; cursor:pointer; font:inherit;} .kitfoto-img:disabled{cursor:default;} .kitfoto-img:hover:not(:disabled){border-color:var(--ink);}
+.kitfoto-img img,.kitfoto-img > span{display:grid; place-items:center; width:100%; aspect-ratio:348/246; object-fit:cover; color:#6B7280; font-size:13px;}
+.kitfoto-img i{display:block; background:#101010; color:#fff; font-style:normal; font-weight:700; font-size:13px; text-align:left; padding:6px 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .sumula-previa{padding:14px; overflow-x:auto;}
-.sumula-svg{display:block; width:100%; min-width:760px; height:auto; border-radius:8px; box-shadow:0 6px 24px rgba(14,23,38,0.12);}
+.sumula-svg{display:block; width:100%; max-width:900px; margin:0 auto; height:auto; border-radius:8px; box-shadow:0 6px 24px rgba(14,23,38,0.12);}
 .num-camisa{width:52px; padding:6px 4px; text-align:center; font-family:var(--font-display); font-weight:700; font-size:15px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink);}
 .relacao-lista.com-numero li::before{content:none;}
 .capitao-btn{width:26px; height:26px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--muted-2); font:inherit; font-size:12px; font-weight:800; cursor:pointer;}
 .capitao-btn.ativo{background:var(--gold-grad); border-color:transparent; color:#2A1D00;}
 .sumula-impressao{display:none;}
-@page sumula{size:A4 landscape; margin:7mm;}
+@page sumula{size:A4 portrait; margin:5mm;}
 @media print{
   body.imprimindo-sumula #root{display:none !important;}
   body.imprimindo-sumula .sumula-impressao{display:block !important; page:sumula;}
   body.imprimindo-sumula, html:has(body.imprimindo-sumula){min-height:0 !important; height:auto !important; background:#fff !important;}
-  .sumula-impressao .sumula-svg{min-width:0; width:auto; height:192mm; max-width:100%; margin:0 auto; box-shadow:none; border-radius:0; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .sumula-impressao .sumula-svg{min-width:0; width:auto; height:284mm; max-width:100%; margin:0 auto; box-shadow:none; border-radius:0; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
 }
 @media (max-width:900px){ .escalacao-grid{grid-template-columns:minmax(0,1fr);} }
 @media (max-width:600px){ .escalacao-svg{padding:4px 2px 10px;} .escalacao-svg .esc-nome{font-size:22px;} .escalacao-svg .esc-funcao{font-size:15px;} .escalacao-svg .esc-nome-banco{font-size:17px;} }
@@ -4693,8 +4711,205 @@ async function enviarFotoAtleta(atletaId, arquivo) {
   const ref = storage.ref().child(`fotos_atletas/${atletaId}_${Date.now()}.jpg`);
   await subirComTimeout(ref, blob, 30000, { contentType: "image/jpeg", cacheControl: "public, max-age=31536000" });
   const url = await ref.getDownloadURL();
-  await db.collection(COL_ATLETAS).doc(atletaId).update({ foto: url });
+  await db.collection(COL_ATLETAS).doc(atletaId).update({ foto: url, foto_original: null, foto_ajustada: false });
   return url;
+}
+
+/** Foto do Press Kit: a recortada, sem fundo. Vai como PNG (guarda a transparência), sem as sobras vazias em volta. */
+async function enviarFotoPressKit(atletaId, arquivo) {
+  const img = await lerImagemArquivo(arquivo);
+  const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+  if (!w || !h) throw new Error("Não consegui ler essa imagem. Envie a foto em PNG ou JPG.");
+  const k0 = Math.min(1, 1600 / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.round(w * k0); c.height = Math.round(h * k0);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  if (img.close) img.close();
+  const cx = caixaVisivel(c);
+  for (const alvo of [1000, 800, 600, 450]) {
+    const k = Math.min(1, alvo / Math.max(cx.w, cx.h)), f = document.createElement("canvas");
+    f.width = Math.max(1, Math.round(cx.w * k)); f.height = Math.max(1, Math.round(cx.h * k));
+    const g = f.getContext("2d"); g.imageSmoothingQuality = "high";
+    g.drawImage(c, cx.x, cx.y, cx.w, cx.h, 0, 0, f.width, f.height);
+    const blob = await new Promise((ok) => f.toBlob(ok, "image/png"));
+    if (!blob || blob.size > 2.8 * 1024 * 1024) continue;
+    const ref = storage.ref().child(`fotos_atletas/${atletaId}_presskit_${Date.now()}.png`);
+    await subirComTimeout(ref, blob, 30000, { contentType: "image/png", cacheControl: "public, max-age=31536000" });
+    const url = await ref.getDownloadURL();
+    await db.collection(COL_ATLETAS).doc(atletaId).update({ foto_presskit: url, foto_presskit_original: null, foto_presskit_ajustada: false });
+    return { url, comFundo: !cx.transparente };
+  }
+  throw new Error("Essa foto ficou grande demais. Envie uma versão menor.");
+}
+/** Área da imagem que tem desenho (ignora o transparente em volta) e se há transparência de verdade. */
+function caixaVisivel(canvas) {
+  const w = canvas.width, h = canvas.height, d = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1, vazios = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (d[(y * w + x) * 4 + 3] < 24) { vazios++; continue; }
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x1 < 0) return { x: 0, y: 0, w, h, transparente: false };
+  const transparente = vazios > w * h * 0.03;
+  /* Foto recortada que foi salva com fundo branco: tira só o branco que sobra acima da cabeça. */
+  const branco = (x, y) => { const i = (y * w + x) * 4; return d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240; };
+  if (!transparente && branco(2, 2) && branco(w - 3, 2)) {
+    let topo = 0;
+    while (topo < h * 0.4) { let escuros = 0; for (let x = 0; x < w; x += 2) if (!branco(x, topo)) escuros++; if (escuros > w * 0.01) break; topo++; }
+    return { x: 0, y: topo, w, h: h - topo, transparente: false, fundoBranco: true };
+  }
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, transparente };
+}
+
+/* ---------- Ajuste de foto: centraliza pelo rosto e deixa arrastar e dar zoom ---------- */
+const fotosBaixadas = new Map();
+/** Baixa a foto uma vez só (a tela de conferência e o PDF usam a mesma). */
+function baixarFoto(url) {
+  if (!fotosBaixadas.has(url)) {
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 15000);
+    // cache "reload": a cópia guardada pelo navegador pode ser de antes da liberação (CORS) e falhar.
+    const p = fetch(url, { signal: ctrl.signal, mode: "cors", cache: "reload" }).then((r) => { if (!r.ok) throw new Error("Não consegui abrir a foto."); return r.blob(); }).finally(() => clearTimeout(t));
+    p.catch(() => fotosBaixadas.delete(url));
+    fotosBaixadas.set(url, p);
+  }
+  return fotosBaixadas.get(url);
+}
+/** Arquivo ou endereço vira um canvas de até `max` px no lado maior, mantendo a transparência. */
+async function fotoEmCanvas(origem, max) {
+  const blob = typeof origem === "string" ? await baixarFoto(origem) : origem;
+  const img = await lerImagemArquivo(blob);
+  const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+  if (!w || !h) throw new Error("Não consegui ler essa imagem. Envie a foto em PNG ou JPG.");
+  const k = Math.min(1, max / Math.max(w, h)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
+  if (img.close) img.close();
+  return c;
+}
+/** Enquadramento automático: { k, x, y } para desenhar a foto num quadro larg x alt. Sem fundo, o rosto fica no meio e o cabelo encosta no topo. */
+function enquadrarFoto(c, larg, alt, ajustada) {
+  const cobre = (w, h) => Math.max(larg / w, alt / h);
+  if (ajustada) { const k = cobre(c.width, c.height); return { k, x: (larg - c.width * k) / 2, y: 0 }; }
+  const cx = caixaVisivel(c);
+  if (!cx.transparente && !cx.fundoBranco) { const k = cobre(c.width, c.height); return { k, x: (larg - c.width * k) / 2, y: (alt - c.height * k) * 0.25 }; }
+  /* Meio da cabeça: média das bordas esquerda e direita no terço de cima do que aparece. */
+  const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, W = c.width;
+  const cheio = (x, y) => { const i = (y * W + x) * 4; return d[i + 3] > 24 && !(d[i] > 236 && d[i + 1] > 236 && d[i + 2] > 236); };
+  let soma = 0, n = 0; const larguras = [];
+  for (let y = cx.y + Math.round(cx.h * 0.08); y < cx.y + cx.h * 0.45; y += 2) {
+    let a = cx.x, b = cx.x + cx.w - 1;
+    while (a < b && !cheio(a, y)) a++; while (b > a && !cheio(b, y)) b--;
+    if (b - a > cx.w * 0.12) { soma += (a + b) / 2; n++; larguras.push(b - a); }
+  }
+  const meio = n ? soma / n : cx.x + cx.w / 2, cabeca = larguras.length ? larguras.sort((p, q) => p - q)[Math.floor(larguras.length / 2)] : cx.w * 0.5;
+  /* Rosto com cerca de um terço da largura do quadro, sem deixar vão embaixo (a foto sempre chega na faixa do nome). */
+  const folga = alt * 0.03, k = Math.max((alt - folga) / cx.h, larg * 0.34 / cabeca);
+  return { k, x: larg / 2 - meio * k, y: folga - cx.y * k };
+}
+/** Janela para acertar a foto: arrastar move, a barra (ou dois dedos, ou a roda do mouse) aproxima. */
+function AjusteFoto({ origem, ajustada, titulo, kit, nome, numero, onSalvar, onCancelar }) {
+  const { useState, useEffect, useRef } = React;
+  const L = kit ? 348 : 300, A = kit ? 246 : 300, K = 2;
+  const [foto, setFoto] = useState(null);
+  const [pos, setPos] = useState(null);
+  const [erro, setErro] = useState(null);
+  const [salvando, setSalvando] = useState(false);
+  const cv = useRef(null), dedos = useRef(new Map()), minK = useRef(0.1);
+  useVoltar(true, onCancelar);
+  useEffect(() => {
+    let vivo = true;
+    fotoEmCanvas(origem, 1200).then((c) => { if (!vivo) return; const e = enquadrarFoto(c, L, A, ajustada); minK.current = Math.min(L / c.width, A / c.height) * 0.6; setFoto(c); setPos(e); }).catch((e) => vivo && setErro((e && e.message) || "Não consegui abrir a foto."));
+    return () => { vivo = false; };
+  }, [origem]);
+  const desenhar = (c, esc, fundo) => {
+    c.width = L * esc; c.height = A * esc; const g = c.getContext("2d");
+    if (fundo) { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); }
+    g.imageSmoothingQuality = "high";
+    g.drawImage(foto, pos.x * esc, pos.y * esc, foto.width * pos.k * esc, foto.height * pos.k * esc);
+  };
+  useEffect(() => { if (foto && pos && cv.current) desenhar(cv.current, K, true); }, [foto, pos]);
+  const maxK = () => minK.current * 14;
+  const zoom = (fator, px, py) => setPos((p) => {
+    const k = Math.min(maxK(), Math.max(minK.current, p.k * fator)), f = k / p.k, ax = px === undefined ? L / 2 : px, ay = py === undefined ? A / 2 : py;
+    return { k, x: ax - (ax - p.x) * f, y: ay - (ay - p.y) * f };
+  });
+  const local = (e) => { const r = cv.current.getBoundingClientRect(); return [(e.clientX - r.left) * L / r.width, (e.clientY - r.top) * A / r.height]; };
+  const desce = (e) => { if (!pos) return; e.preventDefault(); try { cv.current.setPointerCapture(e.pointerId); } catch (x) {} dedos.current.set(e.pointerId, local(e)); };
+  const move = (e) => {
+    const antes = dedos.current.get(e.pointerId); if (!antes) return;
+    const agora = local(e), outro = [...dedos.current.entries()].find(([id]) => id !== e.pointerId);
+    if (outro) {
+      const o = outro[1], d0 = Math.hypot(antes[0] - o[0], antes[1] - o[1]), d1 = Math.hypot(agora[0] - o[0], agora[1] - o[1]);
+      if (d0 > 5) zoom(d1 / d0, (agora[0] + o[0]) / 2, (agora[1] + o[1]) / 2);
+    } else setPos((p) => ({ ...p, x: p.x + agora[0] - antes[0], y: p.y + agora[1] - antes[1] }));
+    dedos.current.set(e.pointerId, agora);
+  };
+  const sobe = (e) => dedos.current.delete(e.pointerId);
+  useEffect(() => {
+    const c = cv.current; if (!c || !pos) return;
+    const roda = (e) => { e.preventDefault(); const [x, y] = local(e); zoom(e.deltaY < 0 ? 1.06 : 1 / 1.06, x, y); };
+    c.addEventListener("wheel", roda, { passive: false });
+    return () => c.removeEventListener("wheel", roda);
+  }, [!!pos]);
+  const teclas = (e) => {
+    const m = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
+    if (m) { e.preventDefault(); setPos((p) => ({ ...p, x: p.x + m[0], y: p.y + m[1] })); }
+    if (e.key === "+" || e.key === "=") zoom(1.05); if (e.key === "-") zoom(1 / 1.05);
+  };
+  async function salvar() {
+    if (salvando || !pos) return;
+    setSalvando(true); setErro(null);
+    try { const c = document.createElement("canvas"); desenhar(c, kit ? 2.8 : 2.4, !kit); await onSalvar(c); }
+    catch (e) { setErro("Não salvou: " + ((e && e.message) || e)); setSalvando(false); }
+  }
+  const lk = pos ? Math.log(pos.k / minK.current) / Math.log(14) : 0;
+  return ReactDOM.createPortal(
+    <div className="ajfoto-fundo" role="dialog" aria-modal="true" aria-label={titulo}>
+      <div className="ajfoto">
+        <h3>{titulo}</h3>
+        <p>Arraste para mover. Use a barra ou dois dedos para aproximar.</p>
+        <div className={"ajfoto-quadro" + (kit ? " kit" : "")} style={{ aspectRatio: L + " / " + A }}>
+          <canvas ref={cv} tabIndex={0} aria-label="Foto. Setas movem, mais e menos mudam o zoom." onPointerDown={desce} onPointerMove={move} onPointerUp={sobe} onPointerCancel={sobe} onKeyDown={teclas} />
+          <span className="ajfoto-meio" aria-hidden="true" />
+          {kit && numero ? <b className="ajfoto-num" aria-hidden="true">{numero}</b> : null}
+          {!kit && <span className="ajfoto-circulo" aria-hidden="true" />}
+          {!pos && !erro && <span className="ajfoto-carrega">Abrindo a foto...</span>}
+        </div>
+        {kit && <div className="ajfoto-nome">{nome}</div>}
+        <div className="ajfoto-zoom">
+          <button type="button" className="pill-btn" aria-label="Afastar" disabled={!pos} onClick={() => zoom(1 / 1.08)}>-</button>
+          <input type="range" min={0} max={1} step={0.002} value={lk} disabled={!pos} aria-label="Zoom" onChange={(e) => { const k = minK.current * Math.pow(14, Number(e.target.value)); zoom(k / pos.k); }} />
+          <button type="button" className="pill-btn" aria-label="Aproximar" disabled={!pos} onClick={() => zoom(1.08)}>+</button>
+        </div>
+        {erro && <div className="access-note"><span>{erro}</span></div>}
+        <div className="ajfoto-acoes">
+          <button type="button" className="link-btn" disabled={!foto} onClick={() => setPos(enquadrarFoto(foto, L, A, false))}>Centralizar</button>
+          <span />
+          <button type="button" className="pill-btn" onClick={onCancelar} disabled={salvando}>Cancelar</button>
+          <button type="button" className="pill-btn primary" onClick={salvar} disabled={!pos || salvando}>{salvando ? "Salvando..." : "Salvar foto"}</button>
+        </div>
+      </div>
+    </div>, document.body);
+}
+/** Guarda a foto acertada (e a original, para dar para acertar de novo sem perder nada). tipo: "cadastro" ou "kit". arquivo: só quando a foto é nova. */
+async function salvarFotoAjustada(atleta, tipo, canvas, arquivo) {
+  const kit = tipo === "kit", agora = Date.now();
+  const subir = async (c, nome, mime) => {
+    let blob = await new Promise((ok) => c.toBlob(ok, mime, 0.88));
+    for (let t = 0; blob && blob.size > 2.8 * 1024 * 1024 && t < 4; t++) { const m = document.createElement("canvas"); m.width = Math.round(c.width * 0.75); m.height = Math.round(c.height * 0.75); m.getContext("2d").drawImage(c, 0, 0, m.width, m.height); c = m; blob = await new Promise((ok) => c.toBlob(ok, mime, 0.88)); }
+    if (!blob) throw new Error("não consegui preparar a imagem.");
+    const ref = storage.ref().child(`fotos_atletas/${atleta.id}_${nome}_${agora}.${mime === "image/png" ? "png" : "jpg"}`);
+    await subirComTimeout(ref, blob, 30000, { contentType: mime, cacheControl: "public, max-age=31536000" });
+    return ref.getDownloadURL();
+  };
+  let original;
+  if (arquivo) {
+    const c = await fotoEmCanvas(arquivo, 1200);
+    original = await subir(c, kit ? "kitoriginal" : "original", caixaVisivel(c).transparente ? "image/png" : "image/jpeg");
+  } else original = kit ? atleta.foto_presskit_original || atleta.foto_presskit || atleta.foto_original || atleta.foto : atleta.foto_original || atleta.foto;
+  const url = await subir(canvas, kit ? "presskit" : "foto", kit ? "image/png" : "image/jpeg");
+  const dados = kit ? { foto_presskit: url, foto_presskit_original: original || null, foto_presskit_ajustada: true } : { foto: url, foto_original: original || null, foto_ajustada: true };
+  await db.collection(COL_ATLETAS).doc(atleta.id).update(dados);
+  return dados;
 }
 
 function subirComTimeout(ref, arquivo, timeoutMs, metadados) {
@@ -12409,6 +12624,8 @@ function PerfilAtleta({ atletaId, onBack, dados, onRecarregar, usuario }) {
   const [aba, setAbaEstado] = useState(() => { try { return localStorage.getItem("meuct:abaPerfil") || "Resumo"; } catch (e) { return "Resumo"; } });
   const setAba = (v) => { setAbaEstado(v); try { localStorage.setItem("meuct:abaPerfil", v); } catch (e) {} };
   const inputFotoRef = useRef(null);
+  const inputKitRef = useRef(null);
+  const [ajuste, setAjuste] = useState(null); // { tipo, origem, arquivo }
   if (!atleta) return <div className="empty-state">Atleta não encontrado.</div>;
   const { risco, sinais: sinaisBandeira } = calcularSemaforo(atletaId, dados);
   const dispAtleta = podeVerDisponibilidade(usuario) ? calcularDisponibilidade(atletaId, dados) : null;
@@ -12420,25 +12637,37 @@ function PerfilAtleta({ atletaId, onBack, dados, onRecarregar, usuario }) {
     if (!await confirmarApp("Tirar a foto de " + nomeExibicao(atleta) + "?")) return;
     try {
       try { if (atleta.foto && storage.refFromURL) await storage.refFromURL(atleta.foto).delete(); } catch (e) { /* arquivo já não existe ou sem permissão: segue */ }
-      await db.collection(COL_ATLETAS).doc(atletaId).update({ foto: null });
+      await db.collection(COL_ATLETAS).doc(atletaId).update({ foto: null, foto_original: null, foto_ajustada: false });
       onRecarregar();
     } catch (e) { setErroFoto("Não consegui tirar a foto: " + e.message); }
   }
 
-  async function trocarFoto(e) {
+  /* Escolheu um arquivo: abre a janela de ajuste antes de salvar. */
+  const escolheuFoto = (tipo) => (e) => {
     const arquivo = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!arquivo || enviandoFoto) return;
+    setErroFoto(null); setAjuste({ tipo, origem: arquivo, arquivo });
+  };
+  async function salvarAjuste(canvas) {
     setEnviandoFoto(true);
-    setErroFoto(null);
-    try {
-      await enviarFotoAtleta(atletaId, arquivo);
-      onRecarregar();
-    } catch (err) {
-      setErroFoto((err && err.message) || "Falha ao enviar a foto.");
-    } finally {
-      setEnviandoFoto(false);
-    }
+    try { await salvarFotoAjustada(atleta, ajuste.tipo, canvas, ajuste.arquivo); setAjuste(null); onRecarregar(); }
+    finally { setEnviandoFoto(false); }
+  }
+  function menuFotos(ev) {
+    const kitDe = atleta.foto_presskit ? atleta.foto_presskit_original || atleta.foto_presskit : atleta.foto_original || atleta.foto;
+    abrirMenuContexto(ev, [
+      { secao: "Foto do cadastro" },
+      { rotulo: atleta.foto ? "Trocar a foto" : "Enviar foto", acao: () => inputFotoRef.current && inputFotoRef.current.click() },
+      atleta.foto && { rotulo: "Acertar posição e zoom", acao: () => setAjuste({ tipo: "cadastro", origem: atleta.foto_original || atleta.foto, arquivo: null }) },
+      atleta.foto && { rotulo: "Tirar a foto", acao: removerFoto },
+      { secao: "Foto do Press Kit (sem fundo)" },
+      { rotulo: atleta.foto_presskit ? "Trocar a foto" : "Enviar foto", acao: () => inputKitRef.current && inputKitRef.current.click() },
+      kitDe && { rotulo: "Acertar posição e zoom", acao: () => setAjuste({ tipo: "kit", origem: kitDe, arquivo: null }) },
+      atleta.foto_presskit && { rotulo: "Tirar a foto do Press Kit", acao: async () => {
+        try { await db.collection(COL_ATLETAS).doc(atletaId).update({ foto_presskit: null, foto_presskit_original: null, foto_presskit_ajustada: false }); onRecarregar(); } catch (e) { setErroFoto("Não consegui tirar a foto: " + e.message); }
+      } },
+    ]);
   }
 
   const temPsi = (dados.psiData[atletaId] || []).length > 0;
@@ -12468,7 +12697,7 @@ function PerfilAtleta({ atletaId, onBack, dados, onRecarregar, usuario }) {
           {atleta.foto ? <img loading="lazy" decoding="async" className="profile-foto" src={atleta.foto} alt="" /> : iniciais}
           {podeEditar && <div className="profile-avatar-hint">{enviandoFoto ? "Enviando..." : "Trocar foto"}</div>}
           {podeEditar && (
-            <input ref={inputFotoRef} type="file" accept="image/*" style={{display:"none"}} onChange={trocarFoto} />
+            <input ref={inputFotoRef} type="file" accept="image/*" style={{display:"none"}} onChange={escolheuFoto("cadastro")} />
           )}
         </div>
         <div className="perfil-hero-info">
@@ -12493,7 +12722,9 @@ function PerfilAtleta({ atletaId, onBack, dados, onRecarregar, usuario }) {
         <div className="perfil-hero-acoes">
           {lancamentosPermitidos(usuario).length > 0 && <button className="pill-btn primary" onClick={(ev) => abrirMenuContexto(ev, [{ secao: "Lançar para " + nomeExibicao(atleta) }, ...lancamentosPermitidos(usuario).map((x) => ({ rotulo: x.rotulo, icone: x.icone, acao: () => abrirLancamento(atleta.id, x.id) }))])}><Icone nome="m_mais" />Lançar</button>}
           {usuarioEhEquipe(usuario) && <button className="pill-btn" onClick={() => { atletaParaConversaGlobal = atleta; VOLTAR.irParaPagina && VOLTAR.irParaPagina("conversas"); }}><Icone nome="conversas" />Conversar sobre ele</button>}
-          {podeEditar && atleta.foto && <button className="pill-btn" onClick={removerFoto}>Tirar foto</button>}
+          {podeEditar && <button className="pill-btn" disabled={enviandoFoto} onClick={menuFotos}><Icone nome="camera" />{enviandoFoto ? "Enviando..." : "Fotos"}</button>}
+          {podeEditar && <input ref={inputKitRef} type="file" accept="image/*" style={{ display: "none" }} onChange={escolheuFoto("kit")} />}
+          {ajuste && <AjusteFoto kit={ajuste.tipo === "kit"} titulo={ajuste.tipo === "kit" ? "Foto do Press Kit" : "Foto do cadastro"} nome={nomeExibicao(atleta)} numero={atleta.camisa || ""} origem={ajuste.origem} onSalvar={salvarAjuste} onCancelar={() => setAjuste(null)} />}
           <button className="pill-btn" disabled={gerandoPdf} onClick={async () => { setGerandoPdf(true); try { await baixarPerfilAtletaPdf(atleta, dados, usuario); } catch (e) { avisoApp("Não consegui gerar o PDF: " + e.message); } setGerandoPdf(false); }}><Icone nome="pdf" />{gerandoPdf ? "Gerando PDF..." : "Gerar relatório PDF"}</button>
         </div>
       </div>
@@ -13590,14 +13821,19 @@ function ImportadorFotosAtletas({ atletas, onImportado }) {
   const [progresso, setProgresso] = useState(0);
   const [resultado, setResultado] = useState(null);
   const [erro, setErro] = useState(null);
+  const [paraKit, setParaKit] = useState(false);
 
   function nomeArquivoSemExtensao(nome) {
     return nome.replace(/\.[^.]+$/, "").trim();
   }
 
   function encontrarAtleta(nomeArquivo) {
-    const alvo = nomeArquivoSemExtensao(nomeArquivo).toLowerCase();
-    return atletas.find((a) => (a.nome || "").trim().toLowerCase() === alvo) || null;
+    const alvo = chaveTime(nomeArquivoSemExtensao(nomeArquivo));
+    const porNome = atletas.find((a) => chaveTime(a.nome) === alvo);
+    if (porNome) return porNome;
+    /* Pelo apelido só quando não há dúvida (um atleta só com ele). */
+    const porApelido = atletas.filter((a) => !a.inativo && a.apelido && chaveTime(a.apelido) === alvo);
+    return porApelido.length === 1 ? porApelido[0] : null;
   }
 
   function onFilesSelected(e) {
@@ -13617,7 +13853,7 @@ function ImportadorFotosAtletas({ atletas, onImportado }) {
     const comMatch = linhas.filter((l) => l.atleta);
     for (const linha of comMatch) {
       try {
-        await enviarFotoAtleta(linha.atleta.id, linha.file);
+        if (paraKit) await enviarFotoPressKit(linha.atleta.id, linha.file); else await enviarFotoAtleta(linha.atleta.id, linha.file);
         enviados++;
         setProgresso(enviados);
       } catch (err) {
@@ -13644,7 +13880,11 @@ function ImportadorFotosAtletas({ atletas, onImportado }) {
   return (
     <div>
       <div className="access-note" style={{marginBottom:12}}>
-        <span>Selecione várias fotos de uma vez. O nome de cada arquivo (sem a extensão) precisa ser <b>idêntico</b> ao nome cadastrado do atleta, ex.: "Pedro Kamau Cordeiro Rocha.jpg".</span>
+        <span>Selecione várias fotos de uma vez. O nome de cada arquivo (sem a extensão) precisa ser o <b>nome completo</b> ou o <b>apelido</b> cadastrado do atleta, ex.: "Pedro Kamau Cordeiro Rocha.jpg".</span>
+      </div>
+      <div className="chips-linha" style={{ marginBottom: 12 }}>
+        <button type="button" className={"chip-filtro" + (!paraKit ? " on" : "")} aria-pressed={!paraKit} disabled={enviando} onClick={() => setParaKit(false)}>Foto do cadastro</button>
+        <button type="button" className={"chip-filtro" + (paraKit ? " on" : "")} aria-pressed={paraKit} disabled={enviando} onClick={() => setParaKit(true)}>Foto do Press Kit (recortada, sem fundo)</button>
       </div>
       <input type="file" accept="image/*" multiple onChange={onFilesSelected} disabled={enviando} />
 
@@ -32583,13 +32823,12 @@ function CampoEscalacao({ formacao, escalacao, porId, banco, numeroDe, capitao, 
   );
 }
 
-/** Folha do jogo (A4 deitado): campo com os titulares, suplentes, comissão e dados da partida. */
 const FUNCOES_ARBITRAGEM = ["Árbitro", "Assistente 1", "Assistente 2", "Quarto árbitro"];
-/** Baixa a súmula (o mesmo desenho da impressão) como PDF em A4 deitado. */
+/** Baixa a escalação (o mesmo desenho da prévia) como PDF em A4 em pé. */
 async function baixarSumulaPdf(svgEl, evento) {
-  if (!svgEl) { avisoApp("Não consegui montar a súmula."); return; }
+  if (!svgEl) { avisoApp("Não consegui montar a escalação."); return; }
   try { await carregarBiblioteca("pdf"); } catch (e) { avisoApp(e.message); return; }
-  const LARG = 2800, ALT = 1980;
+  const LARG = FOLHA_LARG * 1.6, ALT = FOLHA_ALT * 1.6;
   const clone = svgEl.cloneNode(true);
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   clone.setAttribute("width", LARG); clone.setAttribute("height", ALT);
@@ -32613,117 +32852,341 @@ async function baixarSumulaPdf(svgEl, evento) {
   const xml = new XMLSerializer().serializeToString(clone);
   const url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml;charset=utf-8" }));
   try {
-    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("Não consegui desenhar a súmula.")); i.src = url; });
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("Não consegui desenhar a escalação.")); i.src = url; });
     const cv = document.createElement("canvas"); cv.width = LARG; cv.height = ALT;
     const c2 = cv.getContext("2d"); c2.fillStyle = "#fff"; c2.fillRect(0, 0, LARG, ALT); c2.drawImage(img, 0, 0, LARG, ALT);
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
-    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), m = 7;
+    const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), m = 5;
     let w = W - 2 * m, h = w * ALT / LARG;
     if (h > H - 2 * m) { h = H - 2 * m; w = h * LARG / ALT; }
     doc.addImage(cv.toDataURL("image/jpeg", 0.93), "JPEG", (W - w) / 2, (H - h) / 2, w, h);
-    doc.save(`Press_Kit_${fatiaArquivo(tituloEvento(evento))}_${dataArquivo(evento.data)}.pdf`, { direto: true });
-  } catch (e) { avisoApp(e.message || "Não consegui gerar o PDF da súmula."); }
+    doc.save(`Escalacao_${fatiaArquivo(tituloEvento(evento))}_${dataArquivo(evento.data)}.pdf`, { direto: true });
+  } catch (e) { avisoApp(e.message || "Não consegui gerar o PDF da escalação."); }
   finally { URL.revokeObjectURL(url); }
 }
+/** Afasta na vertical os cartões que ficariam um em cima do outro, para nenhum nome cobrir o rosto de outro jogador. */
+function separarCartoes(itens, larg, alt, topo, base) {
+  const l = itens.map((x) => ({ ...x, y: Math.min(base, Math.max(topo, x.y)) }));
+  for (let v = 0; v < 400; v++) {
+    let mexeu = false;
+    for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
+      if (Math.abs(l[i].x - l[j].x) >= larg) continue;
+      const falta = alt - Math.abs(l[i].y - l[j].y);
+      if (falta <= 0.5) continue;
+      const [cima, baixo] = l[i].y <= l[j].y ? [l[i], l[j]] : [l[j], l[i]];
+      cima.y = Math.max(topo, cima.y - falta / 2); baixo.y = Math.min(base, baixo.y + falta / 2);
+      mexeu = true;
+    }
+    if (!mexeu) break;
+  }
+  return l;
+}
+const FOLHA_LARG = 1400, FOLHA_ALT = 1980;
+/** Folha da escalação (A4 em pé): dados do jogo, campo com os titulares, suplentes e comissão, com os rostos grandes. */
 function FolhaSumula({ evento, formacao, escalacao, porId, reservas, numeroDe, capitao, comissao, arbitragem, fase, prefixo }) {
   const NAVY = "#0E1B33", OURO = "#E8B93E", CINZA = "#4A5568";
-  const g = { cx: 816, yTopo: 44, yBase: 636, meiaBase: 414, meiaTopo: 322 };
   const emCasa = evento.mando !== "fora";
   const adversario = (evento.adversario || "").trim() || "Adversário";
-  const times = emCasa ? ["Meia Noite", adversario] : [adversario, "Meia Noite"];
-  const escudo = (nome, x) => ehMeiaNoite(nome)
-    ? <image href={ESCUDO_MEIA_NOITE} x={x} y={34} width={84} height={84} />
-    : (timeDoNome(nome) || {}).escudo ? <image href={timeDoNome(nome).escudo} x={x} y={34} width={84} height={84} preserveAspectRatio="xMidYMid meet" />
-    : <g><circle cx={x + 42} cy={76} r={40} fill={NAVY} /><text x={x + 42} y={87} textAnchor="middle" fontSize={30} fontWeight="700" fill={OURO}>{iniciaisTime(nome)}</text></g>;
-  const linhasInfo = [];
-  quebrarTexto(evento.competicao || "Jogo", 24, 2).forEach((t) => linhasInfo.push({ t, tam: 25, peso: 700, cor: NAVY, alt: 31 }));
-  if (fase) linhasInfo.push({ t: cortarTexto(fase, 34), tam: 18, peso: 500, cor: CINZA, alt: 27 });
-  linhasInfo.push({ t: formatarData(evento.data) + (evento.hora ? " · " + evento.hora : ""), tam: 20, peso: 600, cor: NAVY, alt: 30 });
-  quebrarTexto(evento.local || "", 30, 2).forEach((t) => linhasInfo.push({ t, tam: 18, peso: 500, cor: CINZA, alt: 25 }));
-  linhasInfo.push({ t: emCasa ? "Em casa" : "Fora de casa", tam: 17, peso: 500, cor: CINZA, alt: 26 });
-  let yInfo = 176;
+  const nosso = "EC Meia Noite SAF";
+  const escudo = (nome, x) => nome === nosso
+    ? <image href={ESCUDO_MEIA_NOITE} x={x - 58} y={36} width={116} height={116} />
+    : (timeDoNome(nome) || {}).escudo ? <image href={timeDoNome(nome).escudo} x={x - 58} y={36} width={116} height={116} preserveAspectRatio="xMidYMid meet" />
+    : <g><circle cx={x} cy={94} r={54} fill={NAVY} /><text x={x} y={108} textAnchor="middle" fontSize={40} fontWeight="700" fill={OURO}>{iniciaisTime(nome)}</text></g>;
+  const nomeTime = (nome, x) => quebrarTexto(nome, 18, 2).map((t, i) => <text key={i} x={x} y={180 + i * 23} textAnchor="middle" fontSize={20} fontWeight="700" fill={NAVY}>{t}</text>);
   const arbs = (arbitragem || []).filter((c) => (c.nome || "").trim()).slice(0, 4);
+  const linhasInfo = [];
+  quebrarTexto(evento.competicao || "Jogo", 40, 1).forEach((t) => linhasInfo.push({ t, tam: 34, peso: 700, cor: NAVY, alt: 40 }));
+  linhasInfo.push({ t: [formatarData(evento.data), evento.hora, fase ? cortarTexto(fase, 30) : ""].filter(Boolean).join(" · "), tam: 25, peso: 600, cor: NAVY, alt: 34 });
+  linhasInfo.push({ t: cortarTexto([evento.local, emCasa ? "Em casa" : "Fora de casa"].filter(Boolean).join(" · "), 60), tam: 20, peso: 500, cor: CINZA, alt: 30 });
+  let yInfo = 34;
   const ordemFuncao = (f) => { const t = String(f || "").toLowerCase(); return /^t[eé]cnico|treinador/.test(t) ? 0 : /auxiliar/.test(t) ? 1 : 2; };
-  const staff = (comissao || []).filter((c) => (c.nome || "").trim()).slice(0, 8)
+  const staff = (comissao || []).filter((c) => (c.nome || "").trim()).slice(0, 10)
     .map((c, i) => ({ c, i })).sort((x, y) => ordemFuncao(x.c.funcao) - ordemFuncao(y.c.funcao) || x.i - y.i).map((x) => x.c);
-  const yFor = Math.min(392, 176 + linhasInfo.reduce((t, l) => t + l.alt, 0) + 14);
-  const yArb = yFor + 48;
-  /* Faixa da comissão: colada à direita do campo, de cima para baixo, técnico primeiro. */
-  const fx = 1246, fw = 124, fTopo = 44, fBase = 692;
-  const passoStaff = staff.length ? Math.min(92, (fBase - fTopo - 40) / staff.length) : 0;
-  const rFoto = Math.max(17, Math.min(25, passoStaff / 2 - 18));
   const nomeCurtoStaff = (n) => { const p = n.trim().split(/\s+/); return p.length > 2 ? p[0] + " " + p[p.length - 1] : n.trim(); };
-  const cartao = (a, x, y, larg, chave) => (
-    <g key={chave}>
-      <FotoSvg atleta={a} x={x} y={y - 30} r={27} clipId={prefixo + chave} />
-      <rect x={x - larg / 2} y={y - 1} width={larg} height={56} rx={7} fill={NAVY} />
-      <text x={x} y={y + 19} textAnchor="middle" fontSize={20} fontWeight="800" fill={OURO}>{numeroDe(a)}{capitao === a.id ? " (C)" : ""}</text>
-      <text x={x} y={y + 35} textAnchor="middle" fontSize={13.5} fontWeight="700" fill="#FFFFFF">{cortarTexto(nomeCurtoAtleta(a), Math.floor(larg / 7.6))}</text>
-      <text x={x} y={y + 49} textAnchor="middle" fontSize={11} fill="#C9D3E0">{[a.data_nascimento ? formatarData(a.data_nascimento) : "", SIGLA_POSICAO[a.posicao] || ""].filter(Boolean).join(" · ")}</text>
-    </g>
-  );
-  const porLinha = reservas.length > 12 ? Math.ceil(reservas.length / 2) : Math.max(reservas.length, 1);
-  const celula = Math.min(150, 1340 / Math.max(porLinha, 8));
+  /* De baixo para cima: rodapé, comissão (se houver), suplentes e o que sobra é do campo. */
+  const yStaff = staff.length ? 1756 : 1950;
+  const porLinha = reservas.length <= 7 ? Math.max(reservas.length, 1) : Math.min(8, Math.ceil(reservas.length / Math.ceil(reservas.length / 7)));
+  const linhasRes = Math.max(1, Math.ceil(reservas.length / porLinha));
+  const altRes = linhasRes >= 3 ? 148 : 168, rRes = linhasRes >= 3 ? 38 : 47;
+  const yRes = yStaff - 14 - linhasRes * altRes - 44;
+  const g = { cx: 700, yTopo: 232, yBase: yRes - 26, meiaBase: 664, meiaTopo: 540 };
+  /* Cartão: y é o topo da foto. A placa começa logo abaixo do rosto. */
+  const PLACA = 62;
+  const cartao = (a, x, y, larg, r, chave) => {
+    const yp = y + 2 * r - 6;
+    return (
+      <g key={chave}>
+        <FotoSvg atleta={a.foto ? a : { ...a, foto: a.foto_presskit }} x={x} y={y + r} r={r} clipId={prefixo + chave} aro={chave[0] === "r" ? "#CBD5E1" : undefined} />
+        <rect x={x - larg / 2} y={yp} width={larg} height={PLACA} rx={8} fill={NAVY} />
+        <text x={x} y={yp + 23} textAnchor="middle" fontSize={23} fontWeight="800" fill={OURO}>{numeroDe(a)}{capitao === a.id ? " (C)" : ""}</text>
+        <text x={x} y={yp + 41} textAnchor="middle" fontSize={17} fontWeight="700" fill="#FFFFFF">{cortarTexto(nomeCurtoAtleta(a), Math.floor(larg / 9.2))}</text>
+        <text x={x} y={yp + 56} textAnchor="middle" fontSize={12.5} fill="#C9D3E0">{[a.data_nascimento ? formatarData(a.data_nascimento) : "", SIGLA_POSICAO[a.posicao] || ""].filter(Boolean).join(" · ")}</text>
+      </g>
+    );
+  };
+  const altCampo = g.yBase - g.yTopo;
+  const R = Math.max(40, Math.min(58, (altCampo / 5.15 - PLACA) / 2)), LARG = 184, ALT = 2 * R - 6 + PLACA;
+  const vagas = separarCartoes(formacao.vagas.map((vg) => { const [x, y] = projetarCampo(g, vg.u, vg.v); return { vg, x, y: y - ALT / 2 }; }), LARG + 6, ALT + 8, g.yTopo + 8, g.yBase - ALT - 6);
+  const celula = Math.min(200, 1340 / Math.max(porLinha, 1));
+  const celStaff = Math.min(190, 1340 / Math.max(staff.length, 1));
   return (
-    <svg className="sumula-svg" viewBox="0 0 1400 990" role="img" aria-label={"Súmula: " + times.join(" x ") + ", formação " + formacao.id} fontFamily="Barlow, Arial, sans-serif">
-      <rect x={0} y={0} width={1400} height={990} fill="#FFFFFF" />
-      <rect x={8} y={8} width={1384} height={974} fill="none" stroke={NAVY} strokeWidth={2} rx={10} />
-      {escudo(times[0], 62)}
-      <text x={200} y={88} textAnchor="middle" fontSize={26} fontWeight="700" fill={CINZA}>x</text>
-      {escudo(times[1], 254)}
-      <text x={104} y={140} textAnchor="middle" fontSize={15} fontWeight="700" fill={NAVY}>{cortarTexto(times[0], 18)}</text>
-      <text x={296} y={140} textAnchor="middle" fontSize={15} fontWeight="700" fill={NAVY}>{cortarTexto(times[1], 18)}</text>
-      {linhasInfo.map((l, i) => { yInfo += l.alt; return <text key={i} x={200} y={yInfo} textAnchor="middle" fontSize={l.tam} fontWeight={l.peso} fill={l.cor}>{l.t}</text>; })}
-      <rect x={30} y={yFor} width={340} height={38} rx={7} fill={NAVY} />
-      <text x={200} y={yFor + 26} textAnchor="middle" fontSize={19} fontWeight="700" fill="#FFFFFF">Formação <tspan fill={OURO} fontWeight="800">{formacao.id}</tspan></text>
-      {arbs.length > 0 && (
-        <g>
-          <rect x={30} y={yArb} width={340} height={30} rx={7} fill={NAVY} />
-          <text x={200} y={yArb + 21} textAnchor="middle" fontSize={16} fontWeight="700" fill="#FFFFFF">Arbitragem</text>
-          {arbs.map((c, i) => (
-            <text key={i} x={200} y={yArb + 54 + i * 22} textAnchor="middle" fontSize={13.5} fill={NAVY}>{c.funcao ? <tspan fill={CINZA} fontSize={12}>{c.funcao + ": "}</tspan> : null}<tspan fontWeight="700">{cortarTexto(c.nome, 34)}</tspan></text>
-          ))}
-        </g>
-      )}
+    <svg className="sumula-svg" viewBox={"0 0 " + FOLHA_LARG + " " + FOLHA_ALT} role="img" aria-label={"Escalação: " + nosso + " x " + adversario + ", formação " + formacao.id} fontFamily="Barlow, Arial, sans-serif">
+      <rect x={0} y={0} width={FOLHA_LARG} height={FOLHA_ALT} fill="#FFFFFF" />
+      <rect x={8} y={8} width={FOLHA_LARG - 16} height={FOLHA_ALT - 16} fill="none" stroke={NAVY} strokeWidth={2} rx={10} />
+      {escudo(nosso, 130)}{nomeTime(nosso, 130)}
+      <text x={246} y={106} textAnchor="middle" fontSize={32} fontWeight="700" fill={CINZA}>x</text>
+      {escudo(adversario, 362)}{nomeTime(adversario, 362)}
+      {linhasInfo.map((l, i) => { yInfo += l.alt; return <text key={i} x={490} y={yInfo} fontSize={l.tam} fontWeight={l.peso} fill={l.cor}>{l.t}</text>; })}
+      {arbs.map((c, i) => <text key={"arb" + i} x={490 + (i % 2) * 440} y={yInfo + 34 + Math.floor(i / 2) * 24} fontSize={16} fill={NAVY}><tspan fill={CINZA}>{(c.funcao || "Arbitragem") + ": "}</tspan><tspan fontWeight="700">{cortarTexto(c.nome, 32)}</tspan></text>)}
+      <rect x={1130} y={36} width={240} height={46} rx={8} fill={NAVY} />
+      <text x={1250} y={67} textAnchor="middle" fontSize={22} fontWeight="700" fill="#FFFFFF">Formação <tspan fill={OURO} fontWeight="800">{formacao.id}</tspan></text>
+      <CampoSvg g={g} />
+      {vagas.map(({ vg, x, y }) => {
+        const a = porId[escalacao[vg.n]];
+        if (a) return cartao(a, x, y, LARG, R, "t" + vg.n);
+        return <g key={"v" + vg.n}><circle cx={x} cy={y + ALT / 2} r={R} fill="rgba(8,20,14,0.25)" stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="8 7" /><text x={x} y={y + ALT / 2 + 8} textAnchor="middle" fontSize={24} fontWeight="700" fill="#FFFFFF">{vg.tipo}</text></g>;
+      })}
+      <rect x={30} y={yRes} width={1340} height={34} rx={7} fill={NAVY} />
+      <text x={700} y={yRes + 24} textAnchor="middle" fontSize={19} fontWeight="700" fill="#FFFFFF">Suplentes</text>
+      {reservas.length === 0 && <text x={700} y={yRes + 110} textAnchor="middle" fontSize={20} fill={CINZA}>Nenhum suplente na lista.</text>}
+      {ordenarPorNumero(reservas, numeroDe).map((a, i) => {
+        const lin = Math.floor(i / porLinha), naLinha = Math.min(porLinha, reservas.length - lin * porLinha);
+        return cartao(a, 700 + (i % porLinha - (naLinha - 1) / 2) * celula, yRes + 44 + lin * altRes, celula - 12, rRes, "r" + a.id);
+      })}
       {staff.length > 0 && (
         <g>
-          <rect x={fx} y={fTopo} width={fw} height={fBase - fTopo} rx={10} fill="#F4F6FA" stroke="#D5DCE6" />
-          <rect x={fx} y={fTopo} width={fw} height={32} rx={10} fill={NAVY} />
-          <rect x={fx} y={fTopo + 22} width={fw} height={10} fill={NAVY} />
-          <text x={fx + fw / 2} y={fTopo + 21} textAnchor="middle" fontSize={13} fontWeight="700" fill="#FFFFFF">Comissão técnica</text>
+          <rect x={30} y={yStaff} width={1340} height={34} rx={7} fill={NAVY} />
+          <text x={700} y={yStaff + 24} textAnchor="middle" fontSize={19} fontWeight="700" fill="#FFFFFF">Comissão técnica</text>
           {staff.map((c, i) => {
-            const cx = fx + fw / 2, y0 = fTopo + 40 + i * passoStaff;
-            const cy = y0 + 4 + rFoto;
+            const cx = 700 + (i - (staff.length - 1) / 2) * celStaff;
             return (
               <g key={i}>
-                <FotoSvg atleta={{ nome: c.nome, foto: c.foto }} x={cx} y={cy} r={rFoto} clipId={prefixo + "c" + i} />
-                <text x={cx} y={cy + rFoto + 15} textAnchor="middle" fontSize={12} fontWeight="700" fill={NAVY}>{cortarTexto(nomeCurtoStaff(c.nome), 17)}</text>
-                <text x={cx} y={cy + rFoto + 28} textAnchor="middle" fontSize={10.5} fill={CINZA}>{cortarTexto(c.funcao || "", 20)}</text>
+                <FotoSvg atleta={{ nome: c.nome, foto: c.foto }} x={cx} y={yStaff + 90} r={44} clipId={prefixo + "c" + i} aro="#CBD5E1" />
+                <text x={cx} y={yStaff + 156} textAnchor="middle" fontSize={16} fontWeight="700" fill={NAVY}>{cortarTexto(nomeCurtoStaff(c.nome), Math.floor(celStaff / 8.4))}</text>
+                <text x={cx} y={yStaff + 174} textAnchor="middle" fontSize={12.5} fill={CINZA}>{cortarTexto(c.funcao || "", Math.floor(celStaff / 6.2))}</text>
               </g>
             );
           })}
         </g>
       )}
-      <CampoSvg g={g} />
-      {formacao.vagas.map((vg) => {
-        const a = porId[escalacao[vg.n]];
-        const [x, y] = projetarCampo(g, vg.u, vg.v);
-        if (a) return cartao(a, x, y + 4, 126, "t" + vg.n);
-        return <g key={"v" + vg.n}><circle cx={x} cy={y - 10} r={26} fill="rgba(8,20,14,0.25)" stroke="#FFFFFF" strokeWidth={2} strokeDasharray="6 5" /><text x={x} y={y - 5} textAnchor="middle" fontSize={14} fontWeight="700" fill="#FFFFFF">{vg.tipo}</text></g>;
-      })}
-      <rect x={30} y={700} width={1340} height={32} rx={7} fill={NAVY} />
-      <text x={700} y={722} textAnchor="middle" fontSize={17} fontWeight="700" fill="#FFFFFF">Suplentes</text>
-      {reservas.length === 0 && <text x={700} y={830} textAnchor="middle" fontSize={16} fill={CINZA}>Nenhum suplente na lista.</text>}
-      {ordenarPorNumero(reservas, numeroDe).map((a, i) => {
-        const lin = Math.floor(i / porLinha);
-        const naLinha = Math.min(porLinha, reservas.length - lin * porLinha);
-        const x = 700 + (i % porLinha - (naLinha - 1) / 2) * celula;
-        return cartao(a, x, (reservas.length > porLinha ? 800 : 826) + lin * 118, Math.min(126, celula - 8), "r" + a.id);
-      })}
-      <text x={1370} y={972} textAnchor="end" fontSize={11} fill={CINZA}>MeuCT · EC Meia Noite SAF</text>
+      <text x={1370} y={1962} textAnchor="end" fontSize={12} fill={CINZA}>MeuCT · EC Meia Noite SAF</text>
     </svg>
   );
+}
+
+/* =====================================================================
+   Press Kit do jogo (modelo do João: página alta, preto e branco, uma página por posição).
+   Letra, escudo, selo e patrocinadores vêm de presskit-base.json, baixado só na hora de gerar.
+   ===================================================================== */
+const PAGINAS_KIT = [["Goleiros", ["Goleiro"]], ["Laterais", ["Lateral-direito", "Lateral-esquerdo"]], ["Zagueiros", ["Zagueiro"]], ["Volantes", ["Volante"]], ["Meias", ["Meia"]], ["Extremos", ["Extremo"]], ["Atacantes", ["Atacante"]]];
+let basePressKit = null;
+async function carregarBasePressKit() {
+  if (!basePressKit) { const r = await fetch("./presskit-base.json"); if (!r.ok) throw new Error("não achei os logos do Press Kit. Confira a internet e tente de novo."); basePressKit = await r.json(); }
+  return basePressKit;
+}
+/** Peso mais recente do atleta entre pré-jogo, avaliação física, nutrição e medicina; o do cadastro (sem data) só se não houver nenhum. */
+async function pesoRecenteAtleta(a) {
+  const doc = db.collection(COL_ATLETAS).doc(a.id), l = [];
+  const junta = (origem, itens) => itens.forEach((x) => { const p = numBr(x.peso); if (x.data && x.data <= hojeISO() && p >= 20 && p <= 200) l.push({ origem, data: x.data, peso: p, altura: alturaMetros(x.altura) }); });
+  await Promise.all([
+    carregarPesagensAtleta(a.id).then((r) => junta("pré-jogo", r.map((x) => ({ data: x.data, peso: x.pre })))).catch(() => {}),
+    db.collection(COL_AVAL_FISICA).where("atletaId", "==", a.id).get().then((s) => junta("avaliação física", s.docs.map((d) => d.data()))).catch(() => {}),
+    doc.collection("ct_nutricao_registros").get().then((s) => junta("nutrição", s.docs.map((d) => d.data()).filter((r) => r.tipo === "Antropometria"))).catch(() => {}),
+    doc.collection("ct_medicina_registros").get().then((s) => junta("medicina", s.docs.map((d) => d.data()).filter((r) => r.tipo === "Crescimento").map((r) => ({ data: r.data, peso: r.peso_kg, altura: r.altura_cm })))).catch(() => {}),
+  ]);
+  l.sort((x, y) => y.data.localeCompare(x.data));
+  const comAltura = l.find((x) => x.altura);
+  const altura = Number(a.altura) > 0.5 ? Number(a.altura) : comAltura ? comAltura.altura : null;
+  if (l.length) return { peso: l[0].peso, data: l[0].data, origem: l[0].origem, altura };
+  return { peso: Number(a.peso) || null, data: null, origem: Number(a.peso) ? "cadastro" : "", altura };
+}
+/** Foto que vai para o Press Kit: a própria do Press Kit ou, sem ela, a do cadastro. */
+function fotoDoKit(a) { return a.foto_presskit ? { url: a.foto_presskit, ajustada: !!a.foto_presskit_ajustada } : a.foto ? { url: a.foto, ajustada: !!a.foto_ajustada } : null; }
+/** Foto pronta para o quadro do Press Kit, em JPEG com fundo branco. */
+async function quadroFotoKit(foto, larg, alt) {
+  if (!foto || !foto.url) return null;
+  try {
+    const c0 = await fotoEmCanvas(foto.url, 1000), e = enquadrarFoto(c0, larg, alt, foto.ajustada), K = 2.2, c = document.createElement("canvas");
+    c.width = Math.round(larg * K); c.height = Math.round(alt * K);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = "high";
+    g.drawImage(c0, e.x * K, e.y * K, c0.width * e.k * K, c0.height * e.k * K);
+    return { d: c.toDataURL("image/jpeg", 0.88) };
+  } catch (x) { return null; }
+}
+/** Conferência antes de gerar: mostra cada foto como vai sair no Press Kit e deixa acertar, trocar ou enviar. */
+function ConferirFotosKit({ atletas, numeroDe, usuario, gerando, onGerar, onFechar }) {
+  const { useState, useEffect, useRef } = React;
+  const [previas, setPrevias] = useState({});
+  const [editando, setEditando] = useState(null); // { a, origem, arquivo, ajustada }
+  const arq = useRef(null), alvo = useRef(null);
+  const pode = podeGerenciarAtletas(usuario);
+  useVoltar(true, onFechar);
+  const previa = async (a) => { const f = await quadroFotoKit(fotoDoKit(a), 174, 123); setPrevias((p) => ({ ...p, [a.id]: f ? f.d : null })); };
+  useEffect(() => { let vivo = true; (async () => { for (const a of atletas) { if (!vivo) return; await previa(a); } })(); return () => { vivo = false; }; }, []);
+  const abrir = (a) => {
+    const f = fotoDoKit(a);
+    if (!f || previas[a.id] === null) { alvo.current = a; arq.current.click(); return; }
+    setEditando({ a, origem: a.foto_presskit ? a.foto_presskit_original || a.foto_presskit : a.foto_original || a.foto, ajustada: false, arquivo: null });
+  };
+  const semFoto = atletas.filter((a) => previas[a.id] === null).length;
+  return ReactDOM.createPortal(
+    <div className="ajfoto-fundo" role="dialog" aria-modal="true" aria-label="Fotos do Press Kit">
+      <div className="ajfoto larga">
+        <h3>Fotos do Press Kit</h3>
+        <p>{pode ? "É assim que cada foto vai sair. Toque em uma para acertar a posição ou trocar." : "É assim que cada foto vai sair."}{semFoto ? " " + semFoto + (semFoto === 1 ? " atleta está" : " atletas estão") + " sem foto." : ""}</p>
+        <input ref={arq} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f && alvo.current) setEditando({ a: alvo.current, origem: f, arquivo: f, ajustada: false }); }} />
+        <div className="kitfotos">
+          {atletas.map((a) => (
+            <div key={a.id} className="kitfoto">
+              <button type="button" className="kitfoto-img" disabled={!pode} aria-label={"Acertar a foto de " + nomeExibicao(a)} onClick={() => abrir(a)}>
+                {previas[a.id] ? <img src={previas[a.id]} alt="" /> : <span>{previas[a.id] === undefined ? "..." : "Sem foto"}</span>}
+                <i>{nomeExibicao(a)}</i>
+              </button>
+              {pode && <button type="button" className="link-btn" onClick={() => { alvo.current = a; arq.current.click(); }}>{previas[a.id] === null ? "Enviar foto" : "Trocar"}</button>}
+            </div>
+          ))}
+        </div>
+        <div className="ajfoto-acoes"><span /><button type="button" className="pill-btn" onClick={onFechar} disabled={gerando}>Fechar</button><button type="button" className="pill-btn primary" onClick={onGerar} disabled={gerando}><Icone nome="pdf" />{gerando ? "Gerando..." : "Gerar Press Kit"}</button></div>
+      </div>
+      {editando && <AjusteFoto key={editando.a.id} kit titulo={"Foto de " + nomeExibicao(editando.a)} nome={nomeExibicao(editando.a)} numero={numeroDe(editando.a)} origem={editando.origem} ajustada={editando.ajustada} onCancelar={() => setEditando(null)}
+        onSalvar={async (c) => { const a = editando.a; Object.assign(a, await salvarFotoAjustada(a, "kit", c, editando.arquivo)); setEditando(null); await previa(a); }} />}
+    </div>, document.body);
+}
+async function baixarPressKitPdf(evento, atletas, numeroDe, comissao, fase) {
+  await carregarBiblioteca("pdf");
+  const B = await carregarBasePressKit();
+  const { jsPDF } = window.jspdf;
+  const W = 810, H = 1440, X0 = 49, X1 = 761, PRETO = [16, 16, 16], CINZA = [128, 128, 128];
+  const doc = new jsPDF({ unit: "pt", format: [W, H], compress: true });
+  [["regular", "normal"], ["semibold", "bold"]].forEach(([n, est]) => { doc.addFileToVFS("Inter-" + n + ".ttf", B[n]); doc.addFont("Inter-" + n + ".ttf", "Inter", est); });
+  const limpo = (t) => String(t || "").normalize("NFC").replace(/[^\u0020-\u007e\u00a0-\u00ff\u2013\u2019\u201c\u201d]/g, (c) => c.normalize("NFD").replace(/[^\u0020-\u007e]/g, ""));
+  const medir = (t, tam, forte, esp) => { doc.setFont("Inter", forte ? "bold" : "normal"); doc.setFontSize(tam); return doc.getTextWidth(t) + (esp || 0) * Math.max(0, t.length - 1); };
+  const txt = (t, x, y, tam, op) => {
+    const o = op || {}, s0 = limpo(t), esp = o.forte && tam > 20 ? -tam * 0.03 : 0;
+    let tm = tam; while (o.max && tm > tam * 0.55 && medir(s0, tm, o.forte, esp) > o.max) tm -= 0.5;
+    const w = medir(s0, tm, o.forte, esp);
+    doc.setTextColor(...(o.cor || PRETO));
+    doc.text(s0, o.meio ? x - w / 2 : o.fim ? x - w : x, y, { charSpace: esp, renderingMode: "fill" });
+    return w;
+  };
+  const quebrar = (t, tam, max, limite) => {
+    const l = []; let atual = "";
+    limpo(t).split(/\s+/).filter(Boolean).forEach((p) => { const n = (atual + " " + p).trim(); if (atual && medir(n, tam) > max) { l.push(atual); atual = p; } else atual = n; });
+    if (atual) l.push(atual);
+    return l.length > limite ? [...l.slice(0, limite - 1), l.slice(limite - 1).join(" ")] : l;
+  };
+  const imagem = (im, x, y, h, nome) => { const w = im.w * h / im.h; doc.addImage(im.d, "PNG", x, y, w, h, nome, "FAST"); return w; };
+  const ehCopinha27 = /copinha|copa s[aã]o paulo/i.test(evento.competicao || "") && !/amistoso/i.test(evento.competicao || "") && evento.data >= "2026-12-26" && evento.data <= "2027-02-15";
+  const rodape = () => {
+    doc.setDrawColor(222, 222, 222); doc.setLineWidth(0.8); doc.line(X0, 1324, X1, 1324);
+    const alturas = [60, 31, 49, 49, 31, 33], larg = B.patrocinadores.map((p, i) => p.w * alturas[i] / p.h);
+    const vao = (X1 - X0 - larg.reduce((a, b) => a + b, 0)) / (larg.length - 1);
+    let x = X0; B.patrocinadores.forEach((p, i) => { imagem(p, x, 1377 - alturas[i] / 2, alturas[i], "pat" + i); x += larg[i] + vao; });
+  };
+  const selo = () => imagem(B.selo, X1 - 50.5, 44, 66, "selo");
+  const pagina = (titulo) => {
+    doc.addPage([W, H]);
+    imagem(B.escudo, X0 + 3, 45, 62, "escudo"); txt("EC Meia Noite SAF", X0 + 84, 82, 17, { forte: true });
+    selo();
+    if (ehCopinha27) imagem(B.copinha27, X1 - 71 - 40 * B.copinha27.w / B.copinha27.h, 57, 40, "cop"); else if (evento.competicao) txt(evento.competicao, X1 - 71, 82, 14, { fim: true, cor: CINZA, max: 300 });
+    txt(titulo, X0, 214, 56, { forte: true });
+    rodape();
+  };
+  /* Dados e fotos antes de desenhar. */
+  const dados = await Promise.all(atletas.map(pesoRecenteAtleta));
+  const ficha = new Map(atletas.map((a, i) => [a.id, dados[i]]));
+  /* ---- Capa ---- */
+  selo();
+  { const h = 400, w = B.escudo.w * h / B.escudo.h; imagem(B.escudo, (W - w) / 2, 210, h, "escudo"); }
+  txt("Press Kit", W / 2, 756, 104, { forte: true, meio: true });
+  txt([evento.competicao || "Jogo", fase].filter(Boolean).join(" · "), W / 2, 818, 25, { meio: true, cor: [90, 90, 90], max: 700 });
+  if (ehCopinha27) { const w = 74 * B.copinha27.w / B.copinha27.h; imagem(B.copinha27, (W - w) / 2, 852, 74, "cop"); }
+  const adversario = (evento.adversario || "").trim() || "Adversário", yC = ehCopinha27 ? 985 : 930;
+  const esc = (timeDoNome(adversario) || {}).escudo;
+  const lado = (x, nome, desenho) => { desenho(x); quebrar(nome, 21, 260, 2).forEach((t, i) => txt(t, x, yC + 142 + i * 26, 21, { forte: true, meio: true, max: 270 })); };
+  lado(W / 2 - 170, "EC Meia Noite SAF", (x) => { const w = B.escudo.w * 104 / B.escudo.h; imagem(B.escudo, x - w / 2, yC, 104, "escudo"); });
+  txt("x", W / 2, yC + 62, 30, { meio: true, cor: CINZA });
+  let imgEsc = null;
+  if (esc) { try { imgEsc = doc.getImageProperties(esc); } catch (e) { imgEsc = null; } }
+  lado(W / 2 + 170, adversario, (x) => {
+    if (imgEsc) { const k = 104 / Math.max(imgEsc.width, imgEsc.height); doc.addImage(esc, imgEsc.fileType || "PNG", x - imgEsc.width * k / 2, yC + (104 - imgEsc.height * k) / 2, imgEsc.width * k, imgEsc.height * k, "adv", "FAST"); }
+    else { doc.setFillColor(...PRETO); doc.circle(x, yC + 52, 50, "F"); txt(iniciaisTime(adversario), x, yC + 64, 34, { forte: true, meio: true, cor: [255, 255, 255] }); }
+  });
+  txt([formatarData(evento.data), evento.hora].filter(Boolean).join(" · "), W / 2, yC + 222, 23, { forte: true, meio: true });
+  if (evento.local) txt(evento.local, W / 2, yC + 254, 19, { meio: true, cor: [90, 90, 90], max: 700 });
+  rodape();
+  /* ---- Cartões ---- */
+  const campo = (rotulo, valor, x, y, tam, max, linhas) => {
+    if (!valor) return;
+    txt(rotulo, x, y, tam * 0.8, { cor: CINZA });
+    if (linhas > 1) quebrar(valor, tam, max, linhas).forEach((t, i) => txt(t, x, y + tam * 1.18 + i * tam * 1.28, tam, { max })); else txt(valor, x, y + tam * 1.18, tam, { max });
+  };
+  const moldura = async (url, x, y, w, h, barra, nome) => {
+    const f = await quadroFotoKit(url, w, h);
+    if (f) doc.addImage(f.d, "JPEG", x, y, w, h, undefined, "FAST");
+    else {
+      doc.setFillColor(243, 243, 243); doc.rect(x, y, w, h, "F"); doc.setFillColor(218, 218, 218);
+      doc.circle(x + w / 2, y + h * 0.42, w * 0.2, "F"); doc.saveGraphicsState(); doc.rect(x, y, w, h, null); doc.clip(); doc.discardPath(); doc.ellipse(x + w / 2, y + h * 1.03, w * 0.38, h * 0.33, "F"); doc.restoreGraphicsState();
+    }
+    doc.setFillColor(...PRETO); doc.rect(x, y + h - 0.5, w, barra, "F");
+    txt(nome, x + barra * 0.25, y + h + barra * 0.68, barra * 0.6, { forte: true, cor: [255, 255, 255], max: w - barra * 0.5 });
+    return f;
+  };
+  const semFoto = [], semPeso = [], semAltura = [], pesoVelho = [];
+  const grupos = PAGINAS_KIT.map(([t, bases]) => [t, atletas.filter((a) => bases.includes(posicaoBase(a.posicao)))]);
+  const outros = atletas.filter((a) => !PAGINAS_KIT.some(([, b]) => b.includes(posicaoBase(a.posicao))));
+  if (outros.length) grupos.push(["Atletas", outros]);
+  for (const [titulo, lista] of grupos) {
+    const porPagina = lista.length === 7 || lista.length === 8 ? 4 : 6; // 7 ou 8: duas páginas equilibradas
+    for (let ini = 0; ini < lista.length; ini += porPagina) {
+      const pg = lista.slice(ini, ini + porPagina), col = lista.length <= 4 || porPagina === 4 ? 2 : 3;
+      pagina(titulo);
+      const vao = 18, w = (X1 - X0 - vao * (col - 1)) / col, hF = col === 2 ? 246 : 204, barra = col === 2 ? 56 : 45, tam = col === 2 ? 19 : 16.5, passo = 540;
+      for (let i = 0; i < pg.length; i++) {
+        const a = pg[i], f = ficha.get(a.id), x = X0 + (i % col) * (w + vao), y = 252 + Math.floor(i / col) * passo;
+        const foto = await moldura(fotoDoKit(a), x, y, w, hF, barra, nomeExibicao(a));
+        if (!foto) semFoto.push(nomeExibicao(a));
+        const num = String(numeroDe(a) || "");
+        if (num) {
+          const tn = col === 2 ? 66 : 50;
+          /* Contorno branco: o número continua legível se encostar no cabelo ou num fundo escuro. */
+          doc.setDrawColor(255, 255, 255); doc.setLineWidth(tn * 0.14); doc.setLineJoin("round");
+          doc.setFont("Inter", "bold"); doc.setFontSize(tn); doc.text(num, x, y + tn * 0.75, { charSpace: -tn * 0.03, renderingMode: "stroke" });
+          txt(num, x, y + tn * 0.75, tn, { forte: true });
+        }
+        const peso = fmtPeso(f.peso), altura = fmtAltura(f.altura), nasc = a.data_nascimento ? formatarData(a.data_nascimento) : "", pos = String(a.posicao || "").replace(/^(Lateral|Ponta)-/, "$1 ");
+        if (!peso) semPeso.push(nomeExibicao(a)); else if (!f.data || f.data < isoMaisDias(hojeISO(), -60)) pesoVelho.push(nomeExibicao(a) + (f.data ? " (" + formatarData(f.data) + ")" : ""));
+        if (!altura) semAltura.push(nomeExibicao(a));
+        let yy = y + hF + barra + (col === 2 ? 28 : 24);
+        if (col === 2) {
+          campo("Nome completo", a.nome, x, yy, tam, w - 6, 1); yy += 58;
+          campo("Posição", pos, x, yy, tam, w * 0.6, 1); campo("Pé", a.perna_dominante, x + w * 0.68, yy, tam, w * 0.32, 1); yy += 58;
+          campo("Nascimento", nasc, x, yy, tam, w * 0.36, 1); campo("Altura", altura, x + w * 0.38, yy, tam, w * 0.28, 1); campo("Peso", peso, x + w * 0.68, yy, tam, w * 0.32, 1);
+        } else {
+          campo("Nome completo", a.nome, x, yy, tam, w - 4, 2); yy += 70;
+          campo("Posição", pos, x, yy, tam, w - 4, 1); yy += 49;
+          campo("Nascimento", nasc, x, yy, tam, w * 0.54, 1); campo("Altura", altura, x + w * 0.58, yy, tam, w * 0.42, 1); yy += 49;
+          campo("Peso", peso, x, yy, tam, w * 0.54, 1); campo("Pé", a.perna_dominante, x + w * 0.58, yy, tam, w * 0.42, 1);
+        }
+      }
+    }
+  }
+  const staff = (comissao || []).filter((c) => (c.nome || "").trim());
+  for (let ini = 0; ini < staff.length; ini += 6) {
+    pagina("Comissão técnica");
+    const w = 226, pg = staff.slice(ini, ini + 6);
+    for (let i = 0; i < pg.length; i++) {
+      const x = X0 + (i % 3) * (w + 17), y = 252 + Math.floor(i / 3) * 430;
+      const p = pg[i].nome.trim().split(/\s+/);
+      await moldura(pg[i].foto ? { url: pg[i].foto } : null, x, y, w, 300, 45, p.length > 2 ? p[0] + " " + p[p.length - 1] : pg[i].nome.trim());
+      if (pg[i].funcao) txt(pg[i].funcao, x, y + 375, 17, { cor: [80, 80, 80], max: w });
+    }
+  }
+  doc.setProperties({ title: "Press Kit EC Meia Noite SAF x " + adversario, author: "EC Meia Noite SAF", creator: "MeuCT" });
+  doc.save(`Press_Kit_EC_Meia_Noite_SAF_x_${fatiaArquivo(adversario)}_${dataArquivo(evento.data)}.pdf`, { direto: true });
+  const falta = [["Sem foto", semFoto], ["Sem peso", semPeso], ["Sem altura", semAltura], ["Peso com mais de 60 dias ou só do cadastro", pesoVelho]].filter(([, l]) => l.length).map(([t, l]) => t + ": " + l.slice(0, 6).join(", ") + (l.length > 6 ? " e mais " + (l.length - 6) : "") + ".");
+  if (falta.length) avisoApp("Press Kit gerado. Confira:\n\n" + falta.join("\n\n"));
 }
 
 const CHAVE_COMISSAO_PADRAO = "ct_comissao_padrao";
@@ -34604,6 +35067,8 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
   const vmFora = useVerMais(12);
   const [vagaSel, setVagaSel] = useState(null);
   const [imprimindo, setImprimindo] = useState(false);
+  const [gerandoKit, setGerandoKit] = useState(false);
+  const [conferindoKit, setConferindoKit] = useState(false);
   const mudou = () => { setAlterado(true); setMensagem(null); };
   const [secao, setSecao] = useState((secaoInicial && secaoInicial !== "goleiro" ? secaoInicial : null) || (evento.data < hojeISO() ? "pos" : "pre"));
   const secaoAntesScout = React.useRef(null);
@@ -34730,6 +35195,13 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
   }
   const comissaoLimpa = comissao.map((c) => ({ ...(c.id ? { id: c.id } : {}), nome: (c.nome || "").trim(), funcao: (c.funcao || "").trim() })).filter((c) => c.nome);
   const arbitragemLimpa = arbitragem.map((a) => ({ funcao: a.funcao, nome: (a.nome || "").trim() })).filter((a) => a.nome);
+  async function gerarPressKit() {
+    if (gerandoKit) return;
+    setGerandoKit(true);
+    try { await baixarPressKitPdf(eventoAtual(), porNumero([...titulares, ...reservas]), numeroDe, propsFolha.comissao, fase.trim()); setConferindoKit(false); }
+    catch (e) { avisoApp("Não consegui gerar o Press Kit: " + ((e && e.message) || e)); }
+    setGerandoKit(false);
+  }
   const propsFolha = { evento, formacao, escalacao, porId, reservas: reservasOrdenadas, numeroDe, capitao: selecao[capitao] === "titular" ? capitao : "", comissao: comissaoLimpa.map((c) => ({ ...c, foto: ((membros || []).find((m) => m.id === c.id) || {}).foto || "" })), arbitragem: arbitragemLimpa, fase: fase.trim() };
 
   const contagemDisp = { disponivel: 0, restricao: 0, fora: 0 };
@@ -34872,10 +35344,12 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
           <button type="button" className="pill-btn" onClick={onVoltar}><Icone nome="voltar" />Voltar</button>
           {podeEditarJogo && <button type="button" className="pill-btn" onClick={() => setEditandoInfo((v) => !v)}>{editandoInfo ? "Fechar edição" : "Editar dados do jogo"}</button>}
           {podeEditarJogo && <BotaoExcluirEvento evento={evento} rotulo="jogo" onExcluido={() => { onSalvo && onSalvo(); onVoltar && onVoltar(); }} />}
-          <button type="button" className="pill-btn" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo} title={titulares.length ? "Baixar o Press Kit com a escalação em PDF" : "Marque os titulares no Pré-jogo para gerar o Press Kit"}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Press Kit"}</button>
+          <button type="button" className="pill-btn" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo} title={titulares.length ? "Baixar a escalação em PDF" : "Marque os titulares no Pré-jogo para gerar a escalação"}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Escalação"}</button>
+          <button type="button" className="pill-btn" onClick={() => setConferindoKit(true)} disabled={titulares.length + reservas.length === 0 || gerandoKit} title="Press Kit com foto e dados de cada convocado"><Icone nome="pdf" />{gerandoKit ? "Gerando..." : "Press Kit"}</button>
           <button type="button" className="pill-btn" onClick={() => baixarRelatorioJogoPdf(eventoAtual(), porId, usuario)}><Icone nome="pdf" />Relatório do jogo</button>
         </div>
       </div>
+      {conferindoKit && <ConferirFotosKit atletas={porNumero([...titulares, ...reservas])} numeroDe={numeroDe} usuario={usuario} gerando={gerandoKit} onGerar={gerarPressKit} onFechar={() => setConferindoKit(false)} />}
       {imprimindo && ReactDOM.createPortal(<div className="sumula-impressao" aria-hidden="true"><FolhaSumula {...propsFolha} prefixo="pr-" /></div>, document.body)}
       {editandoInfo && <FormEvento inicial={evento} usuario={usuario} onCancelar={() => setEditandoInfo(false)} onSalvo={() => { setEditandoInfo(false); onSalvo && onSalvo(); }} />}
 
@@ -34943,7 +35417,8 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
         <div className="conv-acoes">
           <button type="button" className="pill-btn primary" onClick={salvar} disabled={salvando || !alterado}>{salvando ? "Salvando..." : alterado ? "Salvar jogo" : "Jogo salvo"}</button>
           <button type="button" className="pill-btn" onClick={() => baixarConvocacaoPdf(eventoAtual(), titularesOrdenados, reservasOrdenadas, usuario, numeroDe, comissao, naoRelacionadosDoJogo())} disabled={titulares.length + reservas.length === 0}><Icone nome="pdf" />Lista em PDF</button>
-          <button type="button" className="pill-btn" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Press Kit"}</button>
+          <button type="button" className="pill-btn" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Escalação"}</button>
+          <button type="button" className="pill-btn" onClick={() => setConferindoKit(true)} disabled={titulares.length + reservas.length === 0 || gerandoKit}><Icone nome="pdf" />{gerandoKit ? "Gerando..." : "Press Kit"}</button>
           <button type="button" className="pill-btn" onClick={limpar} disabled={titulares.length + reservas.length === 0}>Limpar</button>
         </div>
       </div>
@@ -34953,7 +35428,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
       )}
 
       <div className="panel painel-sumula-topo">
-        <div className="panel-head"><h3>Dados do Press Kit</h3></div>
+        <div className="panel-head"><h3>Dados da escalação</h3></div>
         <div className="sumula-form sumula-form-topo">
           <div className="field"><label htmlFor="sumula-fase">Fase ou rodada (opcional)</label><input id="sumula-fase" type="text" value={fase} maxLength={40} placeholder="Ex.: 3ª fase" onChange={(e) => { setFase(e.target.value); mudou(); }} /></div>
           <div className="field">
@@ -34961,7 +35436,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
             <EscolhaComissao membros={membros} selecionados={comissao} onMudar={(l) => { setComissao(l.slice(0, 10)); mudou(); }} onRecarregar={recarregarMembros} />
           </div>
           <div className="field">
-            <label>Arbitragem (preencha com os nomes da escala da FPF; deixe em branco para não sair no Press Kit)</label>
+            <label>Arbitragem (preencha com os nomes da escala da FPF; deixe em branco para não sair na escalação)</label>
             {arbitragem.map((a, i) => (
               <div className="comissao-linha" key={a.funcao} style={{ gridTemplateColumns: "110px 1fr auto" }}>
                 <span className="muted" style={{ fontSize: 12 }}>{a.funcao}</span>
@@ -34972,7 +35447,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
           </div>
           {semVaga.length > 0 && <div className="access-note" style={{ margin: 0, borderLeftColor: "var(--st-warn)" }}><span><b>Fora do campo:</b> {semVaga.map(nomeExibicao).join(", ")}. Há mais de 11 titulares marcados.</span></div>}
           {numerosRepetidos.length > 0 && <div className="access-note" style={{ margin: 0, borderLeftColor: "var(--st-warn)" }}><span><b>Número repetido:</b> {numerosRepetidos.join(", ")}.</span></div>}
-          <button type="button" className="pill-btn primary" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Baixar Press Kit em PDF"}</button>
+          <button type="button" className="pill-btn primary" onClick={() => setImprimindo("pdf")} disabled={titulares.length === 0 || !!imprimindo}><Icone nome="pdf" />{imprimindo === "pdf" ? "Gerando..." : "Baixar escalação em PDF"}</button>
         </div>
       </div>
 
@@ -35045,7 +35520,7 @@ function EditorConvocacao({ evento, atletas, usuario, onVoltar, onSalvo, secaoIn
 
       {titulares.length > 0 && (
         <div className="panel">
-          <div className="panel-head"><h3>Prévia do Press Kit</h3></div>
+          <div className="panel-head"><h3>Prévia da escalação</h3></div>
           <div className="sumula-previa"><FolhaSumula {...propsFolha} prefixo="pv-" /></div>
         </div>
       )}
@@ -42904,11 +43379,11 @@ function ComposerChat({ conversa, usuario, atletas, resposta, onCancelarResposta
       const b = db.batch();
       const refMsg = db.collection(COL_CONVERSAS).doc(conversa.id).collection("mensagens").doc();
       b.set(refMsg, {
-        autor_uid: usuario.id, autor_nome: nomeEu.slice(0, 80), texto: t, criado_em: agora, apagada: false,
+        autor_uid: usuario.id, autor_nome: nomeEu, texto: t, criado_em: agora, apagada: false,
         atletas: atletasMsg, resposta: resposta ? { id: resposta.id, autor_nome: (resposta.autor_nome || "").slice(0, 80), texto: (resposta.texto || "").slice(0, 140) } : null,
       });
       b.update(db.collection(COL_CONVERSAS).doc(conversa.id), {
-        ultima: { texto: t.slice(0, 140), autor_uid: usuario.id, autor_nome: nomeEu.slice(0, 80), em: agora },
+        ultima: { texto: t.slice(0, 140), autor_uid: usuario.id, autor_nome: nomeEu, em: agora },
         atualizado_em: agora, ["lido_em." + usuario.id]: agora,
       });
       await b.commit();
