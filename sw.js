@@ -72,6 +72,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const navegacao = req.mode === "navigate";
+  // So a pagina do app usa a copia guardada. Outra pagina aberta direto (dinamica.html, versao.json) nao entra no lugar dela.
+  if (navegacao && !/\/(index\.html)?$/.test(url.pathname)) return;
   const doShell = APP_SHELL.some((path) => url.pathname.endsWith(path.replace("./", "")));
   if (!navegacao && !doShell) return;
   const chave = navegacao ? "./index.html" : url.pathname;
