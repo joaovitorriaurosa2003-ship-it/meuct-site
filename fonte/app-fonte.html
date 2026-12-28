@@ -37,6 +37,7 @@ window.addEventListener("appinstalled", function () { window.__promptInstalacao 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js" integrity="sha384-xD1t9dGSVKobUztxDkv6xUI0H4AnFz0NxwlgDJJ7FDlblG9xxr1Z9iauCZuJYj6p" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js" integrity="sha384-oFrOL1TiREYNET0lsYF3LjQuyi2gL7vhjH1X8vFr+umcmzAdPELopeSgbcrv4uRm" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js" integrity="sha384-G+YlsltNcQL59QCo5N1zoQkhGqujKRb2RBu6JuFYNU/ZjoPfdw1Ckm7M6wgDW3eR" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-check-compat.js" integrity="sha384-HTm9DHQcJ0avSI5BWVmeKtm3+YULHbl/wgtLQaMGgYEZLQ8cINY+UF+ZsliUaBvK" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js" integrity="sha384-DhxhYObIMeMNGyAG7iK11OHzBIKyEIeRL0ad1iFPAOwZB8iirUlTT0O/WJJUk8+o" crossorigin="anonymous"></script>
 <style>
 /* =====================================================================
@@ -4700,6 +4701,46 @@ const firebaseConfig = {
 if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
 }
+/* ---------- App Check (só observação: não bloqueia ninguém) ----------
+   Marca os pedidos que saem do MeuCT de verdade. Depois de ativado, o Firebase espera a marca antes de ler os dados,
+   e a biblioteca espera para sempre se o reCAPTCHA estiver bloqueado na rede. Por isso:
+   - 1ª vez no aparelho: o app abre normal e só ativa depois que o reCAPTCHA carregar. Se não carregar, segue sem.
+   - Próximas vezes: a marca guardada (vale 7 dias) é usada desde o começo, sem esperar nada. */
+const APPCHECK = { chave: "6LdgjlIuAAAAANplyiCTllkxVHYHQrZegUptBSIY", dominio: "meuct.meianoitesaf.com", guarda: "meuct_appcheck_ate", ativo: false };
+function ativarAppCheck(esperaMs) {
+  if (APPCHECK.ativo) return;
+  APPCHECK.ativo = true;
+  const ac = firebase.appCheck();
+  ac.activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK.chave), true);
+  let respondeu = false;
+  const esquecer = () => { try { localStorage.removeItem(APPCHECK.guarda); } catch (e) {} };
+  const anotar = (r) => {
+    if (!r || !r.token || r.token.split(".").length !== 3) return;
+    const p = JSON.parse(atob(r.token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    // Um dia de folga: nunca começa com marca vencida.
+    localStorage.setItem(APPCHECK.guarda, String(p.exp * 1000 - 24 * 3600 * 1000));
+  };
+  // App aberto por dias: a marca se renova sozinha e a data anotada acompanha.
+  ac.onTokenChanged((r) => { try { anotar(r); } catch (e) {} }, () => {});
+  ac.getToken(false).then((r) => { respondeu = true; anotar(r); }).catch(() => { respondeu = true; esquecer(); });
+  // Marca guardada sumiu do aparelho e o reCAPTCHA não responde: volta a abrir sem o App Check.
+  setTimeout(() => { if (!respondeu) { esquecer(); if (esperaMs) location.reload(); } }, esperaMs || 20000);
+}
+(function iniciarAppCheck() {
+  try {
+    if (location.hostname !== APPCHECK.dominio || !firebase.appCheck) return;
+    let ate = 0;
+    try { ate = Number(localStorage.getItem(APPCHECK.guarda)) || 0; } catch (e) { return; }
+    if (ate > Date.now()) { ativarAppCheck(6000); return; }
+    window.addEventListener("load", () => setTimeout(() => {
+      const el = document.createElement("script");
+      el.src = "https://www.google.com/recaptcha/enterprise.js";
+      el.async = true;
+      el.onload = () => { try { const g = window.grecaptcha && window.grecaptcha.enterprise; if (g) g.ready(() => { try { ativarAppCheck(0); } catch (e) {} }); } catch (e) {} };
+      document.head.appendChild(el);
+    }, 3000));
+  } catch (e) { /* sem App Check o app funciona igual */ }
+})();
 const db = firebase.firestore();
 const auth = firebase.auth();
 const storage = firebase.storage();
