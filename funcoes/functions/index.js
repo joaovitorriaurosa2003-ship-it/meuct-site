@@ -1,6 +1,7 @@
 // MeuCT: notificações no celular.
 // avisoNaHora: aviso da equipe vira notificação na hora.
 // mensagemNaHora: mensagem das Conversas vira notificação na hora.
+// digital: entrar com a digital ou o rosto do aparelho (ver digital.js).
 // lembretesAgendados: a cada 15 min (6h às 23h45): lembretes da agenda, Minha agenda,
 // lembrete diário dos jogos às 8h, bolsa de massagem (véspera e horas antes) e reserva para algum aviso que tenha ficado sem notificação.
 const functions = require("firebase-functions/v1");
@@ -248,3 +249,6 @@ exports.lembretesAgendados = functions
   .pubsub.schedule("*/15 6-23 * * *")
   .timeZone("America/Sao_Paulo")
   .onRun(() => rodadaLembretes(new Date()));
+
+// Entrar com a digital ou o rosto do aparelho.
+exports.digital = require("./digital").digital;
