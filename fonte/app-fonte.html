@@ -4674,6 +4674,16 @@ tr.linha-qr td{background:var(--surface-2);}
 .fab-menu{animation:mov-janela .2s var(--suave); transform-origin:bottom right;}
 .ajfoto{animation:mov-janela .24s var(--suave);}
 @media (prefers-reduced-motion: reduce){ *, *::before, *::after{animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;} }
+
+/* Entrar com a digital */
+.auth-digital{display:flex; flex-direction:column; align-items:center; margin-bottom:14px;} .auth-digital .auth-dica{margin-top:8px; text-align:center;}
+.auth-digital-btn{display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px;} .auth-digital-btn .ico{width:24px; height:24px;}
+.digital-icone{display:inline-flex; width:44px; height:44px; border-radius:12px; background:#EEF1F5; color:#0E1726; align-items:center; justify-content:center; flex-shrink:0;} .digital-icone .ico{width:26px; height:26px;}
+.digital-caixa{max-width:420px;} .digital-caixa h3{margin-top:12px;} .digital-caixa .form-erro{margin:12px 0 0;}
+.digital-convite{position:fixed; right:18px; bottom:18px; z-index:1500; width:min(380px,calc(100vw - 24px)); background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 44px rgba(14,23,38,.22); padding:14px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; animation:mov-janela .24s var(--suave);}
+.digital-convite > div:nth-child(2){flex:1; min-width:180px; display:flex; flex-direction:column; gap:2px;} .digital-convite b{font-size:15px; color:var(--ink);} .digital-convite small{font-size:12.5px; color:var(--muted);}
+.digital-convite-acoes{display:flex; gap:8px; width:100%; justify-content:flex-end;}
+@media (max-width:860px){ .digital-convite{right:12px; bottom:calc(76px + env(safe-area-inset-bottom));} }
 </style>
 </head>
 <body>
@@ -5308,6 +5318,71 @@ function sessaoExpirada() {
   } catch (e) { return false; }
 }
 
+/* ---------- Entrar com a digital (ou o rosto) do aparelho ----------
+   O aparelho guarda uma chave que só abre com a digital; o servidor (função "digital") confere a assinatura e
+   libera a sessão. A digital nunca sai do aparelho. A senha continua valendo. */
+const DIGITAL_URL = "https://southamerica-east1-meurh-23fad.cloudfunctions.net/digital";
+const CHAVE_DIGITAL = "ct_digital";
+const CHAVE_DIGITAL_NAO = "ct_digital_agora_nao";
+function digitalDesteAparelho() { try { const d = JSON.parse(localStorage.getItem(CHAVE_DIGITAL) || "null"); return d && d.id ? d : null; } catch (e) { return null; } }
+function guardarDigital(d) { try { if (d) localStorage.setItem(CHAVE_DIGITAL, JSON.stringify(d)); else localStorage.removeItem(CHAVE_DIGITAL); } catch (e) { /* nada */ } window.dispatchEvent(new Event("ct:digital")); }
+async function aparelhoTemDigital() {
+  try { return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create) && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { return false; }
+}
+function nomeDesteAparelho() {
+  const u = navigator.userAgent || "";
+  const ap = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? "iPad" : /Android/.test(u) ? (/Mobile/.test(u) ? "Celular Android" : "Tablet Android") : /Windows/.test(u) ? "PC com Windows" : /Macintosh/.test(u) ? "Mac" : "Computador";
+  const nav = /Edg\//.test(u) ? "Edge" : /SamsungBrowser/.test(u) ? "Samsung Internet" : /Firefox|FxiOS/.test(u) ? "Firefox" : /Chrome|CriOS/.test(u) ? "Chrome" : /Safari/.test(u) ? "Safari" : "";
+  return ap + (nav ? " (" + nav + ")" : "");
+}
+async function chamarDigital(acao, dados, comLogin) {
+  const cab = { "Content-Type": "application/json" };
+  if (comLogin) cab.Authorization = "Bearer " + await auth.currentUser.getIdToken();
+  const parar = typeof AbortController === "function" ? new AbortController() : null;
+  const t = setTimeout(() => { if (parar) parar.abort(); }, 20000);
+  let r, j = null;
+  try { r = await fetch(DIGITAL_URL, { method: "POST", headers: cab, body: JSON.stringify({ data: { acao, ...(dados || {}) } }), signal: parar ? parar.signal : undefined }); j = await r.json().catch(() => null); }
+  catch (e) { const er = new Error("Sem conexão com o servidor. Confira a internet ou use a senha."); er.codigo = "REDE"; throw er; }
+  finally { clearTimeout(t); }
+  if (!r.ok || !j || j.error) { const er = new Error((j && j.error && j.error.message && j.error.status !== "INTERNAL" && j.error.message) || "A entrada com digital não respondeu. Use a senha."); er.codigo = (j && j.error && j.error.status) || "HTTP" + r.status; throw er; }
+  return j.result;
+}
+const deB64u = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const paraB64u = (b) => { let t = ""; new Uint8Array(b).forEach((x) => { t += String.fromCharCode(x); }); return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+function textoErroDigital(e) {
+  const n = (e && e.name) || "";
+  if (n === "NotAllowedError" || n === "AbortError") return "A digital foi cancelada ou demorou demais. Tente de novo.";
+  if (n === "InvalidStateError") return "Este aparelho já tem a digital ativada na sua conta. Remova na lista abaixo e ative de novo.";
+  if (n === "NotSupportedError" || n === "SecurityError") return "Este navegador não permite usar a digital aqui.";
+  return (e && e.message) || "Não consegui usar a digital.";
+}
+/** Pede a digital e devolve a chave nova já registrada no servidor. "inicio" vem de ativar_inicio. */
+async function criarDigital(inicio) {
+  const u = auth.currentUser;
+  const c = await navigator.credentials.create({ publicKey: {
+    rp: { id: inicio.rpId, name: "MeuCT" },
+    user: { id: deB64u(inicio.usuario), name: u.email || "", displayName: (usuarioLogadoGlobal && usuarioLogadoGlobal.nome) || u.email || "" },
+    challenge: deB64u(inicio.desafio), timeout: 60000, attestation: "none",
+    pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "preferred", userVerification: "required" },
+    excludeCredentials: (inicio.jaTem || []).map((x) => ({ type: "public-key", id: deB64u(x.id), transports: x.transportes && x.transportes.length ? x.transportes : undefined })),
+  } });
+  const r = c.response;
+  const fim = await chamarDigital("ativar_fim", { aparelho: nomeDesteAparelho(), resposta: { id: c.id, rawId: paraB64u(c.rawId), type: c.type, clientExtensionResults: {}, authenticatorAttachment: c.authenticatorAttachment || undefined,
+    response: { clientDataJSON: paraB64u(r.clientDataJSON), attestationObject: paraB64u(r.attestationObject), transports: r.getTransports ? r.getTransports() : [] } } }, true);
+  guardarDigital({ id: fim.id, email: u.email || "", nome: (usuarioLogadoGlobal && usuarioLogadoGlobal.nome) || "", uid: u.uid });
+  registrarAuditoria("digital_ativada", u.email || "", nomeDesteAparelho());
+  return fim.id;
+}
+async function entrarComDigital(inicio) {
+  const d = digitalDesteAparelho();
+  const c = await navigator.credentials.get({ publicKey: { rpId: inicio.rpId, challenge: deB64u(inicio.desafio), timeout: 60000, userVerification: "required", allowCredentials: d ? [{ type: "public-key", id: deB64u(d.id), transports: ["internal"] }] : [] } });
+  const r = c.response;
+  const fim = await chamarDigital("entrar_fim", { resposta: { id: c.id, rawId: paraB64u(c.rawId), type: c.type, clientExtensionResults: {},
+    response: { clientDataJSON: paraB64u(r.clientDataJSON), authenticatorData: paraB64u(r.authenticatorData), signature: paraB64u(r.signature), userHandle: r.userHandle && r.userHandle.byteLength ? paraB64u(r.userHandle) : undefined } } });
+  await auth.signInWithCustomToken(fim.token);
+}
+
 async function entrar(email, senha) {
   return auth.signInWithEmailAndPassword(email, senha);
 }
@@ -5646,7 +5721,7 @@ const cacheListas = new Map();
 const LISTAS_VALEM_MS = 2 * 60 * 1000;
 const SINAIS_LIGADOS = { ok: false };
 // Mudam sem deixar sinal (transação, função do servidor, presença, check-in do atleta): sempre lidas de novo.
-const LISTAS_SEMPRE_NOVAS = new Set(["ct_atas", "ct_rouparia_cfg", "ct_perfis", "ct_presenca", "ct_checkins", "ct_checkin_links", "ct_lembretes_enviados", "ct_atletas_privado", "ct_comissao_privado"]);
+const LISTAS_SEMPRE_NOVAS = new Set(["ct_atas", "ct_rouparia_cfg", "ct_perfis", "ct_presenca", "ct_checkins", "ct_checkin_links", "ct_lembretes_enviados", "ct_atletas_privado", "ct_comissao_privado", "ct_captacao_privado"]);
 /** O próprio perfil (organização do Painel): uma leitura serve para todos os blocos e para a volta ao Painel. */
 const meuPerfilLido = { uid: "", em: 0, promessa: null };
 function lerMeuPerfil(uid) {
@@ -5656,7 +5731,19 @@ function lerMeuPerfil(uid) {
   promessa.catch(() => { if (meuPerfilLido.promessa === promessa) meuPerfilLido.promessa = null; });
   return promessa;
 }
-function podeGuardarLista(caminho) { return SINAIS_LIGADOS.ok && !!caminho && !caminho.includes("/") && !SINAIS_IGNORADOS.has(caminho) && !LISTAS_SEMPRE_NOVAS.has(caminho); }
+// Só a própria pessoa grava (ou quase nunca muda) e não deixam sinal: valem menos tempo.
+const LISTAS_PESSOAIS = new Set(["ct_qts_pessoal", "ct_agenda_pessoal", "ct_diretorio"]);
+const LISTAS_PESSOAIS_VALEM_MS = 45 * 1000;
+/** Nome da coleção lida por uma consulta (inteira, com filtro ou de todos os atletas). Vazio = não guardar. */
+function nomeDaConsulta(q) {
+  try {
+    const i = q._delegate && q._delegate._query;
+    const nome = (i && i.collectionGroup) || (typeof q.path === "string" && q.path ? q.path : i.path.segments.join("/"));
+    return nome ? String(nome).split("/").pop() : "";
+  } catch (e) { return ""; }
+}
+function esquecerListas(caminho) { String(caminho || "").split("/").forEach((x, i) => { if (i % 2 === 0) cacheListas.delete(x); }); }
+function podeGuardarLista(nome) { return SINAIS_LIGADOS.ok && !!nome && !LISTAS_SEMPRE_NOVAS.has(nome) && (!SINAIS_IGNORADOS.has(nome) || LISTAS_PESSOAIS.has(nome)); }
 /** Telas que recarregam sozinhas quando chega um aviso de mudança. */
 const AOVIVO = { ativos: 0 };
 function useAoVivo(recarregar) {
@@ -5791,7 +5878,7 @@ function copiarDado(v) {
       const caminhoAlvo = this && typeof this.path === "string" ? this.path : "";
       // add() grava um documento novo dentro da coleção: o caminho já é o da coleção
       const afetadas = metodo === "commit" ? null : chavesAfetadas(caminhoAlvo);
-      const limpar = () => { if (!caminhoAlvo || caminhoAlvo.startsWith("ct_perfis")) meuPerfilLido.promessa = null; if (caminhoAlvo) cacheListas.delete(caminhoAlvo.split("/")[0]); if (afetadas === null) limparCacheLeitura(); else if (afetadas.length) limparCacheLeitura(afetadas); };
+      const limpar = () => { if (!caminhoAlvo || caminhoAlvo.startsWith("ct_perfis")) meuPerfilLido.promessa = null; esquecerListas(caminhoAlvo); if (afetadas === null) limparCacheLeitura(); else if (afetadas.length) limparCacheLeitura(afetadas); };
       limpar();
       const r = original.apply(this, arguments);
       const caminho = caminhoAlvo;
@@ -5818,16 +5905,21 @@ function copiarDado(v) {
     console.warn("Cache de leitura desligado: não deu para acompanhar as gravações do Firestore.");
     return;
   }
-  if (typeof protoCol.get === "function") {
-    const lerOriginal = protoCol.get;
-    protoCol.get = function (opcoes) {
-      const caminho = this && typeof this.path === "string" ? this.path : "";
-      if (opcoes || !podeGuardarLista(caminho)) return lerOriginal.apply(this, arguments);
-      const item = cacheListas.get(caminho);
-      if (item && Date.now() - item.em < LISTAS_VALEM_MS) return item.promessa;
-      const novo = { em: Date.now(), promessa: lerOriginal.apply(this, arguments) };
-      cacheListas.set(caminho, novo);
-      novo.promessa.catch(() => { if (cacheListas.get(caminho) === novo) cacheListas.delete(caminho); });
+  const protoConsulta = fs.Query && fs.Query.prototype;
+  if (protoConsulta && typeof protoConsulta.get === "function" && typeof protoConsulta.isEqual === "function") {
+    const lerOriginal = protoConsulta.get;
+    protoConsulta.get = function (opcoes) {
+      const nome = opcoes ? "" : nomeDaConsulta(this);
+      if (!podeGuardarLista(nome)) return lerOriginal.apply(this, arguments);
+      const vale = LISTAS_PESSOAIS.has(nome) ? LISTAS_PESSOAIS_VALEM_MS : LISTAS_VALEM_MS, agora = Date.now();
+      const lidas = (cacheListas.get(nome) || []).filter((x) => agora - x.em < vale);
+      const igual = lidas.find((x) => { try { return x.q.isEqual(this); } catch (e) { return false; } });
+      if (igual) return igual.promessa;
+      const novo = { q: this, em: agora, promessa: lerOriginal.apply(this, arguments) };
+      lidas.push(novo);
+      if (lidas.length > 40) lidas.shift();
+      cacheListas.set(nome, lidas);
+      novo.promessa.catch(() => { const l = cacheListas.get(nome); if (l) cacheListas.set(nome, l.filter((x) => x !== novo)); });
       return novo.promessa;
     };
   }
@@ -6868,6 +6960,7 @@ function IconeMenu({ icone }) {
   return nome ? <Icone nome={nome} className="ico-menu" /> : <span>{icone}</span>;
 }
 ICONES.agenda_campo = ICONES.agenda_dm = ICONES.agenda_social = ICONES.agenda_saude = ICONES.qts = ICONES.meu_qts = ICONES.minha_agenda = ICONES.agenda;
+ICONES.digital = [["path", { d: "M12 10.5v3.2c0 2.4-.5 4.6-1.5 6.6" }], ["path", { d: "M8.6 18.9c.6-1.6.9-3.3.9-5.2v-2.9a2.5 2.5 0 0 1 5 0v2.5c0 2.6-.4 5-1.2 7.2" }], ["path", { d: "M6.2 16.4c.3-1 .4-2.1.4-3.2v-2.4a5.4 5.4 0 0 1 10.8 0v2.4c0 1.9-.2 3.7-.6 5.4" }], ["path", { d: "M3.9 13.2v-2.4a8.1 8.1 0 0 1 13.2-6.3M19.4 7.4c.5 1 .8 2.2.8 3.4v2.6c0 .9 0 1.8-.1 2.6" }]];
 ICONES.instalar = [["rect", { x: 7, y: 2.5, width: 10, height: 19, rx: 2.2 }], ["path", { d: "M12 7v7M9.2 11.4 12 14.2l2.8-2.8M10.5 18.5h3" }]];
 ICONES.diretoria = [["rect", { x: 3.5, y: 7.5, width: 17, height: 12.5, rx: 2.2 }], ["path", { d: "M9 7.5V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.9M3.5 12.5h17M10.5 12.5v1.6h3v-1.6" }]];
 ICONES.cadastro_atletas = ICONES.elenco;
@@ -8003,6 +8096,111 @@ function LinhaConfig({ titulo, texto, children }) {
     </div>
   );
 }
+/** Ativa a digital neste aparelho: confirma a senha e depois pede a digital (dois toques, exigência do iPhone). */
+function AtivarDigital({ usuario, onFechar, onAtivou }) {
+  const { useState } = React;
+  const email = (auth.currentUser && auth.currentUser.email) || usuario.email || "";
+  const [senha, setSenha] = useState("");
+  const [inicio, setInicio] = useState(null);
+  const [estado, setEstado] = useState({ tipo: "" });
+  useVoltar(true, onFechar);
+  async function conferirSenha(e) {
+    e.preventDefault(); setEstado({ tipo: "indo" });
+    try {
+      await auth.currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(email, senha));
+      await auth.currentUser.getIdToken(true);
+      const i = await chamarDigital("ativar_inicio", null, true);
+      setSenha(""); setInicio(i); setEstado({ tipo: "" });
+    } catch (err) {
+      const c = (err && err.code) || "";
+      setEstado({ tipo: "erro", texto: /wrong-password|invalid-credential|invalid-login/.test(c) ? "A senha não confere." : /too-many-requests/.test(c) ? "Muitas tentativas. Espere alguns minutos." : /network/.test(c) ? "Sem conexão. Confira a internet." : textoErroDigital(err) });
+    }
+  }
+  async function pedirDigital() {
+    setEstado({ tipo: "indo" });
+    try { await criarDigital(inicio); setEstado({ tipo: "ok" }); if (onAtivou) onAtivou(); }
+    catch (e) { setEstado({ tipo: "erro", texto: textoErroDigital(e) }); if (e && (e.codigo === "PERMISSION_DENIED" || e.codigo === "FAILED_PRECONDITION")) setInicio(null); }
+  }
+  return ReactDOM.createPortal(
+    <div className="ajfoto-fundo" role="dialog" aria-modal="true" aria-label="Ativar a digital">
+      <div className="ajfoto digital-caixa">
+        <span className="digital-icone"><Icone nome="digital" /></span>
+        <h3>{estado.tipo === "ok" ? "Digital ativada" : "Entrar com a digital"}</h3>
+        {estado.tipo === "ok" ? (
+          <React.Fragment><p>Na próxima entrada neste aparelho, é só tocar em "Entrar com a digital". A senha continua valendo.</p>
+            <div className="ajfoto-acoes"><span /><button type="button" className="pill-btn primary" onClick={onFechar}>Pronto</button></div></React.Fragment>
+        ) : !inicio ? (
+          <form onSubmit={conferirSenha}>
+            <p>Confirme sua senha para ativar neste aparelho. Ative só em aparelho seu: qualquer digital ou rosto cadastrado nele vai conseguir entrar na sua conta.</p>
+            <input type="email" value={email} autoComplete="username" readOnly hidden />
+            <div className="field"><label htmlFor="dig-senha">Sua senha</label><input id="dig-senha" type="password" value={senha} autoComplete="current-password" onChange={(e) => setSenha(e.target.value)} required /></div>
+            {estado.tipo === "erro" && <div className="form-erro" role="alert">{estado.texto}</div>}
+            <div className="ajfoto-acoes"><button type="button" className="pill-btn" onClick={onFechar}>Cancelar</button><button type="submit" className="pill-btn primary" disabled={estado.tipo === "indo"}>{estado.tipo === "indo" ? "Conferindo..." : "Continuar"}</button></div>
+          </form>
+        ) : (
+          <React.Fragment><p>Senha confirmada. Agora toque no botão e use a digital ou o rosto que desbloqueia este aparelho.</p>
+            {estado.tipo === "erro" && <div className="form-erro" role="alert">{estado.texto}</div>}
+            <div className="ajfoto-acoes"><button type="button" className="pill-btn" onClick={onFechar}>Cancelar</button><button type="button" className="pill-btn primary" disabled={estado.tipo === "indo"} onClick={pedirDigital}><Icone nome="digital" />{estado.tipo === "indo" ? "Aguardando..." : "Usar a digital"}</button></div></React.Fragment>
+        )}
+      </div>
+    </div>, document.body);
+}
+function CartaoDigital({ usuario }) {
+  const { useState, useEffect } = React;
+  const [tem, setTem] = useState(null);
+  const [lista, setLista] = useState(null);
+  const [falha, setFalha] = useState("");
+  const [abrir, setAbrir] = useState(false);
+  const local = digitalDesteAparelho();
+  const carregar = () => chamarDigital("listar", null, true).then((r) => { setLista(r.aparelhos || []); setFalha(""); }).catch((e) => { setLista((l) => l || false); setFalha(e.message); });
+  useEffect(() => { aparelhoTemDigital().then(setTem); carregar(); }, []);
+  const ativaAqui = !!(local && local.uid === auth.currentUser.uid && lista && lista.some((x) => x.id === local.id));
+  async function remover(x) {
+    if (!await confirmarApp("Remover a digital de " + x.aparelho + "? Nesse aparelho vai ser preciso entrar com a senha.")) return;
+    try { await chamarDigital("remover", { id: x.id }, true); if (local && local.id === x.id) guardarDigital(null); registrarAuditoria("digital_removida", auth.currentUser.email || "", x.aparelho); carregar(); }
+    catch (e) { setFalha(textoErroDigital(e)); }
+  }
+  const dia = (ms) => (ms ? new Date(ms).toLocaleDateString("pt-BR") : "");
+  if (lista === false) return null; // servidor da digital fora do ar (ou ainda não publicado): não mostra o cartão
+  return (
+    <div className="panel">
+      <div className="panel-head"><h3>Entrar com a digital</h3><small className="muted">ou com o rosto, no lugar da senha</small></div>
+      <LinhaConfig titulo="Neste aparelho" texto={tem === null || lista === null ? "Conferindo..." : ativaAqui ? "Ativada. Na próxima entrada, é só tocar em \"Entrar com a digital\"." : tem ? "Ative só em aparelho seu. A digital nunca sai dele." : "Este aparelho ou navegador não tem digital, rosto ou PIN configurado."}>
+        {tem && lista && !falha && !ativaAqui && <button type="button" className="pill-btn primary" onClick={() => setAbrir(true)}><Icone nome="digital" />Ativar</button>}
+      </LinhaConfig>
+      {(lista || []).map((x) => (
+        <LinhaConfig key={x.id} titulo={x.aparelho + (local && local.id === x.id ? " · este aparelho" : "")} texto={"Ativada em " + dia(x.criado) + (x.usado ? " · usada pela última vez em " + dia(x.usado) : "")}>
+          <button type="button" className="pill-btn" onClick={() => remover(x)}>Remover</button>
+        </LinhaConfig>
+      ))}
+      {falha && <div className="form-erro" style={{ margin: "0 20px 16px" }}>{falha}</div>}
+      {abrir && <AtivarDigital usuario={usuario} onFechar={() => setAbrir(false)} onAtivou={carregar} />}
+    </div>
+  );
+}
+/** Depois de entrar com a senha, oferece a digital uma vez neste aparelho. */
+function ConviteDigital({ usuario }) {
+  const { useState, useEffect } = React;
+  const [ver, setVer] = useState(false);
+  const [abrir, setAbrir] = useState(false);
+  useEffect(() => {
+    let vivo = true, t = null;
+    const jaDisse = () => { try { return !!localStorage.getItem(CHAVE_DIGITAL_NAO); } catch (e) { return true; } };
+    if (usuario.simulando || digitalDesteAparelho() || jaDisse()) return undefined;
+    // Só oferece se a função já estiver no ar.
+    t = setTimeout(async () => { if (await aparelhoTemDigital()) { try { await chamarDigital("entrar_inicio"); if (vivo) setVer(true); } catch (e) { /* ainda não publicada */ } } }, 6000);
+    return () => { vivo = false; clearTimeout(t); };
+  }, []);
+  const encerrar = () => { try { localStorage.setItem(CHAVE_DIGITAL_NAO, "1"); } catch (e) { /* nada */ } setVer(false); setAbrir(false); };
+  if (abrir) return <AtivarDigital usuario={usuario} onFechar={encerrar} />;
+  if (!ver) return null;
+  return ReactDOM.createPortal(
+    <div className="digital-convite" role="dialog" aria-label="Entrar com a digital">
+      <span className="digital-icone"><Icone nome="digital" /></span>
+      <div><b>Entrar com a digital?</b><small>Na próxima vez, sem digitar a senha neste aparelho.</small></div>
+      <div className="digital-convite-acoes"><button type="button" className="pill-btn" onClick={encerrar}>Agora não</button><button type="button" className="pill-btn primary" onClick={() => { setVer(false); setAbrir(true); }}>Ativar</button></div>
+    </div>, document.body);
+}
 function ViewConfiguracoes({ usuario }) {
   const { useState, useEffect } = React;
   const ehAdmin = usuario.role === "admin" && !usuario.simulando;
@@ -8055,6 +8253,7 @@ function ViewConfiguracoes({ usuario }) {
                 onSalvo={(novo) => { setPerfil((p) => ({ ...p, ...novo })); setVersaoEditor((v) => v + 1); setMsg({ tipo: "ok", texto: "Perfil salvo." }); }} />
             </div>
           )}
+          <CartaoDigital usuario={usuario} />
         </React.Fragment>
       )}
 
@@ -10069,7 +10268,7 @@ function ViewAvaliacao({ usuario }) {
   const pode = podeGerenciarAtletas(usuario);
   const recarregarAvals = () => carregarAvaliacoesEntrada().then(setAvals).catch(() => setAvals([]));
   function carregar() {
-    limparCacheLeitura && limparCacheLeitura();
+    // Não limpa a memória aqui: toda gravação (minha ou de outra pessoa) já limpa só o que mudou.
     recarregarAvals();
     return Promise.all([db.collection(COL_ATLETAS).get(), carregarPermitido(usuario)])
       .then(([s, d]) => { setTodos(s.docs.map((x) => ({ id: x.id, ...x.data() }))); setDados(d); })
@@ -16358,6 +16557,7 @@ function PainelQTS({ usuario, categoria }) {
   useEffect(() => {
     let vivo = true;
     setQ(null); setCel(null); setErro(null); tocado.current = false; setStatus(null); base.current = null;
+    adiantarCardapio(semana);
     carregarQts(semana).then((d) => { if (!vivo) return; setExiste(!!d); const v = d ? { ...qtsVazio(), ...d } : qtsVazio(); base.current = JSON.parse(JSON.stringify(v)); setQ(v); setSemRegra(false); })
       .catch((e) => { if (!vivo) return; if (erroDePermissao(e)) setSemRegra(true); else setErro(e.message); setQ(qtsVazio()); });
     // Ao vivo: o que outra pessoa salvar aparece aqui, desde que eu não esteja no meio de uma alteração
@@ -16808,7 +17008,15 @@ function baixarPlanoAlimentarPdf(atleta, r, usuario) {
 }
 
 /* ---------- Cardápio semanal do refeitório ---------- */
-async function carregarCardapio(semana) { const s = await db.collection(COL_CARDAPIO).doc(semana).get(); return s.exists ? s.data() : null; }
+/* O QTS mostra o cardápio embaixo: pede os dois juntos, em vez de um esperar o outro. Cada leitura adiantada serve uma vez só. */
+const cardapioAdiantado = { semana: "", em: 0, promessa: null };
+function adiantarCardapio(semana) { const p = lerCardapio(semana); p.catch(() => {}); Object.assign(cardapioAdiantado, { semana, em: Date.now(), promessa: p }); }
+function carregarCardapio(semana) {
+  const a = cardapioAdiantado, p = a.promessa;
+  if (p && a.semana === semana && Date.now() - a.em < 5000) { a.promessa = null; return p; }
+  return lerCardapio(semana);
+}
+async function lerCardapio(semana) { const s = await db.collection(COL_CARDAPIO).doc(semana).get(); return s.exists ? s.data() : null; }
 function cardapioTemConteudo(c) { return !!c && Object.values(c.dias || {}).some((d) => Object.values(d || {}).some((t) => (t || "").trim())); }
 
 function CardapioSemanal({ usuario, somenteLeitura, semanaFixa }) {
@@ -18635,6 +18843,32 @@ function AuthScreen() {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState(() => { const e = erroLoginPendente; erroLoginPendente = null; return e; });
   const [carregando, setCarregando] = useState(false);
+  const [digital, setDigital] = useState(digitalDesteAparelho);
+  const [comSenha, setComSenha] = useState(false);
+  const inicioDigital = React.useRef(null);
+  // O desafio já fica pronto antes do toque (o iPhone só abre a digital logo depois de um toque). Vale 5 minutos.
+  const prepararDigital = () => { const p = { em: Date.now(), promessa: chamarDigital("entrar_inicio") }; p.promessa.catch(() => { if (inicioDigital.current === p) inicioDigital.current = null; }); inicioDigital.current = p; return p; };
+  useEffect(() => {
+    if (!digital) return undefined;
+    let vivo = true;
+    aparelhoTemDigital().then((t) => { if (!vivo) return; if (t) prepararDigital(); else setDigital(null); });
+    return () => { vivo = false; };
+  }, []);
+  async function usarDigital() {
+    setErro(null); setAviso(null); setCarregando(true);
+    try {
+      let p = inicioDigital.current;
+      if (!p || Date.now() - p.em > 4 * 60 * 1000) p = prepararDigital();
+      const ini = await p.promessa;
+      inicioDigital.current = null;
+      await entrarComDigital(ini);
+    } catch (e) {
+      if (e && e.codigo === "NOT_FOUND") { guardarDigital(null); setDigital(null); }
+      setErro(textoErroDigital(e));
+      if (digitalDesteAparelho()) prepararDigital();
+    }
+    setCarregando(false);
+  }
 
   function traduzirErro(codigo) {
     const mapa = {
@@ -18696,14 +18930,21 @@ function AuthScreen() {
       </div>
       <div className="auth-card">
         <div className="auth-card-titulo">{modo === "cadastrar" ? "Primeiro acesso" : "Bem-vindo de volta"}</div>
-        <div className="auth-card-sub">{modo === "cadastrar" ? "Só para quem recebeu convite do administrador. Use o mesmo e-mail do convite." : "Entre com o e-mail e a senha da sua conta."}</div>
+        <div className="auth-card-sub">{modo === "cadastrar" ? "Só para quem recebeu convite do administrador. Use o mesmo e-mail do convite." : digital && !comSenha ? "Use a digital ou o rosto cadastrado neste aparelho." : "Entre com o e-mail e a senha da sua conta."}</div>
         <div className="auth-tabs">
           <button type="button" className={"auth-tab" + (modo === "entrar" ? " active" : "")} onClick={() => setModo("entrar")}>Entrar</button>
           <button type="button" className={"auth-tab" + (modo === "cadastrar" ? " active" : "")} onClick={() => setModo("cadastrar")}>Primeiro acesso</button>
         </div>
         {erro && <div className="auth-erro">{erro}</div>}
         {aviso && <div className="auth-aviso">{aviso}</div>}
-        <form onSubmit={handleSubmit}>
+        {digital && modo === "entrar" && (
+          <div className="auth-digital">
+            <button type="button" className="auth-submit auth-digital-btn" disabled={carregando} onClick={usarDigital}><Icone nome="digital" />{carregando && !comSenha ? "Aguardando a digital..." : "Entrar com a digital"}</button>
+            <small className="auth-dica">{digital.nome ? digital.nome + " · " : ""}{digital.email}</small>
+            {!comSenha && <button type="button" className="auth-link" onClick={() => { setComSenha(true); setEmail((e) => e || digital.email || ""); }}>Entrar com e-mail e senha</button>}
+          </div>
+        )}
+        {!(digital && modo === "entrar" && !comSenha) && <form onSubmit={handleSubmit}>
           {modo === "cadastrar" && (
             <div className="auth-field">
               <label>Nome</label>
@@ -18712,18 +18953,18 @@ function AuthScreen() {
           )}
           <div className="auth-field">
             <label>E-mail</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <input type="email" value={email} autoComplete="username" onChange={(e) => setEmail(e.target.value)} required />
           </div>
           <div className="auth-field">
             <label>Senha</label>
-            <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required minLength={modo === "cadastrar" ? 8 : 6} />
+            <input type="password" autoComplete={modo === "cadastrar" ? "new-password" : "current-password"} value={senha} onChange={(e) => setSenha(e.target.value)} required minLength={modo === "cadastrar" ? 8 : 6} />
             {modo === "cadastrar" && <small className="auth-dica">Pelo menos 8 caracteres, com letras e números.</small>}
           </div>
           <button className="auth-submit" type="submit" disabled={carregando}>
             {carregando ? "Aguenta aí..." : modo === "cadastrar" ? "Criar minha conta" : "Entrar"}
           </button>
-        </form>
-        {modo === "entrar" && <button type="button" className="auth-link" onClick={esqueciSenha}>Esqueci minha senha</button>}
+        </form>}
+        {modo === "entrar" && !(digital && !comSenha) && <button type="button" className="auth-link" onClick={esqueciSenha}>Esqueci minha senha</button>}
         <BotaoInstalarApp className="auth-instalar" rotulo="Instalar o app no celular ou computador" />
         <div className="auth-rodape">Acesso restrito à comissão técnica e aos profissionais do CT.</div>
       </div>
@@ -29747,15 +29988,15 @@ function ViewQuadroDM({ usuario, onNavigate }) {
     if (limpar) limparCacheLeitura(["registros:fisio", "atletas"]);
     try {
       const hoje = hojeISO();
+      db.collection(COL_EVENTOS).where("data", ">=", hoje).where("data", "<=", isoMaisDias(hoje, 7)).get()
+        .then((q) => setJogos(q.docs.map((d) => ({ id: d.id, ...d.data() })).filter((e) => e.tipo === "jogo").sort((x, y) => (x.data || "").localeCompare(y.data || ""))))
+        .catch(() => setJogos([]));
       const setores = ehAdminOuDiretoria(usuario) ? SETORES_DM : SETORES_DM.filter((s) => setoresDoUsuarioEquipe(usuario).includes(s));
       const [lista, regs, grupos] = await Promise.all([carregarAtletas(), carregarTodosRegistros("fisio"),
         Promise.all(setores.map((s) => db.collection(COL_ENCAMINHAMENTOS).where("para_setor", "==", s).get().then((q) => q.docs.map((d) => ({ id: d.id, ...d.data() }))).catch(() => [])))]);
       const lidos = grupos.flat();
       setAtletas(lista); setFisio(regs); setVeEnc(setores.length > 0);
       setEncs(lidos.filter((e) => e.status !== "atendido"));
-      db.collection(COL_EVENTOS).where("data", ">=", hoje).where("data", "<=", isoMaisDias(hoje, 7)).get()
-        .then((q) => setJogos(q.docs.map((d) => ({ id: d.id, ...d.data() })).filter((e) => e.tipo === "jogo").sort((x, y) => (x.data || "").localeCompare(y.data || ""))))
-        .catch(() => setJogos([]));
     } catch (e) { setErro(e.message); }
   }
   useEffect(() => { carregar(); }, []);
@@ -44992,6 +45233,7 @@ function AppLogado({ usuario }) {
         <SeletorDataHoraRaiz />
         <EditorAtletaRapido usuario={usuario} /><LancarRapidoAtleta usuario={usuario} />
         <AvisoDoEventoGlobal usuario={usuario} />
+        <ConviteDigital usuario={usuario} />
         <EncaminharGlobal usuario={usuario} />
         {usuarioEhEquipe(usuario) && <LembretesDiarios usuario={usuario} onNavigate={navegar} />}
         <BuscaRapida usuario={usuario} aberta={buscaAberta} onFechar={fecharBusca} onNavigate={navegar} />
