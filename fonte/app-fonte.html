@@ -1873,6 +1873,21 @@ body.caixa-aberta{overflow:hidden;}
 .qe-alca.ctrl{fill:#7DD3FC;}
 .qe-alca-linha{stroke:#7DD3FC; pointer-events:none;}
 .qe-status{position:absolute; left:50%; bottom:12px; transform:translateX(-50%); padding:7px 14px; border-radius:999px; background:rgba(5,10,20,0.75); color:var(--mn-text-2); font-size:12.5px; white-space:nowrap; max-width:calc(100% - 24px); overflow:hidden; text-overflow:ellipsis; pointer-events:none;}
+.qe-area.modo-mao .qe-svg, .qe-area.modo-mao .quadro-item{cursor:grab;}
+.qe-sel-caixa.trava{stroke:#FBBF24;}
+.qe-ajudas{position:absolute; left:14px; bottom:12px; display:flex; flex-wrap:wrap; gap:6px; z-index:2;}
+.qe-ajudas .qe-btn{background:rgba(5,10,20,0.82); color:#fff; border:1px solid rgba(255,255,255,0.14); min-height:34px;}
+.qe-ajudas .qe-btn:hover:not(:disabled){background:rgba(30,41,59,0.95);}
+.qe-ajudas .qe-btn.on, .qe-ajudas .qe-btn.on:hover:not(:disabled){background:#fff; color:var(--pitch-800);}
+.qe-so-cel{display:none;} .qe-zoom{display:flex; gap:3px;} .qe-zoom .qe-btn:nth-child(2){min-width:54px; justify-content:center;}
+.qe-menu{position:fixed; z-index:5; min-width:230px; padding:6px; background:#fff; color:var(--ink); border-radius:12px; box-shadow:0 18px 44px rgba(0,0,0,.35); animation:mov-surge .12s ease;}
+.qe-menu button{display:flex; width:100%; justify-content:space-between; align-items:center; gap:18px; padding:8px 10px; border:none; background:none; font:inherit; font-size:13.5px; color:inherit; border-radius:8px; cursor:pointer; text-align:left;}
+.qe-menu button:hover{background:var(--surface-2);} .qe-menu button.perigo{color:var(--vermelho);} .qe-menu kbd{font:inherit; font-size:11.5px; color:var(--muted);}
+.qe-alinhar{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px;} .qe-alinhar .qe-btn{justify-content:center; padding:8px 0; min-width:0;} .qe-alinhar svg{width:18px; height:18px;}
+.qe-par{display:flex; gap:8px;} .qe-par input{width:0; flex:1;}
+.qe-repetir{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;} .qe-repetir label{display:flex; flex-direction:column; gap:3px; font-size:11.5px; color:var(--muted);} .qe-repetir input{width:100%; padding:8px; border:1px solid var(--line); border-radius:9px; font:inherit; font-size:14px; color:var(--ink);} .qe-repetir .qe-btn{grid-column:1 / -1; justify-content:center;}
+.qe-form{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px;} .qe-form > *{min-width:0;} .qe-form > :nth-last-child(2), .qe-form > .qe-btn{grid-column:1 / -1; justify-content:center;}
+.qe-grupo.qe-vistas{background:none; padding:0; gap:6px;} .qe-vistas .qe-btn:not(.on){background:rgba(255,255,255,0.07);}
 .qe-props{position:relative; width:260px; background:#fff; color:var(--ink); border-left:1px solid var(--line); transition:width .2s ease;}
 .qe-props.fechado{width:0;}
 .qe-props.fechado .qe-props-corpo{display:none;}
@@ -1895,8 +1910,13 @@ body.caixa-aberta{overflow:hidden;}
 .qe-btn.mini{font-size:12px; padding:7px 10px;}
 .qe-ajuda{display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--muted); background:var(--surface-2); border-radius:12px; padding:12px;}
 .qe-ajuda b{color:var(--ink-2); font-size:12px;}
-@media (max-width: 900px){
-  .qe-topo{gap:6px; padding:8px 10px;}
+@media (max-width: 900px), (max-height: 500px){
+  .qe-topo{gap:6px; padding:8px 10px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;}
+  .qe-topo::-webkit-scrollbar{display:none;}
+  .qe-topo > *{flex:none;}
+  .qe-topo .qe-btn{white-space:nowrap;}
+  .qe-topo .qe-btn.primario{position:sticky; right:0; margin-left:auto; box-shadow:0 0 0 14px var(--mn-900);}
+  .qe-so-cel{display:inline-flex;}
   .qe-titulo{display:none;}
   .qe-vistas .qe-btn{padding:7px 8px; font-size:12px;}
   .qe-corpo{grid-template-columns:1fr; grid-template-rows:1fr auto auto;}
@@ -1904,13 +1924,25 @@ body.caixa-aberta{overflow:hidden;}
   .qe-ferr-grupo{display:flex; gap:4px; padding-right:10px; border-right:1px solid var(--mn-line);}
   .qe-ferr-grupo:last-child{border-right:none;}
   .qe-ferr-titulo{display:none;}
-  .qe-props:not(.tem-sel){display:none;}
   .qe-props-alca{display:none;}
   .qe-area{grid-row:1; padding:8px;}
   .qe-props{grid-row:2; width:auto; max-height:38vh; border-left:none; border-top:1px solid var(--line);}
   .qe-props.fechado{max-height:0; width:auto;}
   .qe-props-alca{left:auto; right:12px; top:-30px; width:44px; height:30px; border-radius:10px 10px 0 0; transform:rotate(0);}
   .qe-status{font-size:11px; bottom:6px;}
+  .qe-ajudas{left:8px; right:8px; bottom:auto; top:8px;}
+  .qe-ajudas .qe-btn{min-height:38px;}
+}
+@media (max-height: 500px) and (orientation: landscape){
+  .qe-topo{padding:5px 10px;}
+  .qe-corpo{grid-template-columns:auto 1fr auto; grid-template-rows:minmax(0,1fr);}
+  .qe-ferramentas{grid-row:1; flex-direction:column; overflow-x:hidden; overflow-y:auto; border-top:none; border-right:1px solid var(--mn-line); padding:6px;}
+  .qe-ferr-grupo{flex-direction:column; padding:0 0 8px; border-right:none; border-bottom:1px solid var(--mn-line);}
+  .qe-props{grid-row:1; width:250px; max-height:none; border-top:none;}
+  .qe-props.fechado{width:0; max-height:none;}
+  .qe-ajudas{right:auto; width:62px; flex-direction:column; align-items:stretch; gap:4px;} .qe-ajudas .qe-btn{justify-content:center; padding:6px 4px; min-height:36px;} .qe-zoom{flex-direction:column;}
+  .qe-area{padding:6px 6px 6px 78px;}
+  .qe-status{display:none;}
 }
 .chip-filtro{border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font:inherit; font-size:12.5px; font-weight:700; color:var(--muted); cursor:pointer;}
 .chip-filtro.on{background:#1E7446; border-color:#1E7446; color:#fff;}
@@ -38201,6 +38233,160 @@ function moverItem(it, dx, dy) {
   return { ...it, x: it.x + dx, y: it.y + dy };
 }
 const r1 = (v) => Math.round(v * 10) / 10;
+const r2q = (v) => Math.round(v * 100) / 100;
+const metros = (v) => r1(v).toLocaleString("pt-BR") + " m";
+
+/* ---------- Ajudas do editor: ímã, guias, espelho, grupos, formações ---------- */
+/** Posições que interessam para alinhar uma peça: o centro; nas formas, também as bordas; nas setas, as pontas. */
+function eixosItem(it) {
+  if (ehLinha(it)) return { xs: [it.x1, it.x2], ys: [it.y1, it.y2] };
+  if (ehForma(it)) { const b = bboxItem(it); return { xs: [b.x, b.x + b.w / 2, b.x + b.w], ys: [b.y, b.y + b.h / 2, b.y + b.h] }; }
+  return { xs: [it.x], ys: [it.y] };
+}
+function caixaDosEixos(lista) {
+  const xs = lista.flatMap((i) => eixosItem(i).xs), ys = lista.flatMap((i) => eixosItem(i).ys);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
+}
+function eixosCampo(limpo) {
+  const L = CAMPO_L, A = CAMPO_A, m = A / 2;
+  return limpo ? { xs: [0, L / 2, L], ys: [0, m, A] }
+    : { xs: [0, 5.5, 11, 16.5, L / 2, L - 16.5, L - 11, L - 5.5, L], ys: [0, m - 20.16, m - 9.16, m, m + 9.16, m + 20.16, A] };
+}
+/** Ímã: quanto falta andar para alinhar "movendo" com as outras peças, com o campo, com espaços iguais ou com a grade. */
+function calcularIma(movendo, outros, op) {
+  const tol = op.tol, cb = caixaDosEixos(movendo), guias = [], saida = { dx: 0, dy: 0, guias }, achado = {};
+  const campo = eixosCampo(op.limpo);
+  ["x", "y"].forEach((e) => {
+    const o = e === "x" ? "y" : "x", tam = e === "x" ? "w" : "h", tamO = e === "x" ? "h" : "w";
+    const meus = cb[tam] > 0.05 ? [cb[e], cb[e] + cb[tam] / 2, cb[e] + cb[tam]] : [cb[e]];
+    let melhor = null;
+    const tentar = (meu, alvo, peso, extra) => { const d = alvo - meu, n = Math.abs(d) + peso; if (Math.abs(d) <= tol && (!melhor || n < melhor.n - 1e-6)) melhor = { d, n, alvo, ...extra }; };
+    if (op.ima) {
+      outros.forEach((it) => eixosItem(it)[e + "s"].forEach((v) => meus.forEach((m) => tentar(m, v, 0, { tipo: "peca" }))));
+      campo[e + "s"].forEach((v) => { if (v >= op.caixa[e] - 0.1 && v <= op.caixa[e] + op.caixa[tam] + 0.1) meus.forEach((m) => tentar(m, v, tol * 0.25, { tipo: "campo" })); });
+      // Espaços iguais: peças na mesma fila (ou coluna)
+      const centro = cb[e] + cb[tam] / 2, oc = cb[o] + cb[tamO] / 2;
+      const fila = Array.from(new Set(outros.filter((it) => !ehLinha(it) && !ehForma(it) && Math.abs(it[o] - oc) <= tol * 1.5).map((it) => r2q(it[e])))).sort((a, b) => a - b);
+      for (let i = 0; i < fila.length - 1; i++) {
+        const a = fila[i], b = fila[i + 1], v = b - a;
+        if (v < 1.5) continue;
+        tentar(centro, b + v, tol * 0.15, { tipo: "espaco", pares: [[a, b], [b, b + v]] });
+        tentar(centro, a - v, tol * 0.15, { tipo: "espaco", pares: [[a - v, a], [a, b]] });
+        if (v > 4) tentar(centro, a + v / 2, tol * 0.15, { tipo: "espaco", pares: [[a, a + v / 2], [a + v / 2, b]] });
+      }
+    }
+    if (!melhor && op.grade) { const v = Math.round(meus[0] / op.grade) * op.grade; melhor = { d: v - meus[0], tipo: "grade" }; }
+    if (melhor) { saida["d" + e] = melhor.d; achado[e] = melhor; }
+  });
+  // Guias desenhadas depois do ajuste dos dois eixos
+  const nb = { x: cb.x + saida.dx, y: cb.y + saida.dy, w: cb.w, h: cb.h };
+  ["x", "y"].forEach((e) => {
+    const g = achado[e];
+    if (!g || g.tipo === "grade") return;
+    const o = e === "x" ? "y" : "x", tamO = e === "x" ? "h" : "w";
+    if (g.tipo === "espaco") { const pos = nb[o] + nb[tamO] / 2; g.pares.forEach(([a, b]) => guias.push({ tipo: "espaco", eixo: e, a, b, pos, texto: metros(b - a) })); return; }
+    const perto = outros.filter((it) => eixosItem(it)[e + "s"].some((v) => Math.abs(v - g.alvo) < 0.06)).flatMap((it) => eixosItem(it)[o + "s"]);
+    if (!perto.length) guias.push({ tipo: "campo", eixo: e, v: g.alvo, a: op.caixa[o], b: op.caixa[o] + op.caixa[tamO] });
+    else { const t = [...perto, nb[o], nb[o] + nb[tamO]]; guias.push({ tipo: "peca", eixo: e, v: g.alvo, a: Math.min(...t) - 2.5, b: Math.max(...t) + 2.5 }); }
+  });
+  return saida;
+}
+/** Ponta de seta perto de um jogador ou da bola: encosta na borda da peça e fica ligada a ela. */
+function raioLigacao(it) { return (it.tipo === "bola" ? 1.7 : 3) * (it.escala || 1); }
+function ligarPonta(p, outra, itens, tol) {
+  let melhor = null;
+  itens.forEach((it) => { if (!PECAS_JOGADOR.includes(it.tipo) && it.tipo !== "bola") return; const d = Math.hypot(it.x - p.x, it.y - p.y), r = raioLigacao(it); if (d <= r + tol && (!melhor || d < melhor.d)) melhor = { it, d, r }; });
+  if (!melhor) return null;
+  const { it, r } = melhor, dx = outra.x - it.x, dy = outra.y - it.y, L = Math.hypot(dx, dy);
+  if (L < r + 0.5) return null;
+  return { x: r2q(it.x + (dx / L) * r), y: r2q(it.y + (dy / L) * r), id: it.id };
+}
+function angulo45(ini, p) { const a = Math.round(Math.atan2(p.y - ini.y, p.x - ini.x) / (Math.PI / 4)) * (Math.PI / 4), L = Math.hypot(p.x - ini.x, p.y - ini.y); return { x: r2q(ini.x + Math.cos(a) * L), y: r2q(ini.y + Math.sin(a) * L) }; }
+/** Move as peças escolhidas; a ponta da seta ligada a uma delas vai junto. */
+function moverPecas(itens, ids, dx, dy) {
+  const travadas = new Set(itens.filter((i) => i.trava).map((i) => i.id)), s = new Set(ids.filter((i) => !travadas.has(i)));
+  return itens.map((it) => {
+    if (s.has(it.id)) return moverItem(it, dx, dy);
+    if (!ehLinha(it) || it.trava) return it;
+    const a = it.lig1 && s.has(it.lig1), b = it.lig2 && s.has(it.lig2);
+    if (!a && !b) return it;
+    const k = a && b ? 1 : 0.5;
+    return { ...it, ...(a ? { x1: it.x1 + dx, y1: it.y1 + dy } : {}), ...(b ? { x2: it.x2 + dx, y2: it.y2 + dy } : {}), ...(it.cx !== undefined ? { cx: it.cx + dx * k, cy: it.cy + dy * k } : {}) };
+  });
+}
+/** Seta movida sozinha se solta das peças que ficaram. */
+function soltarLigacoes(itens, ids) {
+  const s = new Set(ids);
+  return itens.map((it) => { if (!ehLinha(it) || !s.has(it.id) || (!it.lig1 && !it.lig2)) return it; const n = { ...it }; if (n.lig1 && !s.has(n.lig1)) delete n.lig1; if (n.lig2 && !s.has(n.lig2)) delete n.lig2; return n; });
+}
+function espelharItem(it, eixo, c) {
+  const X = eixo === "x", f = (v) => r2q(2 * c - v);
+  if (ehLinha(it)) {
+    const b = it.tipo === "curva" && it.cx === undefined ? { ...it, cx: (it.x1 + it.x2) / 2, cy: (it.y1 + it.y2) / 2 - 6 } : it;
+    return X ? { ...b, x1: f(b.x1), x2: f(b.x2), ...(b.cx !== undefined ? { cx: f(b.cx) } : {}) } : { ...b, y1: f(b.y1), y2: f(b.y2), ...(b.cy !== undefined ? { cy: f(b.cy) } : {}) };
+  }
+  if (ehForma(it)) return X ? { ...it, x: f(it.x + it.w) } : { ...it, y: f(it.y + it.h) };
+  const giro = it.tipo === "texto" || !it.rot ? {} : { rot: ((X ? -it.rot : 180 - it.rot) + 540) % 360 - 180 };
+  return X ? { ...it, x: f(it.x), ...giro } : { ...it, y: f(it.y), ...giro };
+}
+/** Cópia com identidade nova: mantém os grupos e as ligações entre as próprias cópias. */
+function clonarPecas(lista, todos) {
+  const mapa = {}, grupos = {}, maior = {};
+  lista.forEach((it) => { mapa[it.id] = idCurto(); if (it.g && !grupos[it.g]) grupos[it.g] = idCurto(); });
+  return lista.map((it) => {
+    const n = { ...it, id: mapa[it.id] };
+    if (n.g) n.g = grupos[n.g];
+    ["lig1", "lig2"].forEach((k) => { if (n[k]) { if (mapa[n[k]]) n[k] = mapa[n[k]]; else delete n[k]; } });
+    delete n.trava;
+    if (PECAS_JOGADOR.includes(n.tipo)) {
+      if (maior[n.tipo] === undefined) maior[n.tipo] = Math.max(0, ...todos.filter((x) => x.tipo === n.tipo).map((x) => parseInt(x.num, 10)).filter((v) => !isNaN(v)));
+      n.num = String(++maior[n.tipo]);
+    }
+    return n;
+  });
+}
+/** Um grupo conta como uma peça só na hora de alinhar e distribuir. */
+function blocosDaSelecao(lista) { const m = new Map(); lista.forEach((it) => { const k = it.g || it.id; if (!m.has(k)) m.set(k, []); m.get(k).push(it); }); return Array.from(m.values()); }
+function alinharPecas(itens, ids, modo) {
+  const blocos = blocosDaSelecao(itens.filter((i) => ids.includes(i.id))), t = caixaDosEixos(blocos.flat());
+  return blocos.reduce((r, b) => {
+    const c = caixaDosEixos(b);
+    const dx = modo === "esq" ? t.x - c.x : modo === "dir" ? t.x + t.w - c.x - c.w : modo === "meioX" ? t.x + t.w / 2 - c.x - c.w / 2 : 0;
+    const dy = modo === "topo" ? t.y - c.y : modo === "base" ? t.y + t.h - c.y - c.h : modo === "meioY" ? t.y + t.h / 2 - c.y - c.h / 2 : 0;
+    return moverPecas(r, b.map((i) => i.id), dx, dy);
+  }, itens);
+}
+function distribuirPecas(itens, ids, e) {
+  const tam = e === "x" ? "w" : "h";
+  const b = blocosDaSelecao(itens.filter((i) => ids.includes(i.id))).map((l) => { const c = caixaDosEixos(l); return { ids: l.map((i) => i.id), c: c[e] + c[tam] / 2 }; }).sort((p, q) => p.c - q.c);
+  if (b.length < 3) return itens;
+  const passo = (b[b.length - 1].c - b[0].c) / (b.length - 1);
+  return b.reduce((r, x, i) => { const d = b[0].c + passo * i - x.c; return moverPecas(r, x.ids, e === "x" ? d : 0, e === "y" ? d : 0); }, itens);
+}
+function circuloPecas(itens, ids) {
+  const l = itens.filter((i) => ids.includes(i.id) && !ehLinha(i) && !ehForma(i) && !i.trava);
+  if (l.length < 3) return itens;
+  const mx = l.reduce((a, i) => a + i.x, 0) / l.length, my = l.reduce((a, i) => a + i.y, 0) / l.length;
+  const raio = Math.max(l.length * 0.95, 5, Math.min(14, l.reduce((a, i) => a + Math.hypot(i.x - mx, i.y - my), 0) / l.length));
+  const ord = l.map((i) => ({ i, a: (Math.atan2(i.y - my, i.x - mx) + Math.PI * 2.5) % (Math.PI * 2) })).sort((p, q) => p.a - q.a);
+  return ord.reduce((r, { i }, k) => { const a = (k / l.length) * Math.PI * 2 - Math.PI / 2; return moverPecas(r, [i.id], r2q(mx + raio * Math.cos(a)) - i.x, r2q(my + raio * Math.sin(a)) - i.y); }, itens);
+}
+const FORMACOES_QUADRO = ["4-3-3", "4-4-2", "4-2-3-1", "4-1-4-1", "3-5-2", "3-4-3", "5-3-2"];
+/** Onze jogadores na formação, dentro da parte visível do campo. lado: "esq" ataca para a direita; "dir" ataca para a esquerda. */
+function pecasFormacao(formacao, tipo, lado, cx) {
+  const linhas = [1, ...formacao.split("-").map(Number)], m = CAMPO_A / 2, todo = cx.w > 80;
+  const ini = Math.max(0, cx.x), fim = Math.min(CAMPO_L, cx.x + cx.w);
+  const de = lado === "esq" ? ini + 4 : fim - 4, ate = todo ? CAMPO_L / 2 + (lado === "esq" ? -4 : 4) : lado === "esq" ? fim - 9 : ini + 5;
+  let n = 0;
+  return linhas.flatMap((q, i) => Array.from({ length: q }, (_, k) => {
+    const larg = q === 1 ? 0 : Math.min(54, 15 * (q - 1) + 3), y = q === 1 ? m : m - larg / 2 + (larg * k) / (q - 1);
+    return { id: idCurto(), tipo, x: r1(de + ((ate - de) * i) / (linhas.length - 1)), y: r1(lado === "esq" ? y : CAMPO_A - y), num: String(++n) };
+  }));
+}
+/** O que foi copiado vale também para o desenho de outra atividade. */
+const COPIA_QUADRO = { itens: [] };
+function lerAjudasQuadro() { try { const a = JSON.parse(localStorage.getItem("ct_quadro_ajudas") || "{}"); return { ima: a.ima !== false, grade: [0, 1, 5].includes(a.grade) ? a.grade : 0 }; } catch (e) { return { ima: true, grade: 0 }; } }
 
 /** Desenho de uma peça em SVG (o mesmo no editor e na miniatura). */
 function PecaQuadro({ it, numero, onPointerDown, selecionado }) {
@@ -38357,14 +38543,97 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
   const [rascunho, setRascunho] = useState(null);
   const [caixaSel, setCaixaSel] = useState(null);
   const [alterado, setAlterado] = useState(false);
-  const [painelAberto, setPainelAberto] = useState(true);
+  const [painelAberto, setPainelAberto] = useState(() => !window.matchMedia("(max-width: 900px), (max-height: 500px)").matches); // em tela pequena só abre no botão, para o campo não encolher no meio do arraste
   const area = useRef(null);
   const svgRef = useRef(null);
   const arr = useRef(null);
-  const copia = useRef(null);
+  const [ajudas, setAjudas] = useState(lerAjudasQuadro);
+  const mudarAjuda = (m) => setAjudas((a) => { const n = { ...a, ...m }; try { localStorage.setItem("ct_quadro_ajudas", JSON.stringify(n)); } catch (e) { /* nada */ } return n; });
+  const [guias, setGuias] = useState([]);
+  const [fantasma, setFantasma] = useState(null); // prévia da peça antes do toque (mouse)
+  const [vista, setVista] = useState({ z: 1, x: 0, y: 0 }); // zoom e canto visível
+  const [menu, setMenu] = useState(null);
+  const [espaco, setEspaco] = useState(false);
+  const [repetir, setRepetir] = useState({ col: 4, lin: 1, dist: 5 });
+  const [form, setForm] = useState({ f: "4-3-3", time: "a", lado: "esq" });
+  const cursor = useRef(null);
+  const dedos = useRef(new Map());
   const itensRef = useRef(itens); itensRef.current = itens;
   const clipId = useClipQuadro();
   const cx = caixaCampo(campo);
+  const base = { x: cx.x, y: cx.y - 2, w: cx.w, h: cx.h + 4 };
+  const vb = vista.z === 1 ? base : { x: vista.x, y: vista.y, w: base.w / vista.z, h: base.h / vista.z };
+  const zoomTraco = vb.w / 100;
+  /** Zoom em volta de um ponto do campo, sem sair da área do desenho. */
+  function irPara(z, foco, naTela) {
+    const nz = Math.max(1, Math.min(6, z));
+    if (nz <= 1.01) { setVista({ z: 1, x: 0, y: 0 }); return; }
+    const w = base.w / nz, h = base.h / nz, f = foco || { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
+    const px = naTela ? naTela.x : (f.x - vb.x) / vb.w, py = naTela ? naTela.y : (f.y - vb.y) / vb.h;
+    setVista({ z: nz, x: Math.max(base.x, Math.min(base.x + base.w - w, f.x - px * w)), y: Math.max(base.y, Math.min(base.y + base.h - h, f.y - py * h)) });
+  }
+  const rodaRef = useRef(null);
+  rodaRef.current = (e) => { e.preventDefault(); irPara(vista.z * Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * 0.0022), ponto(e)); };
+  useEffect(() => { setVista({ z: 1, x: 0, y: 0 }); }, [campo]);
+  useEffect(() => {
+    const el = svgRef.current; if (!el) return undefined;
+    const roda = (e) => rodaRef.current(e);
+    el.addEventListener("wheel", roda, { passive: false });
+    return () => el.removeEventListener("wheel", roda);
+  }, []);
+  /** Ajuste do ímã para as peças em movimento. Ctrl segura o ímã desligado. */
+  function ima(movendo, outros, e) {
+    if ((e && (e.ctrlKey || e.metaKey)) || (!ajudas.ima && !ajudas.grade) || !movendo.length) { setGuias([]); return { dx: 0, dy: 0 }; }
+    const a = calcularIma(movendo, outros, { tol: (e && e.pointerType === "touch" ? 1.5 : 0.7) * zoomTraco, ima: ajudas.ima, grade: ajudas.grade, limpo: linhasQ === "limpo", caixa: base });
+    setGuias(a.guias); return a;
+  }
+  function comGrupo(ids) { const l = itensRef.current, g = new Set(l.filter((i) => i.g && ids.includes(i.id)).map((i) => i.g)); return g.size ? l.filter((i) => ids.includes(i.id) || (i.g && g.has(i.g))).map((i) => i.id) : ids; }
+  function adicionar(novos) {
+    if (!novos.length) return false;
+    if (itensRef.current.length + novos.length > 200) { avisoApp("O desenho aceita até 200 peças."); return false; }
+    aplicar([...itensRef.current, ...novos]); setSel(novos.map((x) => x.id)); setFerr("mover"); return true;
+  }
+  function copiar() { if (selecionados.length) COPIA_QUADRO.itens = JSON.parse(JSON.stringify(selecionados)); }
+  function colar() {
+    const l = COPIA_QUADRO.itens; if (!l.length) return;
+    const c = caixaDosEixos(l), p = cursor.current;
+    const dentro = p && p.x > vb.x && p.x < vb.x + vb.w && p.y > vb.y && p.y < vb.y + vb.h;
+    const dx = dentro ? r1(p.x - c.x - c.w / 2) : 4, dy = dentro ? r1(p.y - c.y - c.h / 2) : 4;
+    adicionar(clonarPecas(l, itensRef.current).map((it) => moverItem(it, dx, dy)));
+  }
+  function agrupar() { if (sel.length > 1) mudarSel({ g: idCurto() }); }
+  function desagrupar() { aplicar(itens.map((it) => { if (!sel.includes(it.id) || !it.g) return it; const n = { ...it }; delete n.g; return n; })); }
+  function travar() { const ligar = !selecionados.every((i) => i.trava); aplicar(itens.map((it) => { if (!sel.includes(it.id)) return it; const n = { ...it }; if (ligar) n.trava = true; else delete n.trava; return n; })); }
+  function espelhar(eixo) { const c = caixaDosEixos(selecionados), m = eixo === "x" ? c.x + c.w / 2 : c.y + c.h / 2; aplicar(soltarLigacoes(itens, sel).map((it) => (sel.includes(it.id) && !it.trava ? espelharItem(it, eixo, m) : it))); }
+  function copiarEspelhado(eixo) { adicionar(clonarPecas(selecionados, itens).map((it) => espelharItem(it, eixo, eixo === "x" ? CAMPO_L / 2 : CAMPO_A / 2))); }
+  function repetirSel() {
+    const inteiro = (v) => Math.max(1, Math.min(12, Math.round(Number(v)) || 1)), col = inteiro(repetir.col), lin = inteiro(repetir.lin), d = Math.max(0.5, Number(repetir.dist) || 5);
+    const novos = [], antes = sel; let todos = itensRef.current;
+    for (let l = 0; l < lin; l++) for (let c = 0; c < col; c++) { if (!l && !c) continue; const k = clonarPecas(selecionados, todos).map((it) => moverItem(it, c * d, l * d)); novos.push(...k); todos = [...todos, ...k]; }
+    if (adicionar(novos)) setSel([...antes, ...novos.map((x) => x.id)]);
+  }
+  function renumerar() {
+    const cont = {}, n = {};
+    selecionados.forEach((i) => { if (PECAS_JOGADOR.includes(i.tipo)) { cont[i.tipo] = (cont[i.tipo] || 0) + 1; n[i.id] = String(cont[i.tipo]); } });
+    aplicar(itens.map((it) => (n[it.id] ? { ...it, num: n[it.id] } : it)));
+  }
+  /** Baixa (ou compartilha, no celular) o desenho como imagem, sem as marcas do editor. */
+  async function baixarImagem() {
+    try {
+      const c = svgRef.current.cloneNode(true);
+      c.querySelectorAll(".qe-aux, .qe-sel-caixa, .qe-alca, .qe-alca-linha, .qe-caixa").forEach((x) => x.remove());
+      const L = 2100, A = Math.round((L * base.h) / base.w);
+      c.removeAttribute("class"); c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.setAttribute("font-family", "Arial, sans-serif");
+      c.setAttribute("viewBox", [base.x, base.y, base.w, base.h].join(" ")); c.setAttribute("width", L); c.setAttribute("height", A);
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml" }));
+      const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+      const tela = document.createElement("canvas"); tela.width = L; tela.height = A; tela.getContext("2d").drawImage(img, 0, 0, L, A); URL.revokeObjectURL(url);
+      const blob = await new Promise((ok) => tela.toBlob(ok, "image/png")), nome = "Desenho_da_atividade.png";
+      const arq = typeof File === "function" ? new File([blob], nome, { type: "image/png" }) : null;
+      if (arq && window.matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [arq] })) { try { await navigator.share({ files: [arq] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    } catch (e) { avisoApp("Não consegui gerar a imagem do desenho."); }
+  }
 
   useVoltar(true, () => fechar());
   useEffect(() => { document.body.classList.add("caixa-aberta"); return () => document.body.classList.remove("caixa-aberta"); }, []);
@@ -38374,12 +38643,8 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
   function desfazer() { setHist((h) => { if (!h.passado.length) return h; const ant = h.passado[h.passado.length - 1]; const atual = itensRef.current; setItensRaw(ant); setSel([]); return { passado: h.passado.slice(0, -1), futuro: [atual, ...h.futuro] }; }); }
   function refazer() { setHist((h) => { if (!h.futuro.length) return h; const prox = h.futuro[0]; const atual = itensRef.current; setItensRaw(prox); setSel([]); return { passado: [...h.passado, atual], futuro: h.futuro.slice(1) }; }); }
   const selecionados = itens.filter((it) => sel.includes(it.id));
-  function excluirSel() { if (!sel.length) return; aplicar(itens.filter((it) => !sel.includes(it.id))); setSel([]); }
-  function duplicar(lista, dx) {
-    const novos = (lista || selecionados).map((it) => ({ ...moverItem(it, dx === undefined ? 3 : dx, dx === undefined ? 3 : dx), id: idCurto(), ...(PECAS_JOGADOR.includes(it.tipo) ? { num: proximoNumero(it.tipo, itensRef.current) } : {}) }));
-    if (!novos.length) return;
-    aplicar([...itensRef.current, ...novos]); setSel(novos.map((x) => x.id));
-  }
+  function excluirSel() { if (!selecionados.some((i) => !i.trava)) return; aplicar(itens.filter((it) => !sel.includes(it.id) || it.trava)); setSel([]); }
+  function duplicar() { adicionar(clonarPecas(selecionados, itensRef.current).map((it) => moverItem(it, 3, 3))); }
   function proximoNumero(tipo, lista) {
     const usados = lista.filter((x) => x.tipo === tipo).map((x) => parseInt(x.num, 10)).filter((n) => !isNaN(n));
     return String((usados.length ? Math.max(...usados) : 0) + 1);
@@ -38397,34 +38662,46 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
 
   useEffect(() => {
     function tecla(e) {
-      const t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      const t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
       const ctrl = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
       if (ctrl && k === "z" && !e.shiftKey) { e.preventDefault(); desfazer(); }
       else if ((ctrl && k === "y") || (ctrl && e.shiftKey && k === "z")) { e.preventDefault(); refazer(); }
-      else if (ctrl && k === "c") { copia.current = selecionados.map((x) => ({ ...x })); }
-      else if (ctrl && k === "v") { if (copia.current && copia.current.length) { e.preventDefault(); duplicar(copia.current, 4); } }
+      else if (ctrl && k === "c") copiar();
+      else if (ctrl && k === "x") { if (sel.length) { e.preventDefault(); copiar(); excluirSel(); } }
+      else if (ctrl && k === "v") { if (COPIA_QUADRO.itens.length) { e.preventDefault(); colar(); } }
+      else if (ctrl && k === "g") { e.preventDefault(); if (e.shiftKey) desagrupar(); else agrupar(); }
+      else if (ctrl && k === "l") { e.preventDefault(); if (sel.length) travar(); }
+      else if (k === " ") { e.preventDefault(); /* nos botões, o Enter aciona */ if (!espaco) setEspaco(true); }
+      else if (!ctrl && (k === "+" || k === "=")) { e.preventDefault(); irPara(vista.z * 1.25); }
+      else if (!ctrl && k === "-") { e.preventDefault(); irPara(vista.z / 1.25); }
+      else if (!ctrl && k === "0") { e.preventDefault(); irPara(1); }
+      else if (!ctrl && !e.altKey && k === "i") mudarAjuda({ ima: !ajudas.ima });
+      else if (!ctrl && !e.altKey && k === "q") mudarAjuda({ grade: ajudas.grade === 0 ? 1 : ajudas.grade === 1 ? 5 : 0 });
+      else if (!ctrl && !e.altKey && k === "h" && sel.length) espelhar("x");
+      else if (!ctrl && !e.altKey && k === "j" && sel.length) espelhar("y");
       else if (ctrl && k === "d") { e.preventDefault(); duplicar(); }
-      else if (ctrl && k === "a") { e.preventDefault(); setSel(itens.map((x) => x.id)); }
+      else if (ctrl && k === "a") { e.preventDefault(); setFerr("mover"); setSel(itens.filter((x) => !x.trava).map((x) => x.id)); }
       else if (k === "delete" || k === "backspace") { e.preventDefault(); excluirSel(); }
       else if (ctrl && k === "enter") { e.preventDefault(); concluir(); }
-      else if (k === "escape") { if (sel.length) setSel([]); else if (ferr !== "mover") setFerr("mover"); else fechar(); }
+      else if (k === "escape") { if (menu) setMenu(null); else if (arr.current && arr.current.antes) { setItensRaw(arr.current.antes); setSel([]); setGuias([]); arr.current = null; } else if (sel.length) setSel([]); else if (ferr !== "mover") setFerr("mover"); else fechar(); }
       else if (k === "tab" && t === svgRef.current && itens.length && sel.length) {
         // Tab no campo: passa de peça em peça (Esc solta a peça e o Tab volta a sair do campo)
         const i = itens.findIndex((x) => x.id === sel[sel.length - 1]);
         const j = (i + (e.shiftKey ? -1 : 1) + itens.length) % itens.length;
-        e.preventDefault(); setFerr("mover"); setSel([itens[j].id]);
+        e.preventDefault(); setFerr("mover"); setSel(comGrupo([itens[j].id]));
       }
       else if (k === "enter" && ferr !== "mover") { e.preventDefault(); colocarNoCentro(ferr); }
       else if ((k === "enter" || k.startsWith("arrow")) && t === svgRef.current && !sel.length && itens.length) { e.preventDefault(); setSel([itens[0].id]); }
       else if (!ctrl && !e.altKey && TECLAS_FERRAMENTA[k]) { e.preventDefault(); setFerr(TECLAS_FERRAMENTA[k]); if (TECLAS_FERRAMENTA[k] !== "mover") setSel([]); }
       else if (k.startsWith("arrow") && sel.length) {
-        e.preventDefault(); const d = e.shiftKey ? 2 : 0.5;
+        e.preventDefault(); const d = e.shiftKey ? 2 : ajudas.grade || 0.5;
         const dx = k === "arrowleft" ? -d : k === "arrowright" ? d : 0, dy = k === "arrowup" ? -d : k === "arrowdown" ? d : 0;
-        mudarSel((it) => moverItem(it, dx, dy));
+        aplicar(moverPecas(soltarLigacoes(itens, sel), sel, dx, dy));
       }
     }
-    window.addEventListener("keydown", tecla);
-    return () => window.removeEventListener("keydown", tecla);
+    const solta = (e) => { if (e.key === " " && espaco) { e.preventDefault(); setEspaco(false); } };
+    window.addEventListener("keydown", tecla); window.addEventListener("keyup", solta);
+    return () => { window.removeEventListener("keydown", tecla); window.removeEventListener("keyup", solta); };
   });
 
   function ponto(e) {
@@ -38432,14 +38709,37 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
     const p = pt.matrixTransform(svgRef.current.getScreenCTM().inverse());
     return { x: r1(p.x), y: r1(p.y) };
   }
+  /** Dois dedos: zoom e arrastar o campo. O que estava sendo feito com um dedo é desfeito. */
+  function iniciarPinca() {
+    const a = arr.current; if (a && a.antes) setItensRaw(a.antes);
+    setRascunho(null); setCaixaSel(null); setGuias([]);
+    const [p, q] = Array.from(dedos.current.values());
+    arr.current = { modo: "pinca", d: Math.hypot(p.x - q.x, p.y - q.y) || 1, z: vista.z, foco: ponto({ clientX: (p.x + q.x) / 2, clientY: (p.y + q.y) / 2 }) };
+  }
+  /** Antes de qualquer toque: dois dedos, botão do meio ou barra de espaço não mexem nas peças. */
+  function toqueDeVista(e) {
+    setMenu(null);
+    if (e.pointerType === "touch") {
+      if (e.isPrimary) dedos.current.clear();
+      dedos.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dedos.current.size === 2) { svgRef.current.setPointerCapture(e.pointerId); iniciarPinca(); }
+      if (dedos.current.size > 1) return true;
+    }
+    if (e.button === 1 || espaco) { e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); arr.current = { modo: "mao", ini: ponto(e) }; return true; }
+    return e.button === 2;
+  }
+  /** Um ponto solto (peça nova, ponta de seta, canto de forma) já com o ímã. */
+  function pontaIma(p, e, menos) { const a = ima([{ id: "_", tipo: "cone", x: p.x, y: p.y }], itensRef.current.filter((i) => i.id !== menos), e); return { x: r2q(p.x + a.dx), y: r2q(p.y + a.dy) }; }
   function aoPressionarFundo(e) {
+    if (toqueDeVista(e)) return;
     const p = ponto(e);
-    svgRef.current.setPointerCapture(e.pointerId);
+    svgRef.current.setPointerCapture(e.pointerId); setFantasma(null);
     if (ferr === "mover") { if (!e.shiftKey) setSel([]); arr.current = { modo: "caixa", ini: p, base: e.shiftKey ? sel : [] }; setCaixaSel({ x: p.x, y: p.y, w: 0, h: 0 }); return; }
-    if (LINHAS_QUADRO.includes(ferr)) { setRascunho({ id: "rasc", tipo: ferr, x1: p.x, y1: p.y, x2: p.x, y2: p.y, ...(corAtual ? { cor: corAtual } : {}) }); arr.current = { modo: "desenho" }; return; }
-    if (FORMAS_QUADRO.includes(ferr)) { setRascunho({ id: "rasc", tipo: ferr, x: p.x, y: p.y, w: 0, h: 0, ...(corAtual ? { cor: corAtual } : {}) }); arr.current = { modo: "desenho" }; return; }
+    if (LINHAS_QUADRO.includes(ferr)) { const i = pontaIma(p, e); setRascunho({ id: "rasc", tipo: ferr, x1: i.x, y1: i.y, x2: i.x, y2: i.y, ...(corAtual ? { cor: corAtual } : {}) }); arr.current = { modo: "desenho", ini: p }; return; }
+    if (FORMAS_QUADRO.includes(ferr)) { const i = pontaIma(p, e); setRascunho({ id: "rasc", tipo: ferr, x: i.x, y: i.y, w: 0, h: 0, ...(corAtual ? { cor: corAtual } : {}) }); arr.current = { modo: "desenho" }; return; }
     if (PECAS_PONTO.includes(ferr) && itens.length < 200) {
-      const novo = { id: idCurto(), tipo: ferr, x: p.x, y: p.y, ...(PECAS_JOGADOR.includes(ferr) ? { num: proximoNumero(ferr, itens) } : {}), ...(ferr === "texto" ? { texto: "Texto", tam: 3.2 } : {}), ...(corAtual && !PECAS_JOGADOR.includes(ferr) ? { cor: corAtual } : {}) };
+      const aj = pontaIma(p, e); setGuias([]);
+      const novo = { id: idCurto(), tipo: ferr, x: aj.x, y: aj.y, ...(PECAS_JOGADOR.includes(ferr) ? { num: proximoNumero(ferr, itens) } : {}), ...(ferr === "texto" ? { texto: "Texto", tam: 3.2 } : {}), ...(corAtual && !PECAS_JOGADOR.includes(ferr) ? { cor: corAtual } : {}) };
       aplicar([...itens, novo]);
       if (ferr === "texto") { setSel([novo.id]); setFerr("mover"); setPainelAberto(true); setTimeout(() => { const el = document.getElementById("qe-texto"); if (el) { el.focus(); el.select(); } }, 60); }
     }
@@ -38458,58 +38758,125 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
   function aoPressionarItem(e, it) {
     if (ferr !== "mover") return;
     e.stopPropagation();
+    if (toqueDeVista(e)) return;
     svgRef.current.setPointerCapture(e.pointerId);
+    const meus = comGrupo([it.id]);
     let novaSel = sel;
-    if (e.shiftKey) novaSel = sel.includes(it.id) ? sel.filter((x) => x !== it.id) : [...sel, it.id];
-    else if (!sel.includes(it.id)) novaSel = [it.id];
+    if (e.shiftKey) novaSel = sel.includes(it.id) ? sel.filter((x) => !meus.includes(x)) : Array.from(new Set([...sel, ...meus]));
+    else if (!sel.includes(it.id)) novaSel = meus;
     setSel(novaSel);
-    arr.current = { modo: "mover", ini: ponto(e), orig: itens, ids: novaSel, moveu: false };
+    arr.current = it.trava ? null : { modo: "mover", ini: ponto(e), orig: itens, antes: itens, ids: novaSel, moveu: false, copiar: e.altKey };
   }
   function aoPressionarAlca(e, it, alca) {
-    e.stopPropagation(); svgRef.current.setPointerCapture(e.pointerId);
-    arr.current = { modo: "alca", id: it.id, alca, orig: itens, moveu: false };
+    e.stopPropagation(); if (toqueDeVista(e) || it.trava) return;
+    svgRef.current.setPointerCapture(e.pointerId);
+    arr.current = { modo: "alca", id: it.id, alca, orig: itens, antes: itens, moveu: false };
+  }
+  /** O banco não aceita campo indefinido. */
+  function semVazios(it) { const n = { ...it }; Object.keys(n).forEach((k) => { if (n[k] === undefined) delete n[k]; }); return n; }
+  /** Ponta de seta: perto de jogador ou bola, encosta e fica ligada; Shift trava em 45°; senão, ímã. */
+  function pontaSeta(p, outra, e, menos) {
+    if (ajudas.ima && !(e.ctrlKey || e.metaKey)) { const l = ligarPonta(p, outra, itensRef.current.filter((i) => i.id !== menos), 0.5 * zoomTraco); if (l) { setGuias([]); return l; } }
+    if (e.shiftKey) { setGuias([]); return angulo45(outra, p); }
+    return pontaIma(p, e, menos);
+  }
+  function cantoForma(f, p, e, menos) {
+    const q = pontaIma(p, e, menos); let w = r2q(q.x - f.x), h = r2q(q.y - f.y);
+    if (e.shiftKey) { const l = Math.max(Math.abs(w), Math.abs(h)); w = w < 0 ? -l : l; h = h < 0 ? -l : l; setGuias([]); }
+    return { w, h };
   }
   function aoMover(e) {
-    const a = arr.current; if (!a) return;
-    const p = ponto(e);
-    if (a.modo === "desenho") { setRascunho((r) => (r ? (ehLinha(r) ? { ...r, x2: p.x, y2: p.y } : { ...r, w: r1(p.x - r.x), h: r1(p.y - r.y) }) : r)); return; }
+    const toque = e.pointerType === "touch";
+    if (toque && dedos.current.has(e.pointerId)) dedos.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const a = arr.current, p = ponto(e);
+    cursor.current = toque ? null : p;
+    if (!a) {
+      if (toque || espaco || !PECAS_PONTO.includes(ferr)) { if (fantasma) setFantasma(null); return; }
+      const q = pontaIma(p, e);
+      setFantasma({ id: "fant", tipo: ferr, x: q.x, y: q.y, ...(ferr === "texto" ? { texto: "Texto", tam: 3.2 } : {}), ...(corAtual && !PECAS_JOGADOR.includes(ferr) ? { cor: corAtual } : {}) });
+      return;
+    }
+    if (a.modo === "pinca") {
+      const l = Array.from(dedos.current.values()); if (l.length < 2) return;
+      const q = svgRef.current.getBoundingClientRect(), esc = Math.min(q.width / vb.w, q.height / vb.h);
+      irPara((a.z * Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y)) / a.d, a.foco, { x: ((l[0].x + l[1].x) / 2 - q.left - (q.width - vb.w * esc) / 2) / (vb.w * esc), y: ((l[0].y + l[1].y) / 2 - q.top - (q.height - vb.h * esc) / 2) / (vb.h * esc) });
+      return;
+    }
+    if (a.modo === "mao") { if (vista.z > 1) setVista({ z: vista.z, x: Math.max(base.x, Math.min(base.x + base.w - vb.w, vb.x + a.ini.x - p.x)), y: Math.max(base.y, Math.min(base.y + base.h - vb.h, vb.y + a.ini.y - p.y)) }); return; }
+    if (a.modo === "desenho") {
+      if (!rascunho) return;
+      if (ehLinha(rascunho)) {
+        // A saída também encosta no jogador, agora que já se sabe para onde a seta vai
+        const l1 = ajudas.ima && !(e.ctrlKey || e.metaKey) ? ligarPonta(a.ini, p, itens, 0.3 * zoomTraco) : null;
+        const ini = l1 || { x: rascunho.x1, y: rascunho.y1 }, q = pontaSeta(p, ini, e);
+        setRascunho({ ...rascunho, x1: ini.x, y1: ini.y, x2: q.x, y2: q.y, lig1: l1 ? l1.id : undefined, lig2: q.id && (!l1 || q.id !== l1.id) ? q.id : undefined });
+      } else setRascunho({ ...rascunho, ...cantoForma(rascunho, p, e) });
+      return;
+    }
     if (a.modo === "caixa") {
       const b = { x: Math.min(a.ini.x, p.x), y: Math.min(a.ini.y, p.y), w: Math.abs(p.x - a.ini.x), h: Math.abs(p.y - a.ini.y) };
       setCaixaSel(b);
-      const dentro = itensRef.current.filter((it) => { const q = bboxItem(it); return q.x < b.x + b.w && q.x + q.w > b.x && q.y < b.y + b.h && q.y + q.h > b.y; }).map((x) => x.id);
-      setSel(Array.from(new Set([...a.base, ...dentro])));
+      const dentro = itensRef.current.filter((it) => { if (it.trava) return false; const q = bboxItem(it); return q.x < b.x + b.w && q.x + q.w > b.x && q.y < b.y + b.h && q.y + q.h > b.y; }).map((x) => x.id);
+      setSel(Array.from(new Set([...a.base, ...comGrupo(dentro)])));
       return;
     }
     if (a.modo === "mover") {
-      const dx = r1(p.x - a.ini.x), dy = r1(p.y - a.ini.y);
-      if (!a.moveu && Math.hypot(dx, dy) < 0.3) return;
-      a.moveu = true;
-      setItensRaw(a.orig.map((it) => (a.ids.includes(it.id) ? moverItem(it, dx, dy) : it)));
+      let dx = p.x - a.ini.x, dy = p.y - a.ini.y;
+      if (!a.moveu) {
+        if (Math.hypot(dx, dy) < (toque ? 0.8 : 0.35) * zoomTraco) return;
+        a.moveu = true;
+        // Alt: arrasta uma cópia e deixa a original no lugar
+        if (a.copiar && a.orig.length + a.ids.length <= 200) { const n = clonarPecas(a.orig.filter((i) => a.ids.includes(i.id)), a.orig); a.orig = [...a.orig, ...n]; a.ids = n.map((x) => x.id); setSel(a.ids); }
+        a.orig = soltarLigacoes(a.orig, a.ids);
+      }
+      const reto = e.shiftKey ? (Math.abs(dx) >= Math.abs(dy) ? "x" : "y") : "";
+      if (reto === "x") dy = 0; if (reto === "y") dx = 0;
+      const mov = a.orig.filter((i) => a.ids.includes(i.id) && !i.trava).map((i) => moverItem(i, dx, dy));
+      const aj = ima(mov, a.orig.filter((i) => !a.ids.includes(i.id) && !(ehLinha(i) && (a.ids.includes(i.lig1) || a.ids.includes(i.lig2)))), e);
+      if (reto !== "y") dx += aj.dx;
+      if (reto !== "x") dy += aj.dy;
+      setItensRaw(moverPecas(a.orig, a.ids, dx, dy).map((it) => (ehLinha(it) ? it : { ...it, x: r2q(it.x), y: r2q(it.y) })));
       return;
     }
     if (a.modo === "alca") {
+      const it = a.orig.find((x) => x.id === a.id); if (!it) return;
       a.moveu = true;
-      setItensRaw(a.orig.map((it) => {
-        if (it.id !== a.id) return it;
-        if (a.alca === "ini") return { ...it, x1: p.x, y1: p.y };
-        if (a.alca === "fim") return { ...it, x2: p.x, y2: p.y };
-        if (a.alca === "ctrl") return { ...it, cx: p.x, cy: p.y };
-        if (a.alca === "canto") return { ...it, w: r1(p.x - it.x), h: r1(p.y - it.y) };
-        if (a.alca === "girar") return { ...it, rot: Math.round((Math.atan2(p.y - it.y, p.x - it.x) * 180) / Math.PI + 90) };
-        return it;
-      }));
+      let m = {};
+      if (a.alca === "ini") { const q = pontaSeta(p, { x: it.x2, y: it.y2 }, e, it.id); m = { x1: q.x, y1: q.y, lig1: q.id && q.id !== it.lig2 ? q.id : undefined }; }
+      if (a.alca === "fim") { const q = pontaSeta(p, { x: it.x1, y: it.y1 }, e, it.id); m = { x2: q.x, y2: q.y, lig2: q.id && q.id !== it.lig1 ? q.id : undefined }; }
+      if (a.alca === "ctrl") m = { cx: p.x, cy: p.y };
+      if (a.alca === "canto") m = cantoForma(it, p, e, it.id);
+      if (a.alca === "girar") { let g = (Math.atan2(p.y - it.y, p.x - it.x) * 180) / Math.PI + 90; const q15 = Math.round(g / 15) * 15; if (e.shiftKey || (ajudas.ima && !(e.ctrlKey || e.metaKey) && Math.abs(g - q15) < 4)) g = q15; m = { rot: Math.round(g) }; }
+      setItensRaw(a.orig.map((x) => (x.id === a.id ? semVazios({ ...x, ...m }) : x)));
     }
   }
-  function aoSoltar() {
-    const a = arr.current; arr.current = null;
+  function aoSoltar(e) {
+    if (e && e.pointerType === "touch") dedos.current.delete(e.pointerId);
+    const a = arr.current;
+    if (a && a.modo === "pinca" && dedos.current.size > 0) return; // o dedo que sobrou não desenha nada
+    arr.current = null; setGuias([]);
     if (!a) return;
     if (a.modo === "desenho" && rascunho) {
-      const r = rascunho; setRascunho(null);
-      const ok = ehLinha(r) ? Math.hypot(r.x2 - r.x1, r.y2 - r.y1) > 1.5 : Math.abs(r.w) > 1 && Math.abs(r.h) > 1;
-      if (ok) { const novo = { ...r, id: idCurto() }; if (novo.tipo === "curva") { const mx = (r.x1 + r.x2) / 2, my = (r.y1 + r.y2) / 2, L = Math.hypot(r.x2 - r.x1, r.y2 - r.y1); novo.cx = r1(mx - ((r.y2 - r.y1) / L) * L * 0.25); novo.cy = r1(my + ((r.x2 - r.x1) / L) * L * 0.25); } aplicar([...itens, novo]); setSel([novo.id]); }
+      const q = rascunho; setRascunho(null);
+      const L = ehLinha(q) ? Math.hypot(q.x2 - q.x1, q.y2 - q.y1) : 0, ok = ehLinha(q) ? L > 1.5 : Math.abs(q.w) > 1 && Math.abs(q.h) > 1;
+      if (ok && itens.length < 200) {
+        const novo = semVazios({ ...q, id: idCurto() });
+        if (ehForma(novo)) { const b = bboxItem(novo); Object.assign(novo, { x: r2q(b.x), y: r2q(b.y), w: r2q(b.w), h: r2q(b.h) }); }
+        if (novo.tipo === "curva") { novo.cx = r1((q.x1 + q.x2) / 2 - (q.y2 - q.y1) * 0.25); novo.cy = r1((q.y1 + q.y2) / 2 + (q.x2 - q.x1) * 0.25); }
+        aplicar([...itens, novo]); setSel([novo.id]);
+      }
     }
     if (a.modo === "caixa") setCaixaSel(null);
-    if ((a.modo === "mover" || a.modo === "alca") && a.moveu) registrar(a.orig);
+    if ((a.modo === "mover" || a.modo === "alca") && a.moveu) registrar(a.antes);
+  }
+  function abrirMenu(e) {
+    e.preventDefault();
+    if (arr.current && (arr.current.moveu || arr.current.modo === "pinca")) return;
+    arr.current = null; setCaixaSel(null);
+    const g = e.target.closest && e.target.closest("[data-id]"), id = g && g.getAttribute("data-id");
+    if (id && itens.some((i) => i.id === id)) { if (!sel.includes(id)) setSel(comGrupo([id])); setFerr("mover"); }
+    cursor.current = ponto(e);
+    setMenu({ x: Math.max(8, Math.min(e.clientX, window.innerWidth - 250)), y: Math.max(8, Math.min(e.clientY, window.innerHeight - 400)) });
   }
 
   const nums = numerosJogadores(itens);
@@ -38518,7 +38885,21 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
   const temLinha = selecionados.some(ehLinha);
   const temForma = selecionados.some(ehForma);
   const escalaAtual = unico ? (ehLinha(unico) ? espessuraLinha(unico) : unico.tipo === "texto" ? unico.tam || 3.2 : unico.escala || 1) : 1;
-  const zoomTraco = cx.w / 100;
+  const mudarMedida = (k, v) => { const n = r2q(Number(String(v).replace(",", "."))); if (n > 0 && n <= 110 && n !== r1(unico[k])) mudarSel({ [k]: n }); };
+  const temGrupo = selecionados.some((i) => i.g), todosTravados = selecionados.length > 0 && selecionados.every((i) => i.trava);
+  const etiqueta = (x, y, t, cor, k) => { const f = 1.35 * zoomTraco, w = t.length * f * 0.56 + f; return <g key={k} className="qe-aux" pointerEvents="none"><rect x={x - w / 2} y={y - f * 0.8} width={w} height={f * 1.6} rx={f * 0.4} fill={cor} /><text x={x} y={y + f * 0.36} textAnchor="middle" fontSize={f} fontWeight="700" fill="#fff">{t}</text></g>; };
+  const medida = (() => {
+    const it = rascunho || (unico && ferr === "mover" && (ehLinha(unico) || ehForma(unico)) ? unico : null); if (!it) return null;
+    if (ehLinha(it)) { const L = Math.hypot(it.x2 - it.x1, it.y2 - it.y1); return L < 1 ? null : etiqueta((it.x1 + it.x2) / 2, (it.y1 + it.y2) / 2 - 2.2 * zoomTraco, metros(L), "#0E1726"); }
+    const b = bboxItem(it), baixo = b.y + b.h + 2.4 * zoomTraco;
+    return b.w < 1 && b.h < 1 ? null : etiqueta(b.x + b.w / 2, baixo > vb.y + vb.h - zoomTraco ? b.y - 2 * zoomTraco : baixo, metros(b.w) + " x " + metros(b.h), "#0E1726");
+  })();
+  const temCopia = COPIA_QUADRO.itens.length > 0, tudo = () => { setFerr("mover"); setSel(itens.filter((x) => !x.trava).map((x) => x.id)); };
+  const acoesMenu = !menu ? [] : sel.length ? [
+    ["Copiar", "Ctrl+C", copiar], temCopia && ["Colar aqui", "Ctrl+V", colar], ["Duplicar", "Ctrl+D", duplicar],
+    sel.length > 1 && !temGrupo && ["Agrupar", "Ctrl+G", agrupar], temGrupo && ["Desagrupar", "Ctrl+Shift+G", desagrupar], [todosTravados ? "Destravar" : "Travar no lugar", "Ctrl+L", travar],
+    ["Espelhar na horizontal", "H", () => espelhar("x")], ["Espelhar na vertical", "J", () => espelhar("y")], ["Trazer à frente", "", () => ordem(true)], ["Enviar para trás", "", () => ordem(false)], !todosTravados && ["Excluir", "Delete", excluirSel, true],
+  ].filter(Boolean) : [temCopia && ["Colar aqui", "Ctrl+V", colar], itens.length > 0 && ["Selecionar tudo", "Ctrl+A", tudo], [ajudas.ima ? "Desligar o ímã" : "Ligar o ímã", "I", () => mudarAjuda({ ima: !ajudas.ima })], ["Ver o campo todo", "0", () => irPara(1)], itens.length > 0 && ["Baixar imagem", "", baixarImagem]].filter(Boolean);
 
   return ReactDOM.createPortal(
     <div className="qe" role="dialog" aria-modal="true" aria-label="Editor do desenho">
@@ -38539,6 +38920,7 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
           <button type="button" className={"qe-btn" + (linhasQ === "limpo" ? " on" : "")} aria-pressed={linhasQ === "limpo"} onClick={() => { setLinhasQ("limpo"); setAlterado(true); }} title="Só as linhas laterais e de fundo">Sem linhas</button>
         </div>
         <button type="button" className="qe-btn" onClick={async () => { if (itens.length && await confirmarApp("Apagar todo o desenho?")) { aplicar([]); setSel([]); } }} disabled={!itens.length}>Limpar</button>
+        <button type="button" className="qe-btn" onClick={baixarImagem} disabled={!itens.length} title="Baixar o desenho como imagem">Imagem</button>
         <button type="button" className="qe-btn primario" onClick={concluir}>Concluir</button>
       </div>
 
@@ -38556,23 +38938,41 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
           ))}
         </div>
 
-        <div className={"qe-area" + (ferr === "mover" ? " modo-mover" : " modo-desenhar")} ref={area}>
-          <svg ref={svgRef} className="qe-svg" tabIndex={0} role="application" aria-label="Campo do desenho: Tab escolhe a peça, setas movem, letras escolhem a ferramenta e Enter coloca no centro" viewBox={`${cx.x} ${cx.y - 2} ${cx.w} ${cx.h + 4}`} preserveAspectRatio="xMidYMid meet"
-            onPointerDown={aoPressionarFundo} onPointerMove={aoMover} onPointerUp={aoSoltar} onPointerCancel={aoSoltar}>
+        <div className={"qe-area" + (espaco ? " modo-mao" : ferr === "mover" ? " modo-mover" : " modo-desenhar")} ref={area}>
+          <svg ref={svgRef} className="qe-svg" tabIndex={0} role="application" aria-label="Campo do desenho: Tab escolhe a peça, setas movem, letras escolhem a ferramenta e Enter coloca no centro" viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} preserveAspectRatio="xMidYMid meet"
+            onPointerDown={aoPressionarFundo} onPointerMove={aoMover} onPointerUp={aoSoltar} onPointerCancel={aoSoltar} onContextMenu={abrirMenu}
+            onPointerLeave={() => { cursor.current = null; if (!arr.current) { setFantasma(null); setGuias([]); } }}
+            onDoubleClick={(e) => { const g = e.target.closest("[data-id]"); if (g && ferr === "mover") setSel([g.getAttribute("data-id")]); }}>
             <defs><clipPath id={clipId}><rect x={cx.x} y={cx.y - 2} width={cx.w} height={cx.h + 4} /></clipPath></defs>
             <g clipPath={`url(#${clipId})`}>
             <GramadoQuadro cx={cx} limpo={linhasQ === "limpo"} />
+            {ajudas.grade > 0 && (() => {
+              const g = ajudas.grade, d = [], x0 = Math.max(0, cx.x), x1 = Math.min(CAMPO_L, cx.x + cx.w);
+              for (let x = Math.ceil(x0 / g) * g; x <= x1; x += g) d.push(`M${x},0 V${CAMPO_A}`);
+              for (let y = 0; y <= CAMPO_A; y += g) d.push(`M${x0},${y} H${x1}`);
+              return <path className="qe-aux" d={d.join(" ")} stroke="#fff" strokeOpacity={g === 1 ? 0.2 : 0.34} strokeWidth={0.08 * zoomTraco} pointerEvents="none" />;
+            })()}
             {[...itens, ...(rascunho ? [rascunho] : [])].map((it) => <PecaQuadro key={it.id} it={it} numero={nums[it.id]} selecionado={sel.includes(it.id)} onPointerDown={(e) => aoPressionarItem(e, it)} />)}
-            {selecionados.map((it) => { const b = bboxItem(it); return <rect key={"s" + it.id} className="qe-sel-caixa" x={b.x - 0.6} y={b.y - 0.6} width={b.w + 1.2} height={b.h + 1.2} strokeWidth={0.18 * zoomTraco} />; })}
-            {unico && ferr === "mover" && ehLinha(unico) && (
+            {selecionados.map((it) => { const b = bboxItem(it); return <rect key={"s" + it.id} className={"qe-sel-caixa" + (it.trava ? " trava" : "")} x={b.x - 0.6} y={b.y - 0.6} width={b.w + 1.2} height={b.h + 1.2} strokeWidth={0.18 * zoomTraco} />; })}
+            {fantasma && !arr.current && <g className="qe-aux" opacity="0.55" pointerEvents="none"><PecaQuadro it={fantasma} numero={PECAS_JOGADOR.includes(fantasma.tipo) ? proximoNumero(fantasma.tipo, itens) : ""} /></g>}
+            {guias.map((g, i) => {
+              const X = g.eixo === "x", e = 0.16 * zoomTraco;
+              if (g.tipo === "espaco") {
+                const t = 0.9 * zoomTraco, q = g.pos + 3.8;
+                return <g key={"g" + i} className="qe-aux" pointerEvents="none"><path d={X ? `M${g.a},${q - t} V${q + t} M${g.b},${q - t} V${q + t} M${g.a},${q} H${g.b}` : `M${q - t},${g.a} H${q + t} M${q - t},${g.b} H${q + t} M${q},${g.a} V${g.b}`} stroke="#F472B6" strokeWidth={e} fill="none" />{etiqueta(X ? (g.a + g.b) / 2 : q, X ? q : (g.a + g.b) / 2, g.texto, "#DB2777", "t")}</g>;
+              }
+              return <line key={"g" + i} className="qe-aux qe-guia" x1={X ? g.v : g.a} x2={X ? g.v : g.b} y1={X ? g.a : g.v} y2={X ? g.b : g.v} stroke={g.tipo === "campo" ? "#FDE047" : "#F472B6"} strokeWidth={e} strokeDasharray={g.tipo === "campo" ? `${zoomTraco} ${0.7 * zoomTraco}` : undefined} pointerEvents="none" />;
+            })}
+            {medida}
+            {unico && !unico.trava && ferr === "mover" && ehLinha(unico) && (
               <React.Fragment>
                 {[["ini", unico.x1, unico.y1], ["fim", unico.x2, unico.y2], ...(unico.tipo === "curva" ? [["ctrl", unico.cx !== undefined ? unico.cx : (unico.x1 + unico.x2) / 2, unico.cy !== undefined ? unico.cy : (unico.y1 + unico.y2) / 2 - 6]] : [])].map(([k, x, y]) => (
                   <circle key={k} className={"qe-alca" + (k === "ctrl" ? " ctrl" : "")} cx={x} cy={y} r={0.9 * zoomTraco} onPointerDown={(e) => aoPressionarAlca(e, unico, k)} />
                 ))}
               </React.Fragment>
             )}
-            {unico && ferr === "mover" && ehForma(unico) && <rect className="qe-alca" x={unico.x + unico.w - 0.9 * zoomTraco} y={unico.y + unico.h - 0.9 * zoomTraco} width={1.8 * zoomTraco} height={1.8 * zoomTraco} onPointerDown={(e) => aoPressionarAlca(e, unico, "canto")} />}
-            {unico && ferr === "mover" && !ehLinha(unico) && !ehForma(unico) && unico.tipo !== "texto" && (() => {
+            {unico && !unico.trava && ferr === "mover" && ehForma(unico) && <rect className="qe-alca" x={unico.x + unico.w - 0.9 * zoomTraco} y={unico.y + unico.h - 0.9 * zoomTraco} width={1.8 * zoomTraco} height={1.8 * zoomTraco} onPointerDown={(e) => aoPressionarAlca(e, unico, "canto")} />}
+            {unico && !unico.trava && ferr === "mover" && !ehLinha(unico) && !ehForma(unico) && unico.tipo !== "texto" && (() => {
               const s = unico.escala || 1, ang = ((unico.rot || 0) - 90) * Math.PI / 180, d = 4.6 * s;
               const gx = unico.x + d * Math.cos(ang), gy = unico.y + d * Math.sin(ang);
               return <React.Fragment><line x1={unico.x} y1={unico.y} x2={gx} y2={gy} className="qe-alca-linha" strokeWidth={0.15 * zoomTraco} /><circle className="qe-alca ctrl" cx={gx} cy={gy} r={0.8 * zoomTraco} onPointerDown={(e) => aoPressionarAlca(e, unico, "girar")}><title>Arraste para girar</title></circle></React.Fragment>;
@@ -38580,7 +38980,14 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
             {caixaSel && <rect className="qe-caixa" x={caixaSel.x} y={caixaSel.y} width={caixaSel.w} height={caixaSel.h} strokeWidth={0.15 * zoomTraco} />}
             </g>
           </svg>
-          <div className="qe-status">{ferr === "mover" ? (sel.length ? sel.length + " selecionado" + (sel.length > 1 ? "s" : "") + " · arraste para mover · Shift soma à seleção" : "Toque numa peça para selecionar ou arraste no campo para selecionar várias") : LINHAS_QUADRO.includes(ferr) ? NOME_FERRAMENTA[ferr] + ": arraste do ponto de saída até o destino" : FORMAS_QUADRO.includes(ferr) ? NOME_FERRAMENTA[ferr] + ": arraste para desenhar" : NOME_FERRAMENTA[ferr] + ": toque no campo para colocar (Esc volta à seleção)"}</div>
+          <div className="qe-ajudas" role="toolbar" aria-label="Ajudas do desenho">
+            <button type="button" className={"qe-btn mini" + (ajudas.ima ? " on" : "")} aria-pressed={ajudas.ima} onClick={() => mudarAjuda({ ima: !ajudas.ima })} title="Alinha sozinho com as outras peças e com o campo (I). Segure Ctrl para soltar.">Ímã</button>
+            <button type="button" className={"qe-btn mini" + (ajudas.grade ? " on" : "")} aria-pressed={ajudas.grade > 0} onClick={() => mudarAjuda({ grade: ajudas.grade === 0 ? 1 : ajudas.grade === 1 ? 5 : 0 })} title="Grade: desligada, 1 metro ou 5 metros (Q)">{ajudas.grade ? "Grade " + ajudas.grade + " m" : "Grade"}</button>
+            <span className="qe-zoom"><button type="button" className="qe-btn mini" onClick={() => irPara(vista.z / 1.25)} disabled={vista.z <= 1} aria-label="Diminuir o zoom">−</button><button type="button" className="qe-btn mini" onClick={() => irPara(1)} title="Ver o campo todo (0)">{Math.round(vista.z * 100)}%</button><button type="button" className="qe-btn mini" onClick={() => irPara(vista.z * 1.25)} disabled={vista.z >= 6} aria-label="Aumentar o zoom">+</button></span>
+            <button type="button" className={"qe-btn mini qe-so-cel" + (painelAberto ? " on" : "")} aria-pressed={painelAberto} onClick={() => setPainelAberto((v) => !v)}>Ajustes</button>
+          </div>
+          {menu && <div className="qe-menu" role="menu" style={{ left: menu.x, top: menu.y }}>{acoesMenu.map((m) => <button key={m[0]} type="button" role="menuitem" className={m[3] ? "perigo" : ""} onClick={() => { setMenu(null); m[2](); }}><span>{m[0]}</span><kbd>{m[1]}</kbd></button>)}</div>}
+          <div className="qe-status">{ferr === "mover" ? (sel.length ? sel.length + " selecionado" + (sel.length > 1 ? "s" : "") + (todosTravados ? " · travado no lugar" : window.matchMedia("(pointer:coarse)").matches ? " · arraste para mover" : " · arraste para mover · Alt arrasta uma cópia") : "Toque numa peça para selecionar ou arraste no campo para selecionar várias") : LINHAS_QUADRO.includes(ferr) ? NOME_FERRAMENTA[ferr] + ": arraste do ponto de saída até o destino" : FORMAS_QUADRO.includes(ferr) ? NOME_FERRAMENTA[ferr] + ": arraste para desenhar" : NOME_FERRAMENTA[ferr] + ": toque no campo para colocar (Esc volta à seleção)"}</div>
         </div>
 
         <aside className={"qe-props" + (painelAberto ? "" : " fechado") + (sel.length ? " tem-sel" : "")}>
@@ -38631,8 +39038,44 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
                     <select value={unico.tipo} onChange={(e) => mudarSel({ tipo: e.target.value })}>{LINHAS_QUADRO.map((t) => <option key={t} value={t}>{NOME_FERRAMENTA[t]}</option>)}</select>
                   </div>
                 )}
+                {unico && ehForma(unico) && (
+                  <div className="qe-prop"><label>Medida em metros</label>
+                    <div className="qe-par" key={unico.id + "_" + unico.w + "_" + unico.h}>
+                      {[["w", "Comprimento em metros"], ["h", "Largura em metros"]].map(([k, t]) => <input key={k} type="text" inputMode="decimal" aria-label={t} title={t} defaultValue={String(r1(unico[k])).replace(".", ",")} onBlur={(e) => mudarMedida(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }} />)}
+                    </div>
+                  </div>
+                )}
+                {sel.length > 1 && (
+                  <div className="qe-prop"><label>Alinhar</label>
+                    <div className="qe-alinhar">
+                      {[["esq", "pela esquerda", "M-4,-4.5 V4.5 M-2.2,-2 H3.5 M-2.2,2 H1"], ["meioX", "pelo centro, um embaixo do outro", "M0,-4.5 V4.5 M-3.4,-2 H3.4 M-2,2 H2"], ["dir", "pela direita", "M4,-4.5 V4.5 M2.2,-2 H-3.5 M2.2,2 H-1"], ["topo", "por cima", "M-4.5,-4 H4.5 M-2,-2.2 V3.5 M2,-2.2 V1"], ["meioY", "pelo centro, lado a lado", "M-4.5,0 H4.5 M-2,-3.4 V3.4 M2,-2 V2"], ["base", "por baixo", "M-4.5,4 H4.5 M-2,2.2 V-3.5 M2,2.2 V-1"]].map(([m, t, d]) => <button key={m} type="button" className="qe-btn mini" title={"Alinhar " + t} aria-label={"Alinhar " + t} onClick={() => aplicar(alinharPecas(itens, sel, m))}><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d={d} stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none" /></svg></button>)}
+                    </div>
+                    {sel.length > 2 && <div className="qe-linha-btns">
+                      <button type="button" className="qe-btn mini" title="Mesma distância entre as peças, na horizontal" onClick={() => aplicar(distribuirPecas(itens, sel, "x"))}>Espaço igual ↔</button>
+                      <button type="button" className="qe-btn mini" title="Mesma distância entre as peças, na vertical" onClick={() => aplicar(distribuirPecas(itens, sel, "y"))}>Espaço igual ↕</button>
+                      {selecionados.filter((i) => !ehLinha(i) && !ehForma(i)).length > 2 && <button type="button" className="qe-btn mini" onClick={() => aplicar(circuloPecas(itens, sel))}>Em círculo</button>}
+                    </div>}
+                  </div>
+                )}
+                <div className="qe-prop"><label>Espelhar</label>
+                  <div className="qe-linha-btns">
+                    <button type="button" className="qe-btn mini" title="Espelhar na horizontal (H)" onClick={() => espelhar("x")}>Horizontal</button>
+                    <button type="button" className="qe-btn mini" title="Espelhar na vertical (J)" onClick={() => espelhar("y")}>Vertical</button>
+                    <button type="button" className="qe-btn mini" title="Cria uma cópia espelhada do outro lado do campo" onClick={() => copiarEspelhado(campo === "inteiro" ? "x" : "y")}>Copiar no outro lado</button>
+                  </div>
+                </div>
+                <div className="qe-prop"><label>Repetir em fila ou quadro</label>
+                  <div className="qe-repetir">
+                    {[["col", "Colunas"], ["lin", "Linhas"], ["dist", "Metros"]].map(([k, t]) => <label key={k}>{t}<input type="number" min={k === "dist" ? 0.5 : 1} max={k === "dist" ? 50 : 12} step={k === "dist" ? 0.5 : 1} value={repetir[k]} onChange={(e) => setRepetir((x) => ({ ...x, [k]: e.target.value }))} /></label>)}
+                    <button type="button" className="qe-btn mini" onClick={repetirSel}>Repetir</button>
+                  </div>
+                </div>
+                {selecionados.filter((i) => PECAS_JOGADOR.includes(i.tipo)).length > 1 && <div className="qe-prop"><label>Números</label><div className="qe-linha-btns"><button type="button" className="qe-btn mini" onClick={renumerar}>Renumerar a partir do 1</button></div></div>}
                 <div className="qe-prop"><label>Organizar</label>
                   <div className="qe-linha-btns">
+                    {sel.length > 1 && !temGrupo && <button type="button" className="qe-btn mini" title="Ctrl+G" onClick={agrupar}>Agrupar</button>}
+                    {temGrupo && <button type="button" className="qe-btn mini" title="Ctrl+Shift+G" onClick={desagrupar}>Desagrupar</button>}
+                    <button type="button" className={"qe-btn mini" + (todosTravados ? " on" : "")} title="Ctrl+L" onClick={travar}>{todosTravados ? "Destravar" : "Travar"}</button>
                     <button type="button" className="qe-btn mini" onClick={() => ordem(true)}>Trazer à frente</button>
                     <button type="button" className="qe-btn mini" onClick={() => ordem(false)}>Enviar para trás</button>
                   </div>
@@ -38644,14 +39087,32 @@ function EditorQuadroTela({ quadro, onSalvar, onFechar }) {
               </React.Fragment>
             )}
             {!sel.length && (
+              <React.Fragment>
+              {ferr === "mover" && <div className="qe-prop"><label>Formação pronta</label>
+                <div className="qe-form">
+                  <select value={form.f} aria-label="Formação" onChange={(e) => setForm((x) => ({ ...x, f: e.target.value }))}>{FORMACOES_QUADRO.map((f) => <option key={f} value={f}>{f}</option>)}</select>
+                  <select value={form.time} aria-label="Time" onChange={(e) => setForm((x) => ({ ...x, time: e.target.value, lado: e.target.value === "b" ? "dir" : "esq" }))}><option value="a">Time A</option><option value="b">Time B</option></select>
+                  <select value={form.lado} aria-label="Lado do ataque" onChange={(e) => setForm((x) => ({ ...x, lado: e.target.value }))}><option value="esq">Ataca para a direita</option><option value="dir">Ataca para a esquerda</option></select>
+                  <button type="button" className="qe-btn mini" onClick={() => adicionar(pecasFormacao(form.f, form.time, form.lado, cx))}>Colocar no campo</button>
+                </div>
+              </div>}
               <div className="qe-ajuda">
+                <b>Ajudas</b>
+                <span>Ímã: linha rosa alinha com as peças, amarela com o campo. Segure Ctrl para soltar</span>
+                <span>Seta que encosta no jogador anda junto com ele</span>
+                <span>Shift: move reto, seta em 45° e quadrado perfeito</span>
+                <span>Alt + arrastar faz uma cópia</span>
+                <span>Roda do mouse ou dois dedos: zoom. Espaço + arrastar: anda pelo campo</span>
                 <b>Atalhos</b>
+                <span>I ímã · Q grade · H e J espelham · 0 campo todo</span>
+                <span>Ctrl+G agrupa · Ctrl+L trava · botão direito abre o menu</span>
                 <span>V seleção · T texto · Esc solta a ferramenta</span>
                 <span>Ctrl+Z desfaz · Ctrl+Y refaz</span>
                 <span>Ctrl+C / Ctrl+V copia e cola · Ctrl+D duplica</span>
                 <span>Setas do teclado empurram a peça (Shift = mais)</span>
                 <span>Delete apaga a seleção</span>
               </div>
+              </React.Fragment>
             )}
           </div>
         </aside>
